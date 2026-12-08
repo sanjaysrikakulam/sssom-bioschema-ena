@@ -250,3 +250,39 @@ One entry per question, case or lesson. Newest last. Each entry has the same fie
 - **Sources:** `sources/sssom_schema_v1.0.0.yaml` (`mapping_justification`, lines 268–285);
   `protocol/conventions.md` P8; skill `references/provenance_rules.md`; `review/web-research-notes.md`
   (sssom-py #704/#705, sssom #586).
+
+## L13. What do the `disposition` and `combination` columns mean?
+
+- **Question:** What do these two project columns add to a row?
+- **Example:**
+  - `sex → sex`: `conditional`, `alone`.
+  - `studyID → project_name`: `lookup`, `alternative`, ranked after `project`.
+  - `locationOfOrigin → geographic_location_latitude`: `conditional`, `joint` with longitude.
+  - `scientificName → NoTermFound`: `no-match`. `NoTermFound → latitude_start`: `external`.
+- **Reasoning:** Neither column is part of SSSOM 1.0. Both are extension slots (`gbhext:`), declared in
+  `extension_definitions` in the set header.
+  - `disposition` says what a user has to do with the row:
+    - positive rows:
+      - `direct`: copy the value, perhaps reformatted;
+      - `conditional`: use it only under a stated condition, path or conversion;
+      - `lookup`: resolve the value through an outside service first;
+    - no-match rows:
+      - `no-match`: a source property with no target;
+      - `external`: a target field the submitter must supply from outside the source;
+      - `gap`: a target field with no known origin, unresolved.
+  - `combination` (protocol P7) says how a row relates to the other rows for the same target:
+    - `alone`: the only row for that target;
+    - `alternative`: several rows feed the target, by precedence or by pooling, as given in
+      `value_transformation`. Conflicting verified evidence goes to the submitter;
+    - `joint`: valid only together with the named rows, for example latitude and longitude from one point.
+
+    The column is empty on no-match rows.
+  - Counts (main, 1.3.1):
+    - `disposition`: 34 `conditional`, 1 `lookup`, 0 `direct`, 40 `no-match`, 17 `external`, 0 `gap`;
+    - `combination`: 14 `alone`, 17 `alternative`, 4 `joint`.
+- **Conclusion:** The predicate says how close the meanings are. `disposition` says what it takes to use the
+  row, and `combination` says how the rows for one target work together. No row is `direct`, because every
+  positive row needs a condition or a conversion.
+- **Status:** adopted (P7; rubric).
+- **Sources:** `mapping/set_config.main.yaml` comment item (5) and `extension_definitions`;
+  `protocol/conventions.md` P7; skill `references/predicate_and_confidence_rubric.md` (dispositions).
