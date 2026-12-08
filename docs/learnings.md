@@ -314,3 +314,38 @@ One entry per question, case or lesson. Newest last. Each entry has the same fie
 - **Status:** adopted (review round 1, finding 12; triage accepted).
 - **Sources:** `inventory/target_fields.tsv` (`ERC000053:gal`); `sources/ENA_ERC000053.xml` (GAL value list);
   `mapping/curation.main.tsv`; `review/mapping-review-01-codex.md`; `review/mapping-review-01-triage.md` #12.
+
+## L15. Why is `locationOfOrigin` → `geographic location (region and locality)` a `relatedMatch`?
+
+- **Question:** Both fields describe where the sample comes from. Why is the row not `exactMatch`, `closeMatch`
+  or `narrowMatch`?
+- **Example:** `locationOfOrigin` → `geographic_location_region_and_locality`: `relatedMatch`, base 0.7,
+  confidence 0.525 (inherited from Sample, × 0.75), `conditional`, `alone`.
+- **Reasoning:**
+  - **Different kinds of thing.**
+    - `locationOfOrigin` is a whole location: "the location from which the sample was originally collected",
+      given as a `Place`, `GeoCoordinates` or `Text`.
+    - The ENA field is one text label made of two parts: "the specific region name followed by the locality
+      name".
+
+    The ENA value is one part of the BioSchemas value, so they are not the same concept, and `exact` and
+    `close` are ruled out.
+  - **Part, not subtype.** The rubric keeps `broad`/`narrow` for subsumption (A is a kind of B). Pulling out a
+    component is `relatedMatch`, with the path in `value_transformation`. SKOS itself allows part–whole links
+    under broader/narrower "depending on interpretations" (SKOS Primer §2.3, §2.3.1). The restriction is a
+    project rule that keeps `narrowMatch` meaning "a kind of".
+  - **The value is not always there.** It can be filled only from `Place.address` with both `addressRegion` and
+    `addressLocality`, or from verified text. A bare place name or coordinates need a gazetteer lookup or the
+    submitter.
+  - **Event.** "Originally collected" may describe an earlier origin, for example a zoo specimen's wild site.
+    It fills this field only when the record or the submitter says it is the submission collection event (P5).
+    Otherwise it goes to `original_geographic_location`.
+  - **Score.** The base is 0.7, not higher, because both parts are often missing and the event has to be
+    confirmed. It is weighted × 0.75 because the property is inherited.
+- **Conclusion:** `relatedMatch` + `conditional` is correct under the rubric. A `narrowMatch` (partitive) would
+  also be defensible under SKOS. Switching would need a rubric change: a new protocol version, applied
+  consistently to all component rows (latitude, longitude, country, elevation).
+- **Status:** adopted (rubric). The partitive `narrowMatch` alternative is noted, not proposed.
+- **Sources:** `mapping/curation.main.tsv`; `inventory/*.tsv` (definitions); skill
+  `references/predicate_and_confidence_rubric.md` lines 12–16; `protocol/conventions.md` P5;
+  [SKOS Primer §2.3, §2.3.1, §4.7](https://www.w3.org/TR/skos-primer/).
