@@ -211,12 +211,13 @@ See `docs/approach.md` for the whole process (design, reviews, protocol versions
 
 ## Licences
 
-- The mapping files declare CC BY 4.0. This was the agent's choice, recorded in the design, and the participant
-  should confirm it.
-- The sources keep their own licences, as listed in `sources/manifest.tsv`: BioSchemas CC BY-SA 4.0; ENA XSDs
-  Apache-2.0; SSSOM schema CC BY 4.0; ERC000053 XML under EMBL-EBI terms of use.
-- The `mapping_set_id` (`https://w3id.org/gbh2026/...`) is a placeholder that has not been registered.
-- No licence has been chosen yet for the repository as a whole (the scripts and docs). Until the owner adds a
-  `LICENSE` file, only the licences above apply.
+- **This repository** (scripts, skill, tests, docs) is under the MIT License, see `LICENSE`, except for the files
+  named below.
+- **The mapping files** (`*.sssom.tsv`) declare CC BY 4.0 in their headers. That was the agent's choice and the
+  participant should confirm it.
+- **Third-party files keep their own licences** (see `sources/manifest.tsv`): BioSchemas CC BY-SA 4.0; ENA XSDs
+  Apache-2.0; SSSOM schema CC BY 4.0, also copied into the skill's `assets/`; ERC000053 XML under EMBL-EBI terms of
+  use. This covers their copies under `skill-eval/` and `mapping/versions/`.
 - `narrative_guide.txt` and `GBH2026-mapping-checklist.xlsx` are the GBH2026 hackathon materials this work
   followed. They are included as inputs, and their terms are set by their authors.
+- The `mapping_set_id` (`https://w3id.org/gbh2026/...`) is a placeholder that has not been registered.
