@@ -32,13 +32,13 @@ Protocol version: 1.3
 | E6 | Participant role (optional)* — Hosting | deferred | Filled when the phase takes place. |
 | F6 | Participant role (optional)* — Maintenance | deferred | Filled when the phase takes place. |
 | B7 | Document location — Premapping | protocol/protocol.md; protocol/use_case.md |  |
-| C7 | Document location — Mapping | mapping/versions/1.3.0/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv |  |
+| C7 | Document location — Mapping | mapping/versions/1.3.1/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv |  |
 | D7 | Document location — Review | review/review_record.md |  |
 | E7 | Document location — Hosting | deferred | Filled when the phase takes place. |
 | F7 | Document location — Maintenance | deferred | Filled when the phase takes place. |
 | B8 | Document version — Premapping | protocol 1.3 (2026-12-08; 1.0 revised after reviews 01-03) |  |
-| C8 | Document version — Mapping | mapping set 1.3.0 (2026-12-08; first output 1.0.0) |  |
-| D8 | Document version — Review | reviewed 1.0.0, 1.1.0, 1.2.0 (rounds 01-03); 1.3.0 unreviewed | Decision provisional (1 of 2 independent reviewers); see review/review_record.md. |
+| C8 | Document version — Mapping | mapping set 1.3.1 (2026-12-08; first output 1.0.0) |  |
+| D8 | Document version — Review | reviewed 1.0.0, 1.1.0, 1.2.0 (rounds 01-03); 1.3.0/1.3.1 unreviewed | Decision provisional (1 of 2 independent reviewers); see review/review_record.md. |
 | E8 | Document version — Hosting | deferred | Filled when the phase takes place. |
 | F8 | Document version — Maintenance | deferred | Filled when the phase takes place. |
 
@@ -77,7 +77,7 @@ Protocol version: 1.3
 | C6 | Resource / People * | TODO: participant ORCID |  |
 | C7 | Resource / date & time (completed) | 2026-12-08 |  |
 | C8 | Resource / time taken | about 1 hour of curation compute plus tooling (single session) |  |
-| C9 | output file (versioned) | mapping/versions/1.0.0/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv | First output 1.0.0 (kept unchanged). Revised after reviews 01-03: mapping/versions/1.1.0/, 1.2.0/, 1.3.0/. |
+| C9 | output file (versioned) | mapping/versions/1.0.0/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv | First output 1.0.0 (kept unchanged). Revised after reviews 01-03: mapping/versions/1.1.0/, 1.2.0/, 1.3.0/; 1.3.1/ adds a header note on no-match rows. |
 
 ## Review
 

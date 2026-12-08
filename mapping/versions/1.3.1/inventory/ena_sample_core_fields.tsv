@@ -1,0 +1,7 @@
+id	label	category	inherited	requirement	multiplicity	units	regex	n_values	description
+ENASAMPLEXSD:SAMPLE/SAMPLE_NAME/TAXON_ID	TAXON_ID	ENA sample object (SRA.sample.xsd)	false	mandatory	single				NCBI Taxonomy Identifier. This is appropriate for individual organisms and some environmental samples.
+ENASAMPLEXSD:SAMPLE/SAMPLE_NAME/SCIENTIFIC_NAME	SCIENTIFIC_NAME	ENA sample object (SRA.sample.xsd)	false	optional	single				Scientific name of sample that distinguishes its taxonomy. Please use a name or synonym that is tracked in the INSDC Taxonomy database. Also, this field can be used to confirm the TAXON_ID setting.
+ENASAMPLEXSD:SAMPLE/SAMPLE_NAME/COMMON_NAME	COMMON_NAME	ENA sample object (SRA.sample.xsd)	false	optional	single				GenBank common name of the organism. Examples: human, mouse.
+ENASAMPLEXSD:SAMPLE/TITLE	TITLE	ENA sample object (SRA.sample.xsd)	false	optional	single				Short text that can be used to call out sample records in search results or in displays.
+ENASAMPLEXSD:SAMPLE/DESCRIPTION	DESCRIPTION	ENA sample object (SRA.sample.xsd)	false	optional	single				Free-form text describing the sample, its origin, and its method of isolation.
+ENASAMPLEXSD:SAMPLE/@alias	alias	ENA sample object (SRA.sample.xsd)	false	optional	single				Submitter designated name for the object. The name must be unique within the submission account.

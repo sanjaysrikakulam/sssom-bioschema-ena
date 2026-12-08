@@ -83,4 +83,6 @@ metadata:
     crosswalk. (7) CC-BY 4.0 covers this mapping contribution; the source definitions keep their own terms. mapping_set_id
     is a provisional, unregistered w3id IRI. (8) Event semantics (protocol 1.1): dateCollected/locationOfOrigin fill ENA collection-event
     fields only when they describe the collection of the submitted material; for ex-situ specimens they fill the original_*
-    fields.'
+    fields. (11) No-match rows: sssom:NoTermFound in subject_id or object_id means the entity has no counterpart in the other
+    source under any predicate; skos:exactMatch on these rows follows the SSSOM example file (SSSOM 1.0 does not prescribe
+    a predicate). The reason is in disposition and comment.'

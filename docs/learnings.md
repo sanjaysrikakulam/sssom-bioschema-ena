@@ -153,7 +153,9 @@ One entry per question, case or lesson. Newest last. Each entry has the same fie
   - Recommended: keep `exactMatch`, and state in the set header that no-match rows mean "no counterpart under any
     predicate". Switch to `mappingRelation` only if the owner prefers meaning over the example convention. That
     would need a protocol bump and a change to the two script checks.
-- **Status:** open, waiting for the owner's choice.
+- **Decision (owner, 2026-12-08):** keep `skos:exactMatch` and document it in the files.
+- **Status:** adopted in mapping set 1.3.1. Header comment item (11) in both SSSOM files, also added to the
+  skill's `set_config.template.yaml`. No rows changed.
 - **Sources:** [SKOS Reference §10, skos:mappingRelation](https://www.w3.org/TR/skos-reference/#mapping);
   `sources/sssom_schema_v1.0.0.yaml` (`predicate_id`: range EntityReference); L3.
 

@@ -27,13 +27,13 @@ sheets:
     E6: deferred
     F6: deferred
     B7: protocol/protocol.md; protocol/use_case.md
-    C7: mapping/versions/1.3.0/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv
+    C7: mapping/versions/1.3.1/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv
     D7: review/review_record.md
     E7: deferred
     F7: deferred
     B8: protocol 1.3 (2026-12-08; 1.0 revised after reviews 01-03)
-    C8: mapping set 1.3.0 (2026-12-08; first output 1.0.0)
-    D8: reviewed 1.0.0, 1.1.0, 1.2.0 (rounds 01-03); 1.3.0 unreviewed
+    C8: mapping set 1.3.1 (2026-12-08; first output 1.0.0)
+    D8: reviewed 1.0.0, 1.1.0, 1.2.0 (rounds 01-03); 1.3.0/1.3.1 unreviewed
     E8: deferred
     F8: deferred
   Pre-mapping:
@@ -139,4 +139,4 @@ notes:
     C4: Maintenance deferred until hosting; feedback route and commitment to be decided by the participant.
     C5: Maintenance deferred until hosting; feedback route and commitment to be decided by the participant.
   Mapping:
-    C9: 'First output 1.0.0 (kept unchanged). Revised after reviews 01-03: mapping/versions/1.1.0/, 1.2.0/, 1.3.0/.'
+    C9: 'First output 1.0.0 (kept unchanged). Revised after reviews 01-03: mapping/versions/1.1.0/, 1.2.0/, 1.3.0/; 1.3.1/ adds a header note on no-match rows.'

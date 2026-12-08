@@ -14,7 +14,7 @@ So far one AI reviewer has reviewed the set in three rounds. No human has review
 | 02 | 2026-12-08 | mapping set 1.1.0, protocol 1.1 | `mapping-review-02-codex.md` | major (no critical) | `mapping-review-02-triage.md` | protocol 1.2, set 1.2.0 |
 | 03 | 2026-12-08 | mapping set 1.2.0, protocol 1.2 | `mapping-review-03-codex.md` | major (no critical) | `mapping-review-03-triage.md` | protocol 1.3, set 1.3.0 |
 
-Version 1.3.0 has not been reviewed after its fixes. The changes from 1.2.0 are listed in
+Version 1.3.0 has not been reviewed after its fixes. 1.3.1 differs from 1.3.0 only by a header note on no-match rows (docs/learnings.md L9). The changes from 1.2.0 are listed in
 `mapping-review-03-triage.md`.
 
 Answers to the checklist's review questions (round 3, on 1.2.0):
@@ -31,7 +31,7 @@ Answers to the checklist's review questions (round 3, on 1.2.0):
 
 Not done. To be named by the participant. What the human reviewer should do:
 1. Read `protocol/use_case.md`, `protocol/conventions.md` and `mapping/coverage_report.md`.
-2. Check the rows of `mapping/versions/1.3.0/curation.main.tsv` and `curation.core.tsv` against the source
+2. Check the rows of `mapping/versions/1.3.1/curation.main.tsv` and `curation.core.tsv` against the source
    definitions, using `.claude/skills/sssom-crosswalk-mapping/references/adversarial_review_prompt.md` as the
    checklist.
 3. Record the answers C5–C9 here and on the Review sheet.

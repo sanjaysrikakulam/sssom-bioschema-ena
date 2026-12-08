@@ -1,6 +1,6 @@
 # Worked example: one BioSchemas BioSample record → ENA ERC000053 attributes
 
-Mapping set version 1.3.0 (protocol 1.3). The record is invented for illustration (a Tree of Life–style insect sample).
+Mapping set version 1.3.1 (protocol 1.3). The record is invented for illustration (a Tree of Life–style insect sample).
 
 ## Input (BioSchemas markup as typically published)
 

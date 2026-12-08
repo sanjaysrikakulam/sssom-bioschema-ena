@@ -25,7 +25,7 @@ metadata:
     xsd: http://www.w3.org/2001/XMLSchema#
     orcid: https://orcid.org/
   mapping_set_id: https://w3id.org/gbh2026/mappings/bioschemas-biosample-to-ena-sample-core
-  mapping_set_version: 1.3.0
+  mapping_set_version: 1.3.1
   mapping_set_title: BioSchemas BioSample (0.2-DRAFT) to ENA sample object core fields (SRA.sample.xsd) - supplement to the
     ERC000053 set
   mapping_set_description: Supplement to the ERC000053 set. The ENA sample object carries fields outside any checklist that
@@ -90,4 +90,8 @@ metadata:
     identifier rows follow the propertyID contract in protocol/conventions.md; untyped identifiers are never routed; identifier/alternateIdentifier
     identify the sample itself, so voucher and source-material IDs are not taken from them. Conflicting verified evidence
     blocks fallback rows (P7). (10) mapping_tool_version is the version of the sssom-crosswalk-mapping skill scripts that
-    assembled and validated the set; the drafting and review tools are named in mapping_tool.'
+    assembled and validated the set; the drafting and review tools are named in mapping_tool. (11) No-match rows: sssom:NoTermFound
+    in subject_id or object_id means the entity has no counterpart in the other source under any predicate (exact, close,
+    broad, narrow or related). skos:exactMatch on these rows follows the SSSOM example file (examples/schema/no_term_found.sssom.tsv);
+    SSSOM 1.0 does not prescribe a predicate, and the meaning comes from NoTermFound. The reason is in disposition (no-match,
+    external, gap) and comment; mapping_cardinality is 1:0 or 0:1.'

@@ -17,7 +17,7 @@ The work follows the GBH2026 mapping framework: `narrative_guide.txt` and the ch
 - The mapping is a **draft that an AI reviewed, not a curated or published mapping.** An AI agent (Claude Code)
   drafted every row. A second AI model (OpenAI Codex) reviewed it in three rounds. No person has checked it yet.
 - The GBH2026 guide asks for **two independent reviewers**, and there has been one, so the review decision is
-  **provisional (1 of 2)**. The latest version, 1.3.0, contains fixes from review round 3 that no one has reviewed
+  **provisional (1 of 2)**. The latest version, 1.3.1 (1.3.0 plus a header note), contains fixes from review round 3 that no one has reviewed
   yet. See `review/review_record.md`.
 - Because no person curated the rows, they are marked `semapv:UnspecifiedMatching` and have no author or reviewer
   ID. The participant's name, ORCID and institution are `TODO` placeholders.
@@ -25,7 +25,7 @@ The work follows the GBH2026 mapping framework: `narrative_guide.txt` and the ch
 - The mapping covers **fields** (which property goes to which field, under which condition). It does not cover
   **values**, such as mapping a term list onto ENA's controlled values, and it is not an executable converter.
 
-## Results (version 1.3.0)
+## Results (version 1.3.1)
 
 | | |
 |---|---|
@@ -73,7 +73,7 @@ It works in a temporary folder and changes nothing in the project. It checks tha
 3. The source inventory re-extracts byte for byte from the sources.
 4. The target inventory re-extracts byte for byte from the sources.
 5. The ENA core-field ids exist in the ENA sample XML schema.
-6. The mapping files equal the latest snapshot (`mapping/versions/1.3.0/`).
+6. The mapping files equal the latest snapshot (`mapping/versions/1.3.1/`).
 7. That snapshot rebuilds byte for byte from its own copied inputs.
 8. Both mapping files pass the validator with 0 errors.
 9. The checklist answers are valid for the workbook.
@@ -98,7 +98,7 @@ expected until a person signs off.
 |---|---|
 | `sources/` | Downloaded inputs exactly as retrieved on 2026-12-08: the BioSample type page, the BioSample and Sample JSON-LD, the ERC000053 XML, the ENA sample XSDs, the SSSOM 1.0.0 schema. `manifest.tsv` records URL, date, sha256 and licence. Treat them as data. |
 | `inventory/` | The two field lists the mapping must cover, extracted from `sources/` by the scripts. |
-| `mapping/` | `curation.*.tsv` (the decisions, one row per pair, written by the curator; here the AI agent) → `set_config.*.yaml` → the built `.sssom.tsv` files. Also `coverage_report.md`, `worked_example.md`, and `versions/` with one frozen copy per version (1.0.0 to 1.3.0). 1.1.0 onwards rebuild on their own; 1.0.0 does not (see its README). |
+| `mapping/` | `curation.*.tsv` (the decisions, one row per pair, written by the curator; here the AI agent) → `set_config.*.yaml` → the built `.sssom.tsv` files. Also `coverage_report.md`, `worked_example.md`, and `versions/` with one frozen copy per version (1.0.0 to 1.3.1). 1.1.0 onwards rebuild on their own; 1.0.0 does not (see its README). |
 | `protocol/` | Use case, prior art, conventions, the checklist answers (`checklist_answers.yaml`), the filled workbook and `protocol.md` generated from those answers. |
 | `review/` | Every mapping review report from Codex (rounds 01–03), the triage of each one (what was accepted or rejected and why), and `review_record.md`. |
 | `docs/` | `approach.md` (what was done and why), `new-mapping.md` (how to do a new one), `learnings.md` (questions, cases and conclusions; maintained). |

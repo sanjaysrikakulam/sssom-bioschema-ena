@@ -57,7 +57,7 @@ deliverable that may later help turn BioSchemas markup into ENA submissions.
    | 03 | 1.2.0 | Voucher and source-material IDs no longer taken from the sample's own identifiers; conflicting evidence blocks fallback rows. Protocol 1.3. |
 
    Every round proposed "major changes". The agent stopped after round 3, because each round found narrower
-   issues, and the guide requires a second independent reviewer anyway (planned to be a person). Version 1.3.0 is unreviewed.
+   issues, and the guide requires a second independent reviewer anyway (planned to be a person). Versions 1.3.0 and 1.3.1 (header note only) are unreviewed.
 8. **Checklist.** `fill_checklist.py` writes the answers in `protocol/checklist_answers.yaml` into the workbook
    (`protocol/GBH2026-mapping-checklist-filled.xlsx`) and into `protocol/protocol.md`. Hosting and maintenance are
    marked `deferred` because they have not happened.
@@ -84,7 +84,7 @@ Full text: `protocol/conventions.md`; versions in the triage files.
 
 ## Limitations
 
-- The review is provisional: one AI reviewer, no human. The latest fixes (1.3.0) are unreviewed.
+- The review is provisional: one AI reviewer, no human. The latest fixes (1.3.0, 1.3.1) are unreviewed.
 - Field level only. There is no value-level mapping (controlled lists) and no executable converter.
   [LinkML-Map](https://linkml.io/linkml-map/) would be the natural next step.
 - Many matches depend on facts the markup does not carry, such as which event a date describes. A converter needs

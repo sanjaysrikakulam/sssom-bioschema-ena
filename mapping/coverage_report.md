@@ -2,7 +2,7 @@
 
 ## BioSchemas BioSample (0.2-DRAFT) to ENA Tree of Life sample checklist (ERC000053)
 
-File: `bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv` (next to its set config) · version 1.3.0 · 92 rows
+File: `bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv` (next to its set config) · version 1.3.1 · 92 rows
 
 Positive rows per predicate: `skos:broadMatch` 1, `skos:closeMatch` 3, `skos:narrowMatch` 2, `skos:relatedMatch` 29
 
@@ -39,7 +39,7 @@ Optional fields (29): conditional 13, external 16
 
 ## BioSchemas BioSample (0.2-DRAFT) to ENA sample object core fields (SRA.sample.xsd) - supplement to the ERC000053 set
 
-File: `bioschemas-biosample-0.2-draft_to_ena-sample-core.sssom.tsv` (next to its set config) · version 1.3.0 · 10 rows
+File: `bioschemas-biosample-0.2-draft_to_ena-sample-core.sssom.tsv` (next to its set config) · version 1.3.1 · 10 rows
 
 Positive rows per predicate: `skos:broadMatch` 1, `skos:closeMatch` 3, `skos:relatedMatch` 6
 
