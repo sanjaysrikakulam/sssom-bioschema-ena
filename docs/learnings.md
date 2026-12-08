@@ -131,3 +131,28 @@ One entry per question, case or lesson. Newest last. Each entry has the same fie
 - **Conclusion:** Always add `< /dev/null`.
 - **Status:** adopted in the skill, `AGENTS.md` and the README.
 - **Sources:** Codex CLI 0.170.0, observed 2026-12-08.
+
+## L9. Which predicate is most meaningful for a no-match row?
+
+- **Question:** If `exactMatch` is only a convention, what predicate best says "no counterpart"?
+- **Example:** `sssom:NoTermFound  ?  ERC000053:latitude_start`.
+- **Reasoning:**
+  - `predicate_id` is any entity reference (SSSOM 1.0.0 schema), so any SKOS mapping property is valid.
+  - `skos:mappingRelation` is the SKOS super-property of exact, close, broad, narrow and related match. Paired
+    with `NoTermFound` it reads "no mapping relation of any kind". That matches what we checked and claims no
+    particular strength.
+  - `skos:exactMatch` is what SSSOM's example uses, so people and tools are most likely to expect it. Its reading
+    "no exact match" could suggest a weaker claim, although the spec gives the meaning through `NoTermFound`.
+  - `skos:relatedMatch` reads "not even related", which is close in meaning but has no precedent.
+  - A project-invented `notApplicable` is not interoperable, and it means something else (L3).
+  - Our scripts currently enforce `exactMatch` on no-match rows. That is a project rule, stricter than the spec:
+    `build_sssom.py` line 161 and `validate_sssom.py` line 205.
+- **Conclusion:**
+  - Most meaningful: `skos:mappingRelation`.
+  - Most interoperable: `skos:exactMatch`.
+  - Recommended: keep `exactMatch`, and state in the set header that no-match rows mean "no counterpart under any
+    predicate". Switch to `mappingRelation` only if the owner prefers meaning over the example convention. That
+    would need a protocol bump and a change to the two script checks.
+- **Status:** open, waiting for the owner's choice.
+- **Sources:** [SKOS Reference §10, skos:mappingRelation](https://www.w3.org/TR/skos-reference/#mapping);
+  `sources/sssom_schema_v1.0.0.yaml` (`predicate_id`: range EntityReference); L3.
