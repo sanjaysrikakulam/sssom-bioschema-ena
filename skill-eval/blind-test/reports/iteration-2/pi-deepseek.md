@@ -6,7 +6,7 @@ Run folder: `pi-deepseek`
 
 | File | Rows | Validator |
 |---|---|---|
-| `mapping/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv` | 92 | 0 errors |
+| `bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv` | 92 | 0 errors |
 
 ## Coverage
 

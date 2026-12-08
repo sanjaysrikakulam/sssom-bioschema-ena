@@ -6,8 +6,8 @@ Run folder: `codex`
 
 | File | Rows | Validator |
 |---|---|---|
-| `mapping/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv` | 93 | 0 errors |
-| `mapping/bioschemas-biosample-0.2-draft_to_ena-sample-core.sssom.tsv` | 62 | 0 errors |
+| `bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv` | 93 | 0 errors |
+| `bioschemas-biosample-0.2-draft_to_ena-sample-core.sssom.tsv` | 62 | 0 errors |
 
 ## Coverage
 
