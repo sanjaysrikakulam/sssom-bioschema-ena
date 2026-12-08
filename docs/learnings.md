@@ -156,3 +156,30 @@ One entry per question, case or lesson. Newest last. Each entry has the same fie
 - **Status:** open, waiting for the owner's choice.
 - **Sources:** [SKOS Reference §10, skos:mappingRelation](https://www.w3.org/TR/skos-reference/#mapping);
   `sources/sssom_schema_v1.0.0.yaml` (`predicate_id`: range EntityReference); L3.
+
+## L10. Is there a "notApplicable" (or other negative) predicate?
+
+- **Question:** Does any standard vocabulary have a predicate meaning "not applicable" or "no match"?
+- **Example:** Target fields such as `ERC000053:latitude_start` with no BioSchemas source.
+- **Reasoning:** I checked SSSOM 1.0.0, the current SSSOM development schema, the SEMAPV terms and SKOS:
+  - **No such predicate exists.** SEMAPV defines matching processes, not relations. SKOS has no negative
+    mapping property.
+  - What does exist:
+    1. `sssom:NoTermFound` (entity placeholder): "no counterpart in the other source". This is what we use.
+    2. `predicate_modifier: Not`: negates a mapping between two real terms ("X is not an exactMatch of Y"),
+       for recording a rejected candidate. Its meaning together with `NoTermFound` is unspecified.
+    3. `mapping_cardinality` `1:0` / `0:1` / `0:0`: the development schema defines these as "no match" and
+       allows them only with `NoTermFound`.
+    4. `skos:mappingRelation`: the neutral parent of all SKOS match types (L9).
+    5. `owl:differentFrom` and `owl:disjointWith`: logical axioms for individuals and classes. They are too
+       strong for field crosswalks, and they are not mapping predicates.
+  - "Not applicable" is a reason, not a relation. In ENA it is also a missing-value **data value** ("not
+    applicable", "not collected").
+- **Conclusion:** Express absence with `NoTermFound` plus cardinality `1:0` / `0:1`. Put the reason ("not
+  applicable", "submitter supplies", "unresolved") in `disposition` (`no-match` / `external` / `gap`) and in
+  `comment`, not in the predicate. Use `Not` only for rejected candidates.
+- **Status:** adopted (this is current practice). Optional: record notable rejected candidates as `Not` rows.
+- **Sources:** [SSSOM schema, master](https://github.com/mapping-commons/sssom/blob/master/src/sssom_schema/schema/sssom_schema.yaml)
+  (`predicate_modifier_enum`, `mapping_cardinality_enum`);
+  [SEMAPV terms](https://github.com/mapping-commons/semantic-mapping-vocabulary/blob/main/semapv-terms.tsv);
+  [SKOS Reference §10](https://www.w3.org/TR/skos-reference/#mapping).
