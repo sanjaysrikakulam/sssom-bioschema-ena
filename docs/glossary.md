@@ -1,108 +1,128 @@
 # Glossary: columns, header keys and terms
 
-This file lists every column and key in the project files: what each one means, and where it comes from.
+This file lists every column and key in the project files. For each one it gives what it means, where it comes
+from and a short example. All examples are real values from the files (main set, version 1.3.1).
 
-The **Origin** column uses these values:
+**Origin** says where a column comes from:
 - **SSSOM**: a slot of SSSOM 1.0.0, checked against the pinned schema `sources/sssom_schema_v1.0.0.yaml`.
-- **Extension**: a project column added to SSSOM as an extension slot (`gbhext:`), declared in
-  `extension_definitions`.
+- **Extension**: a column this project adds to SSSOM as an extension slot (`gbhext:`). It is declared in the
+  header, so SSSOM tools accept it.
 - **Project**: used only by this project's scripts. It never appears in an SSSOM file.
+
+**Set by** says who fills the column in:
+- **curator**: written by hand in `mapping/curation.*.tsv`;
+- **inventory**: copied from `inventory/*.tsv`;
+- **config**: taken from `mapping/set_config.*.yaml`;
+- **builder**: computed by `build_sssom.py`;
+- **promote**: filled only by `build_sssom.py --promote`.
+
+## 0. One row, read in full
+
+The `sex` row, read as a sentence:
+
+> The BioSchemas property **sex** (`subject_id`) is a **close match** (`predicate_id`) to the ENA field **sex**
+> (`object_id`). Use it **with a conversion** (`disposition` = `conditional`): if the record gives a PATO link,
+> write its label, for example "female" (`value_transformation`). It is the **only row** that fills that field
+> (`combination` = `alone`), and we are **0.85 sure** it is right (`confidence`).
 
 ## 1. Mapping rows (`mapping/*.sssom.tsv`)
 
-The builder writes these columns. A curator writes only the ones marked *curated*, in `mapping/curation.*.tsv`.
-The builder derives the others from the inventories and `set_config`.
-
-| Column | Origin | Set by | Meaning |
+| Column | Origin · set by | Meaning | Example |
 |---|---|---|---|
-| `subject_id` | SSSOM | curated | The BioSchemas property, as a CURIE (e.g. `bioschemastypesdrafts:sex`), or `sssom:NoTermFound` when an ENA field has no source. |
-| `subject_label` | SSSOM | inventory | The property name. |
-| `subject_category` | SSSOM | inventory | The group the property comes from on the type page: `BioSample` (own), `Sample`, `BioChemEntity` or `Thing` (inherited). |
-| `subject_type` | SSSOM | set_config | The kind of entity. Here it is `rdf property` (an SSSOM `entity_type_enum` value), and empty when the subject is NoTermFound. |
-| `predicate_id` | SSSOM | curated | How the meanings relate: `skos:exactMatch`, `closeMatch`, `broadMatch`, `narrowMatch` or `relatedMatch`. No-match rows use `skos:exactMatch` by convention (learnings L3, L9). |
-| `object_id` | SSSOM | curated | The ENA field (e.g. `ERC000053:sex`, or `ENASAMPLEXSD:SAMPLE/SAMPLE_NAME/TAXON_ID` in the core set), or `sssom:NoTermFound`. |
-| `object_label` | SSSOM | inventory | The ENA attribute tag used in a submission. |
-| `object_category` | SSSOM | inventory | The ENA field group (e.g. `Collection event information`). |
-| `mapping_justification` | SSSOM | set_config | How the mapping was made. Every row has `semapv:UnspecifiedMatching`, because the rows were drafted by an AI and no person has curated them yet (learnings L12, protocol P8). |
-| `confidence` | SSSOM | builder | A score from 0 to 1 that the row is correct. It equals `base_confidence`, × 0.75 for inherited properties. It is empty on no-match rows. |
-| `base_confidence` | Extension | curated | The evidence score before weighting, from 0.5 to 1. Rows below 0.5 are not asserted (learnings L7). It is empty on no-match rows. |
-| `mapping_cardinality` | SSSOM | builder | `1:1`, `1:n`, `n:1` or `n:n`, counted over positive rows only. `1:0` for a property with no target; `0:1` for a field with no source (learnings L4). |
-| `disposition` | Extension | curated | What it takes to use the row (learnings L13). For positive rows: `direct`, `conditional` or `lookup`. For no-match rows: `no-match`, `external` or `gap`. |
-| `combination` | Extension | curated | How rows that feed the same field work together (protocol P7): `alone`, `alternative` or `joint`. It is empty on no-match rows. |
-| `value_transformation` | Extension | curated | How a value moves: the path, the conversion and the condition. Entries are separated by ` \|\| `. |
-| `author_id` | SSSOM | promote | The person who curated the row (ORCID). It stays empty until a human curates the set (P8). |
-| `reviewer_id` | SSSOM | promote | The person who reviewed the row (ORCID). It stays empty until then. |
-| `comment` | SSSOM | curated + builder | Why the correspondence holds, or the reason for a no-match. The builder appends notes on identity, range and inheritance. |
+| `subject_id` | SSSOM · curator | The BioSchemas property the row starts from. `sssom:NoTermFound` when an ENA field has no source. | `bioschemastypesdrafts:sex` |
+| `subject_label` | SSSOM · inventory | The property's name. | `sex` |
+| `subject_category` | SSSOM · inventory | Where the property comes from: BioSample itself, or a parent type it inherits from. | `BioSample` (own); `Sample` for `studyID` (inherited) |
+| `subject_type` | SSSOM · config | What kind of thing the subject is. Empty when the subject is NoTermFound. | `rdf property` |
+| `predicate_id` | SSSOM · curator | How close the two meanings are (see SKOS in section 5). | `skos:closeMatch` (sex); `skos:relatedMatch` (studyID → project name) |
+| `object_id` | SSSOM · curator | The ENA field the row ends at. `sssom:NoTermFound` when the property has no ENA field. | `ERC000053:sex`; `sssom:NoTermFound` for `scientificName` |
+| `object_label` | SSSOM · inventory | The field name as written in an ENA submission. | `sex`; `project name` |
+| `object_category` | SSSOM · inventory | The ENA section the field belongs to. | `Organism characteristics` |
+| `mapping_justification` | SSSOM · config | How the mapping was made. Always "unspecified" here, because an AI drafted the rows and no person has curated them yet (learnings L12). | `semapv:UnspecifiedMatching` |
+| `confidence` | SSSOM · builder | How sure we are, from 0 to 1. It is `base_confidence`, times 0.75 for inherited properties. Empty on no-match rows. | sex: `0.85`; studyID: 0.6 × 0.75 = `0.45` |
+| `base_confidence` | Extension · curator | How sure we are from the evidence alone, before the inheritance weight. Must be 0.5–1 (L7). | studyID: `0.6` |
+| `mapping_cardinality` | SSSOM · builder | Counts partners on each side. The left number is how many properties feed this field; the right number is how many fields this property feeds (`n` = more than one). `1:0` = the property has no field; `0:1` = the field has no property (L4). | sex → sex: `1:1`; studyID → project name: `n:1` (project name has several sources); scientificName: `1:0` |
+| `disposition` | Extension · curator | What you must do to use the row (L13). | sex: `conditional` (convert first); studyID: `lookup` (ask the ENA portal); latitude_start: `external` (the submitter must supply it) |
+| `combination` | Extension · curator | How rows that feed the same ENA field work together (P7). Empty on no-match rows. | sex: `alone`; studyID: `alternative` (used only when `project` is missing) |
+| `value_transformation` | Extension · curator | How a value moves from the record to ENA: where to find it, how to convert it and when to use it. | sex: "URL → term label (e.g. PATO); one value; flag conflicting values" |
+| `author_id` | SSSOM · promote | The person who curated the row (ORCID). Empty until a human has curated the set (P8). | *(empty)*; later e.g. `orcid:0000-…` |
+| `reviewer_id` | SSSOM · promote | The person who reviewed the row (ORCID). Empty until then. | *(empty)* |
+| `comment` | SSSOM · curator + builder | Why the match holds, or why there is none. The builder adds identity, range and inheritance notes. | sex: "Same meaning (sex of the organism the sample was obtained from) …" |
 
 ## 2. Set header (`#` lines at the top of each `.sssom.tsv`)
 
-These are copied from `metadata` in `mapping/set_config.*.yaml`. All of them are SSSOM slots.
+These describe the whole file. All of them are SSSOM slots; they are copied from `metadata` in the set config.
 
-| Key | Meaning here |
-|---|---|
-| `curie_map` | Prefix → IRI expansions for every CURIE in the file. |
-| `mapping_set_id` | A unique IRI for the set. It is not registered yet (`w3id.org/gbh2026/…`). |
-| `mapping_set_version` | The set version, e.g. `1.3.1`. It matches a frozen snapshot in `mapping/versions/`. |
-| `mapping_set_title`, `mapping_set_description` | The name, and a short description of what the set covers and how its rows read. |
-| `license` | The licence of the mapping, CC BY 4.0. Declared but not confirmed yet (README). |
-| `creator_label` | The creator. Currently a `TODO` (participant name and ORCID). |
-| `subject_source`, `subject_source_version` | The BioSchemas type and the version it was taken from. |
-| `object_source`, `object_source_version` | The ENA checklist, and when it was retrieved. |
-| `mapping_date` | The date the mappings were asserted. |
-| `mapping_tool`, `mapping_tool_version` | Who or what made the mappings (agents, models, review rounds), and the skill version. |
-| `see_also` | Links to the source and target pages. |
-| `extension_definitions` | Declares the four extension slots, each with an IRI and a type. |
-| `comment` | Set-level notes, numbered (1)–(11): provenance, weighting, combination, events, identifiers, the no-match note. |
-
-## 3. Inventories (`inventory/*.tsv`)
-
-These are project files that describe each side. The builder reads them; they are not SSSOM.
-
-| Column | Side | Meaning |
+| Key | Meaning | Example |
 |---|---|---|
-| `id` | both | The CURIE used in the SSSOM file. |
-| `label` | both | The name. For ENA, the submission tag. |
-| `category` | both | Source: the group the property comes from (own or inherited). Target: the ENA field group. |
-| `inherited` | both | `true`/`false`. On the source side it triggers the × 0.75 weighting. |
-| `declared_iri` | source | The IRI declared in the BioSchemas JSON-LD. |
-| `html_iri` | source | The IRI linked from the type page. |
-| `markup_iri` | source | What real schema.org markup expands the name to. |
-| `ranges_jsonld`, `ranges_html` | source | The expected value types, from the JSON-LD and from the page. |
-| `range_conflict` | source | Set when the two range lists differ (11 properties). |
-| `requirement` | target | `mandatory`, `recommended` or `optional`. |
-| `multiplicity` | target | `single` or `multiple` values. |
-| `units` | target | Allowed units, joined with `\|`. |
-| `regex` | target | The pattern a value must match. |
-| `n_values` | target | The number of allowed values in a controlled list. Empty when the field is free text. |
-| `description` | both | The definition, as published. |
+| `curie_map` | Expands the short prefixes into full IRIs. | `ERC000053: https://www.ebi.ac.uk/ena/browser/view/ERC000053#` |
+| `mapping_set_id` | A unique IRI for this mapping set. Not registered yet. | `https://w3id.org/gbh2026/mappings/bioschemas-biosample-to-ena-erc000053` |
+| `mapping_set_version` | The set's version. It matches a frozen copy in `mapping/versions/`. | `1.3.1` |
+| `mapping_set_title` | The set's name. | "BioSchemas BioSample (0.2-DRAFT) to ENA Tree of Life sample checklist (ERC000053)" |
+| `mapping_set_description` | What the set covers and how its rows read. | "Rows read 'BioSchemas property (subject) → ENA checklist field (object)' …" |
+| `license` | The licence of the mapping. Declared, but not confirmed yet. | `https://creativecommons.org/licenses/by/4.0/` |
+| `creator_label` | Who made the set. Still a placeholder. | `TODO: GBH2026 participant (add name and creator_id ORCID)` |
+| `subject_source`, `subject_source_version` | The source schema, and which version of it. | `bioschemastype:BioSample/0.2-DRAFT` |
+| `object_source`, `object_source_version` | The target checklist, and when it was retrieved. | `enabrowser:ERC000053`, "retrieved 2026-12-08 …" |
+| `mapping_date` | The date the mappings were made. | `2026-12-08` |
+| `mapping_tool`, `mapping_tool_version` | What made the mappings, and the skill version. | "LLM-assisted curation (Claude Code, model claude-opus-5-5); adversarial review rounds by Codex CLI …", `0.1.0` |
+| `see_also` | Links to the two sources. | `https://bioschemas.org/types/BioSample/0.2-DRAFT` |
+| `extension_definitions` | Declares the four extension columns, so SSSOM tools accept them. | `slot_name: disposition`, `property: gbhext:disposition`, `type_hint: xsd:string` |
+| `comment` | Set-level notes, numbered (1)–(11). | (11): "No-match rows: sssom:NoTermFound … means the entity has no counterpart …" |
 
-`inventory/ena_sample_core_fields.tsv` uses the target columns for the ENA sample object fields (TAXON_ID and
-others), which are outside the checklist.
+## 3. Inventories (`inventory/*.tsv`, Project)
 
-## 4. Other project files
+An inventory lists every property or field on one side. The builder reads them; they are not SSSOM.
 
-| File | Columns or keys | Meaning |
+| Column | Side | Meaning | Example |
+|---|---|---|---|
+| `id` | both | The identifier used in the SSSOM file. | `bioschemastypesdrafts:sex`; `ERC000053:sex` |
+| `label` | both | The name. For ENA, the name used in a submission. | `sex`; `Latitude Start` |
+| `category` | both | Source: where the property comes from. Target: the ENA section. | `BioSample`; `Organism characteristics` |
+| `inherited` | both | Whether the property comes from a parent type. If `true`, the row's confidence is multiplied by 0.75. | sex: `false`; studyID: `true` |
+| `declared_iri` | source | The full identifier given in the BioSchemas JSON-LD. | `https://discovery.biothings.io/ns/bioschemastypesdrafts/sex` |
+| `html_iri` | source | The identifier the type page links to. Often empty. | keywords: `https://schema.org/keywords` |
+| `markup_iri` | source | What the name becomes in real schema.org markup. | `http://schema.org/sex` |
+| `ranges_jsonld`, `ranges_html` | source | The value types allowed, according to the JSON-LD and the page. | sex: `Text\|URL\|DefinedTerm` |
+| `range_conflict` | source | `true` when the two lists of value types differ (11 properties). | scientificName: `true` (the page also lists `TaxonName`) |
+| `requirement` | target | Whether ENA requires the field. | sex: `mandatory`; Latitude Start: `optional` |
+| `multiplicity` | target | Whether the field takes one value or several. | sex: `single`; project name: `multiple` |
+| `units` | target | The allowed units. | Latitude Start: `DD` (decimal degrees) |
+| `regex` | target | The pattern a value must match. | Latitude Start: `[+-]?[0-9]+.?[0-9]*` |
+| `n_values` | target | How many allowed values a pick-list field has. Empty for free text. | lifestage: `23` |
+| `description` | both | The published definition. | ENA sex: "sex of the organism from which the sample was obtained" |
+
+`inventory/ena_sample_core_fields.tsv` uses the target columns for the fields of the ENA sample object, which
+sit outside the checklist. Example: `ENASAMPLEXSD:SAMPLE/SAMPLE_NAME/TAXON_ID`, `mandatory`.
+
+## 4. Other project files (Project)
+
+| File · column or key | Meaning | Example |
 |---|---|---|
-| `sources/manifest.tsv` | `file`, `url`, `retrieved`, `sha256`, `licence`, `note` | Pins each source file: where it came from, when, its checksum and its licence. |
-| `mapping/set_config.*.yaml` | `inherited_weight` | The weight for inherited properties (0.75). |
-| | `require_subject_coverage`, `require_object_coverage` | Every property and every field must have a row. |
-| | `justification`, `subject_type` | The row values described in section 1. |
-| | `promote` | Settings for `--promote` (author, reviewer, review record). |
-| | `metadata` | The header keys in section 2. |
+| `sources/manifest.tsv` · `file`, `url`, `retrieved` | Which source file, where it came from and when. | `bioschemas_BioSample_type_v0.2-DRAFT.html`, `https://bioschemas.org/types/BioSample/0.2-DRAFT`, `2026-12-08` |
+| `sources/manifest.tsv` · `sha256` | A checksum, so anyone can check the file is unchanged. | `62c8f1f1…` |
+| `sources/manifest.tsv` · `licence`, `note` | The source's licence, and why we use the file. | `CC-BY-SA 4.0 (bioschemas.org site footer)` |
+| `set_config` · `inherited_weight` | The multiplier for inherited properties. | `0.75` |
+| `set_config` · `require_subject_coverage`, `require_object_coverage` | Require a row for every property and every field, so none is forgotten. | `true` |
+| `set_config` · `justification`, `subject_type` | The values written into those row columns. | `semapv:UnspecifiedMatching`, `rdf property` |
+| `set_config` · `promote` | Who curated and who reviewed, used only by `--promote`. | *(empty until a human curates)* |
+| `set_config` · `metadata` | The header keys in section 2. | `mapping_set_version: 1.3.1` |
 
 ## 5. Terms
 
-| Term | Meaning |
-|---|---|
-| SSSOM | Simple Standard for Sharing Ontological Mappings. A TSV with a YAML header; version 1.0.0 is pinned. |
-| CURIE | A compact IRI, `prefix:local`, expanded with `curie_map`. |
-| `sssom:NoTermFound` | Stands in for "no counterpart in the other source" (learnings L3). |
-| SKOS match predicates | `exactMatch` (same meaning), `closeMatch` (near enough for most uses), `broadMatch` / `narrowMatch` (the object is broader / narrower), `relatedMatch` (linked but not equivalent, e.g. one part of a structured value). |
-| SEMAPV | The vocabulary used for `mapping_justification` values. |
-| Positive row | A row with a real subject and a real object. |
-| No-match row | A row with `sssom:NoTermFound` on one side. |
-| Own / inherited property | Declared on BioSample itself, or taken over from Sample, BioChemEntity or Thing. |
-| Conventions P1–P8 | The project rules in `protocol/conventions.md` (P5: events, P6: identifiers, P7: combination, P8: provenance). |
-| Promotion | `build_sssom.py --promote`: after a human has curated every row, sets `ManualMappingCuration`, `author_id` and `reviewer_id`. |
-| Snapshot | A frozen copy of a version, in `mapping/versions/<v>/`. |
-| Learnings L1–L13 | Questions and decisions, recorded in `docs/learnings.md`. |
+| Term | Meaning | Example |
+|---|---|---|
+| SSSOM | A standard way to share mappings: a TSV table with a YAML header. Version 1.0.0 is pinned. | `mapping/*.sssom.tsv` |
+| CURIE | A short identifier, `prefix:name`. The prefix expands through `curie_map`. | `ERC000053:sex` → `https://www.ebi.ac.uk/ena/browser/view/ERC000053#sex` |
+| `sssom:NoTermFound` | A placeholder that means "nothing matches on the other side" (L3). | `scientificName → sssom:NoTermFound` |
+| `skos:exactMatch` | The same meaning; the values can be used interchangeably. Here it appears only on no-match rows. | `scientificName → NoTermFound` |
+| `skos:closeMatch` | Nearly the same meaning; fine for most uses. | sex → sex (the values need converting) |
+| `skos:broadMatch` / `skos:narrowMatch` | The ENA field is broader / narrower than the property. | anatomicalStructure → organism part: `broadMatch` |
+| `skos:relatedMatch` | Linked, but not the same meaning, e.g. one part of a bigger value. | studyID → project name |
+| SEMAPV | The vocabulary of values for `mapping_justification`. | `semapv:UnspecifiedMatching` |
+| Positive row | A row with a real property and a real field. | sex → sex |
+| No-match row | A row with `sssom:NoTermFound` on one side. | latitude_start: `external` |
+| Own / inherited property | Defined on BioSample itself, or taken over from Sample, BioChemEntity or Thing. | sex (own); studyID (from Sample) |
+| Conventions P1–P8 | The project's rules in `protocol/conventions.md`. | P7: how rows for one field combine |
+| Promotion | After a person has checked every row, `--promote` sets `ManualMappingCuration`, `author_id` and `reviewer_id`. | Not done yet |
+| Snapshot | A frozen copy of one version. | `mapping/versions/1.3.1/` |
+| Learnings L1–L13 | Recorded questions and decisions. | `docs/learnings.md` L13: disposition and combination |
