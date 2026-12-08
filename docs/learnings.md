@@ -342,10 +342,18 @@ One entry per question, case or lesson. Newest last. Each entry has the same fie
     Otherwise it goes to `original_geographic_location`.
   - **Score.** The base is 0.7, not higher, because both parts are often missing and the event has to be
     confirmed. It is weighted × 0.75 because the property is inherited.
-- **Conclusion:** `relatedMatch` + `conditional` is correct under the rubric. A `narrowMatch` (partitive) would
-  also be defensible under SKOS. Switching would need a rubric change: a new protocol version, applied
-  consistently to all component rows (latitude, longitude, country, elevation).
-- **Status:** adopted (rubric). The partitive `narrowMatch` alternative is noted, not proposed.
+  - **The part–whole reading points both ways.**
+    - *As information*, the ENA value is part of the location description, so the target is narrower:
+      `narrowMatch`.
+    - *As space*, the named region and locality contain the collection site, so the target is broader:
+      `broadMatch`.
+
+    Both readings are valid. A predicate whose direction depends on the reading tells the user nothing
+    reliable. `relatedMatch` makes no claim about direction.
+- **Conclusion:** `relatedMatch` + `conditional` is correct under the rubric. The fact that both `narrowMatch`
+  and `broadMatch` can be argued is the reason to avoid them for component rows. Switching would need a rubric
+  change: a new protocol version, applied to all component rows (latitude, longitude, country, elevation).
+- **Status:** adopted (rubric). Partitive `narrowMatch`/`broadMatch` considered and rejected as ambiguous.
 - **Sources:** `mapping/curation.main.tsv`; `inventory/*.tsv` (definitions); skill
   `references/predicate_and_confidence_rubric.md` lines 12–16; `protocol/conventions.md` P5;
   [SKOS Primer §2.3, §2.3.1, §4.7](https://www.w3.org/TR/skos-primer/).
