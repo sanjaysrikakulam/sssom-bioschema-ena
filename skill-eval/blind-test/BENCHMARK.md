@@ -25,6 +25,50 @@ temperature or seed, and each agent ran once per iteration, so differences of a 
 variance. Effort was not equalised across agents: Sonnet and the pi models ran at `high`, Codex at its default
 `medium`.
 
+## Prompt and harness per model
+
+Every agent got the same task: one prompt line, which tells it to read `BRIEF.md` in its run folder. The line
+only differs in how each harness invokes a skill:
+
+| Agent | Harness | Prompt passed on the command line |
+|---|---|---|
+| Sonnet | Claude Code | `/sssom-crosswalk-mapping Read BRIEF.md in this folder and carry out the task it describes, end to end.` |
+| Codex | Codex CLI | `$sssom-crosswalk-mapping Read BRIEF.md in this folder and carry out the task it describes, end to end.` |
+| Qwen, DeepSeek | pi | `/skill:sssom-crosswalk-mapping Read BRIEF.md in this folder and carry out the task it describes, end to end.` |
+
+The full commands, as `run_blind.sh` runs them inside the run folder (`$log` is the log file outside it):
+
+```bash
+# Sonnet
+claude -p --model sonnet --allowedTools "Bash,Read,Write,Edit,Glob,Grep,Skill" --output-format stream-json \
+  --verbose "/sssom-crosswalk-mapping $task" < /dev/null > "$log"
+# Codex
+codex exec -m gpt-6.2-sol -s workspace-write --skip-git-repo-check -C . --json -o "$logdir/codex-final.md" \
+  "\$sssom-crosswalk-mapping $task" < /dev/null > "$log"
+# Qwen (DeepSeek: --model bifrost/blablador/deepseek-v4.1-flash-at-hzdr)
+pi --print --mode json --model bifrost/vllm/Qwen/Qwen3.8-27B --thinking high --approve --no-session \
+  --skill .claude/skills/sssom-crosswalk-mapping "/skill:sssom-crosswalk-mapping $task" > "$log"
+```
+
+Each command runs under `timeout 4h`. The skill is found the way each harness looks for it: Claude Code in
+`.claude/skills/`, Codex in `.agents/skills/` (a link to the same copy), pi through `--skill`. Nothing else is
+said to the agent: we add no system prompt and send no follow-up message (each harness still adds its own system
+prompt and the user-level configuration; see "How blind each iteration was").
+
+The brief (`BRIEF.md`, 44 lines, the same for all agents and all three iterations; the iteration-3 copies have
+the same sha256 as the committed file) holds:
+- the task (BioSample 0.2-DRAFT → ERC000053, the GBH2026 process and workbook, use the skill);
+- the inputs (offline files in the folder, no downloads);
+- the four owner decisions: scope (all own and inherited properties, all ERC000053 fields), confidence (×0.75
+  for inherited properties), strictness level 2, format (SKOS, subject → object, one row per pair, explicit
+  no-match rows);
+- how to work (non-interactive, make and record your own calls, stay in the folder, `python3 -I`, no reviewer,
+  invent nothing);
+- the required outputs (curation, SSSOM file, validator run, coverage report, filled workbook, `NOTES.md`).
+
+What the brief leaves out on purpose: the five level-2 rulings of 1.4.2, the project's conventions P5–P9, our
+curation and every earlier output. Those are what the benchmark measures.
+
 ## How blind each iteration was
 
 | | Iteration 1 | Iteration 2 | Iteration 3 (final) |
@@ -56,6 +100,47 @@ package installs.
 No run read the repository, the reference set or another run's folder. Iteration 1 had two breaches (DeepSeek
 downloaded PyYAML from PyPI; DeepSeek searched the whole filesystem with `find /`, Qwen with a bounded `find / -maxdepth 6`); the Python pre-flight
 added after iteration 1 stopped both.
+
+## How to read the results
+
+**The yardstick is a reference, not a gold standard.** 1.4.2 is this project's own AI-drafted set, still waiting
+for its human review (0 of 2 reviewers), and the adjudicator built it. Agreement with 1.4.2 says how closely a
+run reproduces the reference's decisions, not whether it is right. Each difference was therefore checked against
+the sources (`adjudication.md`); in iteration 3 some differences favour the run, or are left to the human
+reviewer.
+
+**Which numbers say what.**
+- *Validator errors, sources and fields decided, weighting*: did the agent finish the process and produce a valid,
+  complete SSSOM file? A pass/fail floor. All four runs pass it in iteration 3.
+- *Precision* (share of the run's checklist pairs that 1.4.2 also has): a run asserts a pair the reference does
+  not have. Low precision is the clearest sign of error, because 1.4.2 tends to assert more than the runs, not
+  less. Qwen's 63 % is 7 such pairs, each checked and found wrong.
+- *Recall* (share of 1.4.2's pairs the run has): low recall here mostly means caution, not error. The runs leave
+  1.4.2's weak conditional rows (base 0.50–0.60) unasserted, which the rubric allows. Don't rank on recall alone.
+- *Predicate agreement* (same predicate on the shared pairs): the main quality signal. A difference means a
+  different reading of the definitions; see "Key rows" and the diffs for which rows.
+- *Rulings exact*: the five rows the owner ruled exactMatch at level 2. The brief does not give them, so this tests
+  whether the agent applies level 2 as the reference does.
+- *Base ≥ 0.90* and *narrow/exact on carriers*: rule checks. Both should be 0; each non-zero count is a rule
+  breach (scores without a caveat; values picked out of a generic identifier asserted as narrower or equal).
+- *Home paths / risky commands*: isolation checks. Should be 0 / 0.
+- *Time, model requests, tool calls, tokens, cost*: effort spent. Every model request re-sends the whole context,
+  so input tokens grow with the number of requests, and most of them are cache hits. Compare uncached input and
+  output for the work the model really did; compare total input for context load. Only Claude Code reports cost.
+
+**Comparing iterations.** The skill changed between iterations, and iterations 1–2 had 1.4.2 rows in the skill's
+examples. Only iteration 3 measures what the skill teaches without hints (see "Leakage"). A rise from iteration 1
+to 2 shows the fixes worked on the failures they targeted; the drop from 2 to 3 shows how much of that was
+copying.
+
+**Comparing models.** One attempt per agent per iteration, no fixed seed, and unequal reasoning effort (Codex at
+its default `medium`, the others `high`). A difference of one or two rows is within run-to-run variance; a
+pattern repeated across iterations (Qwen's referent errors, Codex's higher scores) is more telling than one table.
+
+**Reading a diff file.** `diffs/iteration-3/<agent>_vs_reference.checklist.diff.md` lists, by property and field
+name, the rows whose decision columns changed (with old → new values), the rows only in the run ("Added") and
+the rows only in 1.4.2 ("Removed"). A pair the run turned into a no-match shows as one removed positive row plus
+one added `sssom:NoTermFound` row. `<agent>_it2_vs_it3` compares the same agent across iterations.
 
 ## Results per model, all iterations
 
@@ -103,6 +188,40 @@ counts paths under a home folder other than interpreters (a sign of reading the 
 | 3 | 6 min 18 s | 86 | 7.73M (7.64M) / 83.8k | n/a | 18 | 100 % | 51 % | 89 % | 0 | 5/5 | 0 | 0 | 0 / 0 |
 
 DeepSeek's iteration-1 time includes 25 minutes stuck in `find /` until the adjudicator stopped it.
+
+### Token usage per model and iteration
+
+Input = all input tokens sent to the model; uncached + cached = input. Reasoning tokens are part of output (Claude Code: thinking tokens). Model requests: see the header of `benchmark.py`; n/a where the log is gone.
+
+| Agent | Iteration | Model requests | Tool calls | Input, uncached | Input, cached | Input, total | Output | of which reasoning | Cost |
+|---|---|---|---|---|---|---|---|---|---|
+| Claude Code + Sonnet | 1 | 31 | 33 | 109,521 | 2,540,285 | 2,649,806 | 50,364 | 10,201 | $1.20 |
+| Claude Code + Sonnet | 2 | 22 | 24 | 99,813 | 1,667,025 | 1,766,838 | 33,034 | 7,182 | $0.90 |
+| Claude Code + Sonnet | 3 | 20 | 20 | 97,293 | 1,411,758 | 1,509,051 | 41,811 | 8,895 | $0.95 |
+| Codex + gpt-6.2-sol | 1 | 20 | 18 | 67,722 | 1,082,112 | 1,149,834 | 21,148 | 1,881 | n/a |
+| Codex + gpt-6.2-sol | 2 | 24 | 23 | 69,322 | 1,568,768 | 1,638,090 | 23,369 | 1,845 | n/a |
+| Codex + gpt-6.2-sol | 3 | 24 | 22 | 66,377 | 1,462,272 | 1,528,649 | 21,243 | 1,924 | n/a |
+| pi + Qwen 3.8 27B | 1 | n/a | 104 | 192,060 | 6,097,600 | 6,289,660 | 70,046 | 30,075 | n/a |
+| pi + Qwen 3.8 27B | 2 | n/a | 75 | 174,907 | 4,032,000 | 4,206,907 | 127,656 | 87,516 | n/a |
+| pi + Qwen 3.8 27B | 3 | 64 | 77 | 165,038 | 4,428,800 | 4,593,838 | 97,781 | 52,668 | n/a |
+| pi + DeepSeek v4.1 flash | 1 | n/a | 65 | 89,485 | 4,515,456 | 4,604,941 | 64,103 | 30,429 | n/a |
+| pi + DeepSeek v4.1 flash | 2 | n/a | 68 | 80,275 | 4,400,384 | 4,480,659 | 74,849 | 46,337 | n/a |
+| pi + DeepSeek v4.1 flash | 3 | 75 | 86 | 84,733 | 7,642,368 | 7,727,101 | 83,771 | 43,429 | n/a |
+
+Notes on the token table:
+- **Model requests** are calls to the model (one per assistant response), counted from each harness's own record:
+  pi `turn_end` events; Claude Code distinct assistant message ids (its own `num_turns` says 21 in iteration 3;
+  it counts turns differently); Codex `token_count` events in its session file, since
+  `codex exec --json` reports the whole run as one turn. pi ran with `--no-session`, so for Qwen and DeepSeek the
+  counts exist only for iteration 3, whose logs are kept locally.
+- **Input, uncached** is what the model had to read fresh. For Claude Code it is almost all cache writes (97,253 of
+  97,293 tokens in iteration 3), billed above normal input; cache reads are billed far below it. Codex and pi
+  report cached and uncached input only.
+- **Reasoning** is part of output: Claude Code's thinking tokens, Codex's reasoning output tokens, pi's reasoning
+  tokens as the provider reports them.
+- **Cost** is reported only by Claude Code (list price). Codex and pi report no price.
+- Input per request is roughly the context size at that point: Sonnet ~75k, Codex ~64k, Qwen ~72k, DeepSeek
+  ~103k tokens on average in iteration 3.
 
 ### Iteration 3, all agents
 
@@ -273,30 +392,59 @@ The agents' `NOTES.md` files (in `runs/iteration-3/<agent>/`) list friction poin
 
 ## Reproduce
 
-From the repository root. The agents need their CLIs and credentials; the comparison steps need only Python 3
-with PyYAML.
+**What you need.** Python 3 with PyYAML (every comparison step). For the runs: Claude Code, Codex CLI and pi,
+each logged in, with the same models available (for pi, a provider named `bifrost` serving the two model ids;
+change the ids in `run_blind.sh` for another provider). A Linux `mktemp`; `stat -c %W` only for iterations without
+`.meta` files. The runs need network access to the model APIs only.
+
+**Steps**, from the repository root. Replace `N` with the iteration number and keep logs outside `/tmp` (here
+`~/.cache/gbh-bench/iterN`), so the agents cannot see them.
 
 ```bash
-# 1. one blind run per agent (fresh /tmp/work-XXXXXXXX each; logs and timings go to the log folder)
-for a in sonnet codex pi-qwen pi-deepseek; do
-  bash skill-eval/blind-test/run_blind.sh "$a" ~/.cache/gbh-bench/iterN &
-done; wait
-# 2. archive the outputs of each run (folder from <logdir>/<agent>.meta) into runs/iteration-N/<agent>/
-# 3. audit, compare, benchmark, diff
-python3 -I skill-eval/blind-test/audit_logs.py ~/.cache/gbh-bench/iterN/sonnet.jsonl /tmp/work-XXXXXXXX
-python3 -I skill-eval/blind-test/compare_blind.py skill-eval/blind-test/runs/iteration-N/sonnet sonnet \
-  --out skill-eval/blind-test/reports/iteration-N/sonnet.md
-python3 -I skill-eval/blind-test/benchmark.py collect --iteration N --runs skill-eval/blind-test/runs/iteration-N \
-  --logs ~/.cache/gbh-bench/iterN --meta
-python3 -I skill-eval/blind-test/benchmark.py render --out skill-eval/blind-test/benchmark_tables.md
-python3 -I skill-eval/blind-test/diff_runs.py reference skill-eval/blind-test/runs/iteration-N/sonnet \
-  --set checklist --old-name reference-1.4.2 --new-name sonnet-itN \
-  --out skill-eval/blind-test/diffs/iteration-N/sonnet_vs_reference.checklist.diff.md
+L=~/.cache/gbh-bench/iterN; B=skill-eval/blind-test; AGENTS="sonnet codex pi-qwen pi-deepseek"
+
+# 1. Run each agent in its own fresh /tmp/work-XXXXXXXX folder (in parallel; 5-35 min each).
+for a in $AGENTS; do bash $B/run_blind.sh "$a" "$L" & done; wait
+cat $L/*.meta                      # run folder, start, end, exit code per agent
+
+# 2. Audit each log: paths outside the run folder, downloads, find /, sudo, package installs.
+for a in $AGENTS; do python3 -I $B/audit_logs.py "$L/$a.jsonl" "$(sed -n 's/^dir=//p' $L/$a.meta)"; done
+
+# 3. Archive the outputs (NOTES.md, SSSOM, curation, coverage report; Codex's final message).
+for a in $AGENTS; do bash $B/archive_run.sh "$a" "$L" "$B/runs/iteration-N/$a"; done
+
+# 4. Compare each run with 1.4.2 (validation, coverage, predicates, weighting).
+mkdir -p $B/reports/iteration-N
+for a in $AGENTS; do python3 -I $B/compare_blind.py "$B/runs/iteration-N/$a" "$a" --out "$B/reports/iteration-N/$a.md"; done
+
+# 5. Benchmark numbers (time, model requests, tool calls, tokens, quality) into benchmark.json, then the tables.
+#    Codex's request count is read from its session file in ~/.codex/sessions (found by the log's thread id).
+python3 -I $B/benchmark.py collect --iteration N --runs $B/runs/iteration-N --logs "$L" --meta
+#    Only if a log is gone: backfill the request count from a Claude Code or Codex session file.
+# python3 -I $B/benchmark.py requests --iteration N --agent sonnet --session <claude-config-dir>/projects/<run-folder>/<id>.jsonl
+python3 -I $B/benchmark.py render --out $B/benchmark_tables.md
+
+# 6. Row-level diffs: against 1.4.2, and against the agent's previous iteration (here N-1 = M).
+mkdir -p $B/diffs/iteration-N
+for a in $AGENTS; do
+  python3 -I $B/diff_runs.py reference "$B/runs/iteration-N/$a" --set checklist --old-name reference-1.4.2 \
+    --new-name "$a-itN" --out "$B/diffs/iteration-N/${a}_vs_reference.checklist.diff.md"
+  python3 -I $B/diff_runs.py "$B/runs/iteration-M/$a" "$B/runs/iteration-N/$a" --set checklist \
+    --old-name "$a-itM" --new-name "$a-itN" --out "$B/diffs/iteration-N/${a}_itM_vs_itN.checklist.diff.md"
+done
 ```
+
+Use `--set core` as well when a run built the ENA core-field set. Steps 4–6 need only the archived files and
+`benchmark.json`, so anyone can re-run them on the committed outputs without the agents; step 5's `collect` also
+needs the logs, but `render` does not. Tested here: steps 3–6 on the iteration-3 outputs (the archive is
+byte-identical to the committed copies; `render` reproduces `benchmark_tables.md`).
+
+Re-running step 1 will not give the same rows: the models are not deterministic, and hosted models change. Expect
+the same kinds of result (rule checks, isolation) and similar but not equal agreement numbers.
 
 The logs are not committed (large, and they hold the agents' full transcripts); `benchmark.json` keeps the numbers
 taken from them. Iterations 1 and 2 had no `.meta` files, so their times come from the log files' birth and last
-write times.
+write times, and they were run by hand with the same commands before `run_blind.sh` existed.
 
 ## Review of this benchmark
 
@@ -308,3 +456,10 @@ global agent configuration added to the limits of blindness; Codex score range a
 Deferred: `benchmark.py` timing without `--meta` relies on the file birth time (`stat -c %W`), which some file
 systems do not record; `render` hard-codes the reference counts (35, 10, 60, 42); `diff_runs.py` keeps the first of
 two rows for the same pair without a warning.
+
+A second independent review (Claude Code, Sonnet) checked the request counts and `archive_run.sh` against the
+real logs and run folders. It confirmed the counts (Sonnet 20, Codex 24, Qwen 64, DeepSeek 75 in iteration 3).
+Fixed from it: the test file's documented command; Codex `token_count` events without usage (rate-limit updates)
+no longer count as requests; several Codex session files for one thread now give a warning; `archive_run.sh`
+checks before it copies, so a failure leaves no half-filled folder, and accepts a trailing slash in `.meta`. Tests
+for the counting rules: `python3 -I skill-eval/blind-test/test_benchmark.py` (7 tests).

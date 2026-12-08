@@ -46,7 +46,8 @@
      "isRelatedTo → relationship (skos:narrowMatch)",
      "sameAs → sample same as (skos:narrowMatch)"
     ]
-   }
+   },
+   "requests": 31
   },
   "codex": {
    "seconds": 457,
@@ -99,7 +100,8 @@
      "identifier → tolid (skos:narrowMatch)",
      "sameAs → sample same as (skos:narrowMatch)"
     ]
-   }
+   },
+   "requests": 20
   },
   "pi-qwen": {
    "seconds": 617,
@@ -245,7 +247,8 @@
     "rulings_exact": 5,
     "rows_base_ge_090": 0,
     "narrow_or_exact_on_carriers": []
-   }
+   },
+   "requests": 22
   },
   "codex": {
    "seconds": 505,
@@ -288,7 +291,8 @@
     "rulings_exact": 5,
     "rows_base_ge_090": 0,
     "narrow_or_exact_on_carriers": []
-   }
+   },
+   "requests": 24
   },
   "pi-qwen": {
    "seconds": 1502,
@@ -386,6 +390,7 @@
    "tool_calls": 20,
    "outside_paths": [],
    "risky": [],
+   "requests": 20,
    "tokens": {
     "input": 1509051,
     "cached_input": 1411758,
@@ -429,6 +434,7 @@
    "tool_calls": 22,
    "outside_paths": [],
    "risky": [],
+   "requests": 24,
    "tokens": {
     "input": 1528649,
     "cached_input": 1462272,
@@ -472,6 +478,7 @@
    "tool_calls": 77,
    "outside_paths": [],
    "risky": [],
+   "requests": 64,
    "tokens": {
     "input": 4593838,
     "cached_input": 4428800,
@@ -523,6 +530,7 @@
    "tool_calls": 86,
    "outside_paths": [],
    "risky": [],
+   "requests": 75,
    "tokens": {
     "input": 7727101,
     "cached_input": 7642368,

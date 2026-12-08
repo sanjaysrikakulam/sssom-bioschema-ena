@@ -8,6 +8,11 @@ without them.
 CLI (from the repository root):
   benchmark.py collect --iteration N --runs DIR --logs DIR [--meta] [--json skill-eval/blind-test/benchmark.json]
   benchmark.py render  [--json …] [--out skill-eval/blind-test/benchmark_tables.md]
+  benchmark.py requests --iteration N --agent A --session FILE   (backfill the model-request count from a Claude Code
+                                                                   or Codex session file, for iterations whose logs are gone)
+Model requests: one per call to the model. pi: `turn_end` events; Claude Code: distinct assistant message ids;
+Codex: `token_count` events in its session file (~/.codex/sessions, found by the log's thread id; the exec log
+itself has only one turn per prompt).
 --meta: timings come from <logs>/<agent>.meta (run_blind.sh); otherwise from the log files' times
 (birth time of <agent>.jsonl, created at launch, to its last write).
 """
@@ -52,6 +57,38 @@ def tokens(log):
             t["reasoning"] = (u.get("output_tokens_details") or {}).get("thinking_tokens", 0)
             t["cost_usd"] = e.get("total_cost_usd")
     return t
+
+
+def _events(path):
+    for line in open(path, encoding="utf-8"):
+        try:
+            yield json.loads(line)
+        except ValueError:
+            continue
+
+
+def requests(path):
+    """Model requests in a pi log, a Claude Code stream or session file, or a Codex session file; None if unknown."""
+    turn_end, claude_ids, codex = 0, set(), 0
+    for e in _events(path):
+        typ = e.get("type")
+        if typ == "turn_end":
+            turn_end += 1
+        elif typ == "assistant" and isinstance(e.get("message"), dict) and e["message"].get("id"):
+            claude_ids.add(e["message"]["id"])
+        elif typ == "event_msg" and (e.get("payload") or {}).get("type") == "token_count" and e["payload"].get("info"):
+            codex += 1      # info null = a rate-limit update, not a model request
+    return turn_end or len(claude_ids) or codex or None
+
+
+def codex_session(log):
+    """The Codex session file for an exec log, found by its thread id (sub-agent sessions are other files, not counted)."""
+    tid = next((e.get("thread_id") for e in _events(log) if e.get("type") == "thread.started"), None)
+    home = os.environ.get("CODEX_HOME", os.path.expanduser("~/.codex"))
+    hits = sorted(glob.glob(os.path.join(home, "sessions", "**", f"*{tid}*.jsonl"), recursive=True)) if tid else []
+    if len(hits) > 1:
+        print(f"warning: {len(hits)} Codex session files for thread {tid}; using {hits[0]}", file=sys.stderr)
+    return hits[0] if hits else None
 
 
 def timing(logs, agent, meta):
@@ -120,10 +157,19 @@ def collect(a):
             continue
         secs, rc = timing(a.logs, agent, a.meta)
         calls, outside, risks = audit(log)
+        src = codex_session(log) if agent == "codex" else log
         it[agent] = {"seconds": secs, "exit": rc, "tool_calls": calls, "outside_paths": outside, "risky": risks,
-                     "tokens": tokens(log), "quality": quality(run)}
+                     "requests": requests(src) if src else None, "tokens": tokens(log), "quality": quality(run)}
         print(agent, "done", file=sys.stderr)
     json.dump(data, open(a.json, "w"), indent=1, ensure_ascii=False)
+
+
+def set_requests(a):
+    data = json.load(open(a.json))
+    r = data[str(a.iteration)][a.agent]
+    r["requests"] = requests(a.session)
+    json.dump(data, open(a.json, "w"), indent=1, ensure_ascii=False)
+    print(a.agent, a.iteration, r["requests"], file=sys.stderr)
 
 
 def pct(x):
@@ -153,6 +199,23 @@ def render(a):
                 f"{q['rows_base_ge_090']} | {len(q['narrow_or_exact_on_carriers'])} | "
                 f"{len(r['outside_paths'])} / {len(r['risky'])} |")
         out.append("")
+    out += ["### Token usage per model and iteration", "",
+            "Input = all input tokens sent to the model; uncached + cached = input. Reasoning tokens are part of output "
+            "(Claude Code: thinking tokens). Model requests: see the header of `benchmark.py`; n/a where the log is gone.",
+            "", "| Agent | Iteration | Model requests | Tool calls | Input, uncached | Input, cached | Input, total | "
+            "Output | of which reasoning | Cost |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for agent in AGENTS:
+        for i in its:
+            r = data[i].get(agent)
+            if not r:
+                continue
+            t = r["tokens"]
+            n = r.get("requests")
+            cost = f"${t['cost_usd']:.2f}" if t.get("cost_usd") else "n/a"
+            out.append(f"| {LABEL[agent]} | {i} | {n if n else 'n/a'} | {r['tool_calls']} | "
+                       f"{t['input'] - t['cached_input']:,} | {t['cached_input']:,} | {t['input']:,} | {t['output']:,} | "
+                       f"{t['reasoning']:,} | {cost} |")
+    out.append("")
     last = its[-1]
     out += [f"### Iteration {last}, all agents", "",
             "| Agent | Validator errors | Sources decided | ERC000053 fields decided | Checklist pairs (ref 35) | In ref | "
@@ -184,8 +247,13 @@ def main(argv=None):
     for p in (c, r):
         p.add_argument("--json", default="skill-eval/blind-test/benchmark.json")
     r.add_argument("--out")
+    q = sub.add_parser("requests")
+    q.add_argument("--iteration", type=int, required=True)
+    q.add_argument("--agent", required=True, choices=AGENTS)
+    q.add_argument("--session", required=True)
+    q.add_argument("--json", default="skill-eval/blind-test/benchmark.json")
     a = ap.parse_args(argv)
-    collect(a) if a.cmd == "collect" else render(a)
+    {"collect": collect, "render": render, "requests": set_requests}[a.cmd](a)
 
 
 if __name__ == "__main__":
