@@ -67,17 +67,28 @@ are examples, not rules of the skill. A new target needs its own.
   `python3 -I $S/<script>`):
   1. Raise `mapping_set_version` in `mapping/set_config.*.yaml` (and `protocol_version` in
      `protocol/checklist_answers.yaml` if a rule changes).
-  2. Edit `mapping/curation.*.tsv`.
-  3. Rebuild with `build_sssom.py mapping/set_config.main.yaml` (and `.core.yaml`), validate with
+  2. If a rule changes, update `protocol/conventions.md` and `review/review_record.md` now, because the snapshot
+     copies them.
+  3. Edit `mapping/curation.*.tsv`.
+  4. Rebuild with `build_sssom.py mapping/set_config.main.yaml` (and `.core.yaml`), validate with
      `validate_sssom.py <built file> --config <set config>`, and regenerate the report with
      `coverage_report.py --config mapping/set_config.main.yaml --config mapping/set_config.core.yaml --out mapping/coverage_report.md --example mapping/worked_example.md`.
      Update `mapping/worked_example.md` if the change affects it.
-  4. Freeze the version with
+  5. Freeze the version with
      `snapshot.py --dest mapping/versions/<new version> --config mapping/set_config.main.yaml --config mapping/set_config.core.yaml --extra mapping/coverage_report.md --extra mapping/worked_example.md --extra protocol/checklist_answers.yaml --extra protocol/conventions.md --extra review/review_record.md`.
-  5. If a rule changed, update `protocol/conventions.md` and `review/review_record.md`, then regenerate the
-     workbook and `protocol/protocol.md` with
+  6. Keep the old and new files side by side, with a report of every changed row (`mapping/comparison/README.md`):
+
+     ```bash
+     OLD=1.4.2; NEW=<new version>; D=mapping/comparison/${OLD}_vs_${NEW}; mkdir -p $D
+     for s in bioschemas-biosample-0.2-draft_to_ena-erc000053 bioschemas-biosample-0.2-draft_to_ena-sample-core; do
+       cp mapping/versions/$OLD/$s.sssom.tsv $D/$s.v$OLD.sssom.tsv
+       cp mapping/versions/$NEW/$s.sssom.tsv $D/$s.v$NEW.sssom.tsv
+       (cd $D && python3 -I ../../../$S/compare_sets.py $s.v$OLD.sssom.tsv $s.v$NEW.sssom.tsv --out $s.diff.md)
+     done
+     ```
+  7. Regenerate the workbook and `protocol/protocol.md` with
      `fill_checklist.py --template GBH2026-mapping-checklist.xlsx --answers protocol/checklist_answers.yaml --cells .claude/skills/sssom-crosswalk-mapping/assets/checklist_cells.yaml --xlsx-out protocol/GBH2026-mapping-checklist-filled.xlsx --md-out protocol/protocol.md`.
-  6. Run `reproduce.sh` again.
+  8. Run `reproduce.sh` again. Check 11 confirms that the comparison matches the snapshots.
 - **New BioSchemas or ENA release:** download the new files into `sources/`, add them to `sources/manifest.tsv`,
   re-extract the inventories (the exact commands are checks 3 and 4 in `reproduce.sh`), and run the build. It refuses to finish while any new property or field is
   undecided, which shows you exactly what changed.

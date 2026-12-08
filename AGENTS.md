@@ -63,7 +63,8 @@ phase. In short:
   - which collection event a field describes;
   - the identifier evidence and `propertyID` contract;
   - row precedence and conflicts;
-  - provenance.
+  - provenance;
+  - the strictness level, and single values that do not fit (P9).
 
   If a rule changes, update that file and raise `protocol_version`.
 - Don't invent conventions or roles to make a field look covered. Leave it `external` and name the candidate.

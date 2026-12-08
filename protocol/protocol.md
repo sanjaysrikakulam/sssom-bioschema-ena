@@ -36,7 +36,7 @@ Protocol version: 1.4.2
 | D7 | Document location — Review | review/review_record.md |  |
 | E7 | Document location — Hosting | deferred | Filled when the phase takes place. |
 | F7 | Document location — Maintenance | deferred | Filled when the phase takes place. |
-| B8 | Document version — Premapping | protocol 1.4.1 (2026-12-08; 1.0 revised after reviews 01-03; 1.4 sets strictness level 2, chosen by the use-case owner; 1.4.1 and 1.4.2 after reviews 04-05) |  |
+| B8 | Document version — Premapping | protocol 1.4.2 (2026-12-08; 1.0 revised after reviews 01-03; 1.4 sets strictness level 2, chosen by the use-case owner; 1.4.1 and 1.4.2 after reviews 04-05) |  |
 | C8 | Document version — Mapping | mapping set 1.4.2 (2026-12-08; first output 1.0.0) |  |
 | D8 | Document version — Review | reviewed 1.0.0, 1.1.0, 1.2.0, 1.4.0, 1.4.1 (rounds 01-05); 1.3.0, 1.3.1 and 1.4.2 unreviewed | Decision provisional (1 of 2 independent reviewers); see review/review_record.md. |
 | E8 | Document version — Hosting | deferred | Filled when the phase takes place. |
@@ -87,7 +87,7 @@ Protocol version: 1.4.2
 | C3 | Resource / People * | Reviewer 1: Codex CLI 0.170.0, model gpt-6.2-sol (AI, read-only). Reviewer 2: human, pending. | Only one independent reviewer so far, so the decision is provisional (1 of 2). See review/review_record.md. |
 | C4 | Resource / date & time (completed) | 2026-12-08 |  |
 | C5 | Nature / is the mapping in the agreed format | yes | Both TSVs pass the pinned SSSOM 1.0.0 schema check and the project rules. |
-| C6 | Nature / were all concepts mappable | no | 40 source properties have no ERC000053 counterpart; 17 target fields need submitter input (1.3.0). |
+| C6 | Nature / were all concepts mappable | no | 40 source properties have no ERC000053 counterpart; 17 target fields need submitter input (1.4.2). |
 | C7 | Nature / were all mappings accurate | no | Rounds 4-5 (level 2) found transfer rules that could give wrong values; fixed in 1.4.1 and 1.4.2; 1.4.2 is unreviewed. |
 | C8 | Nature / is the use case addressable | yes | The conditional crosswalk can guide ENA submissions, given submitter evidence and external lookups. |
 | C9 | Feedback loop / Select the appropriate answer based on review outcome | If no - minor changes needed -> update protocol | Rounds 01-03: major route, protocol 1.1, 1.2, 1.3. Rounds 04-05: the reviewer proposed the major route; the curator (AI agent) took the minor route as its own call, chose the conservative rules and bumped the protocol to 1.4.1 and 1.4.2 (review/mapping-review-0{4,5}-triage.md). The owner should confirm these choices. |

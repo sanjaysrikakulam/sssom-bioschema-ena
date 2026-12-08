@@ -88,7 +88,8 @@ deliverable that may later help turn BioSchemas markup into ENA submissions.
    - It was tested once with and once without the skill (see the README).
    - A separate Claude sub-agent reviewed the scripts' code (its report is not kept in the project). The serious
      findings were fixed and have tests in `.claude/skills/sssom-crosswalk-mapping/tests/test_review_fixes.py`.
-   - The skill was changed after the test run and has not been re-tested.
+   - The skill was changed after the test run and has not been re-tested. Since protocol 1.4 it asks for the
+     strictness level before mapping, and it has `compare_sets.py` for comparing versions.
 
 ## The protocol in short
 

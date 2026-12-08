@@ -31,7 +31,7 @@ sheets:
     D7: review/review_record.md
     E7: deferred
     F7: deferred
-    B8: protocol 1.4.1 (2026-12-08; 1.0 revised after reviews 01-03; 1.4 sets strictness level 2, chosen by the use-case owner; 1.4.1 and 1.4.2 after reviews 04-05)
+    B8: protocol 1.4.2 (2026-12-08; 1.0 revised after reviews 01-03; 1.4 sets strictness level 2, chosen by the use-case owner; 1.4.1 and 1.4.2 after reviews 04-05)
     C8: mapping set 1.4.2 (2026-12-08; first output 1.0.0)
     D8: reviewed 1.0.0, 1.1.0, 1.2.0, 1.4.0, 1.4.1 (rounds 01-05); 1.3.0, 1.3.1 and 1.4.2 unreviewed
     E8: deferred
@@ -124,7 +124,7 @@ notes:
   Review:
     C3: Only one independent reviewer so far, so the decision is provisional (1 of 2). See review/review_record.md.
     C5: Both TSVs pass the pinned SSSOM 1.0.0 schema check and the project rules.
-    C6: 40 source properties have no ERC000053 counterpart; 17 target fields need submitter input (1.3.0).
+    C6: 40 source properties have no ERC000053 counterpart; 17 target fields need submitter input (1.4.2).
     C7: Rounds 4-5 (level 2) found transfer rules that could give wrong values; fixed in 1.4.1 and 1.4.2; 1.4.2 is unreviewed.
     C8: The conditional crosswalk can guide ENA submissions, given submitter evidence and external lookups.
     C9: 'Rounds 01-03: major route, protocol 1.1, 1.2, 1.3. Rounds 04-05: the reviewer proposed the major route; the curator (AI agent) took the minor route as its own call, chose the conservative rules and bumped the protocol to 1.4.1 and 1.4.2 (review/mapping-review-0{4,5}-triage.md). The owner should confirm these choices.'

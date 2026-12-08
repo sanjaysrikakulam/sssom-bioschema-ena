@@ -28,7 +28,7 @@ metadata:
     xsd: http://www.w3.org/2001/XMLSchema#
     orcid: https://orcid.org/
   mapping_set_id: https://w3id.org/gbh2026/mappings/bioschemas-biosample-to-ena-erc000053
-  mapping_set_version: 1.4.1
+  mapping_set_version: 1.4.2
   mapping_set_title: BioSchemas BioSample (0.2-DRAFT) to ENA Tree of Life sample checklist (ERC000053)
   mapping_set_description: Property-level crosswalk from every property listed on the BioSchemas BioSample type page 0.2-DRAFT
     (7 own, 5 from BioChemEntity, 37 from Sample 0.3-DRAFT, 11 from Thing) to every field of the ENA sample checklist ERC000053.
@@ -81,9 +81,9 @@ metadata:
     its parent class https://discovery.biothings.io/ns/bioschemastypesdrafts/Sample while the Sample JSON-LD declares the
     class and its properties under http://; the join from schema.org-context markup to these IRIs is a convention of this
     crosswalk. (7) CC-BY 4.0 covers this mapping contribution; the source definitions keep their own terms. mapping_set_id
-    is a provisional, unregistered w3id IRI. (8) Event semantics (protocol 1.4.1): dateCollected/locationOfOrigin fill ENA collection-event
-    fields by default; when the record points to another event the submitter decides first; a documented earlier origin
-    of an ex-situ specimen fills only the original_* fields. (11) No-match rows: sssom:NoTermFound in subject_id or object_id means the entity has no counterpart in the other
+    is a provisional, unregistered w3id IRI. (8) Event semantics (protocol 1.4.2): dateCollected/locationOfOrigin fill ENA collection-event
+    fields by default or when the record identifies the sampling event; when the record points to another event the
+    submitter decides first; a documented earlier collection of the same specimen fills only the original_* fields. (11) No-match rows: sssom:NoTermFound in subject_id or object_id means the entity has no counterpart in the other
     source under any predicate; skos:exactMatch on these rows follows the SSSOM example file (SSSOM 1.0 does not prescribe
     a predicate). The reason is in disposition and comment. (12) Strictness level (ask the use-case owner: 1 name + definition,
     2 plus value types, 3 strict): level 2 here; exactMatch rows whose value types differ say ''Level 2 exactMatch'' in comment.'

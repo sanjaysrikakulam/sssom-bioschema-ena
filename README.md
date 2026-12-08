@@ -35,7 +35,7 @@ The work follows the GBH2026 mapping framework: `narrative_guide.txt` and the ch
 | Strictness | Level 2, chosen by the use-case owner (protocol P9). Predicates are judged on name, definition and value types, so `exactMatch` is allowed when the value types differ only in form, such as an object → its name. Such rows say "Level 2 exactMatch" in their comment. |
 | Matches in it | 35 rows: 5 `exactMatch`, 1 `closeMatch`, 1 `broadMatch`, 28 `relatedMatch`. No-match rows also use `skos:exactMatch` with `sssom:NoTermFound`, following the SSSOM example file (`docs/learnings.md` L3) |
 | No match | 40 source properties have no ERC000053 field; 17 ERC000053 fields have no source and must come from the submitter (`external`) |
-| Mandatory fields | All 10 have a source, but only **under stated conditions** (status `conditional`). For example, a date that the record marks as an earlier ex-situ origin goes to `original collection date` instead. |
+| Mandatory fields | All 10 have a source, but only **under stated conditions** (status `conditional`). For example, a date documented as an earlier collection of the same specimen goes to `original collection date` instead, and a value whose event is unclear waits for the submitter (protocol P5). |
 | Extra file | `mapping/bioschemas-biosample-0.2-draft_to_ena-sample-core.sssom.tsv`, 10 rows, for ENA sample fields outside the checklist (TAXON_ID, SCIENTIFIC_NAME, COMMON_NAME, TITLE, DESCRIPTION, alias) |
 
 Per the user's decision, rows whose source property is inherited (from Sample, BioChemEntity or Thing) get
@@ -208,7 +208,8 @@ See `docs/new-mapping.md`. In short:
 3. Ask for an SSSOM crosswalk "following the GBH2026 checklist and narrative guide".
 
 The skill takes the agent through pinning sources, field lists, curation, build, validation, review and filling
-the workbook. Decisions only you can make (scope, weighting, licence, who reviews) should be in your request.
+the workbook. Decisions only you can make should be in your request: scope, how strict the predicates are (level 1, 2 or 3),
+weighting, licence and who reviews.
 If they are missing, the skill tells the agent to mark its own choices as its calls, for you to confirm.
 
 ## How this was done
