@@ -1,0 +1,18 @@
+# Working documents and session state (not part of the published project)
+.superpowers/
+docs/superpowers/
+review/design-review-*.md
+review/plan-review-*.md
+CHECKPOINT*.md
+
+# Python
+__pycache__/
+*.pyc
+
+# Local agent settings
+.claude/settings.local.json
+.pi/settings.json
+
+# Temporary files
+*.tmp
+*.xlsx.tmp

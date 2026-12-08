@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<html>
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="msapplication-TileColor" content="#da532c">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:image" content="//bioschemas.org/assets/img/apple-touch-icon.png" />
+  <title>
+  			Bioschemas - 0.2 Draft
+  		
+  </title>
+  <meta name="description" content="BioSample (Type)Version: 0.2-DRAFT (2026-04-10)Profile:      Latest Draft: BioSample (version 0.2-DRAFT)  If you spot any errors or omissions with this type,...">
+  <!-- Icons  -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+  <link rel="manifest" href="/assets/img/site.webmanifest">
+  <link rel="mask-icon" href="/assets/img/safari-pinned-tab.svg" color="#0b794b">
+  <link rel="shortcut icon" href="">
+  <!-- Styling  -->
+  <link href='https://fonts.googleapis.com/css?family=Noto+Sans' rel='stylesheet' type='text/css'>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="canonical" href="http://bioschemas.org/types/BioSample/0.2-DRAFT">
+  <link rel="alternate" type="application/rss+xml" title="Bioschemas" href="/feed.xml">
+  <!-- Bioschemas  -->
+  
+  <!-- JavaScript  -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="/assets/js/bootstrap.bundle.min.js"></script>
+  <script src="/assets/js/toc.js"></script>
+  <script src="/assets/js/lunr.min.js"></script>
+  <script src="/assets/js/search.js"></script>
+  <script defer src="/assets/js/all.min.js"></script>
+  <!-- Signposting -->
+  
+</head>
+
+  <body>
+    <a class="visually-hidden-focusable" href='#main'>Skip to content</a>
+<header id="header_wrap" class="p-3">
+    <!--start search-->
+    <div class="search-outer" id="search-container">
+        <!--<div class="position-relative">-->
+            <form role="search rounded-bottom" class="input-group">
+                <span class="input-group-text" id="search-label"><i class="fa-solid fa-magnifying-glass"></i></span><input type="search" id="search-input" class="search-input form-control" tabindex="0" placeholder="Search..." aria-label="Search..." autocomplete="off">
+            </form>
+            <div id="search-results" class="search-results"></div>
+        <!--</div>-->
+    </div>
+    <!--end search-->
+    <a class="btn btn-github rounded-0 rounded-bottom shadow text-white fs-5 d-flex align-items-center" href="https://github.com/Bioschemas">
+        <div class="flex-grow-1 me-sm-2 d-none d-sm-block">GitHub</div>
+        <div class="flex-shrink-0"></div><i class="fab fa-github"></div></i>
+    </a>
+    <!--<a class="btn btn-twitter rounded-0 rounded-bottom shadow text-white fs-5 d-flex align-items-center" href="https://twitter.com/bioschemas">
+        <div class="flex-grow-1 me-sm-2 d-none d-sm-block">Twitter</div>
+        <div class="flex-shrink-0"></div><i class="fab fa-twitter"></i></div>
+    </a>-->
+    <div class="biohex-logo">
+        <a href="/">
+            <img class="hexagon" src="/assets/img/square_logo2.svg" alt="Bioschemas">
+        </a>
+        <a href="/">
+            <img class="bio-title" src="/assets/img/name_lower.svg" alt="Bioschemas">
+        </a>
+    </div>
+</header>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top py-xl-1" aria-label="navbar">
+  <div class="container-fluid justify-content-end">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#bioschemasNavbar"
+      aria-controls="bioschemasNavbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-md-center fs-5" id="bioschemasNavbar">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link active mx-2" aria-current="page" href="/"><i
+              class="fas fa-home me-2"></i>Home</a></a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle active mx-2" href="#" id="dropdown01" data-bs-toggle="dropdown"
+            aria-expanded="false">Getting Started</a>
+          <ul class="dropdown-menu" aria-labelledby="btnCommunity">
+            <li><a class="dropdown-item" href="/tutorials/">Overview</a></li>
+            <li><a class="dropdown-item" href="/tutorials/what_why_schema">Introduction to
+                Schema.org, what and why?</a></li>
+            <li><a class="dropdown-item" href="/tutorials/markup_examples">Schema.org markup
+                examples</a></li>
+            <li><a class="dropdown-item" href="/tutorials/what_why_bioschemas">Introduction to
+                Bioschemas, what and why?</a></li>
+            <li><a class="dropdown-item" href="/tutorials/howto/howto_right_profile">Choosing a
+                profile</a></li>
+            <li><a class="dropdown-item" href="/tutorials/howto/howto_add_markup">Adding
+                Bioschemas markup to pages</a></li>
+            <li><a class="dropdown-item" href="/tutorials/howto/howto_add_github">Adding markup
+                to GitHub pages</a></li>
+            <li><a class="dropdown-item" href="/tutorials/howto/howto_check_deploy">Validating
+                Bioschemas markup</a></li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li><a class="dropdown-item" href="/tutorials/dde/">Profile and Type Development in DDE &raquo; </a>
+              <ul class="dropdown-menu dropdown-submenu">
+                <li><a class="dropdown-item" href="/tutorials/dde/update_profile">Updating a
+                  profile in DDE</a></li>
+                <li><a class="dropdown-item" href="/tutorials/dde/howto_create_new_profile">Developing profiles from scratch</a></li>
+                <li><a class="dropdown-item" href="/tutorials/dde/new_profile">Creating a new
+                  profile in the DDE</a></li>
+                <li><a class="dropdown-item" href="/tutorials/dde/update_type">Updating a
+                  type in DDE</a></li>
+                <li><a class="dropdown-item" href="/tutorials/dde/new_type">Creating a new
+                    type in the DDE</a></li>
+                <li><a class="dropdown-item"
+                  href="/tutorials/dde/review_a_specification_pull_request">Review a Specification
+                  Pull request (PR)</a></li>
+                <li><a class="dropdown-item" href="/tutorials/dde/validation_editor">Using a validation editor</a></li>
+              </ul>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li><a class="dropdown-item" href="/tutorials/community/">Community-based
+                tutorials &raquo; </a>
+              <ul class="dropdown-menu dropdown-submenu">
+                <li><a class="dropdown-item" href="/tutorials/community/idp">Adding markup to IDP
+                  resources</a></li>
+                <li><a class="dropdown-item" href="/tutorials/community/plant">Adding markup to Plant
+                    resources</a></li>
+                <li><a class="dropdown-item" href="/tutorials/community/rd">Adding markup to Rare
+                    Disease resources</a></li>
+                <li><a class="dropdown-item" href="/tutorials/community/biodiversity">Adding markup
+                    to Biodiversity-related resources</a></li>
+                    <li><a class="dropdown-item" href="/tutorials/community/training">Adding markup to training resources</a></li></ul>
+              </ul>
+          </li>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle active mx-2" href="#" id="dropdown02" data-bs-toggle="dropdown"
+            aria-expanded="false">Specifications</a>
+          <ul class="dropdown-menu" aria-labelledby="btnCommunity">
+            <li><a class="dropdown-item" href="/profiles/">Bioschemas Profiles</a></li>
+            <li><a class="dropdown-item" href="/types/">Bioschemas Types</a></li>
+            <li><a class="dropdown-item" href="/properties/">Bioschemas Properties</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle active mx-2" href="#" id="dropdown03" data-bs-toggle="dropdown"
+            aria-expanded="false">Deploy &amp; Develop</a>
+          <ul class="dropdown-menu" aria-labelledby="btnCommunity">
+            <li><a class="dropdown-item" href="https://discovery.biothings.io/markup-generator">Markup Generator <i
+                  class="fas fa-external-link-alt fa-sm ms-2"></i></a></li>
+            <li><a class="dropdown-item" href="/developer/software">Software</a></li>
+            <li><a class="dropdown-item" href="https://github.com/Bioschemas/specifications/wiki/Technical">Technical
+                Wiki <i class="fas fa-external-link-alt fa-sm ms-2"></i></a></li>
+            <li><a class="dropdown-item" href="/developer/liveDeploys">Live deploys</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle active mx-2" href="#" id="dropdown04" data-bs-toggle="dropdown"
+            aria-expanded="false">Community</a>
+          <ul class="dropdown-menu" aria-labelledby="btnCommunity">
+            <li><a class="dropdown-item" href="/community/">Overview</a></li>
+            <li><a class="dropdown-item" href="/community/howtojoin">Join Bioschemas!</a></li>
+            <li><a class="dropdown-item" href="/news/">News</a></li>
+            <li><a class="dropdown-item" href="/meetings/">BioSchemas-related Meetings</a></li>
+            <li><a class="dropdown-item" href="/people/">People</a></li>
+            <li><a class="dropdown-item" href="/groups/">Groups</a></li>
+            <li><a class="dropdown-item" href="/community/champions">Bioschemas Champions</a></li>
+            <li><a class="dropdown-item" href="/community/stories">User Stories</a></li>
+            <li><a class="dropdown-item" href="/community/related">Related Communities</a></li>
+            <li><a class="dropdown-item" href="/useCases/">Use Cases</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle active mx-2" href="#" id="dropdown05" data-bs-toggle="dropdown"
+            aria-expanded="false">About</a>
+          <ul class="dropdown-menu" aria-labelledby="btnCommunity">
+            <li><a class="dropdown-item"
+                href="https://github.com/Bioschemas/governance/blob/master/governance.md">Bioschemas Governance <i
+                  class="fas fa-external-link-alt fa-sm ms-2"></i></a></li>
+            <li><a class="dropdown-item"
+                href="https://github.com/Bioschemas/governance/blob/master/codeOfConduct.md">Code of Conduct <i
+                  class="fas fa-external-link-alt fa-sm ms-2"></i></a></li>
+            <li><a class="dropdown-item" href="/about/publications">Publications</a></li>
+            <li><a class="dropdown-item" href="/about/funding">Funding</a></li>
+            <li><a class="dropdown-item" href="/about/logos">Logos</a></li>
+            <li><a class="dropdown-item" href="/about/privacy">Privacy Policy</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+    
+    <div class="container min-vh-100">
+      <main id="main" class="my-5">
+        
+<h1>BioSample (Type)</h1>
+
+<h3><strong>Version:</strong> 0.2-DRAFT (2026-04-10)</h3>
+
+<h3><strong>Profile:</strong></h3>
+
+<ul>
+  
+  
+  <li>Latest Draft: <a href="/profiles/BioSample/0.2-DRAFT">BioSample (version 0.2-DRAFT)</a></li>
+  
+</ul>
+<br />
+<p>If you spot any errors or omissions with this type, please file an issue in our <a href="https://github.com/Bioschemas/specifications/labels/type%3A%20Sample" target="_blank">GitHub</a>.</p>
+<nav class="mt-3">
+  <div class="nav nav-tabs" id="nav-tab" role="tablist">
+    <button class="nav-link active" id="nav-description-tab" data-bs-toggle="tab" data-bs-target="#nav-description" type="button" role="tab" aria-controls="nav-description" aria-selected="true">Description</button>
+    <button class="nav-link" id="nav-contributors-tab" data-bs-toggle="tab" data-bs-target="#nav-contributors" type="button" role="tab" aria-controls="nav-contributors" aria-selected="false">Contributors</button>
+    <button class="nav-link" id="nav-links-tab" data-bs-toggle="tab" data-bs-target="#nav-links" type="button" role="tab" aria-controls="nav-links" aria-selected="false">Links</button>
+  </div>
+</nav>
+<div class="tab-content py-3 mb-3 border-bottom" id="nav-tabContent">
+  <div class="tab-pane fade show active" id="nav-description" role="tabpanel" aria-labelledby="nav-description-tab">
+    <!-- Bioschemas <a href="/specifications/">specifications and types list.</a> -->
+    <h3>Canonical URL</h3>
+    <a href="/BioSample">https://bioschemas.org/BioSample</a>
+    <h3>Schema.org hierarchy</h3>
+    This is a new Type that fits into the schema.org hierarchy as follows:
+    <br />
+    
+    
+    <a href="http://schema.org/Thing">Thing</a>
+    
+     &gt;  
+    
+    <a href="/Sample">Sample</a>
+    
+     &gt;  
+    
+    <a href="/BioSample">BioSample</a>
+    
+       &gt; <a href="/BioSample">BioSample</a>
+      
+      <h3>Description</h3>
+      <p>A biological material entity that is representative of a whole. <br/> Comments: Typically samples are intended to be representative of the whole or aspects thereof. Examples of samples include biomedical samples (blood, urine) and plant specimens held at herbaria.</p>
+      <h3>Latest types</h3>
+      
+      
+      <p>Latest release: <a href="/types/BioSample/0.1-RELEASE-2019_06_19">0.1-RELEASE-2019_06_19</a></p>
+      
+      
+      <p>Latest draft: <a href="/types/BioSample/0.2-DRAFT">0.2-DRAFT</a></p>
+      
+
+
+      <h3>Previous types</h3>
+      
+      
+      <p>Previous version: <a href="/types/BioSample/0.1-DRAFT-2019_06_14">0.1-DRAFT-2019_06_14</a></p>
+      
+      
+      
+  </div>
+  <div class="tab-pane fade" id="nav-contributors" role="tabpanel" aria-labelledby="nav-contributors-tab">
+<h3>Contributors</h3>
+<p>The following people have been involved in the creation of this specification document. They are all members of the <a href="/groups/Samples">Samples</a> group.</p>
+
+<h5 class="my-4">Group Leader(s)</h5>
+<div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 g-4" id="leadTable">
+    <div class="col mt-2"><a href="/people/NickJuty">Nick Juty</a></div>
+    <div class="col mt-2"><a href="/people/GingerTsueng">Ginger Tsueng</a></div>
+    <div class="col mt-2"><a href="/people/SaraElGebali">Sara El-Gebali</a></div>
+</div>
+
+<h5 class="my-4">Other team members</h5>
+<div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 g-4" id="peopleTable">
+    <div class="col mt-2"><a href="/people/NickJuty">Nick Juty</a></div>
+    <div class="col mt-2"><a href="/people/GingerTsueng">Ginger Tsueng</a></div>
+    <div class="col mt-2"><a href="/people/LeylaGarcia">Leyla Jael Castro</a></div>
+    <div class="col mt-2"><a href="/people/AlbanGaignard">Alban Gaignard</a></div>
+    <div class="col mt-2"><a href="/people/SaraElGebali">Sara El-Gebali</a></div>
+    <div class="col mt-2"><a href="/people/HelenaSchnitzer">Helena Schnitzer</a></div>
+    <div class="col mt-2"><a href="/people/JoanaPauperio">Joana Paupério</a></div>
+    <div class="col mt-2"><a href="/people/RitaMonterio">Rita Monterio</a></div>
+    <div class="col mt-2"><a href="/people/JustinVanDerHooft">Justin Van Der Hooft</a></div>
+    <div class="col mt-2"><a href="/people/FeliciaWolters">Felicia Wolters</a></div>
+    <div class="col mt-2"><a href="/people/MarcoBradzini">Marco Bradzini</a></div>
+    <div class="col mt-2"><a href="/people/GabrielSchneider">Gabriel Schneider</a></div>
+    <div class="col mt-2"><a href="/people/TonyBurdett">Tony Burdett</a></div>
+    <div class="col mt-2"><a href="/people/MarcusErnst">Marcus Ernst</a></div>
+</div>
+
+  </div>
+  <div class="tab-pane fade" id="nav-links" role="tabpanel" aria-labelledby="nav-links-tab">
+    <div class="table-responsive shadow rounded mt-4 mb-5">
+    <table class="table table-hover table-borderless mb-0 bioschemas_spec_list">
+      <thead>
+        <tr>
+          <th>Group</th>
+          <th>Task &amp; Issues</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            
+            <a href="/groups/Samples">Samples</a>
+          </td>
+          <td class="spec_links">
+            
+            <a href="https://github.com/Bioschemas/specifications/labels/type%3A%20Sample" target="_blank">
+              <img src="/images/specs_tasks.png" alt="Bioschemas  Github Tasks or Issues">
+            </a>
+            
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+
+
+<h5>Key to specification table</h5>
+<ul>
+  <li><em style="color: #0B794B;"><strong>Green</strong></em> properties/types are proposed by Bioschemas, or indicate proposed changes by Bioschemas to Schema.org</li>
+  <li><em style="color: #990000;"><strong>Red</strong></em> properties/types exist in the core of Schema.org</li>
+  <li><em style="color: #0000CC;"><strong>Blue</strong></em> properties/types exist in the pending area of Schema.org</li>
+  <li><em style="color: #454547;"><strong>Black</strong></em> properties/types are reused from external vocabularies/ontologies</li>
+</ul>
+
+
+
+
+<div class="table-responsive shadow rounded mt-4 mb-5">
+<table class="table table-hover table-borderless mb-0 bioschemas_properties bsc_type">
+   <thead>
+      <tr>
+         <th>Property</th>
+         <th>Expected Type</th>
+         <th>Description</th>
+      </tr>
+   </thead>
+   <tbody>
+     <tr class="new_props_sdo">
+        <td colspan="3">
+           Properties from <a style="color: #0B794B;" href="/BioSample">BioSample</a> (pending schema.org integration).
+        </td>
+     </tr>
+
+
+     <tr id="scientificName">
+      <th style="color: #0B794B;">scientificName</th>
+       <td>
+         <a href="https://schema.org/DefinedTerm">DefinedTerm</a>
+       <br/>
+         <a href="https://schema.org/Text">Text</a>
+       <br/>
+         <a href="https://bioschemas.org/types/TaxonName/1.0-RELEASE">TaxonName</a>    
+       </td>
+       <td>The full scientific name (order, family, subfamily, genus, specific epithet). <br/>
+      </td>
+     </tr>
+
+       <tr id="anatomicalSystem">
+        <th style="color: #0B794B;">anatomicalSystem</th>
+       <td>
+         <a href="https://schema.org/AnatomicalSystem">AnatomicalSystem</a> or<br/>
+         <a href="https://schema.org/DefinedTerm">DefinedTerm</a><br/>
+         <a href="https://schema.org/URL">URL</a> <br/>          
+       </td>
+       <td>
+         Indicate the anatomical system from which the sample was collected, e.g. circulatory, digestive, endocrine, immune and other systems.
+       </td>
+     </tr>
+
+    <tr id="anatomicalStructure">
+       <th style="color: #0B794B;">anatomicalStructure</th>
+      <td>
+         <a href="https://schema.org/AnatomicalStructure">AnatomicalStructure</a>or<br/>
+         <a href="https://schema.org/DefinedTerm">DefinedTerm</a><br/>
+         <a href="https://schema.org/URL">URL</a> <br/>
+       </td>
+       <td>
+        Indicate the organ or tissues the sample was collected from.</td>
+     </tr>
+    <tr id="sex">
+      <th style="color: #0B794B;">sex</th>
+       <td>
+         <a href="https://schema.org/Text">Text</a><br/>
+         <a href="https://schema.org/DefinedTerm">DefinedTerm</a><br/>
+         <a href="https://schema.org/URL">URL</a><br/>
+       </td>
+       <td>
+       The biological sex of the individual from which the sample was obtained.</td>
+     </tr>     
+     <tr id="developmentalStage">
+      <th style="color: #0B794B;">developmentalStage</th>
+       <td>
+         <a href="https://schema.org/Text">Text</a><br/>  
+         <a href="https://schema.org/QuantitativeValue">QuantitativeValue</a><br/>
+         <a href="https://schema.org/DefinedTerm">DefinedTerm</a><br/>
+       </td>
+       <td>
+       A temporal subdivision of a developmental process, indicating the age or stage of the object when the sample was created.</td>
+     </tr>    
+
+	<tr id="associatedPhenotype">
+      <th style="color: #0B794B;">associatedPhenotype</th>
+       <td>
+         <a href="https://schema.org/Text">Text</a><br/>  
+         <a href="https://schema.org/QuantitativeValue">QuantitativeValue</a><br/>
+         <a href="https://schema.org/DefinedTerm">DefinedTerm</a><br/>
+		<a href="https://bioschemas.org/types/Phenotype/0.3-DRAFT-2020_06_07">bioschemastypesdrafts:Phenotype</a><br/>
+       </td>
+       <td>
+       The relevant defining characteristic(s) expressed by the biological source of a typical sample, usually physical.</td>
+     </tr>
+	   	<tr id="cellType">
+      <th style="color: #0B794B;">cellType</th>
+       <td>
+         <a href="https://schema.org/Text">Text</a><br/>
+		 <a href="https://schema.org/URL">URL</a><br/>
+         <a href="https://schema.org/DefinedTerm">DefinedTerm</a><br/>
+       </td>
+       <td>
+       The cell line, lineage or biological/taxonomic classification of a cell.</td>
+     </tr>    
+     <!-- BCE -->
+     <tr class="reu_props_sdo">
+        <td colspan="3">Properties from <a href="https://pending.schema.org/BioChemEntity">BioChemEntity</a></td>
+      </tr>
+       <tr>
+       <th><a href="https://pending.schema.org/associatedDisease">associatedDisease</a></th>
+       <td>
+         <a href="https://schema.org/MedicalCondition">MedicalCondition</a> or<br/>
+         <a href="https://schema.org/PropertyValue">PropertyValue</a> or<br/>
+         <a href="https://schema.org/URL">URL</a>
+       </td>
+       <td>
+         Disease associated to this BioChemEntity. Such a disease can be a MedicalCondition or a URL. If you want to add an evidence supporting the association, please use PropertyValue.
+       </td>
+     </tr>
+     
+     <tr>
+       <th><a href="https://pending.schema.org/biologicalRole">biologicalRole</a></th>
+       <td>
+         <a style="color: #0000CC;" href="https://schema.org/DefinedTerm">DefinedTerm</a>
+       </td>
+       <td>
+        A role played by the molecular entity within a biological context.
+       </td>
+     </tr>
+
+     <tr>
+       <th><a href="https://pending.schema.org/isInvolvedInBiologicalProcess">isInvolvedInBiologicalProcess</a></th>
+       <td>
+							<a style="color: #0000CC;" href="https://schema.org/DefinedTerm">DefinedTerm</a> or<br/>
+							<a href="https://schema.org/PropertyValue">PropertyValue</a> or<br/>
+							<a href="https://schema.org/URL">URL</a>
+       </td>
+       <td>
+         Biological process this BioChemEntity is involved in; please use PropertyValue if you want to include any evidence.
+       </td>
+     </tr>
+     
+     <tr>
+       <th><a href="https://pending.schema.org/isLocatedInSubcellularLocation">isLocatedInSubcellularLocation</a></th>
+       <td>
+							<a style="color: #0000CC;" href="https://schema.org/DefinedTerm">DefinedTerm</a> or<br/>
+							<a href="https://schema.org/PropertyValue">PropertyValue</a> or<br/>
+							<a href="https://schema.org/URL">URL</a>
+       </td>
+       <td>
+         Subcellular location where this BioChemEntity is located; please use PropertyValue if you want to include any evidence.
+       </td>
+     </tr>
+
+     <tr>
+       <th><a href="https://pending.schema.org/taxonomicRange">taxonomicRange</a></th>
+       <td>
+       	 <a style="color: #0000CC;" href="https://schema.org/DefinedTerm">DefinedTerm</a> or<br/>
+         <a style="color: #0000CC;" href="https://schema.org/Taxon">Taxon</a> or<br/>
+         <a href="https://schema.org/Text">Text</a> or<br/>
+         <a href="https://schema.org/URL">URL</a>
+       </td>
+       <td>
+         The taxonomic grouping of the organism that expresses, encodes, or in some way related to the BioChemEntity.
+       </td>
+     </tr>
+
+					
+	<!-- Sample -->
+    <tr class="new_props_sdo">
+        <td colspan="3">
+           Properties from <a style="color: #0B794B;" href="https://bioschemas.org/types/Sample/0.3-DRAFT.html">Sample 0.3-DRAFT </a> (pending schema.org integration).
+        </td>
+     </tr>
+    <tr id="additionalProperty">
+       <th><a href="https://schema.org/additionalProperty">additionalProperty</a></th>
+       <td>
+         <a href="https://schema.org/PropertyValue">PropertyValue</a>
+       </td>
+       <td>A property-value pair representing additional characteristics of the entity, e.g. a product feature or another characteristic for which there is no matching property in schema.org. <br/>
+         
+        Note: Publishers should be aware that applications designed to use specific schema.org properties (e.g. https://schema.org/width, https://schema.org/color, https://schema.org/gtin13, ...) will typically expect such data to be provided using those properties, rather than using the generic property/value mechanism.<br />
+      </td>
+     </tr>
+
+    <tr>
+       <th style="color: #0B794B;">alternateIdentifier</th>
+       <td>
+         <a href="https://schema.org/Text">Text</a>
+       </td>
+       <td>
+            An additional identifier for the same instance of the resource.
+       </td>
+     </tr> 
+      
+     <tr>
+       <th><a href="https://schema.org/keywords">keywords</a></th>
+       <td>
+         <a href="http://schema.org/Text">Text</a>
+       </td>
+       <td>
+         Terms that capture the main topics e.g. cancer, plant biology.
+       </td>
+     </tr>
+
+   <tr>
+       <th style="color: #0B794B;">dateCollected</th>
+       <td>
+         <a href="https://schema.org/Date">Date</a> or<br/>
+         <a href="https://schema.org/DateTime">DateTime</a>          
+       </td>
+       <td>
+         The date on which the sample was collected.
+       </td>
+     </tr>
+
+   <tr>
+       <th><a href="https://schema.org/datePublished">datePublished</a></th>
+       <td>
+         <a href="https://schema.org/Date">Date</a> or<br/>
+         <a href="https://schema.org/DateTime">DateTime</a>          
+       </td>
+       <td>
+         The date when the record of the sample will be made publicly available.
+       </td>
+     </tr>
+
+   <tr>
+       <th><a href="https://schema.org/dateModified">dateModified</a></th>
+       <td>
+         <a href="https://schema.org/Date">Date</a> or<br/>
+         <a href="https://schema.org/DateTime">DateTime</a>          
+       </td>
+       <td>
+         The date the sample record was last updated.
+       </td>
+     </tr>
+
+   <tr>
+       <th><a href="https://schema.org/dateCreated">dateCreated</a></th>
+       <td>
+         <a href="https://schema.org/Date">Date</a> or<br/>
+         <a href="https://schema.org/DateTime">DateTime</a>          
+       </td>
+       <td>
+         The date the sample was created or added to a DataFeed.
+       </td>
+     </tr>
+
+   <tr>
+       <th style="color: #0B794B;">dateProcessed</th>
+       <td>
+         <a href="https://schema.org/Date">Date</a> or<br/>
+         <a href="https://schema.org/DateTime">DateTime</a>          
+       </td>
+       <td>
+         The date the sample was processed or used in a method.
+       </td>
+     </tr>
+
+   <tr>
+       <th style="color: #0B794B;">submitter</th>
+       <td>
+         <a href="https://schema.org/Person">Person</a> or<br/>
+         <a href="https://schema.org/Organization">Organization</a>          
+       </td>
+       <td>
+         The person or organization that registers the sample.
+       </td>
+     </tr>
+
+   <tr>
+       <th><a href="https://schema.org/maintainer">maintainer</a></th>
+       <td>
+         <a href="https://schema.org/Person">Person</a> or<br/>
+         <a href="https://schema.org/Organization">Organization</a>          
+       </td>
+       <td>
+         The Person or Organization who is responsible for the Sample.
+       </td>
+     </tr>
+
+      <tr>
+       <th style="color: #0B794B;">collector</th>
+       <td>
+         <a href="https://schema.org/Person">Person</a> or<br/>
+         <a href="https://schema.org/Organization">Organization</a>          
+       </td>
+       <td>
+         The Person or Organization who collected the Sample.
+       </td>
+     </tr>
+
+      <tr>
+       <th><a href="https://schema.org/contributor">contributor</a></th>
+       <td>
+         <a href="https://schema.org/Person">Person</a> or<br/>
+         <a href="https://schema.org/Organization">Organization</a>          
+       </td>
+       <td>
+         A person or organization that contributes to the work.
+       </td>
+     </tr>
+
+      <tr>
+       <th><a href="https://schema.org/contactPoint">contactPoint</a></th>
+       <td>
+         <a href="https://schema.org/Person">Person</a> or<br/>
+         <a href="https://schema.org/Organization">Organization</a>          
+       </td>
+       <td>
+         Person or organization that can be contacted for more information or support.
+       </td>
+     </tr>
+
+    <tr>
+       <th style="color: #0B794B;">collectionMethod</th>
+       <td>
+         <a href="https://schema.org/Text">Text</a>
+       </td>
+       <td>
+         Provide information about the conditions and methods of acquisition of samples.
+       </td>
+     </tr>
+
+    <tr>
+       <th><a href="https://schema.org/instrument">instrument</a></th>
+       <td>
+         <a href="https://schema.org/Text">Text</a> or<br/>
+         <a href="https://schema.org/URL">URL</a>
+       </td>
+       <td>
+         Description of instruments and devices used in collecting, processing, and analyzing samples.
+       </td>
+     </tr>
+
+    <tr>
+       <th style="color: #0B794B;">locationOfOrigin</th>
+       <td>
+         <a href="https://schema.org/Place">Place</a> or<br/>
+         <a href="https://schema.org/GeoCoordinates">GeoCoordinates</a> or<br/>
+         <a href="https://schema.org/Text">Text</a>
+       </td>
+       <td>
+         The location from which the sample was originally collected. Note: Important for Nagoya protocol compliance. 
+       </td>
+     </tr>
+
+    <tr>
+       <th style="color: #0B794B;">environmentalSystem</th>
+       <td>
+         <a href="https://schema.org/Text">Text</a>
+        </td>
+       <td>
+         A category or description of the habitat that describes elements of an ecosystem where the sample was collected. Where possible use controlled vocabularies such as ENVO.
+       </td>
+     </tr>
+
+    <tr>
+       <th><a href="https://schema.org/locationCreated">locationCreated</a></th>
+       <td>
+         <a href="https://schema.org/Place">Place</a> or<br/>
+         <a href="https://schema.org/GeoCoordinates">GeoCoordinates</a> or<br/>
+         <a href="https://schema.org/Text">Text</a>
+       </td>
+       <td>
+         The place where a sample underwent processing or creation, distinct from its original location. 
+       </td>
+     </tr>
+
+    <tr>
+       <th><a href="https://schema.org/itemLocation">itemLocation</a></th>
+       <td>
+         <a href="https://schema.org/Place">Place</a> or<br/>
+         <a href="https://schema.org/GeoCoordinates">GeoCoordinates</a> or<br/>
+         <a href="https://schema.org/Text">Text</a>
+       </td>
+       <td>
+         Current location of the item. 
+       </td>
+     </tr>
+
+    <tr>
+       <th style="color: #0B794B;">sampleQuantity</th>
+       <td>
+         <a href="https://schema.org/QuantitativeValue">QuantitativeValue</a>
+        </td>
+       <td>
+         A numeric value for a measurement of the size of a sample.
+       </td>
+     </tr>
+    <tr>
+       <th style="color: #0B794B;">sampleState</th>
+       <td>
+         <a href="https://schema.org/Text">Text</a>
+       </td>
+       <td>
+         Specify the composition and state of the sample. This can be used to indicate its phsyical state (gas, liquid, solid), degradation status (deteriorated, partially degraded) or passage number. 
+       </td>
+     </tr>
+
+    <tr>
+       <th><a href="https://schema.org/sampleType">sampleType</a></th>
+       <td>
+         <a href="https://schema.org/Text">Text</a> or<br/>
+         <a href="https://schema.org/URL">URL</a>
+       </td>
+       <td>
+        Indicate the type of sample. 
+       </td>
+     </tr>
+
+    <tr>
+       <th style="color: #0B794B;">sampleStorageTemperature</th>
+       <td>
+         <a href="https://schema.org/QuantitativeValue">QuantitativeValue</a>
+        </td>
+       <td>
+         The temperature at which the sample is stored.
+       </td>
+     </tr>
+
+    <tr>
+       <th style="color: #0B794B;">sampleProcess</th>
+       <td>
+         <a href="https://schema.org/Text">Text</a>
+       </td>
+       <td>
+         The processing technique that was applied to the sample, methods used to prepare the samples. 
+       </td>
+     </tr>
+
+    <tr>
+       <th style="color: #0B794B;">experimentalPurpose</th>
+       <td>
+         <a href="https://schema.org/Text">Text</a>
+       </td>
+       <td>
+         Describe the planned or executed experimental procedures involving the samples. 
+       </td>
+     </tr>
+
+    <tr>
+       <th><a href="https://schema.org/funding">funding</a></th>
+       <td>
+         <a href="https://schema.org/Grant">Grant</a>
+       </td>
+       <td>
+         Provide funding information. 
+       </td>
+     </tr>
+      
+    <tr>
+       <th style="color: #0B794B;">project</th>
+       <td>
+         <a href="https://schema.org/ResearchProject">ResearchProject</a>
+       </td>
+       <td>
+         Information on the project. 
+       </td>
+     </tr>
+
+    <tr>
+       <th style="color: #0B794B;">conditionsOfAccess</th>
+       <td>
+         <a href="https://schema.org/Text">Text</a>
+       </td>
+       <td>
+         Sample access statement outlining conditions/requirements that need to be fulfilled before access to the sample is granted. 
+       </td>
+     </tr>
+
+   <tr>
+       <th style="color: #0B794B;">ethics</th>
+       <td>
+         <a href="https://schema.org/Text">Text</a>
+       </td>
+       <td>
+         Indicate which ethics policies and/or social considerations are associated with the sample. 
+       </td>
+     </tr>
+
+   <tr>
+       <th style="color: #0B794B;">studyTitle</th>
+       <td>
+         <a href="https://schema.org/Text">Text</a>
+       </td>
+       <td>
+         Title of the study to which the samples belong.
+       </td>
+     </tr>      
+
+   <tr>
+       <th style="color: #0B794B;">studyID</th>
+       <td>
+         <a href="https://schema.org/Text">Text</a> or<br/>
+         <a href="https://schema.org/URL">URL</a>
+       </td>
+       <td>
+         Indicate the study ID.
+       </td>
+     </tr>    
+      
+   <tr>
+       <th style="color: #0B794B;">sampleAvailability</th>
+       <td>
+         <a href="https://schema.org/Boolean">Boolean</a>
+       </td>
+       <td>
+        Indicate whether this resource is available for reuse.
+       </td>
+     </tr>   
+
+   <tr>
+       <th><a href="https://schema.org/isRelatedTo">isRelatedTo</a></th>
+       <td>
+         <a href="https://schema.org/CreativeWork">CreativeWork</a> or<br/>
+         <a href="https://schema.org/ImageObject">ImageObject</a> or<br/>
+         <a href="https://schema.org/URL">URL</a> or<br/>
+         <a href="https://schema.org/Text">Text</a>
+       </td>
+       <td>
+        Describe related items including other resources related to the samples.
+       </td>
+     </tr>   
+
+   <tr>
+       <th><a href="https://schema.org/hasPart">hasPart</a></th>
+       <td>
+         <a href="https://schema.org/CreativeWork">CreativeWork</a> or<br/>
+         <a href="https://schema.org/ImageObject">ImageObject</a> or<br/>
+         <a href="https://schema.org/URL">URL</a> or<br/>
+         <a href="https://schema.org/Text">Text</a>
+       </td>
+       <td>
+        Describe related items including other resources related to the samples.
+       </td>
+     </tr>         
+
+   <tr>
+       <th><a href="https://schema.org/isPartOf">isPartOf</a></th>
+       <td>
+         <a href="https://schema.org/CreativeWork">CreativeWork</a> or<br/>
+         <a href="https://schema.org/ImageObject">ImageObject</a> or<br/>
+         <a href="https://schema.org/URL">URL</a> or<br/>
+         <a href="https://schema.org/Text">Text</a>
+       </td>
+       <td>
+        Describe related items including other resources related to the samples.
+       </td>
+     </tr>     
+
+    <tr>
+       <th><a href="https://schema.org/citation">citation</a></th>
+       <td>
+         <a href="https://schema.org/CreativeWork">CreativeWork</a> or<br/>
+         <a href="https://schema.org/Text">Text</a>
+       </td>
+       <td>
+        List publications where the sample is mentioned or described.
+       </td>
+     </tr>   
+
+   <tr>
+       <th style="color: #0B794B;">isControl</th>
+       <td>
+         <a href="https://schema.org/Boolean">Boolean</a>
+       </td>
+	   <td>
+         <a href="http://schema.org/Enumeration">Enumeration</a>
+       </td>
+       <td>
+        Indicates whether the sample is being used as a normal control, may be in combination with another sample.
+       </td>
+     </tr>      
+      
+     <!----Thing--->
+     <tr class="reu_props_sdo">
+        <td colspan="3">Properties from <a href="https://schema.org/Thing">Thing</a></td>
+     </tr>
+     <tr>
+       <th><a href="https://schema.org/additionalType">additionalType</a></th>
+       <td>
+         <a href="https://schema.org/URL">URL</a>
+       </td>
+       <td>
+         An additional type for the item, typically used for adding more specific types from external vocabularies in microdata syntax.
+         This is a relationship between something and a class that the thing is in. In RDFa syntax, it is better to use the native RDFa syntax -
+         the 'typeof' attribute - for multiple types. Schema.org tools may have only weaker understanding of extra types, in particular those
+         defined externally.
+       </td>
+     </tr>
+
+      <tr>
+       <th><a href="https://schema.org/description">description</a></th>
+       <td>
+         <a href="https://schema.org/Text">Text</a>
+       </td>
+       <td>
+         A description of the item.
+       </td>
+     </tr>
+     <tr>
+       <th><a href="https://schema.org/disambiguatingDescription">disambiguatingDescription</a></th>
+       <td>
+         <a href="https://schema.org/Text">Text</a>
+       </td>
+       <td>
+         A subproperty of description. A short description of the item used to disambiguate from other, similar items. Information from other properties (in particular, name) may be necessary for the description to be useful for disambiguation.
+       </td>
+     </tr>
+     <tr>
+       <th><a href="https://schema.org/identifier">identifier</a></th>
+       <td>
+         <a href="https://schema.org/PropertyValue">PropertyValue</a> or<br/>
+         <a href="https://schema.org/Text">Text</a> or<br/>
+         <a href="https://schema.org/URL">URL</a>
+       </td>
+       <td>
+         The identifier property represents any kind of identifier for any kind of <a href="https://schema.org/Thing">Thing</a>, such as ISBNs, GTIN codes, UUIDs etc.
+         Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links.
+         See <a href="https://schema.org/docs/datamodel.html#identifierBg">background notes</a> for more details.
+       </td>
+     </tr>
+     <tr>
+       <th><a href="https://schema.org/image">image</a></th>
+       <td>
+         <a href="https://schema.org/ImageObject">ImageObject</a> or<br/>
+         <a href="https://schema.org/URL">URL</a>
+       </td>
+       <td>
+         An image of the item. This can be a <a href="https://schema.org/URL">URL</a> or a fully described <a href="https://schema.org/ImageObject">ImageObject</a>.
+       </td>
+     </tr>
+     <tr>
+       <th><a href="https://schema.org/mainEntityOfPage">mainEntityOfPage</a></th>
+       <td>
+         <a href="https://schema.org/CreativeWork">CreativeWork</a> or<br/>
+         <a href="https://schema.org/URL">URL</a>
+       </td>
+       <td>
+         Indicates a page (or other CreativeWork) for which this thing is the main entity being described. See
+         <a href="https://schema.org/docs/datamodel.html#mainEntityBackground">background notes</a> for details.<br/>
+         Inverse property: <a href="https://schema.org/mainEntity">mainEntity</a>
+       </td>
+     </tr>
+     <tr>
+       <th><a href="https://schema.org/name">name</a></th>
+       <td>
+         <a href="https://schema.org/Text">Text</a>
+       </td>
+       <td>
+         The name of the item.
+       </td>
+     </tr>
+     <tr>
+       <th><a href="https://schema.org/potentialAction">potentialAction</a></th>
+       <td>
+         <a href="https://schema.org/Action">Action</a>
+       </td>
+       <td>
+         Indicates a potential Action, which describes an idealized action in which this thing would play an 'object' role.
+       </td>
+     </tr>
+     <tr>
+       <th><a href="https://schema.org/sameAs">sameAs</a></th>
+       <td>
+         <a href="https://schema.org/URL">URL</a>
+       </td>
+       <td>
+         URL of a reference Web page that unambiguously indicates the item's identity. E.g. the URL of the item's Wikipedia page, Wikidata entry, or official website.
+       </td>
+     </tr>
+     <tr>
+       <th><a href="https://pending.schema.org/subjectOf">subjectOf</a></th>
+       <td>
+         <a href="https://schema.org/CreativeWork">CreativeWork</a> or<br/>
+         <a href="https://schema.org/Event">Event</a>
+       </td>
+       <td>
+         A CreativeWork or Event about this Thing.<br/>
+         Inverse property: <a href="https://schema.org/about">about</a>.
+       </td>
+     </tr>
+     <tr>
+       <th><a href="https://schema.org/url">url</a></th>
+       <td>
+         <a href="https://schema.org/URL">URL</a>
+       </td>
+       <td>
+         URL of the item.
+       </td>
+     </tr>
+      </tbody>
+ </table>
+ </div>
+
+      </main>
+    </div>
+    
+
+<button id="back-to-top" class="btn btn-primary" type="button" aria-hidden="true" onclick="topFunction()">
+    <i class="fas fa-arrow-up"></i><span class="ms-2 d-none d-sm-inline">Back to top</span>
+</button>
+<footer class="py-4 mt-3 border-top">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center">
+        <div class="col-md-5 d-flex align-items-center">
+            <a href="/index.html"
+                class="col-md-3 d-flex align-items-center justify-content-center mb-3 mb-md-0 me-md-auto link-dark text-decoration-none">
+                <img class="w-50" src="/assets/img/square_logo2.svg" alt="Bioschemas">
+            </a>
+            <span class="text-muted">2026 | This page is available under the <a target="_blank"
+                    href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike
+                    License</a></span>
+        </div>
+        <ul class="nav mb-3 mb-lg-4 align-items-center">
+            <li class="nav-item"><a href="/index.html" class="nav-link px-2 text-muted">Home</a>
+            </li>
+            <li class="nav-item"><a href="/about/funders" class="nav-link px-2 text-muted">Funding</a>
+            </li>
+            <li class="nav-item"><a href="mailto:enquiries@bioschemas.org" itemprop="email"
+                    class="nav-link px-2 text-muted">Hugs &amp; bugs</a></li>
+            <li class="nav-item"><a href="/community/howtojoin" class="nav-link px-2 text-muted">Join</a>
+            </li>
+        </ul>
+    </div>
+</footer>
+
+<script src="/assets/js/clipboard.min.js"></script>
+<script src="/assets/js/scripts.js"></script>
+    <style>
+    #cookie-notice {padding: 0.5rem 1rem; display: none; text-align: center; position: fixed; bottom: 0; width: calc(100% - 2rem); background: #222; color: rgba(255,255,255,0.8);}
+    #cookie-notice a {display: inline-block; cursor: pointer; margin-left: 0.5rem;}
+    @media (max-width: 767px) {
+        #cookie-notice span {display: block; padding-top: 3px; margin-bottom: 1rem;}
+        #cookie-notice a {position: relative; bottom: 4px;}
+    }
+</style>
+<div class="container w-100" id="cookie-notice">
+    <span>We would like to use third party cookies and scripts to improve the functionality of this website.</span>
+    <a id="cookie-notice-accept" class="btn btn-primary btn-sm">Approve</a>
+    <a id="cookie-notice-deny" class="btn btn-primary btn-sm">Deny</a>
+    <a href="/about/privacy.html" class="btn btn-primary btn-sm">More info</a>
+</div>
+<script>
+    function createCookie(name,value,days) {
+        var expires = "";
+        if (days) {
+            var date = new Date();
+            date.setTime(date.getTime() + (days*24*60*60*1000));
+            expires = "; expires=" + date.toUTCString();
+        }
+        document.cookie = name + "=" + value + expires + "; path=/";
+    }
+    function readCookie(name) {
+        var nameEQ = name + "=";
+        var ca = document.cookie.split(';');
+        for(var i=0;i < ca.length;i++) {
+            var c = ca[i];
+            while (c.charAt(0)==' ') c = c.substring(1,c.length);
+            if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length,c.length);
+        }
+        return null;
+    }
+    function eraseCookie(name) {
+        createCookie(name,"",-1);
+    }
+
+    if(readCookie('cookie-notice-option')=='true') {
+        
+        function loadScriptAsync(scriptSrc, callback) {
+    if (typeof callback !== 'function') {
+        throw new Error('Not a valid callback for async script load');
+    }
+    var script = document.createElement('script');
+    script.onload = callback;
+    script.src = scriptSrc;
+    document.head.appendChild(script);
+}
+
+loadScriptAsync('https://www.googletagmanager.com/gtag/js?id=G-G3BQK7PF1V', function () {
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-G3BQK7PF1V', { 'anonymize_ip': true });
+    console.log('Google Analytics is active');
+})
+
+        
+    } else if (readCookie('cookie-notice-option')!='false'){
+        document.getElementById('cookie-notice').style.display = 'block';
+    }
+
+    document.getElementById('cookie-notice-accept').addEventListener("click",function() {
+        createCookie('cookie-notice-option','true',31);
+        document.getElementById('cookie-notice').style.display = 'none';
+        location.reload();
+    });
+
+    document.getElementById('cookie-notice-deny').addEventListener("click",function() {
+        createCookie('cookie-notice-option','false',31);
+        document.getElementById('cookie-notice').style.display = 'none';
+        location.reload();
+    });
+
+</script>
+
+  </body>
+</html>

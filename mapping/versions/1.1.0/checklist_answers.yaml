@@ -1,0 +1,148 @@
+protocol_version: '1.1'
+sheets:
+  Top sheet:
+    B2: '2026-12-08'
+    C2: '2026-12-08'
+    D2: deferred
+    E2: deferred
+    F2: deferred
+    B3: 'TODO: participant name'
+    C3: 'TODO: participant name; AI assistance: Claude Code (claude-opus-5-5)'
+    D3: deferred
+    E3: deferred
+    F3: deferred
+    B4: 'TODO: institution'
+    C4: 'TODO: institution'
+    D4: deferred
+    E4: deferred
+    F4: deferred
+    B5: 'TODO: ORCID'
+    C5: 'TODO: ORCID'
+    D5: deferred
+    E5: deferred
+    F5: deferred
+    B6: use case owner
+    C6: mapping creator (AI-assisted)
+    D6: deferred
+    E6: deferred
+    F6: deferred
+    B7: protocol/protocol.md; protocol/use_case.md
+    C7: mapping/versions/1.1.0/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv
+    D7: deferred
+    E7: deferred
+    F7: deferred
+    B8: protocol 1.1 (2026-12-08; 1.0 revised after review 01)
+    C8: mapping set 1.1.0 (2026-12-08; first output 1.0.0)
+    D8: deferred
+    E8: deferred
+    F8: deferred
+  Pre-mapping:
+    C3: protocol/use_case.md
+    C4: 'no'
+    C5: No mapping between BioSchemas BioSample and ENA ERC000053 found; related work (Bioschemas spreadsheet crosswalks,
+      BioSamples additionalProperty export, NFDI4Biodiversity ABCD mappings) does not cover it. See protocol/prior_art.md.
+    C6: to be determined later
+    C7: Locally
+    C8: deferred
+    C9: 'yes'
+    C10: https://creativecommons.org/licenses/by/4.0/
+    C11: not applicable
+    C12: To be decided by the participant (e.g. GitHub issues on the repository that will host the set).
+    C13: 'yes'
+    C14: https://bioschemas.org/types/BioSample/0.2-DRAFT
+    C15: 'yes'
+    C16: https://www.ebi.ac.uk/ena/browser/view/ERC000053
+    C17: SSSOM
+    C18: using a vocabulary
+    C19: http://www.w3.org/2004/02/skos/core# (exactMatch, closeMatch, narrowMatch, broadMatch, relatedMatch); https://w3id.org/semapv/vocab/
+      (justification); https://w3id.org/sssom/NoTermFound
+    C20: human-in-the-loop
+    C21: 'All 60 properties on the BioSample 0.2-DRAFT type page (7 own, 5 BioChemEntity, 37 Sample, 11 Thing): inventory/source_properties.tsv'
+    C22: 'All 42 ERC000053 fields (10 mandatory, 3 recommended, 29 optional): inventory/target_fields.tsv; plus 6 ENA sample-object
+      core fields: inventory/ena_sample_core_fields.tsv'
+  Mapping:
+    C3: https://bioschemas.org/types/BioSample/0.2-DRAFT
+    C4: https://www.ebi.ac.uk/ena/browser/view/ERC000053
+    C5: Claude Code (claude-opus-5-5) curation into mapping/curation.*.tsv; assembled and validated with .claude/skills/sssom-crosswalk-mapping/scripts
+      (build_sssom.py, validate_sssom.py against SSSOM 1.0.0)
+    C6: 'TODO: participant ORCID'
+    C7: '2026-12-08'
+    C8: about 1 hour of curation compute plus tooling (single session)
+    C9: mapping/versions/1.0.0/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv
+  Review:
+    C2: mapping/versions/1.0.0/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv
+    C3: deferred
+    C4: deferred
+    C5: deferred
+    C6: deferred
+    C7: deferred
+    C8: deferred
+    C9: deferred
+  Hosting:
+    C2: deferred
+    C3: deferred
+    C4: deferred
+    C5: deferred
+    C6: deferred
+    C7: deferred
+    C8: deferred
+  Maintenance:
+    C2: deferred
+    C3: deferred
+    C4: deferred
+    C5: deferred
+notes:
+  Top sheet:
+    D2: Review in progress (filled after the review round).
+    E2: Hosting not done in this exercise; to be decided by the participant.
+    F2: Maintenance starts after hosting.
+    D3: Filled when the phase takes place.
+    E3: Filled when the phase takes place.
+    F3: Filled when the phase takes place.
+    D4: Filled when the phase takes place.
+    E4: Filled when the phase takes place.
+    F4: Filled when the phase takes place.
+    D5: Filled when the phase takes place.
+    E5: Filled when the phase takes place.
+    F5: Filled when the phase takes place.
+    D6: Filled when the phase takes place.
+    E6: Filled when the phase takes place.
+    F6: Filled when the phase takes place.
+    D7: Filled when the phase takes place.
+    E7: Filled when the phase takes place.
+    F7: Filled when the phase takes place.
+    D8: Filled when the phase takes place.
+    E8: Filled when the phase takes place.
+    F8: Filled when the phase takes place.
+  Pre-mapping:
+    C4: Prior-art search 2026-12-08, see protocol/prior_art.md.
+    C6: Decision belongs to the participant/stakeholders.
+    C7: Files are kept in the local project folder for now.
+    C8: No hosting location chosen yet (participant decision).
+    C11: Protocol is shared together with the mapping set (protocol/protocol.md and this workbook); no separate channel.
+    C20: AI agent drafts each row from the source definitions; a second AI agent reviews adversarially; human sign-off pending.
+      Protocol 1.1 adds event semantics, identity-evidence rules and the value_transformation/disposition/combination extension
+      slots (review/mapping-review-01-triage.md).
+  Review:
+    C3: Filled after the review round.
+    C4: Filled after the review round.
+    C5: Filled after the review round.
+    C6: Filled after the review round.
+    C7: Filled after the review round.
+    C8: Filled after the review round.
+    C9: Filled after the review round.
+  Hosting:
+    C2: 'Hosting deferred: not part of this exercise; participant decides location, licence statement and uploader.'
+    C3: 'Hosting deferred: not part of this exercise; participant decides location, licence statement and uploader.'
+    C4: 'Hosting deferred: not part of this exercise; participant decides location, licence statement and uploader.'
+    C5: 'Hosting deferred: not part of this exercise; participant decides location, licence statement and uploader.'
+    C6: 'Hosting deferred: not part of this exercise; participant decides location, licence statement and uploader.'
+    C7: 'Hosting deferred: not part of this exercise; participant decides location, licence statement and uploader.'
+    C8: 'Hosting deferred: not part of this exercise; participant decides location, licence statement and uploader.'
+  Maintenance:
+    C2: Maintenance deferred until hosting; feedback route and commitment to be decided by the participant.
+    C3: Maintenance deferred until hosting; feedback route and commitment to be decided by the participant.
+    C4: Maintenance deferred until hosting; feedback route and commitment to be decided by the participant.
+    C5: Maintenance deferred until hosting; feedback route and commitment to be decided by the participant.
+  Mapping:
+    C9: 'First output 1.0.0 (kept unchanged). Revised output after review 01: mapping/versions/1.1.0/.'

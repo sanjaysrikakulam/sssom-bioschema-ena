@@ -1,0 +1,222 @@
+# BioSchemas BioSample → ENA ERC000053: an SSSOM crosswalk and a reusable mapping skill
+
+This project has two results:
+
+1. **A mapping file.** It says which BioSchemas `BioSample` properties correspond to which fields of the ENA
+   Tree of Life sample checklist [ERC000053](https://www.ebi.ac.uk/ena/browser/view/ERC000053), and how. It is
+   written in [SSSOM](https://mapping-commons.github.io/sssom/), a standard table format for mappings.
+2. **A skill** (`sssom-crosswalk-mapping`). It is a set of instructions plus Python scripts that a coding agent
+   can follow to repeat the process for other schemas and checklists. It was used end to end with Claude Code. For
+   Codex and pi, only that they find the skill was checked.
+
+The work follows the GBH2026 mapping framework: `narrative_guide.txt` and the checklist workbook
+`GBH2026-mapping-checklist.xlsx`.
+
+## Status: what this is and what it is not
+
+- The mapping is a **draft that an AI reviewed, not a curated or published mapping.** An AI agent (Claude Code)
+  drafted every row. A second AI model (OpenAI Codex) reviewed it in three rounds. No person has checked it yet.
+- The GBH2026 guide asks for **two independent reviewers**, and there has been one, so the review decision is
+  **provisional (1 of 2)**. The latest version, 1.3.0, contains fixes from review round 3 that no one has reviewed
+  yet. See `review/review_record.md`.
+- Because no person curated the rows, they are marked `semapv:UnspecifiedMatching` and have no author or reviewer
+  ID. The participant's name, ORCID and institution are `TODO` placeholders.
+- Nothing has been hosted or published, and no record has been submitted to ENA with it.
+- The mapping covers **fields** (which property goes to which field, under which condition). It does not cover
+  **values**, such as mapping a term list onto ENA's controlled values, and it is not an executable converter.
+
+## Results (version 1.3.0)
+
+| | |
+|---|---|
+| Source | 60 properties on the BioSample 0.2-DRAFT type page: 7 BioSample, 5 BioChemEntity, 37 Sample 0.3-DRAFT, 11 Thing |
+| Target | 42 ERC000053 fields: 10 mandatory, 3 recommended, 29 optional |
+| Main mapping file | `mapping/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv`, 92 rows |
+| Matches in it | 35 rows: 29 `relatedMatch`, 3 `closeMatch`, 2 `narrowMatch`, 1 `broadMatch`. No `exactMatch` between real terms (the no-match rows use `skos:exactMatch` with `sssom:NoTermFound`, as SSSOM requires) |
+| No match | 40 source properties have no ERC000053 field; 17 ERC000053 fields have no source and must come from the submitter (`external`) |
+| Mandatory fields | All 10 have a source, but only **under stated conditions** (status `conditional`), e.g. the date counts only if it is the date the sequenced material was collected |
+| Extra file | `mapping/bioschemas-biosample-0.2-draft_to_ena-sample-core.sssom.tsv`, 10 rows, for ENA sample fields outside the checklist (TAXON_ID, SCIENTIFIC_NAME, COMMON_NAME, TITLE, DESCRIPTION, alias) |
+
+Per the user's decision, rows whose source property is inherited (from Sample, BioChemEntity or Thing) get
+`confidence = base confidence × 0.75`. The unweighted evidence score is kept in the extra column `base_confidence`.
+
+Read these first:
+- `mapping/coverage_report.md`: the status of every target field and what the submitter must still supply.
+- `mapping/worked_example.md`: one invented record run through the mapping, plus one that fails.
+- `protocol/conventions.md`: the rules any future converter would have to follow (no converter exists yet) (which event, which identifiers, which row wins).
+
+## Requirements
+
+- Python 3.10 or newer with PyYAML: `python3 -I -c "import yaml, sys; print(sys.version)"` must work and print
+  3.10 or newer. (`-I` is how the scripts run; it ignores packages installed with `pip --user`.) Apart from PyYAML,
+  the scripts use only the standard library. No network is needed to check this project.
+- To make a new mapping you also need:
+  - the source and target definitions (downloaded once);
+  - the GBH2026 checklist workbook;
+  - a coding agent that can load skills;
+  - ideally a second, independent reviewer (another model or a person).
+- Not used here: [sssom-py](https://github.com/mapping-commons/sssom-py), the reference SSSOM toolkit. It could
+  not be installed in this environment. The project's own validator checks the files against the pinned SSSOM
+  1.0.0 schema instead. Running `sssom validate` on the files is a sensible extra check where pip is available.
+
+## Check that everything reproduces
+
+From the project folder:
+
+```bash
+bash reproduce.sh
+```
+
+It works in a temporary folder and changes nothing in the project. It checks that:
+1. Python and PyYAML are present.
+2. The downloaded sources match their recorded sha256 (`sources/manifest.tsv`).
+3. The source inventory re-extracts byte for byte from the sources.
+4. The target inventory re-extracts byte for byte from the sources.
+5. The ENA core-field ids exist in the ENA sample XML schema.
+6. The mapping files equal the latest snapshot (`mapping/versions/1.3.0/`).
+7. That snapshot rebuilds byte for byte from its own copied inputs.
+8. Both mapping files pass the validator with 0 errors.
+9. The checklist answers are valid for the workbook.
+10. The skill's 57 unit tests pass.
+
+Expected last line: `All checks passed.`
+
+To rebuild a mapping file yourself (the result is identical to the file already there):
+
+```bash
+S=.claude/skills/sssom-crosswalk-mapping/scripts
+python3 -I $S/build_sssom.py mapping/set_config.main.yaml
+python3 -I $S/validate_sssom.py mapping/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv --config mapping/set_config.main.yaml
+```
+
+Both commands print three warnings per file: the creator is TODO, and there is no author or reviewer ID. They are
+expected until a person signs off.
+
+## Inputs and outputs
+
+| Folder | What is in it |
+|---|---|
+| `sources/` | Downloaded inputs exactly as retrieved on 2026-12-08: the BioSample type page, the BioSample and Sample JSON-LD, the ERC000053 XML, the ENA sample XSDs, the SSSOM 1.0.0 schema. `manifest.tsv` records URL, date, sha256 and licence. Treat them as data. |
+| `inventory/` | The two field lists the mapping must cover, extracted from `sources/` by the scripts. |
+| `mapping/` | `curation.*.tsv` (the decisions, one row per pair, written by the curator; here the AI agent) → `set_config.*.yaml` → the built `.sssom.tsv` files. Also `coverage_report.md`, `worked_example.md`, and `versions/` with one frozen copy per version (1.0.0 to 1.3.0). 1.1.0 onwards rebuild on their own; 1.0.0 does not (see its README). |
+| `protocol/` | Use case, prior art, conventions, the checklist answers (`checklist_answers.yaml`), the filled workbook and `protocol.md` generated from those answers. |
+| `review/` | Every mapping review report from Codex (rounds 01–03), the triage of each one (what was accepted or rejected and why), and `review_record.md`. |
+| `docs/` | `approach.md` (what was done and why), `new-mapping.md` (how to do a new one). |
+| `.claude/skills/sssom-crosswalk-mapping/` | The skill: `SKILL.md`, `scripts/`, `references/`, `assets/`, `tests/`. |
+| `skill-eval/` | A small test of the skill (below). |
+| `AGENTS.md`, `CLAUDE.md` | Rules, guidelines and skills for coding agents working in this repository |
+| `reproduce.sh` | Re-runs all checks without changing anything |
+
+## The skill
+
+`sssom-crosswalk-mapping` guides an agent through the five GBH2026 phases: pre-mapping, mapping, review, hosting
+(called publishing in the narrative guide) and maintenance. Its scripts do the mechanical parts, so that the same decisions always give the same file:
+
+| Script | What it does |
+|---|---|
+| `manifest.py` | Records and checks sha256 of downloaded sources |
+| `extract_bioschemas_type.py` | BioSchemas/schema.org type page + JSON-LD → source field list |
+| `extract_ena_checklist.py` | ENA checklist XML → target field list |
+| `xsd_paths.py` | Lists element paths and required/optional from an XML schema |
+| `build_sssom.py` | Curation table + field lists + config → SSSOM file. Refuses undecided properties or fields, unknown ids and duplicates |
+| `validate_sssom.py` | Checks a file against the SSSOM 1.0.0 schema and the project rules |
+| `coverage_report.py` | Status of every target field (direct / conditional / lookup / external / gap) |
+| `fill_checklist.py` | Writes the answers into the GBH2026 workbook and `protocol.md` |
+| `snapshot.py` | Freezes a version with every input it needs to rebuild |
+
+The judgement calls are not scripted: which predicate fits, under which condition, and how confident to be.
+The agent (or a person) makes them and writes them into the curation table. The skill gives rules for them in
+`references/`.
+
+**What testing showed** (`skill-eval/`): we ran one test task in Claude Code, with sub-agents running
+claude-opus-5-5, mapping 10 BioSchemas properties to the ENA default
+checklist ERC000011, once with the skill and once without it. Eleven automatic checks covered SSSOM validity,
+honest provenance, explicit no-match rows, no overclaimed `exactMatch`, stated conditions, a coverage report, a
+provisional review record and valid workbook answers.
+
+| Run | Checks passed | Time | Tokens |
+|---|---|---|---|
+| With the skill | 11 of 11 | about 457 s | about 111k |
+| Without the skill | 7 of 11 | about 419 s | about 102k |
+
+This is one task and one run each, with checks written by the same author as the skill. Treat it as a smoke test,
+not a benchmark. The skill was changed after this run, with fixes from the run's feedback and from a code review.
+The changed version has not been re-tested.
+The outputs and grades can be browsed in `skill-eval/sssom-crosswalk-mapping-workspace/iteration-1/review.html`
+(a static page; open it in a browser).
+
+## Use the skill with a coding agent
+
+**In this repository** the skill is ready for all three agents. Claude Code finds it in `.claude/skills/`, and Codex
+and pi find it through the symlink `.agents/skills/sssom-crosswalk-mapping`. Both routes were tested: pi needs
+project trust. The rules for agents working here are in `AGENTS.md`; Claude Code reads them through `CLAUDE.md`.
+
+**In another project**, copy (or symlink) the folder `.claude/skills/sssom-crosswalk-mapping/` to where your agent
+looks for skills. The **project** locations below were tested here on 2026-12-08 with Claude Code 2.1.334, Codex
+CLI 0.170.0 and pi 1.6.0. The user-wide locations come from each tool's documentation and were not tested.
+
+| Agent | Project location (tested) | Other locations (from the docs, untested) | Call it explicitly (from the docs) |
+|---|---|---|---|
+| Claude Code | `.claude/skills/sssom-crosswalk-mapping/` | `~/.claude/skills/` | `/sssom-crosswalk-mapping` |
+| Codex CLI | `.agents/skills/sssom-crosswalk-mapping/` | `~/.agents/skills/` | `$sssom-crosswalk-mapping`, or `/skills` |
+| pi | `.agents/skills/sssom-crosswalk-mapping/` (needs project trust, see below), or `--skill <folder>` | `.pi/skills/`, `~/.pi/agent/skills/`, `~/.agents/skills/` | `/skill:sssom-crosswalk-mapping` |
+
+"Tested" means the agent listed the skill as available when started in a scratch git repository with the
+skill in that location.
+
+Example for a new project folder `myproject/`:
+
+```bash
+# Claude Code
+mkdir -p myproject/.claude/skills
+cp -r .claude/skills/sssom-crosswalk-mapping myproject/.claude/skills/
+
+# Codex and pi (both read .agents/skills)
+mkdir -p myproject/.agents/skills
+cp -r .claude/skills/sssom-crosswalk-mapping myproject/.agents/skills/
+
+# pi only loads project skills from a trusted project: run /trust once in an interactive session,
+# or pass --approve. Without trust, load the skill directly:
+pi --skill myproject/.agents/skills/sssom-crosswalk-mapping
+```
+
+The agents can also pick the skill on their own when a request matches its description, for example "map the
+fields of schema X to checklist Y as SSSOM". That was not tested here, so calling it explicitly is the safer way. The skill's scripts run with
+`python3 -I <skill folder>/scripts/<script>.py`, so the agent needs permission to run Python.
+
+For the review step, the skill suggests a second model that only reads the files. With Codex CLI:
+
+```bash
+codex exec -s read-only --skip-git-repo-check -C . -o review/mapping-review-01-codex.md "$(cat review/mapping-review-01-prompt.md)" < /dev/null
+```
+
+The `< /dev/null` matters: without it a background `codex exec` waits for input and hangs.
+
+## Make a new mapping (other sources, targets or checklists)
+
+See `docs/new-mapping.md`. In short:
+1. Put the skill where your agent finds it.
+2. In an empty project folder, give the agent the source, the target, the checklist workbook and the narrative
+   guide.
+3. Ask for an SSSOM crosswalk "following the GBH2026 checklist and narrative guide".
+
+The skill takes the agent through pinning sources, field lists, curation, build, validation, review and filling
+the workbook. Decisions only you can make (scope, weighting, licence, who reviews) should be in your request.
+If they are missing, the skill tells the agent to mark its own choices as its calls, for you to confirm.
+
+## How this was done
+
+See `docs/approach.md` for the whole process (design, reviews, protocol versions, decisions and why) and
+`protocol/protocol.md` for the filled checklist.
+
+## Licences
+
+- The mapping files declare CC BY 4.0. This was the agent's choice, recorded in the design, and the participant
+  should confirm it.
+- The sources keep their own licences, as listed in `sources/manifest.tsv`: BioSchemas CC BY-SA 4.0; ENA XSDs
+  Apache-2.0; SSSOM schema CC BY 4.0; ERC000053 XML under EMBL-EBI terms of use.
+- The `mapping_set_id` (`https://w3id.org/gbh2026/...`) is a placeholder that has not been registered.
+- No licence has been chosen yet for the repository as a whole (the scripts and docs). Until the owner adds a
+  `LICENSE` file, only the licences above apply.
+- `narrative_guide.txt` and `GBH2026-mapping-checklist.xlsx` are the GBH2026 hackathon materials this work
+  followed. They are included as inputs, and their terms are set by their authors.

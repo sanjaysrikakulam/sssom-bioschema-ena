@@ -1,0 +1,84 @@
+# Set config: BioSchemas BioSample 0.2-DRAFT (10 properties, user scope) -> ENA default sample checklist ERC000011.
+sssom_schema: ../sources/sssom_schema_v1.0.0.yaml
+subject_inventory: ../inventory/source_properties.tsv
+object_inventory: ../inventory/target_fields.tsv
+curation: curation.main.tsv
+out: bioschemas-biosample-0.2-draft_to_ena-erc000011.sssom.tsv
+inherited_weight: 1.0
+require_subject_coverage: true
+require_object_coverage: true
+justification: semapv:UnspecifiedMatching
+subject_type: rdf property
+promote:
+  author_id: ''
+  reviewer_id: ''
+  review_record: ../review/review_record.md
+metadata:
+  curie_map:
+    bioschemastypesdrafts: https://discovery.biothings.io/ns/bioschemastypesdrafts/
+    bioschemastypesdraftshttp: http://discovery.biothings.io/ns/bioschemastypesdrafts/
+    schema: http://schema.org/
+    ERC000011: https://www.ebi.ac.uk/ena/browser/view/ERC000011#
+    bioschemastype: https://bioschemas.org/types/
+    enabrowser: https://www.ebi.ac.uk/ena/browser/view/
+    gbhext: https://w3id.org/gbh2026/sssom-ext/
+    xsd: http://www.w3.org/2001/XMLSchema#
+    orcid: https://orcid.org/
+  mapping_set_id: https://w3id.org/gbh2026/mappings/bioschemas-biosample-to-ena-erc000011
+  mapping_set_version: 1.1.0
+  mapping_set_title: BioSchemas BioSample (0.2-DRAFT, 10 selected properties) to ENA default sample checklist (ERC000011)
+  mapping_set_description: Property-level crosswalk from 10 user-selected properties of the BioSchemas BioSample type page
+    0.2-DRAFT (4 own, 4 from Sample 0.3-DRAFT, 2 from Thing) to every field of the ENA default sample checklist ERC000011
+    (30 fields, 2 mandatory). Rows read "BioSchemas property (subject) -> ENA checklist field (object)". subject_category
+    is the group the property comes from on the type page; object_category is the ENA field group; object_label is the
+    attribute tag used in an ENA submission. value_transformation gives the value path, conversion and conditions;
+    base_confidence is the evidence score; confidence applies the inheritance weighting. Unmapped properties and fields
+    are explicit sssom:NoTermFound rows.
+  license: https://creativecommons.org/licenses/by/4.0/
+  creator_label: 'TODO: GBH2026 participant (add name and creator_id ORCID)'
+  subject_source: bioschemastype:BioSample/0.2-DRAFT
+  subject_source_version: BioSample type 0.2-DRAFT with inherited Sample type 0.3-DRAFT (type page HTML + JSON-LD pinned
+    in sources/, received 2026-12-08, sha256 see sources/manifest.tsv)
+  object_source: enabrowser:ERC000011
+  object_source_version: ENA_ERC000011.xml from https://www.ebi.ac.uk/ena/browser/api/xml/ERC000011, received 2026-12-08,
+    sha256 d767538c1419989930db02d034f9150f13ff430f04dce9b63e2b0fe15ecd319d
+  mapping_date: 2026-12-08
+  mapping_tool: LLM-assisted curation (Claude Code, model claude-opus-5-5); self-check review 01 by the same model, recorded
+    in review/ (protocol 1.0 -> 1.1, set 1.0.0 -> 1.1.0); no independent or human review yet; assembled and validated with the sssom-crosswalk-mapping skill scripts
+  mapping_tool_version: 0.1.0
+  see_also:
+  - https://bioschemas.org/types/BioSample/0.2-DRAFT
+  - https://www.ebi.ac.uk/ena/browser/view/ERC000011
+  extension_definitions:
+  - slot_name: base_confidence
+    property: gbhext:base_confidence
+    type_hint: xsd:double
+  - slot_name: disposition
+    property: gbhext:disposition
+    type_hint: xsd:string
+  - slot_name: combination
+    property: gbhext:combination
+    type_hint: xsd:string
+  - slot_name: value_transformation
+    property: gbhext:value_transformation
+    type_hint: xsd:string
+  comment: '(1) Weighting (designer''s call, protocol 1.1, to be confirmed by the use-case owner): no inheritance weighting,
+    confidence = base_confidence. Protocol 1.0 applied x 0.75 to inherited properties; review 01 found that this pushed
+    the only source of the mandatory country field below the 0.5 assertion threshold although the evidence is unchanged
+    (the BioSample page restates the inherited definitions). (2) Draft provenance: rows were drafted by an AI agent (Claude Code, claude-opus-5-5) and self-checked by
+    the same agent; no independent reviewer and no human has curated them yet, hence semapv:UnspecifiedMatching and empty
+    author_id/reviewer_id. Under SSSOM 1.1 (pre-release) these rows would carry semapv:LLMBasedMatching; sssom-py maps that
+    value to semapv:UnspecifiedMatching when enforcing 1.0. (3) Identifiers: source IRIs are kept exactly as declared in
+    the BioSchemas JSON-LD; the BioSample file uses https://discovery.biothings.io/..., the Sample file http://... (two
+    prefixes); identifier and name are schema.org Thing properties (http://schema.org/). Markup using "@context":
+    "https://schema.org" expands names to http://schema.org/<name>; row comments carry an identity note where these differ.
+    ERC000011:<field name> identifiers are minted by this project (ENA issues none). (4) SKOS predicates are applied to
+    field definitions; do not draw OWL entailments from them. Value-level mappings are out of scope. (5) Extension slots:
+    base_confidence = evidence score before weighting; disposition = direct | conditional | lookup (positive) or no-match
+    | external | gap; combination = alone | alternative | joint; value_transformation = how values move (path, conversion,
+    condition), separate from the curation rationale in comment. (6) Scope (user decision): 10 BioSample properties and all
+    30 ERC000011 fields. ENA core sample fields (TAXON_ID, SCIENTIFIC_NAME, TITLE, alias) are outside the checklist and
+    belong in a separate set that is not built yet. (7) CC-BY 4.0 covers this mapping contribution (designer''s call);
+    the source definitions keep their own terms. mapping_set_id is a provisional, unregistered w3id IRI. (8) Event
+    semantics: dateCollected and locationOfOrigin fill ENA collection-event fields only when they describe the collection
+    of the submitted material; ERC000011 has no original_* fields for ex-situ material.'

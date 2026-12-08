@@ -1,0 +1,7 @@
+{"@context": {"schema": "http://schema.org/", "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#", "rdfs": "http://www.w3.org/2000/01/rdf-schema#", "d": "http://draft.example.org/ns/"},
+ "@graph": [
+  {"@id": "d:Mini", "@type": "rdfs:Class"},
+  {"@id": "d:ownProp", "@type": "rdf:Property", "schema:rangeIncludes": [{"@id": "schema:Text"}]},
+  {"@id": "d:linkedButDraft", "@type": "rdf:Property", "schema:rangeIncludes": {"@id": "schema:Text"}},
+  {"@id": "d:twoRangeCells", "@type": "rdf:Property", "schema:rangeIncludes": [{"@id": "schema:Boolean"}, {"@id": "schema:Enumeration"}]}
+ ]}

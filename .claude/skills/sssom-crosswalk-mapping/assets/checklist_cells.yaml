@@ -1,0 +1,28 @@
+# Expected answer cells of the GBH2026 mapping checklist workbook (GBH2026-mapping-checklist.xlsx).
+# question_columns: where the question text is; notes_column: where fill_checklist.py writes notes.
+Top sheet:
+  question_columns: [A]
+  phase_header_row: 1          # B..F = Premapping, Mapping, Review, Hosting, Maintenance
+  notes_column: G
+  cells: [B2, C2, D2, E2, F2, B3, C3, D3, E3, F3, B4, C4, D4, E4, F4, B5, C5, D5, E5, F5,
+          B6, C6, D6, E6, F6, B7, C7, D7, E7, F7, B8, C8, D8, E8, F8]
+Pre-mapping:
+  question_columns: [A, B]
+  notes_column: D
+  cells: [C3, C4, C5, C6, C7, C8, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22]
+Mapping:
+  question_columns: [A, B]
+  notes_column: D
+  cells: [C3, C4, C5, C6, C7, C8, C9]
+Review:
+  question_columns: [A, B]
+  notes_column: D
+  cells: [C2, C3, C4, C5, C6, C7, C8, C9]
+Hosting:
+  question_columns: [A, B]
+  notes_column: D
+  cells: [C2, C3, C4, C5, C6, C7, C8]
+Maintenance:
+  question_columns: [A, B]
+  notes_column: D
+  cells: [C2, C3, C4, C5]

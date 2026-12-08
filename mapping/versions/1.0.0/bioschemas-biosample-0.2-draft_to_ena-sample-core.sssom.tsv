@@ -1,0 +1,40 @@
+#curie_map:
+#  bioschemastypesdrafts: https://discovery.biothings.io/ns/bioschemastypesdrafts/
+#  bioschemastypesdraftshttp: http://discovery.biothings.io/ns/bioschemastypesdrafts/
+#  schema: http://schema.org/
+#  ENASAMPLEXSD: https://github.com/enasequence/webin-xml/blob/cb0226957b8522be5e6ca3a4d60817c18454de9b/src/main/resources/uk/ac/ebi/ena/sra/schema/SRA.sample.xsd#
+#  webinxml: https://github.com/enasequence/webin-xml/blob/cb0226957b8522be5e6ca3a4d60817c18454de9b/src/main/resources/uk/ac/ebi/ena/sra/schema/
+#  bioschemastype: https://bioschemas.org/types/
+#  enabrowser: https://www.ebi.ac.uk/ena/browser/view/
+#  gbhext: https://w3id.org/gbh2026/sssom-ext/
+#  xsd: http://www.w3.org/2001/XMLSchema#
+#  orcid: https://orcid.org/
+#mapping_set_id: https://w3id.org/gbh2026/mappings/bioschemas-biosample-to-ena-sample-core
+#mapping_set_version: 1.0.0
+#mapping_set_title: BioSchemas BioSample (0.2-DRAFT) to ENA sample object core fields (SRA.sample.xsd) - supplement to the ERC000053 set
+#mapping_set_description: Supplement to the ERC000053 set. The ENA sample object carries fields outside any checklist that a submission also needs (TAXON_ID mandatory; SCIENTIFIC_NAME, COMMON_NAME, TITLE, DESCRIPTION, @alias). Object ids are element/attribute paths in SRA.sample.xsd (attributes inherited from com:ObjectType in SRA.common.xsd) at the pinned webin-xml commit, minted by this project. Only the six core fields are covered; source properties without a core target are covered by the main set. Rows read 'BioSchemas property -> ENA sample XML element'.
+#license: https://creativecommons.org/licenses/by/4.0/
+#creator_label: 'TODO: GBH2026 participant (add name and creator_id ORCID)'
+#subject_source: bioschemastype:BioSample/0.2-DRAFT
+#subject_source_version: 0.2-DRAFT (2026-04-10)
+#object_source: webinxml:SRA.sample.xsd
+#object_source_version: webin-xml commit cb0226957b8522be5e6ca3a4d60817c18454de9b
+#mapping_date: 2026-12-08
+#mapping_tool: LLM-assisted curation (Claude Code, model claude-opus-5-5) with adversarial review (Codex CLI 0.170.0, model gpt-6.2-sol); assembled and validated with the sssom-crosswalk-mapping skill scripts
+#mapping_tool_version: 0.1.0
+#see_also:
+#- https://bioschemas.org/types/BioSample/0.2-DRAFT
+#- https://ena-docs.readthedocs.io/en/latest/submit/samples/programmatic.html
+#extension_definitions:
+#- slot_name: base_confidence
+#  property: gbhext:base_confidence
+#  type_hint: xsd:double
+#comment: '(1) Weighting agreed with the use-case owner: for properties inherited from Sample, BioChemEntity or Thing, confidence = base_confidence x 0.75 (rounded half-up to 3 decimals); BioSample''s own properties keep the base score. (2) Draft provenance: rows were drafted by an AI agent and reviewed by a second AI agent; no human has curated them yet, hence semapv:UnspecifiedMatching and empty author_id/reviewer_id. A human review promotes them to semapv:ManualMappingCuration. (3) Identifiers: source IRIs are kept exactly as declared in the BioSchemas JSON-LD; the BioSample file uses https://discovery.biothings.io/..., the Sample file http://... (two prefixes). Markup using "@context": "https://schema.org" expands names to http://schema.org/<name>; row comments carry an identity note where these differ. ERC000053:<field name> identifiers are minted by this project (ENA issues none). (4) SKOS predicates are applied to field definitions; do not draw OWL entailments from them. Value-level mappings (controlled value lists) are out of scope.'
+subject_id	subject_label	subject_category	subject_type	predicate_id	object_id	object_label	object_category	mapping_justification	confidence	base_confidence	mapping_cardinality	curation_rule_text	author_id	reviewer_id	comment
+bioschemastypesdrafts:scientificName	scientificName	BioSample	rdf property	skos:relatedMatch	ENASAMPLEXSD:SAMPLE/SAMPLE_NAME/TAXON_ID	TAXON_ID	ENA sample object (SRA.sample.xsd)	semapv:UnspecifiedMatching	0.8	0.8	n:n	DefinedTerm with an NCBITaxon termCode/URL -> take the numeric id directly|Text name -> look up the NCBI Taxonomy id (ENA taxonomy REST service); ambiguous or unregistered names need manual resolution			ENA requires the NCBI taxon id; it is derivable from the scientific name by lookup (or directly when the term carries an NCBITaxon id). Identity note: declared as https://discovery.biothings.io/ns/bioschemastypesdrafts/scientificName; markup using the schema.org context expands to http://schema.org/scientificName. Range note: JSON-LD ranges Text|DefinedTerm; type page lists DefinedTerm|Text|TaxonName. Disposition: lookup; combination: alternative.
+bioschemastypesdrafts:scientificName	scientificName	BioSample	rdf property	skos:closeMatch	ENASAMPLEXSD:SAMPLE/SAMPLE_NAME/SCIENTIFIC_NAME	SCIENTIFIC_NAME	ENA sample object (SRA.sample.xsd)	semapv:UnspecifiedMatching	0.85	0.85	1:n	Text -> the species-level name as registered in INSDC Taxonomy; DefinedTerm -> name|If the value carries higher ranks (order, family...) keep only the binomial/trinomial			Both hold the organism's scientific name; the BioSchemas definition mentions the full classification, ENA expects the name tracked in INSDC Taxonomy. Identity note: declared as https://discovery.biothings.io/ns/bioschemastypesdrafts/scientificName; markup using the schema.org context expands to http://schema.org/scientificName. Range note: JSON-LD ranges Text|DefinedTerm; type page lists DefinedTerm|Text|TaxonName. Disposition: conditional; combination: alone.
+schema:taxonomicRange	taxonomicRange	BioChemEntity	rdf property	skos:relatedMatch	ENASAMPLEXSD:SAMPLE/SAMPLE_NAME/TAXON_ID	TAXON_ID	ENA sample object (SRA.sample.xsd)	semapv:UnspecifiedMatching	0.45	0.6	n:1	Taxon/DefinedTerm with an NCBITaxon identifier -> numeric id; Text -> lookup as for scientificName|Use only if scientificName is absent			taxonomicRange gives the taxon of the organism the entity relates to; for a biosample this is normally the source organism, but it may be broader than species. Inherited from BioChemEntity: confidence = base_confidence x 0.75. Disposition: lookup; combination: alternative.
+schema:description	description	Thing	rdf property	skos:exactMatch	ENASAMPLEXSD:SAMPLE/DESCRIPTION	DESCRIPTION	ENA sample object (SRA.sample.xsd)	semapv:UnspecifiedMatching	0.675	0.9	1:1	Text -> as is			Same meaning: free-text description of the sample. Inherited from Thing: confidence = base_confidence x 0.75. Disposition: direct; combination: alone.
+schema:identifier	identifier	Thing	rdf property	skos:relatedMatch	ENASAMPLEXSD:SAMPLE/@alias	alias	ENA sample object (SRA.sample.xsd)	semapv:UnspecifiedMatching	0.45	0.6	1:1	Use the submitter's local identifier (Text, or PropertyValue.value) only if it is unique within the Webin account; do not use accessions or URLs issued by other databases			alias is a submitter-designated unique name; a record identifier can serve when it is the submitter's own local id. Inherited from Thing: confidence = base_confidence x 0.75. Disposition: conditional; combination: alone.
+schema:name	name	Thing	rdf property	skos:closeMatch	ENASAMPLEXSD:SAMPLE/TITLE	TITLE	ENA sample object (SRA.sample.xsd)	semapv:UnspecifiedMatching	0.6	0.8	1:1	Text -> as is (short)			Both are a short human-readable name used to display/search the sample record. Inherited from Thing: confidence = base_confidence x 0.75. Disposition: direct; combination: alone.
+sssom:NoTermFound				skos:exactMatch	ENASAMPLEXSD:SAMPLE/SAMPLE_NAME/COMMON_NAME	COMMON_NAME	ENA sample object (SRA.sample.xsd)	semapv:UnspecifiedMatching			0:1				No BioSchemas property gives the organism's common name (schema:name names the sample, not the organism). ENA can fill it from TAXON_ID. Disposition: external.

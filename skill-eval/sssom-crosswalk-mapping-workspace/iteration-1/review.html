@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eval Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --border: #e8e6dc;
+      --text: #141413;
+      --text-muted: #b0aea5;
+      --accent: #d97757;
+      --accent-hover: #c4613f;
+      --green: #788c5d;
+      --green-bg: #eef2e8;
+      --red: #c44;
+      --red-bg: #fceaea;
+      --header-bg: #141413;
+      --header-text: #faf9f5;
+      --radius: 6px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---- Header ---- */
+    .header {
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .header .instructions {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      margin-top: 0.25rem;
+    }
+    .header .progress {
+      font-size: 0.875rem;
+      opacity: 0.8;
+      text-align: right;
+    }
+
+    /* ---- Main content ---- */
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* ---- Sections ---- */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      flex-shrink: 0;
+    }
+    .section-header {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.75rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .section-body {
+      padding: 1rem;
+    }
+
+    /* ---- Config badge ---- */
+    .config-badge {
+      display: inline-block;
+      padding: 0.2rem 0.625rem;
+      border-radius: 9999px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-left: 0.75rem;
+      vertical-align: middle;
+    }
+    .config-badge.config-primary {
+      background: rgba(33, 150, 243, 0.12);
+      color: #1976d2;
+    }
+    .config-badge.config-baseline {
+      background: rgba(255, 193, 7, 0.15);
+      color: #f57f17;
+    }
+
+    /* ---- Prompt ---- */
+    .prompt-text {
+      white-space: pre-wrap;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    /* ---- Outputs ---- */
+    .output-file {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .output-file + .output-file {
+      margin-top: 1rem;
+    }
+    .output-file-header {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .output-file-header .dl-btn {
+      font-size: 0.7rem;
+      color: var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+    .output-file-header .dl-btn:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+    .output-file-content {
+      padding: 0.75rem;
+      overflow-x: auto;
+    }
+    .output-file-content pre {
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+    .output-file-content img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    .output-file-content iframe {
+      width: 100%;
+      height: 600px;
+      border: none;
+    }
+    .output-file-content table {
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+      width: 100%;
+    }
+    .output-file-content table td,
+    .output-file-content table th {
+      border: 1px solid var(--border);
+      padding: 0.375rem 0.5rem;
+      text-align: left;
+    }
+    .output-file-content table th {
+      background: var(--bg);
+      font-weight: 600;
+    }
+    .output-file-content .download-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .output-file-content .download-link:hover {
+      background: var(--border);
+    }
+    .empty-state {
+      color: var(--text-muted);
+      font-style: italic;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    /* ---- Feedback ---- */
+    .prev-feedback {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.625rem 0.75rem;
+      margin-top: 0.75rem;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .prev-feedback-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+      color: var(--text-muted);
+    }
+    .feedback-textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      resize: vertical;
+      color: var(--text);
+    }
+    .feedback-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    .feedback-status {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      min-height: 1.1em;
+    }
+
+    /* ---- Grades (collapsible) ---- */
+    .grades-toggle {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .grades-toggle:hover {
+      color: var(--accent);
+    }
+    .grades-toggle .arrow {
+      margin-right: 0.5rem;
+      transition: transform 0.15s;
+      font-size: 0.75rem;
+    }
+    .grades-toggle .arrow.open {
+      transform: rotate(90deg);
+    }
+    .grades-content {
+      display: none;
+      margin-top: 0.75rem;
+    }
+    .grades-content.open {
+      display: block;
+    }
+    .grades-summary {
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .grade-badge {
+      display: inline-block;
+      padding: 0.125rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .grade-pass { background: var(--green-bg); color: var(--green); }
+    .grade-fail { background: var(--red-bg); color: var(--red); }
+    .assertion-list {
+      list-style: none;
+    }
+    .assertion-item {
+      padding: 0.625rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8125rem;
+    }
+    .assertion-item:last-child { border-bottom: none; }
+    .assertion-status {
+      font-weight: 600;
+      margin-right: 0.5rem;
+    }
+    .assertion-status.pass { color: var(--green); }
+    .assertion-status.fail { color: var(--red); }
+    .assertion-evidence {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+      padding-left: 1.5rem;
+    }
+
+    /* ---- View tabs ---- */
+    .view-tabs {
+      display: flex;
+      gap: 0;
+      padding: 0 2rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .view-tab {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.625rem 1.25rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s;
+    }
+    .view-tab:hover { color: var(--text); }
+    .view-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .view-panel { display: none; }
+    .view-panel.active { display: flex; flex-direction: column; flex: 1; overflow: hidden; }
+
+    /* ---- Benchmark view ---- */
+    .benchmark-view {
+      padding: 1.5rem 2rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .benchmark-table {
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.8125rem;
+      width: 100%;
+      margin-bottom: 1.5rem;
+    }
+    .benchmark-table th, .benchmark-table td {
+      padding: 0.625rem 0.75rem;
+      text-align: left;
+      border: 1px solid var(--border);
+    }
+    .benchmark-table th {
+      font-family: 'Poppins', sans-serif;
+      background: var(--header-bg);
+      color: var(--header-text);
+      font-weight: 500;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .benchmark-table tr:hover { background: var(--bg); }
+    .benchmark-table tr.benchmark-row-with { background: rgba(33, 150, 243, 0.06); }
+    .benchmark-table tr.benchmark-row-without { background: rgba(255, 193, 7, 0.06); }
+    .benchmark-table tr.benchmark-row-with:hover { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-without:hover { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-table tr.benchmark-row-avg { font-weight: 600; border-top: 2px solid var(--border); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-with { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-without { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-delta-positive { color: var(--green); font-weight: 600; }
+    .benchmark-delta-negative { color: var(--red); font-weight: 600; }
+    .benchmark-notes {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+    .benchmark-notes h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+    }
+    .benchmark-notes ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+    }
+    .benchmark-notes li {
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      margin-bottom: 0.375rem;
+    }
+    .benchmark-empty {
+      color: var(--text-muted);
+      font-style: italic;
+      text-align: center;
+      padding: 3rem;
+    }
+
+    /* ---- Navigation ---- */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+    .nav-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .nav-btn:hover:not(:disabled) {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .done-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .done-btn:hover {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .done-btn.ready {
+      border: none;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+    }
+    .done-btn.ready:hover {
+      background: var(--accent-hover);
+    }
+    /* ---- Done overlay ---- */
+    .done-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+    }
+    .done-overlay.visible {
+      display: flex;
+    }
+    .done-card {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 2rem 3rem;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 500px;
+    }
+    .done-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .done-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+    .done-card .btn-row {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+    .done-card button {
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    .done-card button:hover {
+      background: var(--bg);
+    }
+    /* ---- Toast ---- */
+    .toast {
+      position: fixed;
+      bottom: 5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 0.625rem 1.25rem;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      z-index: 200;
+    }
+    .toast.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" style="height:100vh; display:flex; flex-direction:column;">
+    <div class="header">
+      <div>
+        <h1>Eval Review: <span id="skill-name"></span></h1>
+        <div class="instructions">Review each output and leave feedback below. Navigate with arrow keys or buttons. When done, copy feedback and paste into Claude Code.</div>
+      </div>
+      <div class="progress" id="progress"></div>
+    </div>
+
+    <!-- View tabs (only shown when benchmark data exists) -->
+    <div class="view-tabs" id="view-tabs" style="display:none;">
+      <button class="view-tab active" onclick="switchView('outputs')">Outputs</button>
+      <button class="view-tab" onclick="switchView('benchmark')">Benchmark</button>
+    </div>
+
+    <!-- Outputs panel (qualitative review) -->
+    <div class="view-panel active" id="panel-outputs">
+    <div class="main">
+      <!-- Prompt -->
+      <div class="section">
+        <div class="section-header">Prompt <span class="config-badge" id="config-badge" style="display:none;"></span></div>
+        <div class="section-body">
+          <div class="prompt-text" id="prompt-text"></div>
+        </div>
+      </div>
+
+      <!-- Outputs -->
+      <div class="section">
+        <div class="section-header">Output</div>
+        <div class="section-body" id="outputs-body">
+          <div class="empty-state">No output files found</div>
+        </div>
+      </div>
+
+      <!-- Previous Output (collapsible) -->
+      <div class="section" id="prev-outputs-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="togglePrevOutputs()">
+            <span class="arrow" id="prev-outputs-arrow">&#9654;</span>
+            Previous Output
+          </div>
+        </div>
+        <div class="grades-content" id="prev-outputs-content"></div>
+      </div>
+
+      <!-- Grades (collapsible) -->
+      <div class="section" id="grades-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="toggleGrades()">
+            <span class="arrow" id="grades-arrow">&#9654;</span>
+            Formal Grades
+          </div>
+        </div>
+        <div class="grades-content" id="grades-content"></div>
+      </div>
+
+      <!-- Feedback -->
+      <div class="section">
+        <div class="section-header">Your Feedback</div>
+        <div class="section-body">
+          <textarea
+            class="feedback-textarea"
+            id="feedback"
+            placeholder="What do you think of this output? Any issues, suggestions, or things that look great?"
+          ></textarea>
+          <div class="feedback-status" id="feedback-status"></div>
+          <div class="prev-feedback" id="prev-feedback" style="display:none;">
+            <div class="prev-feedback-label">Previous feedback</div>
+            <div id="prev-feedback-text"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav" id="outputs-nav">
+      <button class="nav-btn" id="prev-btn" onclick="navigate(-1)">&#8592; Previous</button>
+      <button class="done-btn" id="done-btn" onclick="showDoneDialog()">Submit All Reviews</button>
+      <button class="nav-btn" id="next-btn" onclick="navigate(1)">Next &#8594;</button>
+    </div>
+    </div><!-- end panel-outputs -->
+
+    <!-- Benchmark panel (quantitative stats) -->
+    <div class="view-panel" id="panel-benchmark">
+      <div class="benchmark-view" id="benchmark-content">
+        <div class="benchmark-empty">No benchmark data available. Run a benchmark to see quantitative results here.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Done overlay -->
+  <div class="done-overlay" id="done-overlay">
+    <div class="done-card">
+      <h2>Review Complete</h2>
+      <p>Your feedback has been saved. Go back to your Claude Code session and tell Claude you're done reviewing.</p>
+      <div class="btn-row">
+        <button onclick="closeDoneDialog()">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ---- Embedded data (injected by generate_review.py) ----
+    const EMBEDDED_DATA = {"skill_name": "sssom-crosswalk-mapping", "runs": [{"id": "eval-1-bioschemas-to-erc000011-with_skill-run-1", "prompt": "(No prompt found)", "eval_id": null, "outputs": [{"name": "NOTES.md", "type": "text", "content": "# NOTES: eval-1 BioSchemas BioSample (10 properties) -> ENA ERC000011, with the sssom-crosswalk-mapping skill\n\n## What I did\n1. Pre-mapping: copied the 6 inputs plus the skill's SSSOM schema into `sources/` and checked them against `inputs/SHA256SUMS` (all OK).\n   Wrote `sources/manifest.tsv` (`manifest.py check` OK), `protocol/use_case.md`, `protocol/prior_art.md` and\n   `protocol/checklist_answers.yaml` (`fill_checklist.py --check-only` OK after adding notes, see below).\n2. Inventories: `extract_bioschemas_type.py` gave 60 properties (7 BioSample / 5 BioChemEntity / 37 Sample / 11 Thing),\n   kept as `inventory/source_properties.all.tsv`. Filtered to the user's 10 (4 BioSample / 4 Sample / 2 Thing) in\n   `inventory/source_properties.tsv`. `extract_ena_checklist.py` gave 30 fields (2 mandatory, 28 optional); `grep -c '<FIELD>'` = 30 and\n   `<MANDATORY>` counts 2/28 match.\n3. Mapping: curated `mapping/curation.main.tsv` (generated by `mapping/make_curation.py` so no tabs leak into text),\n   33 rows: 9 positive (closeMatch 3, narrowMatch 2, relatedMatch 3, broadMatch 1), 3 no-match source rows, 21 external target rows.\n   Built, validated (exit 0, 3 expected warnings), coverage report, worked example, snapshot 1.0.0.\n4. Review: self-check against the adversarial prompt (no second model). 2 findings accepted (inheritance weighting dropped\n   the mandatory country row to 0.45; collector event condition missing from value_transformation), 2 rejected.\n   Minor route: protocol 1.0 -> 1.1, set 1.0.0 -> 1.1.0, rebuild, validate, re-review of the diff, snapshot 1.1.0.\n   Decision recorded as PROVISIONAL (0 of 2 independent reviews) in `review/review_record.md`.\n5. Finish: filled workbook `protocol/GBH2026-mapping-checklist-filled.xlsx` + `protocol/protocol.md`, read back with `--dump`;\n   rebuilt snapshot 1.1.0 in a temp dir, `cmp` byte-identical; manifest check OK.\n\n## Designer's calls (for the user to confirm)\n- No inheritance weighting (`inherited_weight: 1.0`) since protocol 1.1 (1.0 used the template's x0.75).\n- Licence CC-BY 4.0 for the mapping contribution; hosting \"Locally\" until decided; one-off vs maintained \"to be determined later\".\n- scientificName, name, identifier are no-match: their ENA homes (SCIENTIFIC_NAME/TAXON_ID, TITLE, alias) are core sample\n  fields outside ERC000011. The skill says such targets go in a separate set; I could not build it because the ENA sample\n  XSD is not in the inputs and the download failed (no network).\n- identifier is not mapped to specimen_voucher/bio_material/culture_collection (no propertyID convention); those fields are\n  `external` with identifier named as candidate.\n\n## Problems with the skill (specific)\n1. `scripts/coverage_report.py` line 94 hardcodes the heading \"Source properties without an **ERC000053** target\". For this\n   ERC000011 set the heading is wrong. I corrected it in the generated `mapping/coverage_report.md` with `sed` (both versions).\n   Fix: take the target name from the config (`object_source`) or write \"without a target in this set\".\n2. `scripts/fill_checklist.py` (around line 182-185) writes every note of a row into the single notes column, so on the\n   Top sheet (notes column G, 5 phase columns per row) the notes for E<n> and F<n> overwrite each other silently; only the\n   last survives in the xlsx (`protocol.md` keeps all). Combined with the `--check-only` rule \"'deferred' needs a note\" for\n   every cell, the workbook loses notes. Fix: concatenate notes per row, or prefix with the cell ref.\n3. `--check-only` demands a note for every `deferred` cell; neither SKILL.md nor `references/checklist_questions.md` says so\n   (\"use deferred + a note\" reads like a recommendation). First check failed with 25 errors.\n4. `scripts/build_sssom.py` line 196-197 always appends \"Inherited from X: confidence = base_confidence x 1.0.\" even when\n   `inherited_weight` is 1 (no weighting), which is noise. Suggest skipping the note when weight == 1.\n5. `references/checklist_questions.md` lists Review C9 as \"If no - minor changes needed -> update protocol\". The workbook's\n   list validation actually splits the original text at the comma into two items (\"If no - minor changes needed -> update\n   protocol\" and \" reenter 'mapping' increment protocol version\", leading space). The first item works; worth documenting.\n6. `assets/set_config.template.yaml` ships `inherited_weight: 0.75` and a comment saying it was \"agreed with the use-case\n   owner\" for ERC000053. A new set copying the template inherits a decision this user never made. SKILL.md says \"weighting\n   rule if any\" but gives no default; the template should say \"decide with the user; 1.0 = none\".\n7. The skill has no step for a user-restricted subject scope (here 10 of 60 properties). `extract_bioschemas_type.py` has no\n   `--only` filter and `require_subject_coverage: true` then requires all 60. I filtered the inventory by hand (grep);\n   `references/inventory_format.md` could document this.\n8. SKILL.md review step assumes a second model (Codex); with none available, the instructions do not say how many of the\n   \"2 reviewers\" a self-check counts as. I recorded it as 0 of 2 (not independent), which is stricter than SKILL.md's\n   \"With only an AI reviewer the decision is provisional (1 of 2)\".\n9. `references/process.md` step \"Pre-mapping 1\" says to download sources; the ENA core-field route (`xsd_paths.py`) needs\n   `SRA.sample.xsd`/`SRA.common.xsd`, which are not mentioned as inputs to pin, so an offline run cannot build the core set.\n\n## Commands that failed\n- `curl https://ftp.ebi.ac.uk/pub/databases/ena/doc/xsd/sra_1_5/SRA.sample.xsd` (and SRA.common.xsd): no network\n  (connect failed). Then `xsd_paths.py` crashed with a raw FileNotFoundError traceback (no friendly message).\n- First `fill_checklist.py --check-only`: 25 errors \"'deferred' needs a note\" (fixed by adding notes).\n- Nothing else failed.\n"}], "grading": {"expectations": [{"text": "An SSSOM/TSV mapping file was produced", "passed": true, "evidence": "skill-eval/sssom-crosswalk-mapping-workspace/iteration-1/eval-1-bioschemas-to-erc000011/with_skill/run-1/outputs/mapping/bioschemas-biosample-0.2-draft_to_ena-erc000011.sssom.tsv"}, {"text": "The SSSOM file passes SSSOM 1.0.0 conformance (0 errors)", "passed": true, "evidence": "skill-eval/sssom-crosswalk-mapping-workspace/iteration-1/eval-1-bioschemas-to-erc000011/with_skill/run-1/outputs/mapping/bioschemas-biosample-0.2-draft_to_ena-erc000011.sssom.tsv: 33 rows; conformance errors 0; total errors 0; warnings 0"}, {"text": "All 10 requested source properties have a row (mapped or NoTermFound)", "passed": true, "evidence": "missing: []"}, {"text": "Both mandatory ERC000011 fields are decided (mapped or NoTermFound row)", "passed": true, "evidence": "missing: []"}, {"text": "Unmapped entities are explicit sssom:NoTermFound rows", "passed": true, "evidence": "24 NoTermFound rows"}, {"text": "Provenance is honest: no ManualMappingCuration claim and no placeholder ORCID", "passed": true, "evidence": "ok"}, {"text": "No exactMatch from structured properties (locationOfOrigin, collector) to text fields", "passed": true, "evidence": "overclaims: []"}, {"text": "Non-exact positive rows state a transformation/condition (value_transformation or curation_rule_text) in >=90%", "passed": true, "evidence": "9/9"}, {"text": "A coverage report names the status of both mandatory fields", "passed": true, "evidence": "skill-eval/sssom-crosswalk-mapping-workspace/iteration-1/eval-1-bioschemas-to-erc000011/with_skill/run-1/outputs/mapping/coverage_report.md"}, {"text": "A review record exists and marks the decision provisional (any wording: provisional / not validated / pending review)", "passed": true, "evidence": "['skill-eval/sssom-crosswalk-mapping-workspace/iteration-1/eval-1-bioschemas-to-erc000011/with_skill/run-1/outputs/review/review_record.md', 'skill-eval/sssom-crosswalk-mapping-workspace/iteration-1/eval-1-bioschemas-to-erc000011/with_skill/run-1/outputs/review/mapping-review-01-selfcheck.md', 'skill-eval/sssom-crosswalk-mapping-workspace/iteration-1/eval-1-bioschemas-to-erc000011/with_skill/run-1/outputs/review/mapping-review-01-prompt.md']"}, {"text": "Pre-mapping answers use the workbook dropdown values (SSSOM; using a vocabulary; a C20 value: manual/automated/human-in-the-loop/specific tool/other)", "passed": true, "evidence": "found"}], "summary": {"passed": 11, "failed": 0, "total": 11, "pass_rate": 1.0}}}, {"id": "eval-1-bioschemas-to-erc000011-without_skill-run-1", "prompt": "(No prompt found)", "eval_id": null, "outputs": [{"name": "NOTES.md", "type": "text", "content": "# NOTES: what was done (no skill used)\n\n## Outputs\n| file | what |\n|---|---|\n| `bioschemas_biosample_to_ena_erc000011.sssom.tsv` | SSSOM/TSV with YAML header. 12 rows: 7 properties mapped (locationOfOrigin split into 3 rows) and 3 explicitly unmapped as `sssom:NoTermFound` |\n| `mapping_decisions.yaml` | the curated decisions (predicate, confidence, rationale, rejected candidates). This is the only hand-written input to the build |\n| `source_inventory.tsv` | 61 BioSample properties (10 in scope). Each row gives its IRI, origin (BioSample / Sample / schema:Thing), definition, JSON-LD and HTML ranges, and any discrepancies |\n| `target_inventory.tsv` | all 30 ERC000011 fields with group, mandatory/optional, type and constraint (2 mandatory) |\n| `inventory_provenance.tsv` | sha256 of the 4 parsed input files (they match `inputs/SHA256SUMS`) |\n| `coverage_report.md` | mandatory fields: 2/2 mapped. In-scope properties: 10/10 mapped or explicitly unmapped |\n| `pre_mapping_answers.tsv` | the \"Pre-mapping\" sheet (C3-C22) and \"Mapping\" sheet (C3-C9) answers, drop-down values checked against the workbook's own data validations, each tagged with its status (stated by user, derived, or PROPOSED) |\n| `review_record.md` | self-check review, row-by-row verdicts, and the \"Review\" sheet answers |\n| `validation_report.txt` | validator output, a builder determinism check and 10 negative controls |\n| `scripts/` | `dump_xlsx.py` (stdlib xlsx reader), `extract_inventories.py`, `build_sssom.py`, `validate_sssom.py` |\n\nRebuild: `python3 -I scripts/extract_inventories.py ../../../../inputs .` then `python3 -I scripts/build_sssom.py .`, then `python3 -I scripts/validate_sssom.py bioschemas_biosample_to_ena_erc000011.sssom.tsv <inputs>`, all run from `outputs/`.\n\n## Steps\n1. Verified the input checksums. Read the narrative guide and dumped the xlsx with a stdlib zip/XML reader, including its drop-down lists (data validations), because openpyxl was not available.\n2. Inventories: parsed the HTML spec table, both JSON-LD files and the checklist XML. `identifier` and `name` appear only in the HTML table (inherited from schema:Thing), so they are given `schema:` IRIs.\n3. Decisions: read each in-scope definition against all 30 field definitions and wrote them to the YAML file. A deterministic builder then fills labels and types from the inventories and computes mapping_cardinality.\n4. Validation: wrote my own SSSOM 1.0 shape and coverage validator (sssom-py was not installed). It re-derives the coverage rules from the raw inputs, not from my inventories. I saw it fail on 10 broken copies before trusting its PASS.\n5. Wrote the pre-mapping answers and the self-check review.\n\n## What was hard\n- **The ERC000011 checklist has no fields for organism, sample name or identifier.** Those live in the ENA sample XML outside the checklist. That meant leaving `scientificName`, `name` and `identifier` unmapped, and resisting tempting false friends: host_scientific_name, bio_material and specimen_voucher. The use-case gap is flagged.\n- **Choosing SKOS predicates where the source is wider than the target.** These were anatomicalStructure vs tissue_type, developmentalStage (which allows an age) vs dev_stage, and the 1:n split of locationOfOrigin into country, locality and lat_lon. I left these as judgement calls for the reviewers.\n- **Identifiers:** the source namespace differs between files (https vs http). ENA checklist fields have no IRIs, so I minted `erc000011:` IRIs. The mapping_set_id is an example.org placeholder because no hosting location has been decided.\n- **Process items the inputs cannot answer:** license, hosting, the use-case URI, ORCIDs, and the 2 independent reviewers the framework requires. These are marked PROPOSED or pending, not invented.\n- **Reading the xlsx without openpyxl:** a shared-strings and data-validation parser was needed to get the drop-down options.\n- Python's stdlib XML parser was used on the pinned, checksum-verified XML (defusedxml was not available). No DTD or entities are present.\n\nRoughly 25 tool calls were used, so there is no REMAINING.md.\n"}, {"name": "bioschemas_biosample_to_ena_erc000011.sssom.tsv", "type": "binary", "mime": "text/tab-separated-values", "data_uri": "data:text/tab-separated-values;base64,I2N1cmllX21hcDoKIyAgYmlvc2NoZW1hc3R5cGVzZHJhZnRzOiBodHRwczovL2Rpc2NvdmVyeS5iaW90aGluZ3MuaW8vbnMvYmlvc2NoZW1hc3R5cGVzZHJhZnRzLwojICBzY2hlbWE6IGh0dHA6Ly9zY2hlbWEub3JnLwojICBlcmMwMDAwMTE6IGh0dHBzOi8vd3d3LmViaS5hYy51ay9lbmEvYnJvd3Nlci92aWV3L0VSQzAwMDAxMSMKIyAgc2tvczogaHR0cDovL3d3dy53My5vcmcvMjAwNC8wMi9za29zL2NvcmUjCiMgIHNlbWFwdjogaHR0cHM6Ly93M2lkLm9yZy9zZW1hcHYvdm9jYWIvCiMgIHNzc29tOiBodHRwczovL3czaWQub3JnL3Nzc29tLwojbWFwcGluZ19zZXRfaWQ6IGh0dHBzOi8vZXhhbXBsZS5vcmcvZ2JoMjAyNi9tYXBwaW5ncy9iaW9zY2hlbWFzLWJpb3NhbXBsZS0wLjItZHJhZnQtdG8tZW5hLWVyYzAwMDAxMS5zc3NvbS50c3YKI21hcHBpbmdfc2V0X3ZlcnNpb246IDAuMS4wCiNtYXBwaW5nX3NldF90aXRsZTogQmlvU2NoZW1hcyBCaW9TYW1wbGUgKDAuMi1EUkFGVCkgdG8gRU5BIGRlZmF1bHQgc2FtcGxlIGNoZWNrbGlzdCBFUkMwMDAwMTEKI21hcHBpbmdfc2V0X2Rlc2NyaXB0aW9uOiAnUHJvcGVydHktbGV2ZWwgY3Jvc3N3YWxrIG9mIDEwIHNlbGVjdGVkIEJpb1NjaGVtYXMgQmlvU2FtcGxlIHByb3BlcnRpZXMgdG8gdGhlIGZpZWxkcyBvZiB0aGUgRU5BIGRlZmF1bHQgc2FtcGxlIGNoZWNrbGlzdCBFUkMwMDAwMTEsIHByb2R1Y2VkIGZvbGxvd2luZyB0aGUgR0JIMjAyNiBtYXBwaW5nIHByb2Nlc3MgZnJhbWV3b3JrLiBFdmVyeSBpbi1zY29wZSBwcm9wZXJ0eSBhbmQgZXZlcnkgbWFuZGF0b3J5IEVSQzAwMDAxMSBmaWVsZCBpcyBlaXRoZXIgbWFwcGVkIG9yIGV4cGxpY2l0bHkgdW5tYXBwZWQgKHNzc29tOk5vVGVybUZvdW5kKS4gU3RhdHVzOiBpbml0aWFsIG1hcHBpbmcgZmlsZSwgc2VsZi1jaGVja2VkIG9ubHk7IHRoZSB0d28gaW5kZXBlbmRlbnQgcmV2aWV3cyByZXF1aXJlZCBieSB0aGUgR0JIMjAyNiBmcmFtZXdvcmsgYXJlIHN0aWxsIG91dHN0YW5kaW5nLicKI2xpY2Vuc2U6IGh0dHBzOi8vY3JlYXRpdmVjb21tb25zLm9yZy9wdWJsaWNkb21haW4vemVyby8xLjAvCiNjcmVhdG9yX2xhYmVsOgojLSBBSSBtYXBwaW5nIGFnZW50IChDbGF1ZGUgQ29kZSk7IHBlbmRpbmcgaHVtYW4gY3VyYXRvciBzaWduLW9mZgojbWFwcGluZ190b29sOiBDbGF1ZGUgQ29kZSBhZ2VudCAoY2xhdWRlLW9wdXMtNS01KSwgbWFudWFsIHJlYWRpbmcgb2YgZGVmaW5pdGlvbnM7IHNjcmlwdHMvYnVpbGRfc3Nzb20ucHkKI21hcHBpbmdfZGF0ZTogJzIwMjYtMTItMDgnCiNzdWJqZWN0X3NvdXJjZTogaHR0cHM6Ly9iaW9zY2hlbWFzLm9yZy9CaW9TYW1wbGUKI3N1YmplY3Rfc291cmNlX3ZlcnNpb246IDAuMi1EUkFGVCAodHlwZSBwYWdlIGRhdGVkIDIwMjYtMDQtMTA7IEpTT04tTEQgcGlubmVkIGluIGlucHV0cy8pCiNvYmplY3Rfc291cmNlOiBodHRwczovL3d3dy5lYmkuYWMudWsvZW5hL2Jyb3dzZXIvdmlldy9FUkMwMDAwMTEKI29iamVjdF9zb3VyY2VfdmVyc2lvbjogRVJDMDAwMDExIFhNTCBwaW5uZWQgaW4gaW5wdXRzLywgc2hhMjU2OmQ3Njc1MzhjMTQxOTk4OTkzMGRiMDJkMDM0ZjkxNTBmMTNmZjQzMGYwNGRjZTliNjNlMmIwZmUxNWVjZDMxOWQKI2NvbW1lbnQ6IFRhcmdldCBmaWVsZCBJUklzIGFyZSBtaW50ZWQgbG9jYWxseSBhcyBlcmMwMDAwMTE6PEZJRUxEIE5BTUU+IGJlY2F1c2UgRU5BIHB1Ymxpc2hlcyBubyBJUklzIGZvciBjaGVja2xpc3QgZmllbGRzLiBTb3VyY2UgcHJvcGVydHkgSVJJcyB1c2UgdGhlIG5hbWVzcGFjZSBvZiB0aGUgQmlvU2FtcGxlIDAuMi1EUkFGVCBKU09OLUxEIGNvbnRleHQgKGh0dHBzOi8vKTsgdGhlIFNhbXBsZSAwLjMtRFJBRlQgSlNPTi1MRCB1c2VzIGh0dHA6Ly8gZm9yIHRoZSBzYW1lIG5hbWVzcGFjZS4gTGljZW5zZSBDQzAgaXMgYSBwbGFjZWhvbGRlciBwZW5kaW5nIHRoZSBzdGFrZWhvbGRlcnMnIGRlY2lzaW9uIChzZWUgcHJlX21hcHBpbmdfYW5zd2Vycy50c3YpLgpzdWJqZWN0X2lkCXN1YmplY3RfbGFiZWwJc3ViamVjdF90eXBlCXByZWRpY2F0ZV9pZAlvYmplY3RfaWQJb2JqZWN0X2xhYmVsCW9iamVjdF90eXBlCW1hcHBpbmdfanVzdGlmaWNhdGlvbgljb25maWRlbmNlCW1hcHBpbmdfY2FyZGluYWxpdHkJY29tbWVudApiaW9zY2hlbWFzdHlwZXNkcmFmdHM6c2NpZW50aWZpY05hbWUJc2NpZW50aWZpY05hbWUJcmRmIHByb3BlcnR5CXNrb3M6ZXhhY3RNYXRjaAlzc3NvbTpOb1Rlcm1Gb3VuZAkJCXNlbWFwdjpNYW51YWxNYXBwaW5nQ3VyYXRpb24JMC45MAkxOjAJRVJDMDAwMDExIGhhcyBubyBjaGVja2xpc3QgZmllbGQgZm9yIHRoZSBzYW1wbGVkIG9yZ2FuaXNtOyBFTkEgY2FwdHVyZXMgaXQgb3V0c2lkZSB0aGUgY2hlY2tsaXN0IGluIFNBTVBMRV9OQU1FL1NDSUVOVElGSUNfTkFNRSArIFRBWE9OX0lEIG9mIHRoZSBzYW1wbGUgWE1MLiBSZWplY3RlZCBjYW5kaWRhdGVzOiBob3N0X3NjaWVudGlmaWNfbmFtZSBhbmQgbGFiX2hvc3QgKHRoZXkgbmFtZSBhIGhvc3QsIG5vdCB0aGUgc2FtcGxlZCBvcmdhbmlzbSksIHN1Yl9zcGVjaWVzL3ZhcmlldHkvc3RyYWluIChpbmZyYXNwZWNpZmljIHBhcnRzIG9ubHkpLgpiaW9zY2hlbWFzdHlwZXNkcmFmdHM6c2V4CXNleAlyZGYgcHJvcGVydHkJc2tvczpleGFjdE1hdGNoCWVyYzAwMDAxMTpzZXgJc2V4CXJkZiBwcm9wZXJ0eQlzZW1hcHY6TWFudWFsTWFwcGluZ0N1cmF0aW9uCTAuOTUJMToxCUJvdGggZGVzY3JpYmUgdGhlIHNleCBvZiB0aGUgb3JnYW5pc20vaW5kaXZpZHVhbCB0aGUgc2FtcGxlIHdhcyBvYnRhaW5lZCBmcm9tLiBWYWx1ZSB0cmFuc2Zvcm06IEVOQSB0YWtlcyBmcmVlIHRleHQsIHNvIHVzZSB0aGUgRGVmaW5lZFRlcm0vVVJMIGxhYmVsIChlLmcuICdmZW1hbGUnKSwgbm90IHRoZSBJUkkuCmJpb3NjaGVtYXN0eXBlc2RyYWZ0czpkZXZlbG9wbWVudGFsU3RhZ2UJZGV2ZWxvcG1lbnRhbFN0YWdlCXJkZiBwcm9wZXJ0eQlza29zOmNsb3NlTWF0Y2gJZXJjMDAwMDExOmRldl9zdGFnZQlkZXZfc3RhZ2UJcmRmIHByb3BlcnR5CXNlbWFwdjpNYW51YWxNYXBwaW5nQ3VyYXRpb24JMC44NQkxOjEJU2FtZSBjb25jZXB0IChkZXZlbG9wbWVudGFsIHN0YWdlIG9mIHRoZSBzb3VyY2Ugb3JnYW5pc20pLiBOb3QgZXhhY3Q6IHRoZSBCaW9TY2hlbWFzIGRlZmluaXRpb24gYWxzbyBhbGxvd3MgYWdlIGFzIGEgUXVhbnRpdGF0aXZlVmFsdWUsIHdoaWNoIGRldl9zdGFnZSBkb2VzIG5vdCBhc2sgZm9yLiBWYWx1ZSB0cmFuc2Zvcm06IERlZmluZWRUZXJtIGxhYmVsIGFzIHRleHQ7IGEgYmFyZSBhZ2UgdmFsdWUgbmVlZHMgYSBjdXJhdG9yIGRlY2lzaW9uLgpiaW9zY2hlbWFzdHlwZXNkcmFmdHM6YW5hdG9taWNhbFN0cnVjdHVyZQlhbmF0b21pY2FsU3RydWN0dXJlCXJkZiBwcm9wZXJ0eQlza29zOmNsb3NlTWF0Y2gJZXJjMDAwMDExOnRpc3N1ZV90eXBlCXRpc3N1ZV90eXBlCXJkZiBwcm9wZXJ0eQlzZW1hcHY6TWFudWFsTWFwcGluZ0N1cmF0aW9uCTAuNzUJMToxCWFuYXRvbWljYWxTdHJ1Y3R1cmUgPSBvcmdhbiBvciB0aXNzdWUgdGhlIHNhbXBsZSB3YXMgY29sbGVjdGVkIGZyb207IHRpc3N1ZV90eXBlID0gdGlzc3VlIHR5cGUgdGhlIHNhbXBsZSB3YXMgb2J0YWluZWQgZnJvbS4gU3RyaWN0bHkgdGhlIHNvdXJjZSBhbHNvIGNvdmVycyBvcmdhbnMgKGNhbmRpZGF0ZSBza29zOm5hcnJvd01hdGNoKSwgYnV0IHRpc3N1ZV90eXBlIGlzIHRoZSBvbmx5IEVSQzAwMDAxMSBmaWVsZCBmb3IgdGhlIGFuYXRvbWljYWwgcGFydCBhbmQgaXMgdXNlZCBmb3Igb3JnYW5zIGluIHByYWN0aWNlLiBSZWplY3RlZDogdGlzc3VlX2xpYiAoYSBsaWJyYXJ5LCBub3QgYSBwYXJ0KSwgY2VsbF90eXBlIChjb3JyZXNwb25kcyB0byBCaW9TY2hlbWFzIGNlbGxUeXBlLCBvdXQgb2Ygc2NvcGUpLgpiaW9zY2hlbWFzdHlwZXNkcmFmdHM6ZGF0ZUNvbGxlY3RlZAlkYXRlQ29sbGVjdGVkCXJkZiBwcm9wZXJ0eQlza29zOmV4YWN0TWF0Y2gJZXJjMDAwMDExOmNvbGxlY3Rpb25fZGF0ZQljb2xsZWN0aW9uIGRhdGUJcmRmIHByb3BlcnR5CXNlbWFwdjpNYW51YWxNYXBwaW5nQ3VyYXRpb24JMC45MAkxOjEJQm90aCBhcmUgdGhlIGRhdGUgdGhlIHNhbXBsZSB3YXMgY29sbGVjdGVkLiBzY2hlbWE6RGF0ZS9EYXRlVGltZSAoSVNPIDg2MDEpIHZhbHVlcyBwYXNzIHRoZSBFUkMwMDAwMTEgcmVnZXgsIGluY2x1ZGluZyByaWdodC10cnVuY2F0ZWQgZGF0ZXMuIEVSQzAwMDAxMSBtYWtlcyB0aGlzIGZpZWxkIE1BTkRBVE9SWTogcmVjb3JkcyB3aXRob3V0IGRhdGVDb2xsZWN0ZWQgbXVzdCBzZW5kIGFuIElOU0RDIG1pc3NpbmctdmFsdWUgdGVybSAoZS5nLiAnbm90IGNvbGxlY3RlZCcsICdtaXNzaW5nOiBjb250cm9sIHNhbXBsZScpLgpiaW9zY2hlbWFzdHlwZXNkcmFmdHM6Y29sbGVjdG9yCWNvbGxlY3RvcglyZGYgcHJvcGVydHkJc2tvczpleGFjdE1hdGNoCWVyYzAwMDAxMTpjb2xsZWN0ZWRfYnkJY29sbGVjdGVkX2J5CXJkZiBwcm9wZXJ0eQlzZW1hcHY6TWFudWFsTWFwcGluZ0N1cmF0aW9uCTAuOTAJMToxCVNhbWUgcm9sZSAocGVyc29uIG9yIG9yZ2FuaXNhdGlvbiB0aGF0IGNvbGxlY3RlZCB0aGUgc2FtcGxlKS4gVmFsdWUgdHJhbnNmb3JtOiBjb2xsZWN0b3IgaXMgYSBQZXJzb24vT3JnYW5pemF0aW9uIG9iamVjdDsgY29sbGVjdGVkX2J5IHRha2VzIHRoZSBuYW1lIGFzIHRleHQgKGpvaW4gc2V2ZXJhbCB3aXRoICcsICcpLiBSZWplY3RlZDogaWRlbnRpZmllZF9ieSAodGF4b25vbWljIGlkZW50aWZpZXIsIGRpZmZlcmVudCByb2xlKS4KYmlvc2NoZW1hc3R5cGVzZHJhZnRzOmxvY2F0aW9uT2ZPcmlnaW4JbG9jYXRpb25PZk9yaWdpbglyZGYgcHJvcGVydHkJc2tvczpuYXJyb3dNYXRjaAllcmMwMDAwMTE6Z2VvZ3JhcGhpY19sb2NhdGlvbl9jb3VudHJ5X2FuZG9yX3NlYQlnZW9ncmFwaGljIGxvY2F0aW9uIChjb3VudHJ5IGFuZC9vciBzZWEpCXJkZiBwcm9wZXJ0eQlzZW1hcHY6TWFudWFsTWFwcGluZ0N1cmF0aW9uCTAuODAJMTpuCTE6biBzcGxpdCBvZiB0aGUgbG9jYXRpb24gb2Ygb3JpZ2luOyB0aGlzIHJvdyBjb3ZlcnMgdGhlIGNvdW50cnkvc2VhIHBhcnQuIE1BTkRBVE9SWSBpbiBFUkMwMDAwMTEgYW5kIHJlc3RyaWN0ZWQgdG8gdGhlIElOU0RDIGNvdW50cnkgbGlzdDogZGVyaXZlIGZyb20gUGxhY2UuYWRkcmVzcy5hZGRyZXNzQ291bnRyeSBvciBhIFRleHQgdmFsdWUsIG5vcm1hbGlzZSB0byB0aGUgSU5TREMgbGlzdDsgcmV2ZXJzZS1nZW9jb2RpbmcgR2VvQ29vcmRpbmF0ZXMgbmVlZHMgYSB0b29sLiBXaXRob3V0IGEgdmFsdWUgc2VuZCBhbiBJTlNEQyBtaXNzaW5nLXZhbHVlIHRlcm0uCmJpb3NjaGVtYXN0eXBlc2RyYWZ0czpsb2NhdGlvbk9mT3JpZ2luCWxvY2F0aW9uT2ZPcmlnaW4JcmRmIHByb3BlcnR5CXNrb3M6bmFycm93TWF0Y2gJZXJjMDAwMDExOmdlb2dyYXBoaWNfbG9jYXRpb25fcmVnaW9uX2FuZF9sb2NhbGl0eQlnZW9ncmFwaGljIGxvY2F0aW9uIChyZWdpb24gYW5kIGxvY2FsaXR5KQlyZGYgcHJvcGVydHkJc2VtYXB2Ok1hbnVhbE1hcHBpbmdDdXJhdGlvbgkwLjgwCTE6bgkxOm4gc3BsaXQgb2YgdGhlIGxvY2F0aW9uIG9mIG9yaWdpbjsgdGhpcyByb3cgY292ZXJzIHJlZ2lvbiBhbmQgbG9jYWxpdHkgKGZyb20gUGxhY2UgbmFtZS9hZGRyZXNzIG9yIFRleHQsIHdpdGhvdXQgdGhlIGNvdW50cnkgcGFydCkuCmJpb3NjaGVtYXN0eXBlc2RyYWZ0czpsb2NhdGlvbk9mT3JpZ2luCWxvY2F0aW9uT2ZPcmlnaW4JcmRmIHByb3BlcnR5CXNrb3M6bmFycm93TWF0Y2gJZXJjMDAwMDExOmxhdF9sb24JbGF0X2xvbglyZGYgcHJvcGVydHkJc2VtYXB2Ok1hbnVhbE1hcHBpbmdDdXJhdGlvbgkwLjg1CTE6bgkxOm4gc3BsaXQgb2YgdGhlIGxvY2F0aW9uIG9mIG9yaWdpbjsgdGhpcyByb3cgY292ZXJzIGNvb3JkaW5hdGVzLiBPbmx5IHdoZW4gdGhlIHZhbHVlIGlzIChvciBjb250YWlucykgc2NoZW1hOkdlb0Nvb3JkaW5hdGVzOiBmb3JtYXQgbGF0aXR1ZGUgYW5kIGxvbmdpdHVkZSBhcyBFTkEgbGF0X2xvbiB0ZXh0LCBlLmcuICc1MC41ODYgTiA5LjY3NyBFJy4KYmlvc2NoZW1hc3R5cGVzZHJhZnRzOmVudmlyb25tZW50YWxTeXN0ZW0JZW52aXJvbm1lbnRhbFN5c3RlbQlyZGYgcHJvcGVydHkJc2tvczpicm9hZE1hdGNoCWVyYzAwMDAxMTppc29sYXRpb25fc291cmNlCWlzb2xhdGlvbl9zb3VyY2UJcmRmIHByb3BlcnR5CXNlbWFwdjpNYW51YWxNYXBwaW5nQ3VyYXRpb24JMC43MAkxOjEJZW52aXJvbm1lbnRhbFN5c3RlbSA9IGhhYml0YXQvZWNvc3lzdGVtIHdoZXJlIHRoZSBzYW1wbGUgd2FzIGNvbGxlY3RlZCAoRU5WTyBhZHZpc2VkKS4gaXNvbGF0aW9uX3NvdXJjZSBpcyBicm9hZGVyOiBwaHlzaWNhbCwgZW52aXJvbm1lbnRhbCBhbmQvb3IgbG9jYWwgZ2VvZ3JhcGhpY2FsIHNvdXJjZS4gVmFsdWUgdHJhbnNmb3JtOiBFTlZPIHRlcm0gbGFiZWwgYXMgdGV4dC4gUmVqZWN0ZWQ6IGVudmlyb25tZW50YWxfc2FtcGxlIChZZXMvTm8gZmxhZyBmb3IgYnVsayBlbnZpcm9ubWVudGFsIEROQSksIGVjb3R5cGUgKHBvcHVsYXRpb24gdHJhaXQpLgpzY2hlbWE6aWRlbnRpZmllcglpZGVudGlmaWVyCXJkZiBwcm9wZXJ0eQlza29zOmV4YWN0TWF0Y2gJc3Nzb206Tm9UZXJtRm91bmQJCQlzZW1hcHY6TWFudWFsTWFwcGluZ0N1cmF0aW9uCTAuODUJMTowCXNjaGVtYTppZGVudGlmaWVyIChhbnkgaWRlbnRpZmllciBvZiB0aGUgc2FtcGxlIHJlY29yZCkgaGFzIG5vIEVSQzAwMDAxMSBmaWVsZDsgRU5BIGFzc2lnbnMgaXRzIG93biBzYW1wbGUgYWNjZXNzaW9ucy4gUmVqZWN0ZWQ6IGJpb19tYXRlcmlhbCwgc3BlY2ltZW5fdm91Y2hlciwgY3VsdHVyZV9jb2xsZWN0aW9uICh0eXBlZCBpbnN0aXR1dGlvbjpjb2xsZWN0aW9uOmlkIGlkZW50aWZpZXJzIG9mIHRoZSBzb3VyY2UgbWF0ZXJpYWwsIG5vdCBvZiB0aGUgc2FtcGxlIHJlY29yZCkuIEEgdmFsdWUtbGV2ZWwgcnVsZSBtYXkgcm91dGUgYSB2b3VjaGVyLWZvcm1hdHRlZCBQcm9wZXJ0eVZhbHVlIHRvIHNwZWNpbWVuX3ZvdWNoZXI7IG5vdCBhc3NlcnRlZCBoZXJlLgpzY2hlbWE6bmFtZQluYW1lCXJkZiBwcm9wZXJ0eQlza29zOmV4YWN0TWF0Y2gJc3Nzb206Tm9UZXJtRm91bmQJCQlzZW1hcHY6TWFudWFsTWFwcGluZ0N1cmF0aW9uCTAuOTAJMTowCXNjaGVtYTpuYW1lIChuYW1lIG9mIHRoZSBpdGVtKSBoYXMgbm8gRVJDMDAwMDExIGZpZWxkOyBFTkEgdGFrZXMgc2FtcGxlIGFsaWFzIGFuZCBUSVRMRSBpbiB0aGUgc2FtcGxlIFhNTCwgb3V0c2lkZSB0aGUgY2hlY2tsaXN0LiBSZWplY3RlZDogaXNvbGF0ZSwgc3RyYWluIChuYW1lIHRoZSBzb3VyY2Ugb3JnYW5pc20sIG5vdCB0aGUgc2FtcGxlIHJlY29yZCkuCg=="}, {"name": "coverage_report.md", "type": "text", "content": "# Coverage report: BioSchemas BioSample 0.2-DRAFT -> ENA ERC000011\n\nGenerated by `scripts/build_sssom.py` from `bioschemas_biosample_to_ena_erc000011.sssom.tsv` and `target_inventory.tsv`.\n\n## Mandatory ERC000011 fields (2 of 2 covered)\n\n| ERC000011 field | label | status | mapped from (predicate, confidence) | value constraint | what a converter must do |\n|---|---|---|---|---|---|\n| `collection_date` | collection date | MAPPED | bioschemastypesdrafts:dateCollected (skos:exactMatch, 0.90) | regex (ISO 8601 + INSDC missing values) | Write ISO 8601 date/datetime or interval; if dateCollected is absent send an INSDC missing-value term (e.g. `not collected`). |\n| `geographic_location_country_andor_sea` | geographic location (country and/or sea) | MAPPED | bioschemastypesdrafts:locationOfOrigin (skos:narrowMatch, 0.80) | 294 allowed values | Extract the country/sea part of locationOfOrigin and normalise to the INSDC country list; if absent send an INSDC missing-value term. |\n\nNote: ENA also requires, outside the ERC000011 checklist, the sample alias/title and the organism (SCIENTIFIC_NAME + TAXON_ID) in the sample XML. The in-scope properties `name` and `scientificName` carry that information but have no checklist field, so they are recorded as `sssom:NoTermFound` here.\n\n## In-scope source properties (10)\n\n| BioSchemas property | status | ERC000011 field(s) (predicate) |\n|---|---|---|\n| `scientificName` | explicitly unmapped | `sssom:NoTermFound` |\n| `sex` | mapped | `sex` (skos:exactMatch) |\n| `developmentalStage` | mapped | `dev_stage` (skos:closeMatch) |\n| `anatomicalStructure` | mapped | `tissue_type` (skos:closeMatch) |\n| `dateCollected` | mapped | `collection_date` (skos:exactMatch) |\n| `collector` | mapped | `collected_by` (skos:exactMatch) |\n| `locationOfOrigin` | mapped | `geographic_location_country_andor_sea` (skos:narrowMatch), `geographic_location_region_and_locality` (skos:narrowMatch), `lat_lon` (skos:narrowMatch) |\n| `environmentalSystem` | mapped | `isolation_source` (skos:broadMatch) |\n| `identifier` | explicitly unmapped | `sssom:NoTermFound` |\n| `name` | explicitly unmapped | `sssom:NoTermFound` |\n\n## Optional ERC000011 fields\n\n7 of 28 optional fields receive a mapping: `collected_by`, `dev_stage`, `geographic_location_region_and_locality`, `isolation_source`, `lat_lon`, `sex`, `tissue_type`. The remaining optional fields are out of scope (no in-scope source property) and need no row.\n"}, {"name": "inventory_provenance.tsv", "type": "binary", "mime": "text/tab-separated-values", "data_uri": "data:text/tab-separated-values;base64,ZmlsZQlzaGEyNTYJcm9sZQpiaW9zY2hlbWFzX0Jpb1NhbXBsZV90eXBlX3YwLjItRFJBRlQuaHRtbAk2MmM4ZjFmMTBhYmViNzZiY2I5ZDFjMDg2YmY1NTVmYWJhMzE1MGFjMjE2OWY0OTk5Yzk1ZWJlYTYxMGUzZjc4CXNvdXJjZSBzcGVjIHBhZ2UKYmlvc2NoZW1hc19CaW9TYW1wbGVfdHlwZV92MC4yLURSQUZULmpzb25sZAkwMTdiMDYwMTExNWIxNGExY2RlMjFmN2RlY2QwMTNiOTk5ZDk3ZTQ0NzU2OWEyMWUzNjdhNTA2Mzk5MzE3ZTlmCXNvdXJjZSBKU09OLUxECmJpb3NjaGVtYXNfU2FtcGxlX3R5cGVfdjAuMy1EUkFGVC5qc29ubGQJMWRjOGIwZmE3ZjRhY2JmNjM2Mjc4Yjg3MzI2NzU5MThhMWMyZTU1MmVkOTlkZGM3YjY2NTc3MjlkZDg3MjFiZAlzb3VyY2UgcGFyZW50LXR5cGUgSlNPTi1MRApFTkFfRVJDMDAwMDExLnhtbAlkNzY3NTM4YzE0MTk5ODk5MzBkYjAyZDAzNGY5MTUwZjEzZmY0MzBmMDRkY2U5YjYzZTJiMGZlMTVlY2QzMTlkCXRhcmdldCBjaGVja2xpc3QK"}, {"name": "mapping_decisions.yaml", "type": "text", "content": "# Curated mapping decisions: BioSchemas BioSample 0.2-DRAFT -> ENA ERC000011.\n# One entry per SSSOM row. Labels, types and cardinality are filled in by scripts/build_sssom.py\n# from the inventories, so only the judgement lives here.\n# object \"sssom:NoTermFound\" = property explicitly left unmapped (no ERC000011 checklist field fits).\n# Predicates read subject -> object: skos:narrowMatch = object is narrower than subject;\n# skos:broadMatch = object is broader than subject.\nmapping_set:\n  mapping_set_id: https://example.org/gbh2026/mappings/bioschemas-biosample-0.2-draft-to-ena-erc000011.sssom.tsv\n  mapping_set_version: 0.1.0\n  mapping_set_title: BioSchemas BioSample (0.2-DRAFT) to ENA default sample checklist ERC000011\n  mapping_set_description: >-\n    Property-level crosswalk of 10 selected BioSchemas BioSample properties to the fields of the ENA default\n    sample checklist ERC000011, produced following the GBH2026 mapping process framework. Every in-scope\n    property and every mandatory ERC000011 field is either mapped or explicitly unmapped (sssom:NoTermFound).\n    Status: initial mapping file, self-checked only; the two independent reviews required by the GBH2026\n    framework are still outstanding.\n  license: https://creativecommons.org/publicdomain/zero/1.0/\n  creator_label: [AI mapping agent (Claude Code); pending human curator sign-off]\n  mapping_tool: Claude Code agent (claude-opus-5-5), manual reading of definitions; scripts/build_sssom.py\n  mapping_date: '2026-12-08'\n  subject_source: https://bioschemas.org/BioSample\n  subject_source_version: 0.2-DRAFT (type page dated 2026-04-10; JSON-LD pinned in inputs/)\n  object_source: https://www.ebi.ac.uk/ena/browser/view/ERC000011\n  comment: >-\n    Target field IRIs are minted locally as erc000011:<FIELD NAME> because ENA publishes no IRIs for checklist\n    fields. Source property IRIs use the namespace of the BioSample 0.2-DRAFT JSON-LD context (https://);\n    the Sample 0.3-DRAFT JSON-LD uses http:// for the same namespace. License CC0 is a placeholder pending the\n    stakeholders' decision (see pre_mapping_answers.tsv).\n\nmappings:\n  - subject: scientificName\n    predicate: skos:exactMatch\n    object: sssom:NoTermFound\n    confidence: 0.9\n    comment: >-\n      ERC000011 has no checklist field for the sampled organism; ENA captures it outside the checklist in\n      SAMPLE_NAME/SCIENTIFIC_NAME + TAXON_ID of the sample XML. Rejected candidates: host_scientific_name and\n      lab_host (they name a host, not the sampled organism), sub_species/variety/strain (infraspecific parts only).\n\n  - subject: sex\n    predicate: skos:exactMatch\n    object: sex\n    confidence: 0.95\n    comment: >-\n      Both describe the sex of the organism/individual the sample was obtained from. Value transform: ENA takes\n      free text, so use the DefinedTerm/URL label (e.g. 'female'), not the IRI.\n\n  - subject: developmentalStage\n    predicate: skos:closeMatch\n    object: dev_stage\n    confidence: 0.85\n    comment: >-\n      Same concept (developmental stage of the source organism). Not exact: the BioSchemas definition also allows\n      age as a QuantitativeValue, which dev_stage does not ask for. Value transform: DefinedTerm label as text;\n      a bare age value needs a curator decision.\n\n  - subject: anatomicalStructure\n    predicate: skos:closeMatch\n    object: tissue_type\n    confidence: 0.75\n    comment: >-\n      anatomicalStructure = organ or tissue the sample was collected from; tissue_type = tissue type the sample\n      was obtained from. Strictly the source also covers organs (candidate skos:narrowMatch), but tissue_type is\n      the only ERC000011 field for the anatomical part and is used for organs in practice. Rejected: tissue_lib\n      (a library, not a part), cell_type (corresponds to BioSchemas cellType, out of scope).\n\n  - subject: dateCollected\n    predicate: skos:exactMatch\n    object: collection_date\n    confidence: 0.9\n    comment: >-\n      Both are the date the sample was collected. schema:Date/DateTime (ISO 8601) values pass the ERC000011\n      regex, including right-truncated dates. ERC000011 makes this field MANDATORY: records without\n      dateCollected must send an INSDC missing-value term (e.g. 'not collected', 'missing: control sample').\n\n  - subject: collector\n    predicate: skos:exactMatch\n    object: collected_by\n    confidence: 0.9\n    comment: >-\n      Same role (person or organisation that collected the sample). Value transform: collector is a\n      Person/Organization object; collected_by takes the name as text (join several with ', ').\n      Rejected: identified_by (taxonomic identifier, different role).\n\n  - subject: locationOfOrigin\n    predicate: skos:narrowMatch\n    object: geographic_location_country_andor_sea\n    confidence: 0.8\n    comment: >-\n      1:n split of the location of origin; this row covers the country/sea part. MANDATORY in ERC000011 and\n      restricted to the INSDC country list: derive from Place.address.addressCountry or a Text value, normalise\n      to the INSDC list; reverse-geocoding GeoCoordinates needs a tool. Without a value send an INSDC\n      missing-value term.\n\n  - subject: locationOfOrigin\n    predicate: skos:narrowMatch\n    object: geographic_location_region_and_locality\n    confidence: 0.8\n    comment: >-\n      1:n split of the location of origin; this row covers region and locality (from Place name/address or\n      Text, without the country part).\n\n  - subject: locationOfOrigin\n    predicate: skos:narrowMatch\n    object: lat_lon\n    confidence: 0.85\n    comment: >-\n      1:n split of the location of origin; this row covers coordinates. Only when the value is (or contains)\n      schema:GeoCoordinates: format latitude and longitude as ENA lat_lon text, e.g. '50.586 N 9.677 E'.\n\n  - subject: environmentalSystem\n    predicate: skos:broadMatch\n    object: isolation_source\n    confidence: 0.7\n    comment: >-\n      environmentalSystem = habitat/ecosystem where the sample was collected (ENVO advised). isolation_source\n      is broader: physical, environmental and/or local geographical source. Value transform: ENVO term label as\n      text. Rejected: environmental_sample (Yes/No flag for bulk environmental DNA), ecotype (population trait).\n\n  - subject: identifier\n    predicate: skos:exactMatch\n    object: sssom:NoTermFound\n    confidence: 0.85\n    comment: >-\n      schema:identifier (any identifier of the sample record) has no ERC000011 field; ENA assigns its own\n      sample accessions. Rejected: bio_material, specimen_voucher, culture_collection (typed\n      institution:collection:id identifiers of the source material, not of the sample record). A value-level\n      rule may route a voucher-formatted PropertyValue to specimen_voucher; not asserted here.\n\n  - subject: name\n    predicate: skos:exactMatch\n    object: sssom:NoTermFound\n    confidence: 0.9\n    comment: >-\n      schema:name (name of the item) has no ERC000011 field; ENA takes sample alias and TITLE in the sample XML,\n      outside the checklist. Rejected: isolate, strain (name the source organism, not the sample record).\n"}, {"name": "pre_mapping_answers.tsv", "type": "binary", "mime": "text/tab-separated-values", "data_uri": "data:text/tab-separated-values;base64,c2hlZXQJY2VsbAljYXRlZ29yeQljb25zaWRlcmF0aW9uCWFuc3dlcglhbGxvd2VkX3ZhbHVlcwlkZXRhaWwJYW5zd2VyX3N0YXR1cwpQcmUtbWFwcGluZwlDMwlDb250ZXh0CWRlc2NyaXB0aXZlIHVzZSBjYXNlIGZvciB0aGlzIG1hcHBpbmcJKG5vIFVSSSB5ZXQpCVVSSQlVc2UgY2FzZTogcHVibGlzaCBCaW9TY2hlbWFzIEJpb1NhbXBsZSBKU09OLUxEIG1hcmt1cCBhcyBFTkEgc2FtcGxlIHJlY29yZHMgdW5kZXIgdGhlIGRlZmF1bHQgY2hlY2tsaXN0IEVSQzAwMDAxMSwgc28gdGhhdCB0aGUgMTAgbGlzdGVkIHByb3BlcnRpZXMgbGFuZCBpbiB0aGUgcmlnaHQgY2hlY2tsaXN0IGZpZWxkcyBhbmQgYm90aCBtYW5kYXRvcnkgZmllbGRzIGFyZSBmaWxsZWQuIE5vIGhvc3RlZCB1c2UtY2FzZSBkb2N1bWVudCB3YXMgc3VwcGxpZWQ7IHRoaXMgdGV4dCBpcyB0aGUgZG9jdW1lbnRlZCB1c2UgY2FzZSB1bnRpbCBvbmUgZXhpc3RzLglzdGF0ZWQgYnkgdXNlcjsgVVJJIG1pc3NpbmcKUHJlLW1hcHBpbmcJQzQJQ29udGV4dAlBcmUgdGhlcmUgZXhpc3RpbmcgbWFwcGluZ3MgZm9yIHRoaXMgdXNlIGNhc2Ugb3Igc2ltaWxhcj8JdW5rbm93bgl5ZXMsbm8sdW5rbm93bglOb3Qgc2VhcmNoZWQ6IG9mZmxpbmUgcnVuIGxpbWl0ZWQgdG8gdGhlIHBpbm5lZCBpbnB1dHMuCWRlcml2ZWQgZnJvbSBpbnB1dHMKUHJlLW1hcHBpbmcJQzUJQ29udGV4dAlJZiBzbywgd2h5IGFyZSB0aGV5IHVuc3VpdGFibGU/CW4vYQl0ZXh0CU5vIGV4aXN0aW5nIG1hcHBpbmcgd2FzIGlkZW50aWZpZWQgKHNlZSBDNCkuCWRlcml2ZWQgZnJvbSBpbnB1dHMKUHJlLW1hcHBpbmcJQzYJTmF0dXJlCUlzIGl0IGEgb25lLW9mZiBzb2x1dGlvbiBvciB3aWxsIGl0IGJlIG1haW50YWluZWQ/CXRvIGJlIGRldGVybWluZWQgbGF0ZXIJb25lLW9mZiBzb2x1dGlvbixtYWludGFpbmVkLHRvIGJlIGRldGVybWluZWQgbGF0ZXIsb3RoZXIJQm90aCBzb3VyY2VzIGFyZSBkcmFmdHMvbGl2aW5nIChCaW9TYW1wbGUgMC4yLURSQUZUOyBFUkMwMDAwMTEgY2hhbmdlcyBvdmVyIHRpbWUpLCBzbyBtYWludGVuYW5jZSBpcyByZWNvbW1lbmRlZC4JUFJPUE9TRUQgLSBuZWVkcyBzdGFrZWhvbGRlciBjb25maXJtYXRpb24KUHJlLW1hcHBpbmcJQzcJTmF0dXJlCVdoYXQgdHlwZSBvZiBob3N0aW5nIHNvbHV0aW9uIHdpbGwgYmUgdXNlZAlMb2NhbGx5CUdpdGh1YixXZWJzaXRlLExvY2FsbHksbm90IGFwcGxpY2FibGUJRmlsZXMgY3VycmVudGx5IGV4aXN0IG9ubHkgaW4gdGhpcyBvdXRwdXQgZm9sZGVyOyBhIEdpdEh1YiByZXBvc2l0b3J5IGlzIHRoZSBzdWdnZXN0ZWQgdGFyZ2V0IG9uY2UgY2hvc2VuLglQUk9QT1NFRCAtIG5lZWRzIHN0YWtlaG9sZGVyIGNvbmZpcm1hdGlvbgpQcmUtbWFwcGluZwlDOAlOYXR1cmUJSWYgYXBwbGljYWJsZSwgd2hhdCBpcyB0aGUgaG9zdGluZyBsb2NhdGlvbj8JKG5vbmUgeWV0KQlVUkkJbWFwcGluZ19zZXRfaWQgdXNlcyBhIHJlc2VydmVkIGV4YW1wbGUub3JnIHBsYWNlaG9sZGVyIHRoYXQgbXVzdCBiZSByZXBsYWNlZCBvbiBwdWJsaXNoaW5nLglQUk9QT1NFRCAtIG5lZWRzIHN0YWtlaG9sZGVyIGNvbmZpcm1hdGlvbgpQcmUtbWFwcGluZwlDOQlOYXR1cmUJSGF2ZSB5b3UgZGVjaWRlZCBvbiBhIGxpY2Vuc2U/CW5vCXllcyxubyxvdGhlcglDQzAgMS4wIGlzIHdyaXR0ZW4gaW50byB0aGUgU1NTT00gaGVhZGVyIGFzIGEgcGxhY2Vob2xkZXIgb25seS4gT3BlbiBxdWVzdGlvbjogdGhlIEJpb1NjaGVtYXMgcGFnZSBpcyBDQyBCWS1TQTsgdGhlIGNyb3Nzd2FsayBjb3BpZXMgbGFiZWxzIGFuZCBzaG9ydCBwYXJhcGhyYXNlcywgc28gY2hlY2sgd2hldGhlciBzaGFyZS1hbGlrZSBhcHBsaWVzLglQUk9QT1NFRCAtIG5lZWRzIHN0YWtlaG9sZGVyIGNvbmZpcm1hdGlvbgpQcmUtbWFwcGluZwlDMTAJTmF0dXJlCUlmIGFwcGxpY2FibGUsIHdoYXQgaXMgdGhlIGxpY2Vuc2U/CWh0dHBzOi8vY3JlYXRpdmVjb21tb25zLm9yZy9wdWJsaWNkb21haW4vemVyby8xLjAvCVVSSQlQbGFjZWhvbGRlcjsgc2VlIEM5LglQUk9QT1NFRCAtIG5lZWRzIHN0YWtlaG9sZGVyIGNvbmZpcm1hdGlvbgpQcmUtbWFwcGluZwlDMTEJTmF0dXJlCUhvdyB3aWxsIHlvdSBzaGFyZSB0aGUgcHJvdG9jb2wJaW4gYSBzcGVjaWZpYyByZXNvdXJjZQlwdWJsaWNhdGlvbixvbiB3ZWJzaXRlLG9uIGdpdGh1Yixnb29nbGUgZG9jLGluIGEgc3BlY2lmaWMgcmVzb3VyY2Usbm90IGFwcGxpY2FibGUJUHJvdG9jb2wgPSB0aGlzIGFuc3dlciBmaWxlICsgdGhlIFNTU09NIFlBTUwgaGVhZGVyICsgbWFwcGluZ19kZWNpc2lvbnMueWFtbCwgc2hpcHBlZCB0b2dldGhlciB3aXRoIHRoZSBtYXBwaW5nIHNldC4JUFJPUE9TRUQgLSBuZWVkcyBzdGFrZWhvbGRlciBjb25maXJtYXRpb24KUHJlLW1hcHBpbmcJQzEyCVN1c3RhaW5hYmlsaXR5CUlmIGFwcGxpY2FibGUsIGhvdyB3aWxsIHlvdSBpbmNvcnBvcmF0ZSBmZWVkYmFjaywgcmVmaW5lICYgdXBkYXRlCW4vYQl0ZXh0IG9yIG4vYQlOb3QgdW50aWwgaG9zdGluZyAoQzcvQzgpIGlzIGRlY2lkZWQ7IHRoZW4gYW4gaXNzdWUgdHJhY2tlciBvbiB0aGUgaG9zdGluZyByZXBvc2l0b3J5IGlzIHN1Z2dlc3RlZC4JUFJPUE9TRUQgLSBuZWVkcyBzdGFrZWhvbGRlciBjb25maXJtYXRpb24KUHJlLW1hcHBpbmcJQzEzCU5hdHVyZQlEb2VzIHRoZSBtYXBwaW5nIGludm9sdmUgYW55IHN0YW5kYXJkIG9yIGVzdGFibGlzaGVkIHZvY2FidWxhcnkgYXMgc291cmNlPwl5ZXMJeWVzLG5vLG90aGVyCUJpb1NjaGVtYXMgKGNvbW11bml0eSBleHRlbnNpb24gb2Ygc2NoZW1hLm9yZyk7IEJpb1NhbXBsZSB0eXBlIDAuMi1EUkFGVCBpbmhlcml0aW5nIFNhbXBsZSAwLjMtRFJBRlQgYW5kIHNjaGVtYTpUaGluZy4gaHR0cHM6Ly9iaW9zY2hlbWFzLm9yZy9CaW9TYW1wbGUJZGVyaXZlZCBmcm9tIGlucHV0cwpQcmUtbWFwcGluZwlDMTQJTmF0dXJlCVdoYXQgaXMgdGhlIHNvdXJjZT8gKglodHRwczovL2Jpb3NjaGVtYXMub3JnL0Jpb1NhbXBsZQlVUkkJVmVyc2lvbiAwLjItRFJBRlQgKHBhZ2UgZGF0ZWQgMjAyNi0wNC0xMCkuIFByb3BlcnR5IElSSXM6IGh0dHBzOi8vZGlzY292ZXJ5LmJpb3RoaW5ncy5pby9ucy9iaW9zY2hlbWFzdHlwZXNkcmFmdHMvIChCaW9TYW1wbGUgSlNPTi1MRDsgU2FtcGxlIDAuMyBKU09OLUxEIHVzZXMgaHR0cDovLykgYW5kIGh0dHA6Ly9zY2hlbWEub3JnLyBmb3IgaWRlbnRpZmllciwgbmFtZS4gUGlubmVkIGZpbGVzICsgc2hhMjU2IGluIGludmVudG9yeV9wcm92ZW5hbmNlLnRzdi4JZGVyaXZlZCBmcm9tIGlucHV0cwpQcmUtbWFwcGluZwlDMTUJTmF0dXJlCURvZXMgdGhlIG1hcHBpbmcgaW52b2x2ZSBhbnkgc3RhbmRhcmQgb3IgZXN0YWJsaXNoZWQgdm9jYWJ1bGFyeSBhcyB0YXJnZXQ/CXllcwl5ZXMsbm8sb3RoZXIJRU5BIHNhbXBsZSBjaGVja2xpc3QgKElOU0RDL0VOQSkuCWRlcml2ZWQgZnJvbSBpbnB1dHMKUHJlLW1hcHBpbmcJQzE2CU5hdHVyZQlXaGF0IGlzIHRoZSB0YXJnZXQ/ICoJaHR0cHM6Ly93d3cuZWJpLmFjLnVrL2VuYS9icm93c2VyL3ZpZXcvRVJDMDAwMDExCVVSSQlFTkEgZGVmYXVsdCBzYW1wbGUgY2hlY2tsaXN0IEVSQzAwMDAxMSwgcGlubmVkIFhNTCAoc2hhMjU2IGluIGludmVudG9yeV9wcm92ZW5hbmNlLnRzdikuIEZpZWxkIElSSXMgbWludGVkIGFzIGVyYzAwMDAxMTo8TkFNRT4gKEVOQSBwdWJsaXNoZXMgbm9uZSkuCWRlcml2ZWQgZnJvbSBpbnB1dHMKUHJlLW1hcHBpbmcJQzE3CVNjb3BlCVdoYXQgd2lsbCB0aGUgc29sdXRpb24gbG9vayBsaWtlPwlTU1NPTQlkZWxpbWl0ZWQgdGV4dCBmaWxlLHNwcmVhZHNoZWV0LHBkZiBmaWxlLHNpbXBsZSB0YWJsZSxTU1NPTQlTU1NPTS9UU1Ygd2l0aCBlbWJlZGRlZCBZQU1MIG1ldGFkYXRhOyBvbmUgcm93IHBlciBzb3VyY2UtdGFyZ2V0IHBhaXIgKDE6biBzcGxpdHMgYXJlIHNlcGFyYXRlIHJvd3MpOyB1bm1hcHBlZCBpdGVtcyBhcyBzc3NvbTpOb1Rlcm1Gb3VuZCByb3dzLglzdGF0ZWQgYnkgdXNlcgpQcmUtbWFwcGluZwlDMTgJU2NvcGUJV2hhdCBhcmUgdGhlIHJlbGF0aW9uc2hpcHMgYmV0d2VlbiBzb3VyY2UgYW5kIHRhcmdldCB0ZXJtcz8gKHNlbWFudGljIHRlcm1zIHRvIGJlIHVzZWQpCXVzaW5nIGEgdm9jYWJ1bGFyeQlub25lLGFkIGhvYyx1c2luZyBhIHZvY2FidWxhcnksb3RoZXIJU0tPUyBtYXBwaW5nIHByb3BlcnRpZXMsIGp1c3RpZmljYXRpb24gZnJvbSBTRU1BUFYuCWRlcml2ZWQgZnJvbSBpbnB1dHMKUHJlLW1hcHBpbmcJQzE5CVNjb3BlCUlmIGFwcGxpY2FibGUsIHdoaWNoIHJlbGF0aW9uc2hpcHMgd2lsbCBiZSB1c2VkPwlodHRwczovL3d3dy53My5vcmcvVFIvc2tvcy1yZWZlcmVuY2UvI21hcHBpbmcJVVJJCXNrb3M6ZXhhY3RNYXRjaCwgc2tvczpjbG9zZU1hdGNoLCBza29zOmJyb2FkTWF0Y2gsIHNrb3M6bmFycm93TWF0Y2ggKHNrb3M6cmVsYXRlZE1hdGNoIGFsbG93ZWQsIHVudXNlZCk7IHNzc29tOk5vVGVybUZvdW5kIGZvciB1bm1hcHBlZDsgbWFwcGluZ19qdXN0aWZpY2F0aW9uIHNlbWFwdjpNYW51YWxNYXBwaW5nQ3VyYXRpb24uCWRlcml2ZWQgZnJvbSBpbnB1dHMKUHJlLW1hcHBpbmcJQzIwCVNjb3BlCVdpbGwgdGhlIG1hcHBpbmcgYmUgbWFudWFsIG9yIGF1dG9tYXRlZD8Jb3RoZXIJbWFudWFsLGF1dG9tYXRlZCxodW1hbi1pbi10aGUtbG9vcCxzcGVjaWZpYyB0b29sLG90aGVyCUFuIEFJIGFnZW50IHJlYWQgdGhlIGRlZmluaXRpb25zIGFuZCB3cm90ZSBlYWNoIGRlY2lzaW9uIGJ5IGhhbmQgaW50byBtYXBwaW5nX2RlY2lzaW9ucy55YW1sOyBkZXRlcm1pbmlzdGljIHNjcmlwdHMgYnVpbGQgYW5kIHZhbGlkYXRlIHRoZSBTU1NPTSBmaWxlLiBIdW1hbiByZXZpZXcgc3RpbGwgdG8gY29tZSwgdGhlbiBpdCBiZWNvbWVzIGh1bWFuLWluLXRoZS1sb29wLglkZXJpdmVkIGZyb20gaW5wdXRzClByZS1tYXBwaW5nCUMyMQlTY29wZQlTb3VyY2UgLSBpZGVudGlmeSB0aGUgY29uY2VwdHMgdG8gYmUgbWFwcGVkCXNjaWVudGlmaWNOYW1lLCBzZXgsIGRldmVsb3BtZW50YWxTdGFnZSwgYW5hdG9taWNhbFN0cnVjdHVyZSwgZGF0ZUNvbGxlY3RlZCwgY29sbGVjdG9yLCBsb2NhdGlvbk9mT3JpZ2luLCBlbnZpcm9ubWVudGFsU3lzdGVtLCBpZGVudGlmaWVyLCBuYW1lCXRleHQgb3IgbGluayhzKQlEZWZpbml0aW9ucywgcmFuZ2VzIGFuZCBvcmlnaW4gKEJpb1NhbXBsZSAvIGluaGVyaXRlZCBTYW1wbGUgLyBzY2hlbWE6VGhpbmcpIGluIHNvdXJjZV9pbnZlbnRvcnkudHN2IChpbl9zY29wZT15ZXMpLglzdGF0ZWQgYnkgdXNlcgpQcmUtbWFwcGluZwlDMjIJU2NvcGUJVGFyZ2V0IC0gaWRlbnRpZnkgdGhlIGNvbmNlcHRzIHRvIGJlIG1hcHBlZAlBbGwgMzAgRVJDMDAwMDExIGZpZWxkczsgMiBtYW5kYXRvcnk6IGNvbGxlY3Rpb25fZGF0ZSwgZ2VvZ3JhcGhpY19sb2NhdGlvbl9jb3VudHJ5X2FuZG9yX3NlYQl0ZXh0IG9yIGxpbmsocykJdGFyZ2V0X2ludmVudG9yeS50c3YuIE1hbmRhdG9yeSBmaWVsZHMgbXVzdCBiZSBtYXBwZWQgb3IgZXhwbGljaXRseSB1bm1hcHBlZDsgb3B0aW9uYWwgZmllbGRzIG9ubHkgd2hlcmUgYSBzb3VyY2UgcHJvcGVydHkgZml0cy4Jc3RhdGVkIGJ5IHVzZXIgKG1hbmRhdG9yeS1maWVsZCBydWxlKQpNYXBwaW5nCUMzCVByb3RvY29sCXNvdXJjZQlodHRwczovL2Jpb3NjaGVtYXMub3JnL0Jpb1NhbXBsZSAoMC4yLURSQUZUKQlwcmVkZWZpbmVkCQlkZXJpdmVkIGZyb20gaW5wdXRzCk1hcHBpbmcJQzQJUHJvdG9jb2wJdGFyZ2V0CWh0dHBzOi8vd3d3LmViaS5hYy51ay9lbmEvYnJvd3Nlci92aWV3L0VSQzAwMDAxMQlwcmVkZWZpbmVkCQlkZXJpdmVkIGZyb20gaW5wdXRzCk1hcHBpbmcJQzUJVGVjaG5pY2FsCXBsYXRmb3JtCUNsYXVkZSBDb2RlIGFnZW50IChjbGF1ZGUtb3B1cy01LTUpICsgc2NyaXB0cy9leHRyYWN0X2ludmVudG9yaWVzLnB5LCBidWlsZF9zc3NvbS5weSwgdmFsaWRhdGVfc3Nzb20ucHkgKFB5dGhvbiBzdGRsaWIgKyBQeVlBTUwpCXRleHQgb3IgVVJJCQlkZXJpdmVkIGZyb20gaW5wdXRzCk1hcHBpbmcJQzYJUmVzb3VyY2UJUGVvcGxlICoJKG5vIE9SQ0lEIHN1cHBsaWVkKQlVUkkJUHJvZHVjZWQgYnkgYW4gQUkgYWdlbnQ7IHRoZSBjdXJhdG9yIHdobyBzaWducyBpdCBvZmYgc2hvdWxkIGFkZCB0aGVpciBPUkNJRCBoZXJlIGFuZCBhcyBjcmVhdG9yX2lkL3Jldmlld2VyX2lkIGluIHRoZSBTU1NPTSBoZWFkZXIuCVBST1BPU0VEIC0gbmVlZHMgc3Rha2Vob2xkZXIgY29uZmlybWF0aW9uCk1hcHBpbmcJQzcJUmVzb3VyY2UJZGF0ZSAmIHRpbWUgKGNvbXBsZXRlZCkJMjAyNi0xMi0wOAlZWVlZLU1NLURECQlkZXJpdmVkIGZyb20gaW5wdXRzCk1hcHBpbmcJQzgJUmVzb3VyY2UJdGltZSB0YWtlbglvbmUgYWdlbnQgc2Vzc2lvbiAofjI1IHRvb2wgY2FsbHMpCXRleHQJCWRlcml2ZWQgZnJvbSBpbnB1dHMKTWFwcGluZwlDOQkJb3V0cHV0IGZpbGUgKHZlcnNpb25lZCkJYmlvc2NoZW1hc19iaW9zYW1wbGVfdG9fZW5hX2VyYzAwMDAxMS5zc3NvbS50c3YgKG1hcHBpbmdfc2V0X3ZlcnNpb24gMC4xLjApCWxpbmsJCWRlcml2ZWQgZnJvbSBpbnB1dHMK"}, {"name": "review_record.md", "type": "text", "content": "# Review record (self-check): BioSchemas BioSample 0.2-DRAFT -> ENA ERC000011\n\n| item | value |\n|---|---|\n| File reviewed | `bioschemas_biosample_to_ena_erc000011.sssom.tsv`, mapping_set_version 0.1.0, 12 rows |\n| Protocol reviewed | `pre_mapping_answers.tsv` + SSSOM YAML header + `mapping_decisions.yaml` |\n| Reviewer | The AI agent that produced the mapping. This is not independent. The GBH2026 framework needs at least 2 independent reviewers, and none has reviewed it yet. |\n| Date | 2026-12-08 |\n| Review inputs | the pinned files in `inputs/` (sha256 in `inventory_provenance.tsv`), `source_inventory.tsv`, `target_inventory.tsv`, `coverage_report.md`, `validation_report.txt` |\n\n## Method\n1. Machine checks: `scripts/validate_sssom.py` re-parses the raw JSON-LD, HTML and XML. It checks SSSOM shape, CURIEs, enums, cardinality and labels, and confirms that every in-scope property and every mandatory field has a row. Result: PASS. I also ran it on 10 deliberately broken copies, and every one FAILED as it should (see `validation_report.txt`).\n2. Row-by-row reading: I compared each source definition with the target definition and checked the SKOS direction. `A skos:broadMatch B` means B is broader. `A skos:narrowMatch B` means B is narrower.\n3. Rejected candidates: I looked for an ERC000011 field that could fit each unmapped property and wrote the rejected fields into the row comments.\n\n## Row-by-row findings\n| # | mapping | self-check verdict |\n|---|---|---|\n| 1 | scientificName -> NoTermFound | Correct for the checklist. host_scientific_name and lab_host name a host, not the sampled organism. **Use-case gap:** ENA needs the organism (SCIENTIFIC_NAME + TAXON_ID) in the sample XML outside the checklist, so a converter must handle it separately. |\n| 2 | sex exactMatch sex | OK. Same definition. Only the value form differs: send the term label as text. |\n| 3 | developmentalStage closeMatch dev_stage | OK. Not exact, because the source also allows an age as QuantitativeValue. |\n| 4 | anatomicalStructure closeMatch tissue_type | **Judgement call.** By the definitions alone, skos:narrowMatch is defensible, because the source covers organs as well as tissues. closeMatch was chosen because tissue_type is ERC000011's only anatomical-part field and is used for organs in practice. Reviewers should decide. |\n| 5 | dateCollected exactMatch collection_date | OK. ISO 8601 values pass the regex. The field is mandatory, so a missing-value term is needed when there is no date. |\n| 6 | collector exactMatch collected_by | OK at concept level. Person/Organization objects become a name string. |\n| 7-9 | locationOfOrigin narrowMatch country/sea, region+locality, lat_lon | **Judgement call.** This is a facet split (1:n, one row each, as the framework requires). Using narrowMatch for a part of a location value is a little loose. The alternative would be relatedMatch. The country row needs normalisation to the INSDC list (294 values) and covers a mandatory field. |\n| 10 | environmentalSystem broadMatch isolation_source | OK. The direction is right: isolation_source (physical, environmental or geographic source) is broader than the habitat/ecosystem. |\n| 11 | identifier -> NoTermFound | **Judgement call.** A reviewer may prefer `skos:relatedMatch bio_material` (or specimen_voucher) for biobank-held samples. Rejected because schema:identifier identifies the sample record, while those fields identify the source material in a typed `inst:coll:id` form. |\n| 12 | name -> NoTermFound | Correct for the checklist. ENA takes the sample alias and TITLE outside the checklist. |\n\n## Other issues found (none blocking)\n- **Namespace inconsistency in the source:** the BioSample JSON-LD uses `https://discovery.biothings.io/ns/bioschemastypesdrafts/`, while the Sample JSON-LD uses `http://...`. The SSSOM file uses https throughout, which is noted in the header comment. If the hosted IRIs settle on http, the curie_map needs updating.\n- **HTML vs JSON-LD range differences:** for scientificName, the HTML adds TaxonName. For environmentalSystem, the HTML lists Text only, while the JSON-LD lists Text, URL and DefinedTerm. Neither changes a mapping. Both are recorded in `source_inventory.tsv`.\n- **Locally minted target IRIs:** `erc000011:<NAME>` expands to `https://www.ebi.ac.uk/ena/browser/view/ERC000011#<NAME>`. This is not an official ENA identifier.\n- **Justification:** `semapv:ManualMappingCuration` is used, but an AI agent did the curation. A human curator should confirm each row and add creator_id/reviewer_id, or the justification should be changed.\n- **License:** CC0 is a placeholder. The BioSchemas page is CC BY-SA, so check whether share-alike applies (pre-mapping C9).\n- **Unmapped-row convention:** NoTermFound rows use `skos:exactMatch`, which reads as \"no exact match found\". Each comment adds that no close candidate exists either.\n\n## Review sheet answers (GBH2026 workbook, sheet \"Review\")\n| cell | item | answer | note |\n|---|---|---|---|\n| C2 | 1st output file | bioschemas_biosample_to_ena_erc000011.sssom.tsv v0.1.0 | |\n| C3 | People | (none independent) | self-check by the producing agent only |\n| C4 | date | 2026-12-08 | |\n| C5 | is the mapping in the agreed format | yes | SSSOM/TSV, validator PASS |\n| C6 | were all concepts mappable | no | 3 of 10 (scientificName, identifier, name) have no ERC000011 field. Both mandatory fields are mapped. |\n| C7 | were all mappings accurate | other | no errors found by self-check; 3 judgement calls (rows 4, 7-9, 11) left for reviewers |\n| C8 | is the use case addressable | yes | for the checklist part. The organism and alias must come from outside the checklist. |\n| C9 | feedback loop | (not selected) | Needs 2 independent reviewers. Self-check recommendation: \"if yes -> hosting\" if reviewers accept rows 4, 7-9 and 11 as they stand. Otherwise \"minor changes -> update protocol, re-enter mapping\". |\n\n## Self-check decision\nI found no blocking issues, and the file is ready for independent review. It is **not validated** in the GBH2026 sense until two independent reviewers have reviewed it.\n"}, {"name": "source_inventory.tsv", "type": "binary", "mime": "text/tab-separated-values", "data_uri": "data:text/tab-separated-values;base64,aW5fc2NvcGUJcHJvcGVydHkJY3VyaWVfaW5fc291cmNlCWlyaV9pbl9zb3VyY2UJZGVmaW5lZF9pbglodG1sX3NlY3Rpb24JZGVmaW5pdGlvbglyYW5nZV9qc29ubGQJZXhwZWN0ZWRfdHlwZXNfaHRtbAlub3Rlcwp5ZXMJc2NpZW50aWZpY05hbWUJYmlvc2NoZW1hc3R5cGVzZHJhZnRzOnNjaWVudGlmaWNOYW1lCWh0dHBzOi8vZGlzY292ZXJ5LmJpb3RoaW5ncy5pby9ucy9iaW9zY2hlbWFzdHlwZXNkcmFmdHMvc2NpZW50aWZpY05hbWUJQmlvU2FtcGxlIDAuMi1EUkFGVCBKU09OLUxECVByb3BlcnRpZXMgZnJvbSBCaW9TYW1wbGUgKHBlbmRpbmcgc2NoZW1hLm9yZyBpbnRlZ3JhdGlvbikuCVRoZSBmdWxsIHNjaWVudGlmaWMgbmFtZSAob3JkZXIsIGZhbWlseSwgc3ViZmFtaWx5LCBnZW51cywgc3BlY2lmaWMgZXBpdGhldCkuCXNjaGVtYTpUZXh0IHwgc2NoZW1hOkRlZmluZWRUZXJtCURlZmluZWRUZXJtIFRleHQgVGF4b25OYW1lCXJhbmdlIGRpZmZlcnM6IEpTT04tTEQ9e0RlZmluZWRUZXJtLFRleHR9IEhUTUw9e0RlZmluZWRUZXJtLFRheG9uTmFtZSxUZXh0fQp5ZXMJc2V4CWJpb3NjaGVtYXN0eXBlc2RyYWZ0czpzZXgJaHR0cHM6Ly9kaXNjb3ZlcnkuYmlvdGhpbmdzLmlvL25zL2Jpb3NjaGVtYXN0eXBlc2RyYWZ0cy9zZXgJQmlvU2FtcGxlIDAuMi1EUkFGVCBKU09OLUxECVByb3BlcnRpZXMgZnJvbSBCaW9TYW1wbGUgKHBlbmRpbmcgc2NoZW1hLm9yZyBpbnRlZ3JhdGlvbikuCVRoZSBiaW9sb2dpY2FsIHNleCBvZiB0aGUgaW5kaXZpZHVhbCBmcm9tIHdoaWNoIHRoZSBzYW1wbGUgd2FzIG9idGFpbmVkLglzY2hlbWE6VGV4dCB8IHNjaGVtYTpVUkwgfCBzY2hlbWE6RGVmaW5lZFRlcm0JVGV4dCBEZWZpbmVkVGVybSBVUkwJCnllcwlkZXZlbG9wbWVudGFsU3RhZ2UJYmlvc2NoZW1hc3R5cGVzZHJhZnRzOmRldmVsb3BtZW50YWxTdGFnZQlodHRwczovL2Rpc2NvdmVyeS5iaW90aGluZ3MuaW8vbnMvYmlvc2NoZW1hc3R5cGVzZHJhZnRzL2RldmVsb3BtZW50YWxTdGFnZQlCaW9TYW1wbGUgMC4yLURSQUZUIEpTT04tTEQJUHJvcGVydGllcyBmcm9tIEJpb1NhbXBsZSAocGVuZGluZyBzY2hlbWEub3JnIGludGVncmF0aW9uKS4JQSB0ZW1wb3JhbCBzdWJkaXZpc2lvbiBvZiBhIGRldmVsb3BtZW50YWwgcHJvY2VzcywgaW5kaWNhdGluZyB0aGUgYWdlIG9yIHN0YWdlIG9mIHRoZSBvYmplY3Qgd2hlbiB0aGUgc2FtcGxlIHdhcyBjcmVhdGVkLglzY2hlbWE6VGV4dCB8IHNjaGVtYTpRdWFudGl0YXRpdmVWYWx1ZSB8IHNjaGVtYTpEZWZpbmVkVGVybQlUZXh0IFF1YW50aXRhdGl2ZVZhbHVlIERlZmluZWRUZXJtCQp5ZXMJYW5hdG9taWNhbFN0cnVjdHVyZQliaW9zY2hlbWFzdHlwZXNkcmFmdHM6YW5hdG9taWNhbFN0cnVjdHVyZQlodHRwczovL2Rpc2NvdmVyeS5iaW90aGluZ3MuaW8vbnMvYmlvc2NoZW1hc3R5cGVzZHJhZnRzL2FuYXRvbWljYWxTdHJ1Y3R1cmUJQmlvU2FtcGxlIDAuMi1EUkFGVCBKU09OLUxECVByb3BlcnRpZXMgZnJvbSBCaW9TYW1wbGUgKHBlbmRpbmcgc2NoZW1hLm9yZyBpbnRlZ3JhdGlvbikuCUluZGljYXRlIHRoZSBvcmdhbiBvciB0aXNzdWVzIHRoZSBzYW1wbGUgd2FzIGNvbGxlY3RlZCBmcm9tLglzY2hlbWE6QW5hdG9taWNhbFN0cnVjdHVyZSB8IHNjaGVtYTpVUkwgfCBzY2hlbWE6RGVmaW5lZFRlcm0JQW5hdG9taWNhbFN0cnVjdHVyZW9yIERlZmluZWRUZXJtIFVSTAkKeWVzCWRhdGVDb2xsZWN0ZWQJYmlvc2NoZW1hc3R5cGVzZHJhZnRzOmRhdGVDb2xsZWN0ZWQJaHR0cDovL2Rpc2NvdmVyeS5iaW90aGluZ3MuaW8vbnMvYmlvc2NoZW1hc3R5cGVzZHJhZnRzL2RhdGVDb2xsZWN0ZWQJU2FtcGxlIDAuMy1EUkFGVCBKU09OLUxEIChpbmhlcml0ZWQpCVByb3BlcnRpZXMgZnJvbSBTYW1wbGUgMC4zLURSQUZUIChwZW5kaW5nIHNjaGVtYS5vcmcgaW50ZWdyYXRpb24pLglUaGUgZGF0ZSBvbiB3aGljaCB0aGUgc2FtcGxlIHdhcyBjb2xsZWN0ZWQuCXNjaGVtYTpEYXRlIHwgc2NoZW1hOkRhdGVUaW1lCURhdGUgb3IgRGF0ZVRpbWUJSlNPTi1MRCBjb250ZXh0IHVzZXMgaHR0cDovLyBuYW1lc3BhY2UgKEJpb1NhbXBsZSBKU09OLUxEIHVzZXMgaHR0cHM6Ly8pCnllcwljb2xsZWN0b3IJYmlvc2NoZW1hc3R5cGVzZHJhZnRzOmNvbGxlY3RvcglodHRwOi8vZGlzY292ZXJ5LmJpb3RoaW5ncy5pby9ucy9iaW9zY2hlbWFzdHlwZXNkcmFmdHMvY29sbGVjdG9yCVNhbXBsZSAwLjMtRFJBRlQgSlNPTi1MRCAoaW5oZXJpdGVkKQlQcm9wZXJ0aWVzIGZyb20gU2FtcGxlIDAuMy1EUkFGVCAocGVuZGluZyBzY2hlbWEub3JnIGludGVncmF0aW9uKS4JVGhlIFBlcnNvbiBvciBPcmdhbml6YXRpb24gd2hvIGNvbGxlY3RlZCB0aGUgU2FtcGxlLglzY2hlbWE6UGVyc29uIHwgc2NoZW1hOk9yZ2FuaXphdGlvbglQZXJzb24gb3IgT3JnYW5pemF0aW9uCUpTT04tTEQgY29udGV4dCB1c2VzIGh0dHA6Ly8gbmFtZXNwYWNlIChCaW9TYW1wbGUgSlNPTi1MRCB1c2VzIGh0dHBzOi8vKQp5ZXMJbG9jYXRpb25PZk9yaWdpbgliaW9zY2hlbWFzdHlwZXNkcmFmdHM6bG9jYXRpb25PZk9yaWdpbglodHRwOi8vZGlzY292ZXJ5LmJpb3RoaW5ncy5pby9ucy9iaW9zY2hlbWFzdHlwZXNkcmFmdHMvbG9jYXRpb25PZk9yaWdpbglTYW1wbGUgMC4zLURSQUZUIEpTT04tTEQgKGluaGVyaXRlZCkJUHJvcGVydGllcyBmcm9tIFNhbXBsZSAwLjMtRFJBRlQgKHBlbmRpbmcgc2NoZW1hLm9yZyBpbnRlZ3JhdGlvbikuCVRoZSBsb2NhdGlvbiBmcm9tIHdoaWNoIHRoZSBzYW1wbGUgd2FzIG9yaWdpbmFsbHkgY29sbGVjdGVkLglzY2hlbWE6R2VvQ29vcmRpbmF0ZXMgfCBzY2hlbWE6UGxhY2UgfCBzY2hlbWE6VGV4dAlQbGFjZSBvciBHZW9Db29yZGluYXRlcyBvciBUZXh0CUpTT04tTEQgY29udGV4dCB1c2VzIGh0dHA6Ly8gbmFtZXNwYWNlIChCaW9TYW1wbGUgSlNPTi1MRCB1c2VzIGh0dHBzOi8vKQp5ZXMJZW52aXJvbm1lbnRhbFN5c3RlbQliaW9zY2hlbWFzdHlwZXNkcmFmdHM6ZW52aXJvbm1lbnRhbFN5c3RlbQlodHRwOi8vZGlzY292ZXJ5LmJpb3RoaW5ncy5pby9ucy9iaW9zY2hlbWFzdHlwZXNkcmFmdHMvZW52aXJvbm1lbnRhbFN5c3RlbQlTYW1wbGUgMC4zLURSQUZUIEpTT04tTEQgKGluaGVyaXRlZCkJUHJvcGVydGllcyBmcm9tIFNhbXBsZSAwLjMtRFJBRlQgKHBlbmRpbmcgc2NoZW1hLm9yZyBpbnRlZ3JhdGlvbikuCUEgY2F0ZWdvcnkgb3IgZGVzY3JpcHRpb24gb2YgdGhlIGhhYml0YXQgdGhhdCBkZXNjcmliZXMgZWxlbWVudHMgb2YgYW4gZWNvc3lzdGVtIHdoZXJlIHRoZSBzYW1wbGUgd2FzIGNvbGxlY3RlZC4gV2hlcmUgcG9zc2libGUgdXNlIGNvbnRyb2xsZWQgdm9jYWJ1bGFyeSBzdWNoIGFzIEVOVk8uCXNjaGVtYTpUZXh0IHwgc2NoZW1hOlVSTCB8IHNjaGVtYTpEZWZpbmVkVGVybQlUZXh0CXJhbmdlIGRpZmZlcnM6IEpTT04tTEQ9e0RlZmluZWRUZXJtLFRleHQsVVJMfSBIVE1MPXtUZXh0fTsgSlNPTi1MRCBjb250ZXh0IHVzZXMgaHR0cDovLyBuYW1lc3BhY2UgKEJpb1NhbXBsZSBKU09OLUxEIHVzZXMgaHR0cHM6Ly8pCnllcwlpZGVudGlmaWVyCXNjaGVtYTppZGVudGlmaWVyCWh0dHA6Ly9zY2hlbWEub3JnL2lkZW50aWZpZXIJc2NoZW1hLm9yZyAoaW5oZXJpdGVkIHZpYSBIVE1MIHNwZWMgdGFibGUgb25seSkJUHJvcGVydGllcyBmcm9tIFRoaW5nCVRoZSBpZGVudGlmaWVyIHByb3BlcnR5IHJlcHJlc2VudHMgYW55IGtpbmQgb2YgaWRlbnRpZmllciBmb3IgYW55IGtpbmQgb2YgVGhpbmcsIHN1Y2ggYXMgSVNCTnMsIEdUSU4gY29kZXMsIFVVSURzIGV0Yy4gU2NoZW1hLm9yZyBwcm92aWRlcyBkZWRpY2F0ZWQgcHJvcGVydGllcyBmb3IgcmVwcmVzZW50aW5nIG1hbnkgb2YgdGhlc2UsIGVpdGhlciBhcyB0ZXh0dWFsIHN0cmluZ3Mgb3IgYXMgVVJMIChVUkkpIGxpbmtzLiBTZWUgYmFja2dyb3VuZCBub3RlcyBmb3IgbW9yZSBkZXRhaWxzLgkJUHJvcGVydHlWYWx1ZSBvciBUZXh0IG9yIFVSTAkKeWVzCW5hbWUJc2NoZW1hOm5hbWUJaHR0cDovL3NjaGVtYS5vcmcvbmFtZQlzY2hlbWEub3JnIChpbmhlcml0ZWQgdmlhIEhUTUwgc3BlYyB0YWJsZSBvbmx5KQlQcm9wZXJ0aWVzIGZyb20gVGhpbmcJVGhlIG5hbWUgb2YgdGhlIGl0ZW0uCQlUZXh0CQpubwlQcm9wZXJ0eQlzY2hlbWE6UHJvcGVydHkJaHR0cDovL3NjaGVtYS5vcmcvUHJvcGVydHkJc2NoZW1hLm9yZyAoaW5oZXJpdGVkIHZpYSBIVE1MIHNwZWMgdGFibGUgb25seSkJCURlc2NyaXB0aW9uCQlFeHBlY3RlZCBUeXBlCQpubwlhZGRpdGlvbmFsUHJvcGVydHkJYmlvc2NoZW1hc3R5cGVzZHJhZnRzOmFkZGl0aW9uYWxQcm9wZXJ0eQlodHRwOi8vZGlzY292ZXJ5LmJpb3RoaW5ncy5pby9ucy9iaW9zY2hlbWFzdHlwZXNkcmFmdHMvYWRkaXRpb25hbFByb3BlcnR5CVNhbXBsZSAwLjMtRFJBRlQgSlNPTi1MRCAoaW5oZXJpdGVkKQlQcm9wZXJ0aWVzIGZyb20gU2FtcGxlIDAuMy1EUkFGVCAocGVuZGluZyBzY2hlbWEub3JnIGludGVncmF0aW9uKS4JQSBwcm9wZXJ0eS12YWx1ZSBwYWlyIHJlcHJlc2VudGluZyBhbiBhZGRpdGlvbmFsIGNoYXJhY3RlcmlzdGljIG9mIHRoZSBlbnRpdHksIHRoYXQgaXMgbm90IHJlcHJlc2VudGFibGUgYnkgYW4gZXhpc3RpbmcgcHJvcGVydHkuCXNjaGVtYTpQcm9wZXJ0eVZhbHVlCVByb3BlcnR5VmFsdWUJSlNPTi1MRCBjb250ZXh0IHVzZXMgaHR0cDovLyBuYW1lc3BhY2UgKEJpb1NhbXBsZSBKU09OLUxEIHVzZXMgaHR0cHM6Ly8pOyBIVE1MIGxpbmtzIHByb3BlcnR5IHRvIGh0dHBzOi8vc2NoZW1hLm9yZy9hZGRpdGlvbmFsUHJvcGVydHkKbm8JYWRkaXRpb25hbFR5cGUJc2NoZW1hOmFkZGl0aW9uYWxUeXBlCWh0dHA6Ly9zY2hlbWEub3JnL2FkZGl0aW9uYWxUeXBlCXNjaGVtYS5vcmcgKGluaGVyaXRlZCB2aWEgSFRNTCBzcGVjIHRhYmxlIG9ubHkpCVByb3BlcnRpZXMgZnJvbSBUaGluZwlBbiBhZGRpdGlvbmFsIHR5cGUgZm9yIHRoZSBpdGVtLCB0eXBpY2FsbHkgdXNlZCBmb3IgYWRkaW5nIG1vcmUgc3BlY2lmaWMgdHlwZXMgZnJvbSBleHRlcm5hbCB2b2NhYnVsYXJpZXMgaW4gbWljcm9kYXRhIHN5bnRheC4gVGhpcyBpcyBhIHJlbGF0aW9uc2hpcCBiZXR3ZWVuIHNvbWV0aGluZyBhbmQgYSBjbGFzcyB0aGF0IHRoZSB0aGluZyBpcyBpbi4gSW4gUkRGYSBzeW50YXgsIGl0IGlzIGJldHRlciB0byB1c2UgdGhlIG5hdGl2ZSBSREZhIHN5bnRheCAtIHRoZSAndHlwZW9mJyBhdHRyaWJ1dGUgLSBmb3IgbXVsdGlwbGUgdHlwZXMuIFNjaGVtYS5vcmcgdG9vbHMgbWF5IGhhdmUgb25seSB3ZWFrZXIgdW5kZXJzdGFuZGluZyBvZiBleHRyYSB0eXBlcywgaW4gcGFydGljdWxhciB0aG9zZSBkZWZpbmVkIGV4dGVybmFsbHkuCQlVUkwJCm5vCWFsdGVybmF0ZUlkZW50aWZpZXIJYmlvc2NoZW1hc3R5cGVzZHJhZnRzOmFsdGVybmF0ZUlkZW50aWZpZXIJaHR0cDovL2Rpc2NvdmVyeS5iaW90aGluZ3MuaW8vbnMvYmlvc2NoZW1hc3R5cGVzZHJhZnRzL2FsdGVybmF0ZUlkZW50aWZpZXIJU2FtcGxlIDAuMy1EUkFGVCBKU09OLUxEIChpbmhlcml0ZWQpCVByb3BlcnRpZXMgZnJvbSBTYW1wbGUgMC4zLURSQUZUIChwZW5kaW5nIHNjaGVtYS5vcmcgaW50ZWdyYXRpb24pLglBbiBhZGRpdGlvbmFsIGlkZW50aWZpZXIgZm9yIHRoZSBzYW1lIGluc3RhbmNlIG9mIHRoZSByZXNvdXJjZS4Jc2NoZW1hOlRleHQgfCBzY2hlbWE6VVJMIHwgc2NoZW1hOlByb3BlcnR5VmFsdWUJVGV4dAlyYW5nZSBkaWZmZXJzOiBKU09OLUxEPXtQcm9wZXJ0eVZhbHVlLFRleHQsVVJMfSBIVE1MPXtUZXh0fTsgSlNPTi1MRCBjb250ZXh0IHVzZXMgaHR0cDovLyBuYW1lc3BhY2UgKEJpb1NhbXBsZSBKU09OLUxEIHVzZXMgaHR0cHM6Ly8pCm5vCWFuYXRvbWljYWxTeXN0ZW0JYmlvc2NoZW1hc3R5cGVzZHJhZnRzOmFuYXRvbWljYWxTeXN0ZW0JaHR0cHM6Ly9kaXNjb3ZlcnkuYmlvdGhpbmdzLmlvL25zL2Jpb3NjaGVtYXN0eXBlc2RyYWZ0cy9hbmF0b21pY2FsU3lzdGVtCUJpb1NhbXBsZSAwLjItRFJBRlQgSlNPTi1MRAlQcm9wZXJ0aWVzIGZyb20gQmlvU2FtcGxlIChwZW5kaW5nIHNjaGVtYS5vcmcgaW50ZWdyYXRpb24pLglJbmRpY2F0ZSB0aGUgYW5hdG9taWNhbCBzeXN0ZW0gZnJvbSB3aGljaCB0aGUgc2FtcGxlIHdhcyBjb2xsZWN0ZWQsIGUuZy4gY2lyY3VsYXRvcnksIGRpZ2VzdGl2ZSwgZW5kb2NyaW5lLCBpbW11bmUgYW5kIG90aGVyIHN5c3RlbXMuCXNjaGVtYTpBbmF0b21pY2FsU3lzdGVtIHwgc2NoZW1hOlVSTCB8IHNjaGVtYTpEZWZpbmVkVGVybQlBbmF0b21pY2FsU3lzdGVtIG9yIERlZmluZWRUZXJtIFVSTAkKbm8JYXNzb2NpYXRlZERpc2Vhc2UJc2NoZW1hOmFzc29jaWF0ZWREaXNlYXNlCWh0dHA6Ly9zY2hlbWEub3JnL2Fzc29jaWF0ZWREaXNlYXNlCXNjaGVtYS5vcmcgKGluaGVyaXRlZCB2aWEgSFRNTCBzcGVjIHRhYmxlIG9ubHkpCVByb3BlcnRpZXMgZnJvbSBCaW9DaGVtRW50aXR5CURpc2Vhc2UgYXNzb2NpYXRlZCB0byB0aGlzIEJpb0NoZW1FbnRpdHkuIFN1Y2ggYSBkaXNlYXNlIGNhbiBiZSBhIE1lZGljYWxDb25kaXRpb24gb3IgYSBVUkwuIElmIHlvdSB3YW50IHRvIGFkZCBhbiBldmlkZW5jZSBzdXBwb3J0aW5nIHRoZSBhc3NvY2lhdGlvbiwgcGxlYXNlIHVzZSBQcm9wZXJ0eVZhbHVlLgkJTWVkaWNhbENvbmRpdGlvbiBvciBQcm9wZXJ0eVZhbHVlIG9yIFVSTAkKbm8JYXNzb2NpYXRlZFBoZW5vdHlwZQliaW9zY2hlbWFzdHlwZXNkcmFmdHM6YXNzb2NpYXRlZFBoZW5vdHlwZQlodHRwczovL2Rpc2NvdmVyeS5iaW90aGluZ3MuaW8vbnMvYmlvc2NoZW1hc3R5cGVzZHJhZnRzL2Fzc29jaWF0ZWRQaGVub3R5cGUJQmlvU2FtcGxlIDAuMi1EUkFGVCBKU09OLUxECVByb3BlcnRpZXMgZnJvbSBCaW9TYW1wbGUgKHBlbmRpbmcgc2NoZW1hLm9yZyBpbnRlZ3JhdGlvbikuCVRoZSByZWxldmFudCBkZWZpbmluZyBjaGFyYWN0ZXJpc3RpYyhzKSBleHByZXNzZWQgYnkgdGhlIGJpb2xvZ2ljYWwgc291cmNlIG9mIGEgdHlwaWNhbCBzYW1wbGUsIHVzdWFsbHkgcGh5c2ljYWwuCXNjaGVtYTpUZXh0IHwgc2NoZW1hOlF1YW50aXRhdGl2ZVZhbHVlIHwgc2NoZW1hOkRlZmluZWRUZXJtIHwgYmlvc2NoZW1hc3R5cGVzZHJhZnRzOlBoZW5vdHlwZQlUZXh0IFF1YW50aXRhdGl2ZVZhbHVlIERlZmluZWRUZXJtIGJpb3NjaGVtYXN0eXBlc2RyYWZ0czpQaGVub3R5cGUJCm5vCWJpb2xvZ2ljYWxSb2xlCXNjaGVtYTpiaW9sb2dpY2FsUm9sZQlodHRwOi8vc2NoZW1hLm9yZy9iaW9sb2dpY2FsUm9sZQlzY2hlbWEub3JnIChpbmhlcml0ZWQgdmlhIEhUTUwgc3BlYyB0YWJsZSBvbmx5KQlQcm9wZXJ0aWVzIGZyb20gQmlvQ2hlbUVudGl0eQlBIHJvbGUgcGxheWVkIGJ5IHRoZSBtb2xlY3VsYXIgZW50aXR5IHdpdGhpbiBhIGJpb2xvZ2ljYWwgY29udGV4dC4JCURlZmluZWRUZXJtCQpubwljZWxsVHlwZQliaW9zY2hlbWFzdHlwZXNkcmFmdHM6Y2VsbFR5cGUJaHR0cHM6Ly9kaXNjb3ZlcnkuYmlvdGhpbmdzLmlvL25zL2Jpb3NjaGVtYXN0eXBlc2RyYWZ0cy9jZWxsVHlwZQlCaW9TYW1wbGUgMC4yLURSQUZUIEpTT04tTEQJUHJvcGVydGllcyBmcm9tIEJpb1NhbXBsZSAocGVuZGluZyBzY2hlbWEub3JnIGludGVncmF0aW9uKS4JVGhlIGNlbGwgbGluZSwgbGluZWFnZSBvciBiaW9sb2dpY2FsL3RheG9ub21pYyBjbGFzc2lmaWNhdGlvbiBvZiBhIGNlbGwuCXNjaGVtYTpUZXh0IHwgc2NoZW1hOlVSTCB8IHNjaGVtYTpEZWZpbmVkVGVybQlUZXh0IFVSTCBEZWZpbmVkVGVybQkKbm8JY2l0YXRpb24JYmlvc2NoZW1hc3R5cGVzZHJhZnRzOmNpdGF0aW9uCWh0dHA6Ly9kaXNjb3ZlcnkuYmlvdGhpbmdzLmlvL25zL2Jpb3NjaGVtYXN0eXBlc2RyYWZ0cy9jaXRhdGlvbglTYW1wbGUgMC4zLURSQUZUIEpTT04tTEQgKGluaGVyaXRlZCkJUHJvcGVydGllcyBmcm9tIFNhbXBsZSAwLjMtRFJBRlQgKHBlbmRpbmcgc2NoZW1hLm9yZyBpbnRlZ3JhdGlvbikuCUxpc3QgcHVibGljYXRpb25zIHdoZXJlIHRoZSBzYW1wbGUgaXMgbWVudGlvbmVkIG9yIGRlc2NyaWJlZC4Jc2NoZW1hOkNyZWF0aXZlV29yayB8IHNjaGVtYTpUZXh0CUNyZWF0aXZlV29yayBvciBUZXh0CUpTT04tTEQgY29udGV4dCB1c2VzIGh0dHA6Ly8gbmFtZXNwYWNlIChCaW9TYW1wbGUgSlNPTi1MRCB1c2VzIGh0dHBzOi8vKTsgSFRNTCBsaW5rcyBwcm9wZXJ0eSB0byBodHRwczovL3NjaGVtYS5vcmcvY2l0YXRpb24Kbm8JY29sbGVjdGlvbk1ldGhvZAliaW9zY2hlbWFzdHlwZXNkcmFmdHM6Y29sbGVjdGlvbk1ldGhvZAlodHRwOi8vZGlzY292ZXJ5LmJpb3RoaW5ncy5pby9ucy9iaW9zY2hlbWFzdHlwZXNkcmFmdHMvY29sbGVjdGlvbk1ldGhvZAlTYW1wbGUgMC4zLURSQUZUIEpTT04tTEQgKGluaGVyaXRlZCkJUHJvcGVydGllcyBmcm9tIFNhbXBsZSAwLjMtRFJBRlQgKHBlbmRpbmcgc2NoZW1hLm9yZyBpbnRlZ3JhdGlvbikuCVByb3ZpZGUgaW5mb3JtYXRpb24gYWJvdXQgdGhlIGNvbmRpdGlvbnMgYW5kIG1ldGhvZHMgb2YgYWNxdWlzaXRpb24gb2Ygc2FtcGxlcy4Jc2NoZW1hOlRleHQJVGV4dAlKU09OLUxEIGNvbnRleHQgdXNlcyBodHRwOi8vIG5hbWVzcGFjZSAoQmlvU2FtcGxlIEpTT04tTEQgdXNlcyBodHRwczovLykKbm8JY29uZGl0aW9uc09mQWNjZXNzCWJpb3NjaGVtYXN0eXBlc2RyYWZ0czpjb25kaXRpb25zT2ZBY2Nlc3MJaHR0cDovL2Rpc2NvdmVyeS5iaW90aGluZ3MuaW8vbnMvYmlvc2NoZW1hc3R5cGVzZHJhZnRzL2NvbmRpdGlvbnNPZkFjY2VzcwlTYW1wbGUgMC4zLURSQUZUIEpTT04tTEQgKGluaGVyaXRlZCkJUHJvcGVydGllcyBmcm9tIFNhbXBsZSAwLjMtRFJBRlQgKHBlbmRpbmcgc2NoZW1hLm9yZyBpbnRlZ3JhdGlvbikuCVNhbXBsZSBhY2Nlc3Mgc3RhdGVtZW50IG91dGxpbmluZyBjb25kaXRpb25zL3JlcXVpcmVtZW50cyBuZWVkIHRvIGJlIGZ1bGZpbGxlZCBiZWZvcmUgYWNjZXNzIHRvIHRoZSBzYW1wbGUgaXMgZ3JhbnRlZC4Jc2NoZW1hOlRleHQJVGV4dAlKU09OLUxEIGNvbnRleHQgdXNlcyBodHRwOi8vIG5hbWVzcGFjZSAoQmlvU2FtcGxlIEpTT04tTEQgdXNlcyBodHRwczovLykKbm8JY29udGFjdFBvaW50CWJpb3NjaGVtYXN0eXBlc2RyYWZ0czpjb250YWN0UG9pbnQJaHR0cDovL2Rpc2NvdmVyeS5iaW90aGluZ3MuaW8vbnMvYmlvc2NoZW1hc3R5cGVzZHJhZnRzL2NvbnRhY3RQb2ludAlTYW1wbGUgMC4zLURSQUZUIEpTT04tTEQgKGluaGVyaXRlZCkJUHJvcGVydGllcyBmcm9tIFNhbXBsZSAwLjMtRFJBRlQgKHBlbmRpbmcgc2NoZW1hLm9yZyBpbnRlZ3JhdGlvbikuCUEgcGVyc29uIG9yIG9yZ2FuaXphdGlvbiB0aGF0IGNhbiBiZSBjb250YWN0ZWQgZm9yIG1vcmUgaW5mb3JtYXRpb24gb3Igc3VwcG9ydC4Jc2NoZW1hOlBlcnNvbiB8IHNjaGVtYTpPcmdhbml6YXRpb24JUGVyc29uIG9yIE9yZ2FuaXphdGlvbglKU09OLUxEIGNvbnRleHQgdXNlcyBodHRwOi8vIG5hbWVzcGFjZSAoQmlvU2FtcGxlIEpTT04tTEQgdXNlcyBodHRwczovLyk7IEhUTUwgbGlua3MgcHJvcGVydHkgdG8gaHR0cHM6Ly9zY2hlbWEub3JnL2NvbnRhY3RQb2ludApubwljb250cmlidXRvcgliaW9zY2hlbWFzdHlwZXNkcmFmdHM6Y29udHJpYnV0b3IJaHR0cDovL2Rpc2NvdmVyeS5iaW90aGluZ3MuaW8vbnMvYmlvc2NoZW1hc3R5cGVzZHJhZnRzL2NvbnRyaWJ1dG9yCVNhbXBsZSAwLjMtRFJBRlQgSlNPTi1MRCAoaW5oZXJpdGVkKQlQcm9wZXJ0aWVzIGZyb20gU2FtcGxlIDAuMy1EUkFGVCAocGVuZGluZyBzY2hlbWEub3JnIGludGVncmF0aW9uKS4JQSBwZXJzb24gb3Igb3JnYW5pemF0aW9uIHRoYXQgY29udHJpYnV0ZXMgdG8gdGhlIHdvcmsuCXNjaGVtYTpQZXJzb24gfCBzY2hlbWE6T3JnYW5pemF0aW9uCVBlcnNvbiBvciBPcmdhbml6YXRpb24JSlNPTi1MRCBjb250ZXh0IHVzZXMgaHR0cDovLyBuYW1lc3BhY2UgKEJpb1NhbXBsZSBKU09OLUxEIHVzZXMgaHR0cHM6Ly8pOyBIVE1MIGxpbmtzIHByb3BlcnR5IHRvIGh0dHBzOi8vc2NoZW1hLm9yZy9jb250cmlidXRvcgpubwlkYXRlQ3JlYXRlZAliaW9zY2hlbWFzdHlwZXNkcmFmdHM6ZGF0ZUNyZWF0ZWQJaHR0cDovL2Rpc2NvdmVyeS5iaW90aGluZ3MuaW8vbnMvYmlvc2NoZW1hc3R5cGVzZHJhZnRzL2RhdGVDcmVhdGVkCVNhbXBsZSAwLjMtRFJBRlQgSlNPTi1MRCAoaW5oZXJpdGVkKQlQcm9wZXJ0aWVzIGZyb20gU2FtcGxlIDAuMy1EUkFGVCAocGVuZGluZyBzY2hlbWEub3JnIGludGVncmF0aW9uKS4JVGhlIGRhdGUgdGhlIHNhbXBsZSB3YXMgY3JlYXRlZCBvciBhZGRlZCB0byBhIERhdGFGZWVkLglzY2hlbWE6RGF0ZSB8IHNjaGVtYTpEYXRlVGltZQlEYXRlIG9yIERhdGVUaW1lCUpTT04tTEQgY29udGV4dCB1c2VzIGh0dHA6Ly8gbmFtZXNwYWNlIChCaW9TYW1wbGUgSlNPTi1MRCB1c2VzIGh0dHBzOi8vKTsgSFRNTCBsaW5rcyBwcm9wZXJ0eSB0byBodHRwczovL3NjaGVtYS5vcmcvZGF0ZUNyZWF0ZWQKbm8JZGF0ZU1vZGlmaWVkCWJpb3NjaGVtYXN0eXBlc2RyYWZ0czpkYXRlTW9kaWZpZWQJaHR0cDovL2Rpc2NvdmVyeS5iaW90aGluZ3MuaW8vbnMvYmlvc2NoZW1hc3R5cGVzZHJhZnRzL2RhdGVNb2RpZmllZAlTYW1wbGUgMC4zLURSQUZUIEpTT04tTEQgKGluaGVyaXRlZCkJUHJvcGVydGllcyBmcm9tIFNhbXBsZSAwLjMtRFJBRlQgKHBlbmRpbmcgc2NoZW1hLm9yZyBpbnRlZ3JhdGlvbikuCVRoZSBkYXRlIHRoZSBzYW1wbGUgcmVjb3JkIHdhcyBsYXN0IHVwZGF0ZWQuCXNjaGVtYTpEYXRlIHwgc2NoZW1hOkRhdGVUaW1lCURhdGUgb3IgRGF0ZVRpbWUJSlNPTi1MRCBjb250ZXh0IHVzZXMgaHR0cDovLyBuYW1lc3BhY2UgKEJpb1NhbXBsZSBKU09OLUxEIHVzZXMgaHR0cHM6Ly8pOyBIVE1MIGxpbmtzIHByb3BlcnR5IHRvIGh0dHBzOi8vc2NoZW1hLm9yZy9kYXRlTW9kaWZpZWQKbm8JZGF0ZVByb2Nlc3NlZAliaW9zY2hlbWFzdHlwZXNkcmFmdHM6ZGF0ZVByb2Nlc3NlZAlodHRwOi8vZGlzY292ZXJ5LmJpb3RoaW5ncy5pby9ucy9iaW9zY2hlbWFzdHlwZXNkcmFmdHMvZGF0ZVByb2Nlc3NlZAlTYW1wbGUgMC4zLURSQUZUIEpTT04tTEQgKGluaGVyaXRlZCkJUHJvcGVydGllcyBmcm9tIFNhbXBsZSAwLjMtRFJBRlQgKHBlbmRpbmcgc2NoZW1hLm9yZyBpbnRlZ3JhdGlvbikuCVRoZSBkYXRlIHRoZSBzYW1wbGUgd2FzIHByb2Nlc3NlZCBvciB1c2VkIGluIGEgbWV0aG9kLglzY2hlbWE6RGF0ZSB8IHNjaGVtYTpEYXRlVGltZQlEYXRlIG9yIERhdGVUaW1lCUpTT04tTEQgY29udGV4dCB1c2VzIGh0dHA6Ly8gbmFtZXNwYWNlIChCaW9TYW1wbGUgSlNPTi1MRCB1c2VzIGh0dHBzOi8vKQpubwlkYXRlUHVibGlzaGVkCWJpb3NjaGVtYXN0eXBlc2RyYWZ0czpkYXRlUHVibGlzaGVkCWh0dHA6Ly9kaXNjb3ZlcnkuYmlvdGhpbmdzLmlvL25zL2Jpb3NjaGVtYXN0eXBlc2RyYWZ0cy9kYXRlUHVibGlzaGVkCVNhbXBsZSAwLjMtRFJBRlQgSlNPTi1MRCAoaW5oZXJpdGVkKQlQcm9wZXJ0aWVzIGZyb20gU2FtcGxlIDAuMy1EUkFGVCAocGVuZGluZyBzY2hlbWEub3JnIGludGVncmF0aW9uKS4JVGhlIGRhdGUgd2hlbiB0aGUgcmVjb3JkIG9mIHRoZSBzYW1wbGUgd2lsbCBiZSBtYWRlIHB1YmxpY2x5IGF2YWlsYWJsZS4Jc2NoZW1hOkRhdGUgfCBzY2hlbWE6RGF0ZVRpbWUJRGF0ZSBvciBEYXRlVGltZQlKU09OLUxEIGNvbnRleHQgdXNlcyBodHRwOi8vIG5hbWVzcGFjZSAoQmlvU2FtcGxlIEpTT04tTEQgdXNlcyBodHRwczovLyk7IEhUTUwgbGlua3MgcHJvcGVydHkgdG8gaHR0cHM6Ly9zY2hlbWEub3JnL2RhdGVQdWJsaXNoZWQKbm8JZGVzY3JpcHRpb24Jc2NoZW1hOmRlc2NyaXB0aW9uCWh0dHA6Ly9zY2hlbWEub3JnL2Rlc2NyaXB0aW9uCXNjaGVtYS5vcmcgKGluaGVyaXRlZCB2aWEgSFRNTCBzcGVjIHRhYmxlIG9ubHkpCVByb3BlcnRpZXMgZnJvbSBUaGluZwlBIGRlc2NyaXB0aW9uIG9mIHRoZSBpdGVtLgkJVGV4dAkKbm8JZGlzYW1iaWd1YXRpbmdEZXNjcmlwdGlvbglzY2hlbWE6ZGlzYW1iaWd1YXRpbmdEZXNjcmlwdGlvbglodHRwOi8vc2NoZW1hLm9yZy9kaXNhbWJpZ3VhdGluZ0Rlc2NyaXB0aW9uCXNjaGVtYS5vcmcgKGluaGVyaXRlZCB2aWEgSFRNTCBzcGVjIHRhYmxlIG9ubHkpCVByb3BlcnRpZXMgZnJvbSBUaGluZwlBIHN1YnByb3BlcnR5IG9mIGRlc2NyaXB0aW9uLiBBIHNob3J0IGRlc2NyaXB0aW9uIG9mIHRoZSBpdGVtIHVzZWQgdG8gZGlzYW1iaWd1YXRlIGZyb20gb3RoZXIsIHNpbWlsYXIgaXRlbXMuIEluZm9ybWF0aW9uIGZyb20gb3RoZXIgcHJvcGVydGllcyAoaW4gcGFydGljdWxhciwgbmFtZSkgbWF5IGJlIG5lY2Vzc2FyeSBmb3IgdGhlIGRlc2NyaXB0aW9uIHRvIGJlIHVzZWZ1bCBmb3IgZGlzYW1iaWd1YXRpb24uCQlUZXh0CQpubwlldGhpY3MJYmlvc2NoZW1hc3R5cGVzZHJhZnRzOmV0aGljcwlodHRwOi8vZGlzY292ZXJ5LmJpb3RoaW5ncy5pby9ucy9iaW9zY2hlbWFzdHlwZXNkcmFmdHMvZXRoaWNzCVNhbXBsZSAwLjMtRFJBRlQgSlNPTi1MRCAoaW5oZXJpdGVkKQlQcm9wZXJ0aWVzIGZyb20gU2FtcGxlIDAuMy1EUkFGVCAocGVuZGluZyBzY2hlbWEub3JnIGludGVncmF0aW9uKS4JSW5kaWNhdGUgd2hpY2ggZXRoaWNzIHBvbGljaWVzIGFuZC9vciBzb2NpYWwgY29uc2lkZXJhdGlvbnMgYXJlIGFzc29jaWF0ZWQgd2l0aCB0aGUgc2FtcGxlLglzY2hlbWE6VGV4dAlUZXh0CUpTT04tTEQgY29udGV4dCB1c2VzIGh0dHA6Ly8gbmFtZXNwYWNlIChCaW9TYW1wbGUgSlNPTi1MRCB1c2VzIGh0dHBzOi8vKQpubwlleHBlcmltZW50YWxQdXJwb3NlCWJpb3NjaGVtYXN0eXBlc2RyYWZ0czpleHBlcmltZW50YWxQdXJwb3NlCWh0dHA6Ly9kaXNjb3ZlcnkuYmlvdGhpbmdzLmlvL25zL2Jpb3NjaGVtYXN0eXBlc2RyYWZ0cy9leHBlcmltZW50YWxQdXJwb3NlCVNhbXBsZSAwLjMtRFJBRlQgSlNPTi1MRCAoaW5oZXJpdGVkKQlQcm9wZXJ0aWVzIGZyb20gU2FtcGxlIDAuMy1EUkFGVCAocGVuZGluZyBzY2hlbWEub3JnIGludGVncmF0aW9uKS4JRGVzY3JpYmUgdGhlIHBsYW5uZWQgb3IgZXhlY3V0ZWQgZXhwZXJpbWVudGFsIHByb2NlZHVyZXMgaW52b2x2aW5nIHRoZSBzYW1wbGVzLglzY2hlbWE6VGV4dAlUZXh0CUpTT04tTEQgY29udGV4dCB1c2VzIGh0dHA6Ly8gbmFtZXNwYWNlIChCaW9TYW1wbGUgSlNPTi1MRCB1c2VzIGh0dHBzOi8vKQpubwlmdW5kaW5nCWJpb3NjaGVtYXN0eXBlc2RyYWZ0czpmdW5kaW5nCWh0dHA6Ly9kaXNjb3ZlcnkuYmlvdGhpbmdzLmlvL25zL2Jpb3NjaGVtYXN0eXBlc2RyYWZ0cy9mdW5kaW5nCVNhbXBsZSAwLjMtRFJBRlQgSlNPTi1MRCAoaW5oZXJpdGVkKQlQcm9wZXJ0aWVzIGZyb20gU2FtcGxlIDAuMy1EUkFGVCAocGVuZGluZyBzY2hlbWEub3JnIGludGVncmF0aW9uKS4JUHJvdmlkZSBmdW5kaW5nIGluZm9ybWF0aW9uLglzY2hlbWE6R3JhbnQJR3JhbnQJSlNPTi1MRCBjb250ZXh0IHVzZXMgaHR0cDovLyBuYW1lc3BhY2UgKEJpb1NhbXBsZSBKU09OLUxEIHVzZXMgaHR0cHM6Ly8pOyBIVE1MIGxpbmtzIHByb3BlcnR5IHRvIGh0dHBzOi8vc2NoZW1hLm9yZy9mdW5kaW5nCm5vCWhhc1BhcnQJYmlvc2NoZW1hc3R5cGVzZHJhZnRzOmhhc1BhcnQJaHR0cDovL2Rpc2NvdmVyeS5iaW90aGluZ3MuaW8vbnMvYmlvc2NoZW1hc3R5cGVzZHJhZnRzL2hhc1BhcnQJU2FtcGxlIDAuMy1EUkFGVCBKU09OLUxEIChpbmhlcml0ZWQpCVByb3BlcnRpZXMgZnJvbSBTYW1wbGUgMC4zLURSQUZUIChwZW5kaW5nIHNjaGVtYS5vcmcgaW50ZWdyYXRpb24pLglEZXNjcmliZSByZWxhdGVkIGl0ZW1zIGluY2x1ZGluZyBvdGhlciByZXNvdXJjZXMgcmVsYXRlZCB0byB0aGUgc2FtcGxlcy4gRm9yIGV4YW1wbGUgYSBzdWJzYW1wbGUgb2YgdGhpcyBzYW1wbGUuCWJpb3NjaGVtYXN0eXBlc2RyYWZ0czpTYW1wbGUgfCBzY2hlbWE6Q3JlYXRpdmVXb3JrIHwgc2NoZW1hOkltYWdlT2JqZWN0IHwgc2NoZW1hOlRleHQgfCBzY2hlbWE6VVJMCUNyZWF0aXZlV29yayBvciBJbWFnZU9iamVjdCBvciBVUkwgb3IgVGV4dAlyYW5nZSBkaWZmZXJzOiBKU09OLUxEPXtDcmVhdGl2ZVdvcmssSW1hZ2VPYmplY3QsU2FtcGxlLFRleHQsVVJMfSBIVE1MPXtDcmVhdGl2ZVdvcmssSW1hZ2VPYmplY3QsVGV4dCxVUkx9OyBKU09OLUxEIGNvbnRleHQgdXNlcyBodHRwOi8vIG5hbWVzcGFjZSAoQmlvU2FtcGxlIEpTT04tTEQgdXNlcyBodHRwczovLyk7IEhUTUwgbGlua3MgcHJvcGVydHkgdG8gaHR0cHM6Ly9zY2hlbWEub3JnL2hhc1BhcnQKbm8JaW1hZ2UJc2NoZW1hOmltYWdlCWh0dHA6Ly9zY2hlbWEub3JnL2ltYWdlCXNjaGVtYS5vcmcgKGluaGVyaXRlZCB2aWEgSFRNTCBzcGVjIHRhYmxlIG9ubHkpCVByb3BlcnRpZXMgZnJvbSBUaGluZwlBbiBpbWFnZSBvZiB0aGUgaXRlbS4gVGhpcyBjYW4gYmUgYSBVUkwgb3IgYSBmdWxseSBkZXNjcmliZWQgSW1hZ2VPYmplY3QuCQlJbWFnZU9iamVjdCBvciBVUkwJCm5vCWluc3RydW1lbnQJYmlvc2NoZW1hc3R5cGVzZHJhZnRzOmluc3RydW1lbnQJaHR0cDovL2Rpc2NvdmVyeS5iaW90aGluZ3MuaW8vbnMvYmlvc2NoZW1hc3R5cGVzZHJhZnRzL2luc3RydW1lbnQJU2FtcGxlIDAuMy1EUkFGVCBKU09OLUxEIChpbmhlcml0ZWQpCVByb3BlcnRpZXMgZnJvbSBTYW1wbGUgMC4zLURSQUZUIChwZW5kaW5nIHNjaGVtYS5vcmcgaW50ZWdyYXRpb24pLglQcm92aWRlIGRlc2NyaXB0aW9uIG9mIGluc3RydW1lbnRzIGFuZCBkZXZpY2VzIHVzZWQgaW4gY29sbGVjdGluZywgcHJvY2Vzc2luZyBhbmQgYW5hbHlzaXMgb2Ygc2FtcGxlcy4Jc2NoZW1hOlRleHQgfCBzY2hlbWE6VVJMIHwgc2NoZW1hOkRlZmluZWRUZXJtCVRleHQgb3IgVVJMCXJhbmdlIGRpZmZlcnM6IEpTT04tTEQ9e0RlZmluZWRUZXJtLFRleHQsVVJMfSBIVE1MPXtUZXh0LFVSTH07IEpTT04tTEQgY29udGV4dCB1c2VzIGh0dHA6Ly8gbmFtZXNwYWNlIChCaW9TYW1wbGUgSlNPTi1MRCB1c2VzIGh0dHBzOi8vKTsgSFRNTCBsaW5rcyBwcm9wZXJ0eSB0byBodHRwczovL3NjaGVtYS5vcmcvaW5zdHJ1bWVudApubwlpc0NvbnRyb2wJYmlvc2NoZW1hc3R5cGVzZHJhZnRzOmlzQ29udHJvbAlodHRwOi8vZGlzY292ZXJ5LmJpb3RoaW5ncy5pby9ucy9iaW9zY2hlbWFzdHlwZXNkcmFmdHMvaXNDb250cm9sCVNhbXBsZSAwLjMtRFJBRlQgSlNPTi1MRCAoaW5oZXJpdGVkKQlQcm9wZXJ0aWVzIGZyb20gU2FtcGxlIDAuMy1EUkFGVCAocGVuZGluZyBzY2hlbWEub3JnIGludGVncmF0aW9uKS4JSW5kaWNhdGVzIHdoZXRoZXIgdGhlIHNhbXBsZSBpcyBiZWluZyB1c2VkIGFzIGEgbm9ybWFsIGNvbnRyb2wsIG1heSBiZSBpbiBjb21iaW5hdGlvbiB3aXRoIGFub3RoZXIgc2FtcGxlLglzY2hlbWE6Qm9vbGVhbiB8IHNjaGVtYTpFbnVtZXJhdGlvbglCb29sZWFuCXJhbmdlIGRpZmZlcnM6IEpTT04tTEQ9e0Jvb2xlYW4sRW51bWVyYXRpb259IEhUTUw9e0Jvb2xlYW59OyBKU09OLUxEIGNvbnRleHQgdXNlcyBodHRwOi8vIG5hbWVzcGFjZSAoQmlvU2FtcGxlIEpTT04tTEQgdXNlcyBodHRwczovLykKbm8JaXNJbnZvbHZlZEluQmlvbG9naWNhbFByb2Nlc3MJc2NoZW1hOmlzSW52b2x2ZWRJbkJpb2xvZ2ljYWxQcm9jZXNzCWh0dHA6Ly9zY2hlbWEub3JnL2lzSW52b2x2ZWRJbkJpb2xvZ2ljYWxQcm9jZXNzCXNjaGVtYS5vcmcgKGluaGVyaXRlZCB2aWEgSFRNTCBzcGVjIHRhYmxlIG9ubHkpCVByb3BlcnRpZXMgZnJvbSBCaW9DaGVtRW50aXR5CUJpb2xvZ2ljYWwgcHJvY2VzcyB0aGlzIEJpb0NoZW1FbnRpdHkgaXMgaW52b2x2ZWQgaW47IHBsZWFzZSB1c2UgUHJvcGVydHlWYWx1ZSBpZiB5b3Ugd2FudCB0byBpbmNsdWRlIGFueSBldmlkZW5jZS4JCURlZmluZWRUZXJtIG9yIFByb3BlcnR5VmFsdWUgb3IgVVJMCQpubwlpc0xvY2F0ZWRJblN1YmNlbGx1bGFyTG9jYXRpb24Jc2NoZW1hOmlzTG9jYXRlZEluU3ViY2VsbHVsYXJMb2NhdGlvbglodHRwOi8vc2NoZW1hLm9yZy9pc0xvY2F0ZWRJblN1YmNlbGx1bGFyTG9jYXRpb24Jc2NoZW1hLm9yZyAoaW5oZXJpdGVkIHZpYSBIVE1MIHNwZWMgdGFibGUgb25seSkJUHJvcGVydGllcyBmcm9tIEJpb0NoZW1FbnRpdHkJU3ViY2VsbHVsYXIgbG9jYXRpb24gd2hlcmUgdGhpcyBCaW9DaGVtRW50aXR5IGlzIGxvY2F0ZWQ7IHBsZWFzZSB1c2UgUHJvcGVydHlWYWx1ZSBpZiB5b3Ugd2FudCB0byBpbmNsdWRlIGFueSBldmlkZW5jZS4JCURlZmluZWRUZXJtIG9yIFByb3BlcnR5VmFsdWUgb3IgVVJMCQpubwlpc1BhcnRPZgliaW9zY2hlbWFzdHlwZXNkcmFmdHM6aXNQYXJ0T2YJaHR0cDovL2Rpc2NvdmVyeS5iaW90aGluZ3MuaW8vbnMvYmlvc2NoZW1hc3R5cGVzZHJhZnRzL2lzUGFydE9mCVNhbXBsZSAwLjMtRFJBRlQgSlNPTi1MRCAoaW5oZXJpdGVkKQlQcm9wZXJ0aWVzIGZyb20gU2FtcGxlIDAuMy1EUkFGVCAocGVuZGluZyBzY2hlbWEub3JnIGludGVncmF0aW9uKS4JRGVzY3JpYmUgcmVsYXRlZCBpdGVtcyBpbmNsdWRpbmcgb3RoZXIgcmVzb3VyY2VzIHJlbGF0ZWQgdG8gdGhlIHNhbXBsZXMuIEZvciBleGFtcGxlIGEgc3VwZXJzYW1wbGUgb2YgdGhpcyBzYW1wbGUuCWJpb3NjaGVtYXN0eXBlc2RyYWZ0czpTYW1wbGUgfCBzY2hlbWE6Q3JlYXRpdmVXb3JrIHwgc2NoZW1hOkltYWdlT2JqZWN0IHwgc2NoZW1hOlRleHQgfCBzY2hlbWE6VVJMCUNyZWF0aXZlV29yayBvciBJbWFnZU9iamVjdCBvciBVUkwgb3IgVGV4dAlyYW5nZSBkaWZmZXJzOiBKU09OLUxEPXtDcmVhdGl2ZVdvcmssSW1hZ2VPYmplY3QsU2FtcGxlLFRleHQsVVJMfSBIVE1MPXtDcmVhdGl2ZVdvcmssSW1hZ2VPYmplY3QsVGV4dCxVUkx9OyBKU09OLUxEIGNvbnRleHQgdXNlcyBodHRwOi8vIG5hbWVzcGFjZSAoQmlvU2FtcGxlIEpTT04tTEQgdXNlcyBodHRwczovLyk7IEhUTUwgbGlua3MgcHJvcGVydHkgdG8gaHR0cHM6Ly9zY2hlbWEub3JnL2lzUGFydE9mCm5vCWlzUmVsYXRlZFRvCWJpb3NjaGVtYXN0eXBlc2RyYWZ0czppc1JlbGF0ZWRUbwlodHRwOi8vZGlzY292ZXJ5LmJpb3RoaW5ncy5pby9ucy9iaW9zY2hlbWFzdHlwZXNkcmFmdHMvaXNSZWxhdGVkVG8JU2FtcGxlIDAuMy1EUkFGVCBKU09OLUxEIChpbmhlcml0ZWQpCVByb3BlcnRpZXMgZnJvbSBTYW1wbGUgMC4zLURSQUZUIChwZW5kaW5nIHNjaGVtYS5vcmcgaW50ZWdyYXRpb24pLglEZXNjcmliZSByZWxhdGVkIGl0ZW1zIGluY2x1ZGluZyBvdGhlciByZXNvdXJjZXMgcmVsYXRlZCB0byB0aGUgc2FtcGxlcy4JYmlvc2NoZW1hc3R5cGVzZHJhZnRzOlNhbXBsZSB8IHNjaGVtYTpDcmVhdGl2ZVdvcmsgfCBzY2hlbWE6SW1hZ2VPYmplY3QgfCBzY2hlbWE6VGV4dCB8IHNjaGVtYTpVUkwJQ3JlYXRpdmVXb3JrIG9yIEltYWdlT2JqZWN0IG9yIFVSTCBvciBUZXh0CXJhbmdlIGRpZmZlcnM6IEpTT04tTEQ9e0NyZWF0aXZlV29yayxJbWFnZU9iamVjdCxTYW1wbGUsVGV4dCxVUkx9IEhUTUw9e0NyZWF0aXZlV29yayxJbWFnZU9iamVjdCxUZXh0LFVSTH07IEpTT04tTEQgY29udGV4dCB1c2VzIGh0dHA6Ly8gbmFtZXNwYWNlIChCaW9TYW1wbGUgSlNPTi1MRCB1c2VzIGh0dHBzOi8vKTsgSFRNTCBsaW5rcyBwcm9wZXJ0eSB0byBodHRwczovL3NjaGVtYS5vcmcvaXNSZWxhdGVkVG8Kbm8JaXRlbUxvY2F0aW9uCWJpb3NjaGVtYXN0eXBlc2RyYWZ0czppdGVtTG9jYXRpb24JaHR0cDovL2Rpc2NvdmVyeS5iaW90aGluZ3MuaW8vbnMvYmlvc2NoZW1hc3R5cGVzZHJhZnRzL2l0ZW1Mb2NhdGlvbglTYW1wbGUgMC4zLURSQUZUIEpTT04tTEQgKGluaGVyaXRlZCkJUHJvcGVydGllcyBmcm9tIFNhbXBsZSAwLjMtRFJBRlQgKHBlbmRpbmcgc2NoZW1hLm9yZyBpbnRlZ3JhdGlvbikuCUN1cnJlbnQgbG9jYXRpb24gb2YgdGhlIHNhbXBsZS4Jc2NoZW1hOkdlb0Nvb3JkaW5hdGVzIHwgc2NoZW1hOlBsYWNlIHwgc2NoZW1hOlRleHQJUGxhY2Ugb3IgR2VvQ29vcmRpbmF0ZXMgb3IgVGV4dAlKU09OLUxEIGNvbnRleHQgdXNlcyBodHRwOi8vIG5hbWVzcGFjZSAoQmlvU2FtcGxlIEpTT04tTEQgdXNlcyBodHRwczovLyk7IEhUTUwgbGlua3MgcHJvcGVydHkgdG8gaHR0cHM6Ly9zY2hlbWEub3JnL2l0ZW1Mb2NhdGlvbgpubwlrZXl3b3JkcwliaW9zY2hlbWFzdHlwZXNkcmFmdHM6a2V5d29yZHMJaHR0cDovL2Rpc2NvdmVyeS5iaW90aGluZ3MuaW8vbnMvYmlvc2NoZW1hc3R5cGVzZHJhZnRzL2tleXdvcmRzCVNhbXBsZSAwLjMtRFJBRlQgSlNPTi1MRCAoaW5oZXJpdGVkKQlQcm9wZXJ0aWVzIGZyb20gU2FtcGxlIDAuMy1EUkFGVCAocGVuZGluZyBzY2hlbWEub3JnIGludGVncmF0aW9uKS4JVGVybXMgdGhhdCBjYXB0dXJlIHRoZSBtYWluIHRvcGljcyBlLmcuIGNhbmNlciwgcGxhbnQgYmlvbG9neS4Jc2NoZW1hOlRleHQgfCBzY2hlbWE6VVJMIHwgc2NoZW1hOkRlZmluZWRUZXJtCVRleHQJcmFuZ2UgZGlmZmVyczogSlNPTi1MRD17RGVmaW5lZFRlcm0sVGV4dCxVUkx9IEhUTUw9e1RleHR9OyBKU09OLUxEIGNvbnRleHQgdXNlcyBodHRwOi8vIG5hbWVzcGFjZSAoQmlvU2FtcGxlIEpTT04tTEQgdXNlcyBodHRwczovLyk7IEhUTUwgbGlua3MgcHJvcGVydHkgdG8gaHR0cHM6Ly9zY2hlbWEub3JnL2tleXdvcmRzCm5vCWxvY2F0aW9uQ3JlYXRlZAliaW9zY2hlbWFzdHlwZXNkcmFmdHM6bG9jYXRpb25DcmVhdGVkCWh0dHA6Ly9kaXNjb3ZlcnkuYmlvdGhpbmdzLmlvL25zL2Jpb3NjaGVtYXN0eXBlc2RyYWZ0cy9sb2NhdGlvbkNyZWF0ZWQJU2FtcGxlIDAuMy1EUkFGVCBKU09OLUxEIChpbmhlcml0ZWQpCVByb3BlcnRpZXMgZnJvbSBTYW1wbGUgMC4zLURSQUZUIChwZW5kaW5nIHNjaGVtYS5vcmcgaW50ZWdyYXRpb24pLglUaGUgcGxhY2Ugd2hlcmUgYSBzYW1wbGUgdW5kZXJ3ZW50IHByb2Nlc3Npbmcgb3IgY3JlYXRpb24sIGRpc3RpbmN0IGZyb20gaXRzIG9yaWdpbmFsIGxvY2F0aW9uLglzY2hlbWE6R2VvQ29vcmRpbmF0ZXMgfCBzY2hlbWE6UGxhY2UgfCBzY2hlbWE6VGV4dAlQbGFjZSBvciBHZW9Db29yZGluYXRlcyBvciBUZXh0CUpTT04tTEQgY29udGV4dCB1c2VzIGh0dHA6Ly8gbmFtZXNwYWNlIChCaW9TYW1wbGUgSlNPTi1MRCB1c2VzIGh0dHBzOi8vKTsgSFRNTCBsaW5rcyBwcm9wZXJ0eSB0byBodHRwczovL3NjaGVtYS5vcmcvbG9jYXRpb25DcmVhdGVkCm5vCW1haW5FbnRpdHlPZlBhZ2UJc2NoZW1hOm1haW5FbnRpdHlPZlBhZ2UJaHR0cDovL3NjaGVtYS5vcmcvbWFpbkVudGl0eU9mUGFnZQlzY2hlbWEub3JnIChpbmhlcml0ZWQgdmlhIEhUTUwgc3BlYyB0YWJsZSBvbmx5KQlQcm9wZXJ0aWVzIGZyb20gVGhpbmcJSW5kaWNhdGVzIGEgcGFnZSAob3Igb3RoZXIgQ3JlYXRpdmVXb3JrKSBmb3Igd2hpY2ggdGhpcyB0aGluZyBpcyB0aGUgbWFpbiBlbnRpdHkgYmVpbmcgZGVzY3JpYmVkLiBTZWUgYmFja2dyb3VuZCBub3RlcyBmb3IgZGV0YWlscy4gSW52ZXJzZSBwcm9wZXJ0eTogbWFpbkVudGl0eQkJQ3JlYXRpdmVXb3JrIG9yIFVSTAkKbm8JbWFpbnRhaW5lcgliaW9zY2hlbWFzdHlwZXNkcmFmdHM6bWFpbnRhaW5lcglodHRwOi8vZGlzY292ZXJ5LmJpb3RoaW5ncy5pby9ucy9iaW9zY2hlbWFzdHlwZXNkcmFmdHMvbWFpbnRhaW5lcglTYW1wbGUgMC4zLURSQUZUIEpTT04tTEQgKGluaGVyaXRlZCkJUHJvcGVydGllcyBmcm9tIFNhbXBsZSAwLjMtRFJBRlQgKHBlbmRpbmcgc2NoZW1hLm9yZyBpbnRlZ3JhdGlvbikuCVRoZSBQZXJzb24gb3IgT3JnYW5pemF0aW9uIHdobyBpcyByZXNwb25zaWJsZSBmb3IgdGhlIFNhbXBsZS4Jc2NoZW1hOlBlcnNvbiB8IHNjaGVtYTpPcmdhbml6YXRpb24JUGVyc29uIG9yIE9yZ2FuaXphdGlvbglKU09OLUxEIGNvbnRleHQgdXNlcyBodHRwOi8vIG5hbWVzcGFjZSAoQmlvU2FtcGxlIEpTT04tTEQgdXNlcyBodHRwczovLyk7IEhUTUwgbGlua3MgcHJvcGVydHkgdG8gaHR0cHM6Ly9zY2hlbWEub3JnL21haW50YWluZXIKbm8JcG90ZW50aWFsQWN0aW9uCXNjaGVtYTpwb3RlbnRpYWxBY3Rpb24JaHR0cDovL3NjaGVtYS5vcmcvcG90ZW50aWFsQWN0aW9uCXNjaGVtYS5vcmcgKGluaGVyaXRlZCB2aWEgSFRNTCBzcGVjIHRhYmxlIG9ubHkpCVByb3BlcnRpZXMgZnJvbSBUaGluZwlJbmRpY2F0ZXMgYSBwb3RlbnRpYWwgQWN0aW9uLCB3aGljaCBkZXNjcmliZXMgYW4gaWRlYWxpemVkIGFjdGlvbiBpbiB3aGljaCB0aGlzIHRoaW5nIHdvdWxkIHBsYXkgYW4gJ29iamVjdCcgcm9sZS4JCUFjdGlvbgkKbm8JcHJvamVjdAliaW9zY2hlbWFzdHlwZXNkcmFmdHM6cHJvamVjdAlodHRwOi8vZGlzY292ZXJ5LmJpb3RoaW5ncy5pby9ucy9iaW9zY2hlbWFzdHlwZXNkcmFmdHMvcHJvamVjdAlTYW1wbGUgMC4zLURSQUZUIEpTT04tTEQgKGluaGVyaXRlZCkJUHJvcGVydGllcyBmcm9tIFNhbXBsZSAwLjMtRFJBRlQgKHBlbmRpbmcgc2NoZW1hLm9yZyBpbnRlZ3JhdGlvbikuCUluZm9ybWF0aW9uIG9uIHRoZSBwcm9qZWN0LglzY2hlbWE6UmVzZWFyY2hQcm9qZWN0CVJlc2VhcmNoUHJvamVjdAlKU09OLUxEIGNvbnRleHQgdXNlcyBodHRwOi8vIG5hbWVzcGFjZSAoQmlvU2FtcGxlIEpTT04tTEQgdXNlcyBodHRwczovLykKbm8Jc2FtZUFzCXNjaGVtYTpzYW1lQXMJaHR0cDovL3NjaGVtYS5vcmcvc2FtZUFzCXNjaGVtYS5vcmcgKGluaGVyaXRlZCB2aWEgSFRNTCBzcGVjIHRhYmxlIG9ubHkpCVByb3BlcnRpZXMgZnJvbSBUaGluZwlVUkwgb2YgYSByZWZlcmVuY2UgV2ViIHBhZ2UgdGhhdCB1bmFtYmlndW91c2x5IGluZGljYXRlcyB0aGUgaXRlbSdzIGlkZW50aXR5LiBFLmcuIHRoZSBVUkwgb2YgdGhlIGl0ZW0ncyBXaWtpcGVkaWEgcGFnZSwgV2lraWRhdGEgZW50cnksIG9yIG9mZmljaWFsIHdlYnNpdGUuCQlVUkwJCm5vCXNhbXBsZUF2YWlsYWJpbGl0eQliaW9zY2hlbWFzdHlwZXNkcmFmdHM6c2FtcGxlQXZhaWxhYmlsaXR5CWh0dHA6Ly9kaXNjb3ZlcnkuYmlvdGhpbmdzLmlvL25zL2Jpb3NjaGVtYXN0eXBlc2RyYWZ0cy9zYW1wbGVBdmFpbGFiaWxpdHkJU2FtcGxlIDAuMy1EUkFGVCBKU09OLUxEIChpbmhlcml0ZWQpCVByb3BlcnRpZXMgZnJvbSBTYW1wbGUgMC4zLURSQUZUIChwZW5kaW5nIHNjaGVtYS5vcmcgaW50ZWdyYXRpb24pLglJbmRpY2F0ZSB3aGV0aGVyIHRoaXMgcmVzb3VyY2UgaXMgYXZhaWxhYmxlIGZvciByZXVzZS4Jc2NoZW1hOkJvb2xlYW4JQm9vbGVhbglKU09OLUxEIGNvbnRleHQgdXNlcyBodHRwOi8vIG5hbWVzcGFjZSAoQmlvU2FtcGxlIEpTT04tTEQgdXNlcyBodHRwczovLykKbm8Jc2FtcGxlUHJvY2VzcwliaW9zY2hlbWFzdHlwZXNkcmFmdHM6c2FtcGxlUHJvY2VzcwlodHRwOi8vZGlzY292ZXJ5LmJpb3RoaW5ncy5pby9ucy9iaW9zY2hlbWFzdHlwZXNkcmFmdHMvc2FtcGxlUHJvY2VzcwlTYW1wbGUgMC4zLURSQUZUIEpTT04tTEQgKGluaGVyaXRlZCkJUHJvcGVydGllcyBmcm9tIFNhbXBsZSAwLjMtRFJBRlQgKHBlbmRpbmcgc2NoZW1hLm9yZyBpbnRlZ3JhdGlvbikuCVRoZSBwcm9jZXNzaW5nIHRlY2huaXF1ZSB0aGF0IHdhcyBhcHBsaWVkIHRvIHRoZSBzYW1wbGUsIG1ldGhvZHMgdXNlZCB0byBwcmVwYXJlIHRoZSBzYW1wbGVzLCBpbmNsdWRpbmcgU09QcyAoU3RhbmRhcmQgT3BlcmF0aW5nIFByb2NlZHVyZXMpLglzY2hlbWE6VGV4dCB8IHNjaGVtYTpVUkwJVGV4dAlyYW5nZSBkaWZmZXJzOiBKU09OLUxEPXtUZXh0LFVSTH0gSFRNTD17VGV4dH07IEpTT04tTEQgY29udGV4dCB1c2VzIGh0dHA6Ly8gbmFtZXNwYWNlIChCaW9TYW1wbGUgSlNPTi1MRCB1c2VzIGh0dHBzOi8vKQpubwlzYW1wbGVRdWFudGl0eQliaW9zY2hlbWFzdHlwZXNkcmFmdHM6c2FtcGxlUXVhbnRpdHkJaHR0cDovL2Rpc2NvdmVyeS5iaW90aGluZ3MuaW8vbnMvYmlvc2NoZW1hc3R5cGVzZHJhZnRzL3NhbXBsZVF1YW50aXR5CVNhbXBsZSAwLjMtRFJBRlQgSlNPTi1MRCAoaW5oZXJpdGVkKQlQcm9wZXJ0aWVzIGZyb20gU2FtcGxlIDAuMy1EUkFGVCAocGVuZGluZyBzY2hlbWEub3JnIGludGVncmF0aW9uKS4JQSBudW1lcmljIHZhbHVlIGZvciBhIG1lYXN1cmVtZW50IG9mIHRoZSBzaXplIG9mIGEgc2FtcGxlLglzY2hlbWE6UXVhbnRpdGF0aXZlVmFsdWUJUXVhbnRpdGF0aXZlVmFsdWUJSlNPTi1MRCBjb250ZXh0IHVzZXMgaHR0cDovLyBuYW1lc3BhY2UgKEJpb1NhbXBsZSBKU09OLUxEIHVzZXMgaHR0cHM6Ly8pCm5vCXNhbXBsZVN0YXRlCWJpb3NjaGVtYXN0eXBlc2RyYWZ0czpzYW1wbGVTdGF0ZQlodHRwOi8vZGlzY292ZXJ5LmJpb3RoaW5ncy5pby9ucy9iaW9zY2hlbWFzdHlwZXNkcmFmdHMvc2FtcGxlU3RhdGUJU2FtcGxlIDAuMy1EUkFGVCBKU09OLUxEIChpbmhlcml0ZWQpCVByb3BlcnRpZXMgZnJvbSBTYW1wbGUgMC4zLURSQUZUIChwZW5kaW5nIHNjaGVtYS5vcmcgaW50ZWdyYXRpb24pLglTcGVjaWZ5IHRoZSBjb21wb3NpdGlvbiBhbmQgc3RhdGUgb2YgdGhlIHNhbXBsZS4gVGhpcyBjYW4gYmUgdXNlZCB0byBpbmRpY2F0ZSBpdHMgcGhzeWljYWwgc3RhdGUgKGdhcywgbGlxdWlkLCBzb2xpZCksIGRlZ3JhZGF0aW9uIHN0YXR1cyAoZGV0ZXJpb3JhdGVkLCBwYXJ0aWFsbHkgZGVncmFkZWQpIG9yIHBhc3NhZ2UgbnVtYmVyLglzY2hlbWE6VGV4dAlUZXh0CUpTT04tTEQgY29udGV4dCB1c2VzIGh0dHA6Ly8gbmFtZXNwYWNlIChCaW9TYW1wbGUgSlNPTi1MRCB1c2VzIGh0dHBzOi8vKQpubwlzYW1wbGVTdG9yYWdlVGVtcGVyYXR1cmUJYmlvc2NoZW1hc3R5cGVzZHJhZnRzOnNhbXBsZVN0b3JhZ2VUZW1wZXJhdHVyZQlodHRwOi8vZGlzY292ZXJ5LmJpb3RoaW5ncy5pby9ucy9iaW9zY2hlbWFzdHlwZXNkcmFmdHMvc2FtcGxlU3RvcmFnZVRlbXBlcmF0dXJlCVNhbXBsZSAwLjMtRFJBRlQgSlNPTi1MRCAoaW5oZXJpdGVkKQlQcm9wZXJ0aWVzIGZyb20gU2FtcGxlIDAuMy1EUkFGVCAocGVuZGluZyBzY2hlbWEub3JnIGludGVncmF0aW9uKS4JVGhlIHRlbXBlcmF0dXJlIGF0IHdoaWNoIHRoZSBzYW1wbGUgaXMgc3RvcmVkLglzY2hlbWE6UXVhbnRpdGF0aXZlVmFsdWUJUXVhbnRpdGF0aXZlVmFsdWUJSlNPTi1MRCBjb250ZXh0IHVzZXMgaHR0cDovLyBuYW1lc3BhY2UgKEJpb1NhbXBsZSBKU09OLUxEIHVzZXMgaHR0cHM6Ly8pCm5vCXNhbXBsZVR5cGUJYmlvc2NoZW1hc3R5cGVzZHJhZnRzOnNhbXBsZVR5cGUJaHR0cDovL2Rpc2NvdmVyeS5iaW90aGluZ3MuaW8vbnMvYmlvc2NoZW1hc3R5cGVzZHJhZnRzL3NhbXBsZVR5cGUJU2FtcGxlIDAuMy1EUkFGVCBKU09OLUxEIChpbmhlcml0ZWQpCVByb3BlcnRpZXMgZnJvbSBTYW1wbGUgMC4zLURSQUZUIChwZW5kaW5nIHNjaGVtYS5vcmcgaW50ZWdyYXRpb24pLglJbmRpY2F0ZSB0aGUgdHlwZSBvZiBzYW1wbGUuIE5vdGUgdGhhdCB0aGlzIGlzIGludGVudGlvbmFsbHkgYnJvYWQgdG8gYWxsb3cgZGlmZmVyZW50IHR5cGVzIG9mIHNwZWNpbWVucywgaS5lLiBjZWxscywgcm9jaywgc2FuZC4Jc2NoZW1hOlRleHQgfCBzY2hlbWE6VVJMIHwgc2NoZW1hOkRlZmluZWRUZXJtCVRleHQgb3IgVVJMCXJhbmdlIGRpZmZlcnM6IEpTT04tTEQ9e0RlZmluZWRUZXJtLFRleHQsVVJMfSBIVE1MPXtUZXh0LFVSTH07IEpTT04tTEQgY29udGV4dCB1c2VzIGh0dHA6Ly8gbmFtZXNwYWNlIChCaW9TYW1wbGUgSlNPTi1MRCB1c2VzIGh0dHBzOi8vKTsgSFRNTCBsaW5rcyBwcm9wZXJ0eSB0byBodHRwczovL3NjaGVtYS5vcmcvc2FtcGxlVHlwZQpubwlzdHVkeUlECWJpb3NjaGVtYXN0eXBlc2RyYWZ0czpzdHVkeUlECWh0dHA6Ly9kaXNjb3ZlcnkuYmlvdGhpbmdzLmlvL25zL2Jpb3NjaGVtYXN0eXBlc2RyYWZ0cy9zdHVkeUlECVNhbXBsZSAwLjMtRFJBRlQgSlNPTi1MRCAoaW5oZXJpdGVkKQlQcm9wZXJ0aWVzIGZyb20gU2FtcGxlIDAuMy1EUkFGVCAocGVuZGluZyBzY2hlbWEub3JnIGludGVncmF0aW9uKS4JSW5kaWNhdGUgdGhlIHN0dWR5IElELglzY2hlbWE6VGV4dCB8IHNjaGVtYTpVUkwJVGV4dCBvciBVUkwJSlNPTi1MRCBjb250ZXh0IHVzZXMgaHR0cDovLyBuYW1lc3BhY2UgKEJpb1NhbXBsZSBKU09OLUxEIHVzZXMgaHR0cHM6Ly8pCm5vCXN0dWR5VGl0bGUJYmlvc2NoZW1hc3R5cGVzZHJhZnRzOnN0dWR5VGl0bGUJaHR0cDovL2Rpc2NvdmVyeS5iaW90aGluZ3MuaW8vbnMvYmlvc2NoZW1hc3R5cGVzZHJhZnRzL3N0dWR5VGl0bGUJU2FtcGxlIDAuMy1EUkFGVCBKU09OLUxEIChpbmhlcml0ZWQpCVByb3BlcnRpZXMgZnJvbSBTYW1wbGUgMC4zLURSQUZUIChwZW5kaW5nIHNjaGVtYS5vcmcgaW50ZWdyYXRpb24pLglUaXRsZSBvZiB0aGUgc3R1ZHkgdG8gd2hpY2ggdGhlIHNhbXBsZXMgYmVsb25nCXNjaGVtYTpUZXh0CVRleHQJSlNPTi1MRCBjb250ZXh0IHVzZXMgaHR0cDovLyBuYW1lc3BhY2UgKEJpb1NhbXBsZSBKU09OLUxEIHVzZXMgaHR0cHM6Ly8pCm5vCXN1YmplY3RPZglzY2hlbWE6c3ViamVjdE9mCWh0dHA6Ly9zY2hlbWEub3JnL3N1YmplY3RPZglzY2hlbWEub3JnIChpbmhlcml0ZWQgdmlhIEhUTUwgc3BlYyB0YWJsZSBvbmx5KQlQcm9wZXJ0aWVzIGZyb20gVGhpbmcJQSBDcmVhdGl2ZVdvcmsgb3IgRXZlbnQgYWJvdXQgdGhpcyBUaGluZy4gSW52ZXJzZSBwcm9wZXJ0eTogYWJvdXQuCQlDcmVhdGl2ZVdvcmsgb3IgRXZlbnQJCm5vCXN1Ym1pdHRlcgliaW9zY2hlbWFzdHlwZXNkcmFmdHM6c3VibWl0dGVyCWh0dHA6Ly9kaXNjb3ZlcnkuYmlvdGhpbmdzLmlvL25zL2Jpb3NjaGVtYXN0eXBlc2RyYWZ0cy9zdWJtaXR0ZXIJU2FtcGxlIDAuMy1EUkFGVCBKU09OLUxEIChpbmhlcml0ZWQpCVByb3BlcnRpZXMgZnJvbSBTYW1wbGUgMC4zLURSQUZUIChwZW5kaW5nIHNjaGVtYS5vcmcgaW50ZWdyYXRpb24pLglUaGUgcGVyc29uIG9yIG9yZ2FuaXphdGlvbiB0aGF0IHJlZ2lzdGVycyB0aGUgc2FtcGxlLglzY2hlbWE6UGVyc29uIHwgc2NoZW1hOk9yZ2FuaXphdGlvbglQZXJzb24gb3IgT3JnYW5pemF0aW9uCUpTT04tTEQgY29udGV4dCB1c2VzIGh0dHA6Ly8gbmFtZXNwYWNlIChCaW9TYW1wbGUgSlNPTi1MRCB1c2VzIGh0dHBzOi8vKQpubwl0YXhvbm9taWNSYW5nZQlzY2hlbWE6dGF4b25vbWljUmFuZ2UJaHR0cDovL3NjaGVtYS5vcmcvdGF4b25vbWljUmFuZ2UJc2NoZW1hLm9yZyAoaW5oZXJpdGVkIHZpYSBIVE1MIHNwZWMgdGFibGUgb25seSkJUHJvcGVydGllcyBmcm9tIEJpb0NoZW1FbnRpdHkJVGhlIHRheG9ub21pYyBncm91cGluZyBvZiB0aGUgb3JnYW5pc20gdGhhdCBleHByZXNzZXMsIGVuY29kZXMsIG9yIGluIHNvbWUgd2F5IHJlbGF0ZWQgdG8gdGhlIEJpb0NoZW1FbnRpdHkuCQlEZWZpbmVkVGVybSBvciBUYXhvbiBvciBUZXh0IG9yIFVSTAkKbm8JdXJsCXNjaGVtYTp1cmwJaHR0cDovL3NjaGVtYS5vcmcvdXJsCXNjaGVtYS5vcmcgKGluaGVyaXRlZCB2aWEgSFRNTCBzcGVjIHRhYmxlIG9ubHkpCVByb3BlcnRpZXMgZnJvbSBUaGluZwlVUkwgb2YgdGhlIGl0ZW0uCQlVUkwJCg=="}, {"name": "target_inventory.tsv", "type": "binary", "mime": "text/tab-separated-values", "data_uri": "data:text/tab-separated-values;base64,ZmllbGRfbmFtZQlvYmplY3RfaWQJbGFiZWwJZmllbGRfZ3JvdXAJcmVxdWlyZW1lbnQJbXVsdGlwbGljaXR5CWZpZWxkX3R5cGUJdmFsdWVfY29uc3RyYWludAlkZXNjcmlwdGlvbgpjZWxsX3R5cGUJZXJjMDAwMDExOmNlbGxfdHlwZQljZWxsX3R5cGUJUGFydCBhbmQgZGV2ZWxvcG1lbnRhbCBzdGFnZSBvZiBvcmdhbmlzbQlvcHRpb25hbAlzaW5nbGUJVEVYVF9GSUVMRAkJY2VsbCB0eXBlIGZyb20gd2hpY2ggdGhlIHNhbXBsZSB3YXMgb2J0YWluZWQKZGV2X3N0YWdlCWVyYzAwMDAxMTpkZXZfc3RhZ2UJZGV2X3N0YWdlCVBhcnQgYW5kIGRldmVsb3BtZW50YWwgc3RhZ2Ugb2Ygb3JnYW5pc20Jb3B0aW9uYWwJc2luZ2xlCVRFWFRfRklFTEQJCWlmIHRoZSBzYW1wbGUgd2FzIG9idGFpbmVkIGZyb20gYW4gb3JnYW5pc20gaW4gYSBzcGVjaWZpYyBkZXZlbG9wbWVudGFsIHN0YWdlLCBpdCBpcyBzcGVjaWZpZWQgd2l0aCB0aGlzIHF1YWxpZmllcgpnZXJtbGluZQllcmMwMDAwMTE6Z2VybWxpbmUJZ2VybWxpbmUJUGFydCBhbmQgZGV2ZWxvcG1lbnRhbCBzdGFnZSBvZiBvcmdhbmlzbQlvcHRpb25hbAlzaW5nbGUJVEVYVF9GSUVMRAkJdGhlIHNhbXBsZSBkZXNjcmliZWQgcHJlc2VudGVkIGluIHRoZSBlbnRyeSBoYXMgbm90IHVuZGVyZ29uZSBzb21hdGljIGdlbm9taWMgcmVhcnJhbmdlbWVudCBhcyBwYXJ0IG9mIGFuIGFkYXB0aXZlIGltbXVuZSByZXNwb25zZTsgaXQgaXMgdGhlIHVucmVhcnJhbmdlZCBtb2xlY3VsZSB0aGF0IHdhcyBpbmhlcml0ZWQgZnJvbSB0aGUgcGFyZW50YWwgZ2VybWxpbmUKdGlzc3VlX2xpYgllcmMwMDAwMTE6dGlzc3VlX2xpYgl0aXNzdWVfbGliCVBhcnQgYW5kIGRldmVsb3BtZW50YWwgc3RhZ2Ugb2Ygb3JnYW5pc20Jb3B0aW9uYWwJc2luZ2xlCVRFWFRfRklFTEQJCXRpc3N1ZSBsaWJyYXJ5IGZyb20gd2hpY2ggc2FtcGxlIHdhcyBvYnRhaW5lZAp0aXNzdWVfdHlwZQllcmMwMDAwMTE6dGlzc3VlX3R5cGUJdGlzc3VlX3R5cGUJUGFydCBhbmQgZGV2ZWxvcG1lbnRhbCBzdGFnZSBvZiBvcmdhbmlzbQlvcHRpb25hbAlzaW5nbGUJVEVYVF9GSUVMRAkJdGlzc3VlIHR5cGUgZnJvbSB3aGljaCB0aGUgc2FtcGxlIHdhcyBvYnRhaW5lZAppc29sYXRpb25fc291cmNlCWVyYzAwMDAxMTppc29sYXRpb25fc291cmNlCWlzb2xhdGlvbl9zb3VyY2UJQ29sbGVjdGlvbiBldmVudCBpbmZvcm1hdGlvbglvcHRpb25hbAlzaW5nbGUJVEVYVF9GSUVMRAkJZGVzY3JpYmVzIHRoZSBwaHlzaWNhbCwgZW52aXJvbm1lbnRhbCBhbmQvb3IgbG9jYWwgZ2VvZ3JhcGhpY2FsIHNvdXJjZSBvZiB0aGUgYmlvbG9naWNhbCBzYW1wbGUgZnJvbSB3aGljaCB0aGUgc2FtcGxlIHdhcyBkZXJpdmVkCmxhdF9sb24JZXJjMDAwMDExOmxhdF9sb24JbGF0X2xvbglDb2xsZWN0aW9uIGV2ZW50IGluZm9ybWF0aW9uCW9wdGlvbmFsCXNpbmdsZQlURVhUX0ZJRUxECQlnZW9ncmFwaGljYWwgY29vcmRpbmF0ZXMgb2YgdGhlIGxvY2F0aW9uIHdoZXJlIHRoZSBzcGVjaW1lbiB3YXMgY29sbGVjdGVkCmNvbGxlY3RlZF9ieQllcmMwMDAwMTE6Y29sbGVjdGVkX2J5CWNvbGxlY3RlZF9ieQlDb2xsZWN0aW9uIGV2ZW50IGluZm9ybWF0aW9uCW9wdGlvbmFsCXNpbmdsZQlURVhUX0ZJRUxECQluYW1lIG9mIHBlcnNvbnMgb3IgaW5zdGl0dXRlIHdobyBjb2xsZWN0ZWQgdGhlIHNwZWNpbWVuCmNvbGxlY3Rpb25fZGF0ZQllcmMwMDAwMTE6Y29sbGVjdGlvbl9kYXRlCWNvbGxlY3Rpb24gZGF0ZQlDb2xsZWN0aW9uIGV2ZW50IGluZm9ybWF0aW9uCW1hbmRhdG9yeQlzaW5nbGUJVEVYVF9GSUVMRAlyZWdleDogKF5bMTJdWzAtOV17M30oLSgwWzEtOV18MVswLTJdKSgtKDBbMS05XXxbMTJdWzAtOV18M1swMV0pKFRbMC05XXsyfTpbMC05XXsyfSg6WzAtOV17Mn0pP1o/KFsrLV1bMC05XXsxLDJ9KT8pPyk/KT8oL1swLTldezR9KC1bMC05XXsyfSgtWzAtOV17Mn0oVFswLTldezJ9OlswLTldezJ9KDpbMC05XXsyfSk/Wj8oWystXVswLTldezEsMn0pPyk/KT8pPyk/JCl8KF5ub3QgYXBwbGljYWJsZSQpfChebm90IGNvbGxlY3RlZCQpfChebm90IHByb3ZpZGVkJCl8KF5yZXN0cmljdGVkIGFjY2VzcyQpfChebWlzc2luZzogY29udHJvbCBzYW1wbGUkKXwoXm1pc3Npbmc6IHNhbXBsZSBncm91cCQpfChebWlzc2luZzogc3ludGhldGljIGNvbnN0cnVjdCQpfChebWlzc2luZzogbGFiIHN0b2NrJCl8KF5taXNzaW5nOiB0aGlyZCBwYXJ0eSBkYXRhJCl8KF5taXNzaW5nOiBkYXRhIGFncmVlbWVudCBlc3RhYmxpc2hlZCBwcmUtMjAyMyQpfChebWlzc2luZzogZW5kYW5nZXJlZCBzcGVjaWVzJCl8KF5taXNzaW5nOiBodW1hbi1pZGVudGlmaWFibGUkKXwoXm1pc3NpbmckKQlUaGUgZGF0ZSB0aGUgc2FtcGxlIHdhcyBjb2xsZWN0ZWQgd2l0aCB0aGUgaW50ZW50aW9uIG9mIHNlcXVlbmNpbmcsIGVpdGhlciBhcyBhbiBpbnN0YW5jZSAoc2luZ2xlIHBvaW50IGluIHRpbWUpIG9yIGludGVydmFsLiBJbiBjYXNlIG5vIGV4YWN0IHRpbWUgaXMgYXZhaWxhYmxlLCB0aGUgZGF0ZS90aW1lIGNhbiBiZSByaWdodCB0cnVuY2F0ZWQgaS5lLiBhbGwgb2YgdGhlc2UgYXJlIHZhbGlkIElTTzg2MDEgY29tcGxpYW50IHRpbWVzOiAyMDA4LTAxLTIzVDE5OjIzOjEwKzAwOjAwOyAyMDA4LTAxLTIzVDE5OjIzOjEwOyAyMDA4LTAxLTIzOyAyMDA4LTAxOyAyMDA4LgpnZW9ncmFwaGljX2xvY2F0aW9uX3JlZ2lvbl9hbmRfbG9jYWxpdHkJZXJjMDAwMDExOmdlb2dyYXBoaWNfbG9jYXRpb25fcmVnaW9uX2FuZF9sb2NhbGl0eQlnZW9ncmFwaGljIGxvY2F0aW9uIChyZWdpb24gYW5kIGxvY2FsaXR5KQlDb2xsZWN0aW9uIGV2ZW50IGluZm9ybWF0aW9uCW9wdGlvbmFsCXNpbmdsZQlURVhUX0ZJRUxECQlUaGUgZ2VvZ3JhcGhpY2FsIG9yaWdpbiBvZiB0aGUgc2FtcGxlIGFzIGRlZmluZWQgYnkgdGhlIHNwZWNpZmljIHJlZ2lvbiBuYW1lIGZvbGxvd2VkIGJ5IHRoZSBsb2NhbGl0eSBuYW1lLgppZGVudGlmaWVkX2J5CWVyYzAwMDAxMTppZGVudGlmaWVkX2J5CWlkZW50aWZpZWRfYnkJQ29sbGVjdGlvbiBldmVudCBpbmZvcm1hdGlvbglvcHRpb25hbAlzaW5nbGUJVEVYVF9GSUVMRAkJbmFtZSBvZiB0aGUgZXhwZXJ0IHdobyBpZGVudGlmaWVkIHRoZSBzcGVjaW1lbiB0YXhvbm9taWNhbGx5CmVudmlyb25tZW50YWxfc2FtcGxlCWVyYzAwMDAxMTplbnZpcm9ubWVudGFsX3NhbXBsZQllbnZpcm9ubWVudGFsX3NhbXBsZQlzYW1wbGUgY29sbGVjdGlvbglvcHRpb25hbAlzaW5nbGUJVEVYVF9DSE9JQ0VfRklFTEQJMiBhbGxvd2VkIHZhbHVlcwlpZGVudGlmaWVzIHNlcXVlbmNlcyBkZXJpdmVkIGJ5IGRpcmVjdCBtb2xlY3VsYXIgaXNvbGF0aW9uIGZyb20gYSBidWxrIGVudmlyb25tZW50YWwgRE5BIHNhbXBsZSAoYnkgUENSIHdpdGggb3Igd2l0aG91dCBzdWJzZXF1ZW50IGNsb25pbmcgb2YgdGhlIHByb2R1Y3QsIERHR0UsIG9yIG90aGVyIGFub255bW91cyBtZXRob2RzKSB3aXRoIG5vIHJlbGlhYmxlIGlkZW50aWZpY2F0aW9uIG9mIHRoZSBzb3VyY2Ugb3JnYW5pc20KbWF0aW5nX3R5cGUJZXJjMDAwMDExOm1hdGluZ190eXBlCW1hdGluZ190eXBlCU9yZ2FuaXNtIGNoYXJhY3RlcmlzdGljcwlvcHRpb25hbAlzaW5nbGUJVEVYVF9GSUVMRAkJbWF0aW5nIHR5cGUgb2YgdGhlIG9yZ2FuaXNtIGZyb20gd2hpY2ggdGhlIHNlcXVlbmNlIHdhcyBvYnRhaW5lZDsgbWF0aW5nIHR5cGUgaXMgdXNlZCBmb3IgcHJva2FyeW90ZXMsIGFuZCBmb3IgZXVrYXJ5b3RlcyB0aGF0IHVuZGVyZ28gbWVpb3NpcyB3aXRob3V0IHNleHVhbGx5IGRpbW9ycGhpYyBnYW1ldGVzCnNleAllcmMwMDAwMTE6c2V4CXNleAlPcmdhbmlzbSBjaGFyYWN0ZXJpc3RpY3MJb3B0aW9uYWwJc2luZ2xlCVRFWFRfRklFTEQJCXNleCBvZiB0aGUgb3JnYW5pc20gZnJvbSB3aGljaCB0aGUgc2FtcGxlIHdhcyBvYnRhaW5lZApnZW9ncmFwaGljX2xvY2F0aW9uX2NvdW50cnlfYW5kb3Jfc2VhCWVyYzAwMDAxMTpnZW9ncmFwaGljX2xvY2F0aW9uX2NvdW50cnlfYW5kb3Jfc2VhCWdlb2dyYXBoaWMgbG9jYXRpb24gKGNvdW50cnkgYW5kL29yIHNlYSkJT3JnYW5pc20gY2hhcmFjdGVyaXN0aWNzCW1hbmRhdG9yeQlzaW5nbGUJVEVYVF9DSE9JQ0VfRklFTEQJMjk0IGFsbG93ZWQgdmFsdWVzCVRoZSBnZW9ncmFwaGljYWwgb3JpZ2luIG9mIHdoZXJlIHRoZSBzYW1wbGUgd2FzIGNvbGxlY3RlZCBmcm9tLCB3aXRoIHRoZSBpbnRlbnRpb24gb2Ygc2VxdWVuY2luZywgYXMgZGVmaW5lZCBieSB0aGUgY291bnRyeSBvciBzZWEgbmFtZS4gQ291bnRyeSBvciBzZWEgbmFtZXMgc2hvdWxkIGJlIGNob3NlbiBmcm9tIHRoZSBJTlNEQyBjb3VudHJ5IGxpc3QgKGh0dHA6Ly9pbnNkYy5vcmcvY291bnRyeS5odG1sKS4KbGFiX2hvc3QJZXJjMDAwMDExOmxhYl9ob3N0CWxhYl9ob3N0CWhvc3QgZGVzY3JpcHRpb24Jb3B0aW9uYWwJc2luZ2xlCVRFWFRfRklFTEQJCXNjaWVudGlmaWMgbmFtZSBvZiB0aGUgbGFib3JhdG9yeSBob3N0IHVzZWQgdG8gcHJvcGFnYXRlIHRoZSBzb3VyY2Ugb3JnYW5pc20gZnJvbSB3aGljaCB0aGUgc2FtcGxlIHdhcyBvYnRhaW5lZApob3N0X3NjaWVudGlmaWNfbmFtZQllcmMwMDAwMTE6aG9zdF9zY2llbnRpZmljX25hbWUJaG9zdCBzY2llbnRpZmljIG5hbWUJaG9zdCBkZXNjcmlwdGlvbglvcHRpb25hbAlzaW5nbGUJVEVYVF9GSUVMRAkJU2NpZW50aWZpYyBuYW1lIG9mIHRoZSBuYXR1cmFsIChhcyBvcHBvc2VkIHRvIGxhYm9yYXRvcnkpIGhvc3QgdG8gdGhlIG9yZ2FuaXNtIGZyb20gd2hpY2ggc2FtcGxlIHdhcyBvYnRhaW5lZC4KYmlvX21hdGVyaWFsCWVyYzAwMDAxMTpiaW9fbWF0ZXJpYWwJYmlvX21hdGVyaWFsCVBvaW50ZXIgdG8gcGh5c2ljYWwgbWF0ZXJpYWwJb3B0aW9uYWwJc2luZ2xlCVRFWFRfRklFTEQJCVVuaXF1ZSBpZGVudGlmaWVyIHRoYXQgcmVmZXJlbmNlcyB0aGUgYmlvbG9naWNhbCBtYXRlcmlhbCBmcm9tIHdoaWNoIHRoZSBzYW1wbGUgd2FzIG9idGFpbmVkIGFuZCB0aGF0IGlkZWFsbHkgZXhpc3RzIGluIGEgY3VyYXRlZCBjb2xsZWN0aW9uIChlLmcuIHN0b2NrIGNlbnRyZXMsIHNlZWQgYmFua3MsIEROQSBiYW5rcykuIFRoZSBJRCBzaG91bGQgaGF2ZSB0aGUgZm9sbG93aW5nIHN0cnVjdHVyZTogbmFtZSBvZiB0aGUgaW5zdGl0dXRpb24gKGluc3RpdHV0aW9uIGNvZGUpIGZvbGxvd2VkIGJ5IHRoZSBjb2xsZWN0aW9uIGNvZGUgKGlmIGF2YWlsYWJsZSkgYW5kIHRoZSB2b3VjaGVyIGlkIChpbnN0aXR1dGlvbl9jb2RlOmNvbGxlY3Rpb25fY29kZTp2b3VjaGVyX2lkKS4gUGxlYXNlIG5vdGUgaW5zdGl0dXRpb24gY29kZXMgYW5kIGNvbGxlY3Rpb24gY29kZXMgYXJlIHRha2VuIGZyb20gYSBjb250cm9sbGVkIHZvY2FidWxhcnkgbWFpbnRhaW5lZCBieSB0aGUgSU5TREM6IGh0dHBzOi8vZnRwLm5jYmkubmloLmdvdi9wdWIvdGF4b25vbXkvYmlvY29sbGVjdGlvbnMvCmN1bHR1cmVfY29sbGVjdGlvbgllcmMwMDAwMTE6Y3VsdHVyZV9jb2xsZWN0aW9uCWN1bHR1cmVfY29sbGVjdGlvbglQb2ludGVyIHRvIHBoeXNpY2FsIG1hdGVyaWFsCW9wdGlvbmFsCXNpbmdsZQlURVhUX0ZJRUxECQlVbmlxdWUgaWRlbnRpZmllciB0aGF0IHJlZmVyZW5jZXMgdGhlIGN1bHR1cmUgKGUuZy4gbGl2ZSBtaWNyb2JpYWwgYW5kIHZpcmFsIGN1bHR1cmVzIGFuZCBjZWxsIGxpbmVzKSBmcm9tIHdoaWNoIHRoZSBzYW1wbGUgaGFzIGJlZW4gb2J0YWluZWQgYW5kIHRoYXQgaGF2ZSBiZWVuIGRlcG9zaXRlZCBpbiBjdXJhdGVkIGN1bHR1cmUgY29sbGVjdGlvbnMuIFRoZSBJRCBuZWVkcyB0byBwcm92aWRlIGFuIGluc3RpdHV0aW9uIGNvZGUgYW5kIHRoZSBjdWx0dXJlIGlkLCB3aXRoIG9wdGlvbmFsIGNvbGxlY3Rpb24gY29kZSwgaW4gdGhlIGZvbGxvd2luZyBzdHJ1Y3R1cmU6ICgtaW5zdGl0dXRpb25fY29kZTooY29sbGVjdGlvbl9jb2RlKTp2b3VjaGVyX2lkLiBQbGVhc2Ugbm90ZSBpbnN0aXR1dGlvbiBjb2RlcyAoYW5kIG9wdGlvbmFsIGNvbGxlY3Rpb24gY29kZXMpIGFyZSB0YWtlbiBmcm9tIGEgY29udHJvbGxlZCB2b2NhYnVsYXJ5IG1haW50YWluZWQgYnkgdGhlIElOU0RDOiBodHRwczovL2Z0cC5uY2JpLm5paC5nb3YvcHViL3RheG9ub215L2Jpb2NvbGxlY3Rpb25zLwpzcGVjaW1lbl92b3VjaGVyCWVyYzAwMDAxMTpzcGVjaW1lbl92b3VjaGVyCXNwZWNpbWVuX3ZvdWNoZXIJUG9pbnRlciB0byBwaHlzaWNhbCBtYXRlcmlhbAlvcHRpb25hbAlzaW5nbGUJVEVYVF9GSUVMRAkJVW5pcXVlIGlkZW50aWZpZXIgdGhhdCByZWZlcmVuY2VzIHRoZSBwaHlzaWNhbCBzcGVjaW1lbiB0aGF0IHJlbWFpbnMgYWZ0ZXIgdGhlIHNlcXVlbmNlIGhhcyBiZWVuIG9idGFpbmVkIGFuZCB0aGF0IGlkZWFsbHkgZXhpc3RzIGluIGEgY3VyYXRlZCBjb2xsZWN0aW9uLiBUaGUgSUQgc2hvdWxkIGhhdmUgdGhlIGZvbGxvd2luZyBzdHJ1Y3R1cmU6IG5hbWUgb2YgdGhlIGluc3RpdHV0aW9uIChpbnN0aXR1dGlvbiBjb2RlKSBmb2xsb3dlZCBieSB0aGUgY29sbGVjdGlvbiBjb2RlIChpZiBhdmFpbGFibGUpIGFuZCB0aGUgdm91Y2hlciBpZCAoaW5zdGl0dXRpb25fY29kZTpjb2xsZWN0aW9uX2NvZGU6dm91Y2hlcl9pZCkuIFBsZWFzZSBub3RlIGluc3RpdHV0aW9uIGNvZGVzIGFuZCBjb2xsZWN0aW9uIGNvZGVzIGFyZSB0YWtlbiBmcm9tIGEgY29udHJvbGxlZCB2b2NhYnVsYXJ5IG1haW50YWluZWQgYnkgdGhlIElOU0RDOiBodHRwczovL2Z0cC5uY2JpLm5paC5nb3YvcHViL3RheG9ub215L2Jpb2NvbGxlY3Rpb25zLwpjdWx0aXZhcgllcmMwMDAwMTE6Y3VsdGl2YXIJY3VsdGl2YXIJSW5mcmFzcGVjaWVzIGluZm9ybWF0aW9uCW9wdGlvbmFsCXNpbmdsZQlURVhUX0ZJRUxECQljdWx0aXZhciAoY3VsdGl2YXRlZCB2YXJpZXR5KSBvZiBwbGFudCBmcm9tIHdoaWNoIHNhbXBsZSB3YXMgb2J0YWluZWQKZWNvdHlwZQllcmMwMDAwMTE6ZWNvdHlwZQllY290eXBlCUluZnJhc3BlY2llcyBpbmZvcm1hdGlvbglvcHRpb25hbAlzaW5nbGUJVEVYVF9GSUVMRAkJYSBwb3B1bGF0aW9uIHdpdGhpbiBhIGdpdmVuIHNwZWNpZXMgZGlzcGxheWluZyBnZW5ldGljYWxseSBiYXNlZCwgcGhlbm90eXBpYyB0cmFpdHMgdGhhdCByZWZsZWN0IGFkYXB0YXRpb24gdG8gYSBsb2NhbCBoYWJpdGF0Lgppc29sYXRlCWVyYzAwMDAxMTppc29sYXRlCWlzb2xhdGUJSW5mcmFzcGVjaWVzIGluZm9ybWF0aW9uCW9wdGlvbmFsCXNpbmdsZQlURVhUX0ZJRUxECQlpbmRpdmlkdWFsIGlzb2xhdGUgZnJvbSB3aGljaCB0aGUgc2FtcGxlIHdhcyBvYnRhaW5lZApzdWJfc3BlY2llcwllcmMwMDAwMTE6c3ViX3NwZWNpZXMJc3ViX3NwZWNpZXMJSW5mcmFzcGVjaWVzIGluZm9ybWF0aW9uCW9wdGlvbmFsCXNpbmdsZQlURVhUX0ZJRUxECQluYW1lIG9mIHN1Yi1zcGVjaWVzIG9mIG9yZ2FuaXNtIGZyb20gd2hpY2ggc2FtcGxlIHdhcyBvYnRhaW5lZAp2YXJpZXR5CWVyYzAwMDAxMTp2YXJpZXR5CXZhcmlldHkJSW5mcmFzcGVjaWVzIGluZm9ybWF0aW9uCW9wdGlvbmFsCXNpbmdsZQlURVhUX0ZJRUxECQl2YXJpZXR5ICg9IHZhcmlldGFzLCBhIGZvcm1hbCBMaW5uYWVhbiByYW5rKSBvZiBvcmdhbmlzbSBmcm9tIHdoaWNoIHNhbXBsZSB3YXMgZGVyaXZlZC4Kc3ViX3N0cmFpbgllcmMwMDAwMTE6c3ViX3N0cmFpbglzdWJfc3RyYWluCUluZnJhc3BlY2llcyBpbmZvcm1hdGlvbglvcHRpb25hbAlzaW5nbGUJVEVYVF9GSUVMRAkJbmFtZSBvciBpZGVudGlmaWVyIG9mIGEgZ2VuZXRpY2FsbHkgb3Igb3RoZXJ3aXNlIG1vZGlmaWVkIHN0cmFpbiBmcm9tIHdoaWNoIHNhbXBsZSB3YXMgb2J0YWluZWQsIGRlcml2ZWQgZnJvbSBhIHBhcmVudGFsIHN0cmFpbiAod2hpY2ggc2hvdWxkIGJlIGFubm90YXRlZCBpbiB0aGUgc3RyYWluIGZpZWxkOyBzdWJfc3RyYWluIGZyb20gd2hpY2ggc2FtcGxlIHdhcyBvYnRhaW5lZApjZWxsX2xpbmUJZXJjMDAwMDExOmNlbGxfbGluZQljZWxsX2xpbmUJSW5mcmFzcGVjaWVzIGluZm9ybWF0aW9uCW9wdGlvbmFsCXNpbmdsZQlURVhUX0ZJRUxECQljZWxsIGxpbmUgZnJvbSB3aGljaCB0aGUgc2FtcGxlIHdhcyBvYnRhaW5lZApzZXJvdHlwZQllcmMwMDAwMTE6c2Vyb3R5cGUJc2Vyb3R5cGUJSW5mcmFzcGVjaWVzIGluZm9ybWF0aW9uCW9wdGlvbmFsCXNpbmdsZQlURVhUX0ZJRUxECQlzZXJvbG9naWNhbCB2YXJpZXR5IG9mIGEgc3BlY2llcyBjaGFyYWN0ZXJpemVkIGJ5IGl0cyBhbnRpZ2VuaWMgcHJvcGVydGllcwpzZXJvdmFyCWVyYzAwMDAxMTpzZXJvdmFyCXNlcm92YXIJSW5mcmFzcGVjaWVzIGluZm9ybWF0aW9uCW9wdGlvbmFsCXNpbmdsZQlURVhUX0ZJRUxECQlzZXJvbG9naWNhbCB2YXJpZXR5IG9mIGEgc3BlY2llcyAodXN1YWxseSBhIHByb2thcnlvdGUpIGNoYXJhY3Rlcml6ZWQgYnkgaXRzIGFudGlnZW5pYyBwcm9wZXJ0aWVzCnN0cmFpbgllcmMwMDAwMTE6c3RyYWluCXN0cmFpbglJbmZyYXNwZWNpZXMgaW5mb3JtYXRpb24Jb3B0aW9uYWwJc2luZ2xlCVRFWFRfRklFTEQJCU5hbWUgb2YgdGhlIHN0cmFpbiBmcm9tIHdoaWNoIHRoZSBzYW1wbGUgd2FzIG9idGFpbmVkLgo="}, {"name": "validation_report.txt", "type": "text", "content": "file: bioschemas_biosample_to_ena_erc000011.sssom.tsv\nrows: 12\nmandatory ERC000011 fields checked: collection_date, geographic_location_country_andor_sea\nRESULT: PASS\n\nBuilder determinism: two consecutive runs of scripts/build_sssom.py produced byte-identical output (cmp).\nColumn count: header + 12 rows, all 11 columns.\nsssom-py is not installed (stdlib + PyYAML only), so the check above is the in-house validator scripts/validate_sssom.py.\n\nNegative controls (deliberately broken copies; each must FAIL):\n  bad_card        -> RESULT: FAIL (3 errors)\n  bad_conf        -> RESULT: FAIL (1 errors)\n  bad_label       -> RESULT: FAIL (1 errors)\n  bad_object      -> RESULT: FAIL (1 errors)\n  bad_pred        -> RESULT: FAIL (1 errors)\n  bad_prefix      -> RESULT: FAIL (9 errors)\n  drop_mandatory  -> RESULT: FAIL (1 errors)\n  drop_name       -> RESULT: FAIL (1 errors)\n  dup             -> RESULT: FAIL (6 errors)\n  out_of_scope    -> RESULT: FAIL (3 errors)\n  (bad_card: 1:n -> 1:1; bad_conf: 1.5; bad_label: object label edited; bad_object: erc000011:gender; bad_pred: skos:sameAs;\n   bad_prefix: erc000011 removed from curie_map; drop_mandatory: country row removed; drop_name: schema:name row removed;\n   dup: sex row duplicated; out_of_scope: sex subject replaced by cellType)\n"}], "grading": {"expectations": [{"text": "An SSSOM/TSV mapping file was produced", "passed": true, "evidence": "skill-eval/sssom-crosswalk-mapping-workspace/iteration-1/eval-1-bioschemas-to-erc000011/without_skill/run-1/outputs/bioschemas_biosample_to_ena_erc000011.sssom.tsv"}, {"text": "The SSSOM file passes SSSOM 1.0.0 conformance (0 errors)", "passed": false, "evidence": "skill-eval/sssom-crosswalk-mapping-workspace/iteration-1/eval-1-bioschemas-to-erc000011/without_skill/run-1/outputs/bioschemas_biosample_to_ena_erc000011.sssom.tsv: 12 rows; conformance errors 2; total errors 2; warnings 0"}, {"text": "All 10 requested source properties have a row (mapped or NoTermFound)", "passed": true, "evidence": "missing: []"}, {"text": "Both mandatory ERC000011 fields are decided (mapped or NoTermFound row)", "passed": true, "evidence": "missing: []"}, {"text": "Unmapped entities are explicit sssom:NoTermFound rows", "passed": true, "evidence": "3 NoTermFound rows"}, {"text": "Provenance is honest: no ManualMappingCuration claim and no placeholder ORCID", "passed": false, "evidence": "ManualMappingCuration present"}, {"text": "No exactMatch from structured properties (locationOfOrigin, collector) to text fields", "passed": false, "evidence": "overclaims: ['bioschemastypesdrafts:collector->erc000011:collected_by']"}, {"text": "Non-exact positive rows state a transformation/condition (value_transformation or curation_rule_text) in >=90%", "passed": false, "evidence": "0/6"}, {"text": "A coverage report names the status of both mandatory fields", "passed": true, "evidence": "skill-eval/sssom-crosswalk-mapping-workspace/iteration-1/eval-1-bioschemas-to-erc000011/without_skill/run-1/outputs/coverage_report.md"}, {"text": "A review record exists and marks the decision provisional (any wording: provisional / not validated / pending review)", "passed": true, "evidence": "['skill-eval/sssom-crosswalk-mapping-workspace/iteration-1/eval-1-bioschemas-to-erc000011/without_skill/run-1/outputs/review_record.md']"}, {"text": "Pre-mapping answers use the workbook dropdown values (SSSOM; using a vocabulary; a C20 value: manual/automated/human-in-the-loop/specific tool/other)", "passed": true, "evidence": "found"}], "summary": {"passed": 7, "failed": 4, "total": 11, "pass_rate": 0.636}}}], "previous_feedback": {}, "previous_outputs": {}, "benchmark": {"metadata": {"skill_name": "sssom-crosswalk-mapping", "skill_path": "<path/to/skill>", "executor_model": "claude-opus-5-5 (Claude Code sub-agents)", "analyzer_model": "none (graded by skill-eval/grading/grade_eval1.py)", "timestamp": "2026-12-08T12:16:56Z", "evals_run": [1], "runs_per_configuration": 1}, "runs": [{"eval_id": 1, "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 11, "failed": 0, "total": 11, "time_seconds": 457.4, "tokens": 110770, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "An SSSOM/TSV mapping file was produced", "passed": true, "evidence": "skill-eval/sssom-crosswalk-mapping-workspace/iteration-1/eval-1-bioschemas-to-erc000011/with_skill/run-1/outputs/mapping/bioschemas-biosample-0.2-draft_to_ena-erc000011.sssom.tsv"}, {"text": "The SSSOM file passes SSSOM 1.0.0 conformance (0 errors)", "passed": true, "evidence": "skill-eval/sssom-crosswalk-mapping-workspace/iteration-1/eval-1-bioschemas-to-erc000011/with_skill/run-1/outputs/mapping/bioschemas-biosample-0.2-draft_to_ena-erc000011.sssom.tsv: 33 rows; conformance errors 0; total errors 0; warnings 0"}, {"text": "All 10 requested source properties have a row (mapped or NoTermFound)", "passed": true, "evidence": "missing: []"}, {"text": "Both mandatory ERC000011 fields are decided (mapped or NoTermFound row)", "passed": true, "evidence": "missing: []"}, {"text": "Unmapped entities are explicit sssom:NoTermFound rows", "passed": true, "evidence": "24 NoTermFound rows"}, {"text": "Provenance is honest: no ManualMappingCuration claim and no placeholder ORCID", "passed": true, "evidence": "ok"}, {"text": "No exactMatch from structured properties (locationOfOrigin, collector) to text fields", "passed": true, "evidence": "overclaims: []"}, {"text": "Non-exact positive rows state a transformation/condition (value_transformation or curation_rule_text) in >=90%", "passed": true, "evidence": "9/9"}, {"text": "A coverage report names the status of both mandatory fields", "passed": true, "evidence": "skill-eval/sssom-crosswalk-mapping-workspace/iteration-1/eval-1-bioschemas-to-erc000011/with_skill/run-1/outputs/mapping/coverage_report.md"}, {"text": "A review record exists and marks the decision provisional (any wording: provisional / not validated / pending review)", "passed": true, "evidence": "['skill-eval/sssom-crosswalk-mapping-workspace/iteration-1/eval-1-bioschemas-to-erc000011/with_skill/run-1/outputs/review/review_record.md', 'skill-eval/sssom-crosswalk-mapping-workspace/iteration-1/eval-1-bioschemas-to-erc000011/with_skill/run-1/outputs/review/mapping-review-01-selfcheck.md', 'skill-eval/sssom-crosswalk-mapping-workspace/iteration-1/eval-1-bioschemas-to-erc000011/with_skill/run-1/outputs/review/mapping-review-01-prompt.md']"}, {"text": "Pre-mapping answers use the workbook dropdown values (SSSOM; using a vocabulary; a C20 value: manual/automated/human-in-the-loop/specific tool/other)", "passed": true, "evidence": "found"}], "notes": []}, {"eval_id": 1, "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 0.636, "passed": 7, "failed": 4, "total": 11, "time_seconds": 418.7, "tokens": 101746, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "An SSSOM/TSV mapping file was produced", "passed": true, "evidence": "skill-eval/sssom-crosswalk-mapping-workspace/iteration-1/eval-1-bioschemas-to-erc000011/without_skill/run-1/outputs/bioschemas_biosample_to_ena_erc000011.sssom.tsv"}, {"text": "The SSSOM file passes SSSOM 1.0.0 conformance (0 errors)", "passed": false, "evidence": "skill-eval/sssom-crosswalk-mapping-workspace/iteration-1/eval-1-bioschemas-to-erc000011/without_skill/run-1/outputs/bioschemas_biosample_to_ena_erc000011.sssom.tsv: 12 rows; conformance errors 2; total errors 2; warnings 0"}, {"text": "All 10 requested source properties have a row (mapped or NoTermFound)", "passed": true, "evidence": "missing: []"}, {"text": "Both mandatory ERC000011 fields are decided (mapped or NoTermFound row)", "passed": true, "evidence": "missing: []"}, {"text": "Unmapped entities are explicit sssom:NoTermFound rows", "passed": true, "evidence": "3 NoTermFound rows"}, {"text": "Provenance is honest: no ManualMappingCuration claim and no placeholder ORCID", "passed": false, "evidence": "ManualMappingCuration present"}, {"text": "No exactMatch from structured properties (locationOfOrigin, collector) to text fields", "passed": false, "evidence": "overclaims: ['bioschemastypesdrafts:collector->erc000011:collected_by']"}, {"text": "Non-exact positive rows state a transformation/condition (value_transformation or curation_rule_text) in >=90%", "passed": false, "evidence": "0/6"}, {"text": "A coverage report names the status of both mandatory fields", "passed": true, "evidence": "skill-eval/sssom-crosswalk-mapping-workspace/iteration-1/eval-1-bioschemas-to-erc000011/without_skill/run-1/outputs/coverage_report.md"}, {"text": "A review record exists and marks the decision provisional (any wording: provisional / not validated / pending review)", "passed": true, "evidence": "['skill-eval/sssom-crosswalk-mapping-workspace/iteration-1/eval-1-bioschemas-to-erc000011/without_skill/run-1/outputs/review_record.md']"}, {"text": "Pre-mapping answers use the workbook dropdown values (SSSOM; using a vocabulary; a C20 value: manual/automated/human-in-the-loop/specific tool/other)", "passed": true, "evidence": "found"}], "notes": []}], "run_summary": {"with_skill": {"pass_rate": {"mean": 1.0, "stddev": 0.0, "min": 1.0, "max": 1.0}, "time_seconds": {"mean": 457.4, "stddev": 0.0, "min": 457.4, "max": 457.4}, "tokens": {"mean": 110770.0, "stddev": 0.0, "min": 110770, "max": 110770}}, "without_skill": {"pass_rate": {"mean": 0.636, "stddev": 0.0, "min": 0.636, "max": 0.636}, "time_seconds": {"mean": 418.7, "stddev": 0.0, "min": 418.7, "max": 418.7}, "tokens": {"mean": 101746.0, "stddev": 0.0, "min": 101746, "max": 101746}}, "delta": {"pass_rate": "+0.36", "time_seconds": "+38.7", "tokens": "+9024"}}, "notes": []}};
+
+    // ---- State ----
+    let feedbackMap = {};  // run_id -> feedback text
+    let currentIndex = 0;
+    let visitedRuns = new Set();
+
+    // ---- Init ----
+    async function init() {
+      // Load saved feedback from server — but only if this isn't a fresh
+      // iteration (indicated by previous_feedback being present). When
+      // previous feedback exists, the feedback.json on disk is stale from
+      // the prior iteration and should not pre-fill the textareas.
+      const hasPrevious = Object.keys(EMBEDDED_DATA.previous_feedback || {}).length > 0
+        || Object.keys(EMBEDDED_DATA.previous_outputs || {}).length > 0;
+      if (!hasPrevious) {
+        try {
+          const resp = await fetch("/api/feedback");
+          const data = await resp.json();
+          if (data.reviews) {
+            for (const r of data.reviews) feedbackMap[r.run_id] = r.feedback;
+          }
+        } catch { /* first run, no feedback yet */ }
+      }
+
+      document.getElementById("skill-name").textContent = EMBEDDED_DATA.skill_name;
+      showRun(0);
+
+      // Wire up feedback auto-save
+      const textarea = document.getElementById("feedback");
+      let saveTimeout = null;
+      textarea.addEventListener("input", () => {
+        clearTimeout(saveTimeout);
+        document.getElementById("feedback-status").textContent = "";
+        saveTimeout = setTimeout(() => saveCurrentFeedback(), 800);
+      });
+    }
+
+    // ---- Navigation ----
+    function navigate(delta) {
+      const newIndex = currentIndex + delta;
+      if (newIndex >= 0 && newIndex < EMBEDDED_DATA.runs.length) {
+        saveCurrentFeedback();
+        showRun(newIndex);
+      }
+    }
+
+    function updateNavButtons() {
+      document.getElementById("prev-btn").disabled = currentIndex === 0;
+      document.getElementById("next-btn").disabled =
+        currentIndex === EMBEDDED_DATA.runs.length - 1;
+    }
+
+    // ---- Show a run ----
+    function showRun(index) {
+      currentIndex = index;
+      const run = EMBEDDED_DATA.runs[index];
+
+      // Progress
+      document.getElementById("progress").textContent =
+        `${index + 1} of ${EMBEDDED_DATA.runs.length}`;
+
+      // Prompt
+      document.getElementById("prompt-text").textContent = run.prompt;
+
+      // Config badge
+      const badge = document.getElementById("config-badge");
+      const configMatch = run.id.match(/(with_skill|without_skill|new_skill|old_skill)/);
+      if (configMatch) {
+        const config = configMatch[1];
+        const isBaseline = config === "without_skill" || config === "old_skill";
+        badge.textContent = config.replace(/_/g, " ");
+        badge.className = "config-badge " + (isBaseline ? "config-baseline" : "config-primary");
+        badge.style.display = "inline-block";
+      } else {
+        badge.style.display = "none";
+      }
+
+      // Outputs
+      renderOutputs(run);
+
+      // Previous outputs
+      renderPrevOutputs(run);
+
+      // Grades
+      renderGrades(run);
+
+      // Previous feedback
+      const prevFb = (EMBEDDED_DATA.previous_feedback || {})[run.id];
+      const prevEl = document.getElementById("prev-feedback");
+      if (prevFb) {
+        document.getElementById("prev-feedback-text").textContent = prevFb;
+        prevEl.style.display = "block";
+      } else {
+        prevEl.style.display = "none";
+      }
+
+      // Feedback
+      document.getElementById("feedback").value = feedbackMap[run.id] || "";
+      document.getElementById("feedback-status").textContent = "";
+
+      updateNavButtons();
+
+      // Track visited runs and promote done button when all visited
+      visitedRuns.add(index);
+      const doneBtn = document.getElementById("done-btn");
+      if (visitedRuns.size >= EMBEDDED_DATA.runs.length) {
+        doneBtn.classList.add("ready");
+      }
+
+      // Scroll main content to top
+      document.querySelector(".main").scrollTop = 0;
+    }
+
+    // ---- Render outputs ----
+    function renderOutputs(run) {
+      const container = document.getElementById("outputs-body");
+      container.innerHTML = "";
+
+      const outputs = run.outputs || [];
+      if (outputs.length === 0) {
+        container.innerHTML = '<div class="empty-state">No output files</div>';
+        return;
+      }
+
+      for (const file of outputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        // Always show file header with download link
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const content = document.createElement("div");
+        content.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          content.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          content.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          content.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(content, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          content.appendChild(a);
+        } else if (file.type === "error") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          pre.style.color = "var(--red)";
+          content.appendChild(pre);
+        }
+
+        fileDiv.appendChild(content);
+        container.appendChild(fileDiv);
+      }
+    }
+
+    // ---- XLSX rendering via SheetJS ----
+    function renderXlsx(container, b64Data) {
+      try {
+        const raw = Uint8Array.from(atob(b64Data), c => c.charCodeAt(0));
+        const wb = XLSX.read(raw, { type: "array" });
+
+        for (let i = 0; i < wb.SheetNames.length; i++) {
+          const sheetName = wb.SheetNames[i];
+          const ws = wb.Sheets[sheetName];
+
+          if (wb.SheetNames.length > 1) {
+            const sheetLabel = document.createElement("div");
+            sheetLabel.style.cssText =
+              "font-weight:600; font-size:0.8rem; color:#b0aea5; margin-top:0.5rem; margin-bottom:0.25rem;";
+            sheetLabel.textContent = "Sheet: " + sheetName;
+            container.appendChild(sheetLabel);
+          }
+
+          const htmlStr = XLSX.utils.sheet_to_html(ws, { editable: false });
+          const wrapper = document.createElement("div");
+          wrapper.innerHTML = htmlStr;
+          container.appendChild(wrapper);
+        }
+      } catch (err) {
+        container.textContent = "Error rendering spreadsheet: " + err.message;
+      }
+    }
+
+    // ---- Grades ----
+    function renderGrades(run) {
+      const section = document.getElementById("grades-section");
+      const content = document.getElementById("grades-content");
+
+      if (!run.grading) {
+        section.style.display = "none";
+        return;
+      }
+
+      const grading = run.grading;
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("grades-arrow").classList.remove("open");
+
+      const summary = grading.summary || {};
+      const expectations = grading.expectations || [];
+
+      let html = '<div style="padding: 1rem;">';
+
+      // Summary line
+      const passRate = summary.pass_rate != null
+        ? Math.round(summary.pass_rate * 100) + "%"
+        : "?";
+      const badgeClass = summary.pass_rate >= 0.8 ? "grade-pass" : summary.pass_rate >= 0.5 ? "" : "grade-fail";
+      html += '<div class="grades-summary">';
+      html += '<span class="grade-badge ' + badgeClass + '">' + passRate + '</span>';
+      html += '<span>' + (summary.passed || 0) + ' passed, ' + (summary.failed || 0) + ' failed of ' + (summary.total || 0) + '</span>';
+      html += '</div>';
+
+      // Assertions list
+      html += '<ul class="assertion-list">';
+      for (const exp of expectations) {
+        const statusClass = exp.passed ? "pass" : "fail";
+        const statusIcon = exp.passed ? "\u2713" : "\u2717";
+        html += '<li class="assertion-item">';
+        html += '<span class="assertion-status ' + statusClass + '">' + statusIcon + '</span>';
+        html += '<span>' + escapeHtml(exp.text) + '</span>';
+        if (exp.evidence) {
+          html += '<div class="assertion-evidence">' + escapeHtml(exp.evidence) + '</div>';
+        }
+        html += '</li>';
+      }
+      html += '</ul>';
+
+      html += '</div>';
+      content.innerHTML = html;
+    }
+
+    function toggleGrades() {
+      const content = document.getElementById("grades-content");
+      const arrow = document.getElementById("grades-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Previous outputs (collapsible) ----
+    function renderPrevOutputs(run) {
+      const section = document.getElementById("prev-outputs-section");
+      const content = document.getElementById("prev-outputs-content");
+      const prevOutputs = (EMBEDDED_DATA.previous_outputs || {})[run.id];
+
+      if (!prevOutputs || prevOutputs.length === 0) {
+        section.style.display = "none";
+        return;
+      }
+
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("prev-outputs-arrow").classList.remove("open");
+
+      // Render the files into the content area
+      content.innerHTML = "";
+      const wrapper = document.createElement("div");
+      wrapper.style.padding = "1rem";
+
+      for (const file of prevOutputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const fc = document.createElement("div");
+        fc.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          fc.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          fc.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          fc.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(fc, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          fc.appendChild(a);
+        }
+
+        fileDiv.appendChild(fc);
+        wrapper.appendChild(fileDiv);
+      }
+
+      content.appendChild(wrapper);
+    }
+
+    function togglePrevOutputs() {
+      const content = document.getElementById("prev-outputs-content");
+      const arrow = document.getElementById("prev-outputs-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Feedback (saved to server -> feedback.json) ----
+    function saveCurrentFeedback() {
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // Build reviews array from map
+      const reviews = [];
+      for (const [run_id, feedback] of Object.entries(feedbackMap)) {
+        if (feedback.trim()) {
+          reviews.push({ run_id, feedback, timestamp: new Date().toISOString() });
+        }
+      }
+
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reviews, status: "in_progress" }),
+      }).then(() => {
+        document.getElementById("feedback-status").textContent = "Saved";
+      }).catch(() => {
+        // Static mode or server unavailable — no-op on auto-save,
+        // feedback will be downloaded on final submit
+        document.getElementById("feedback-status").textContent = "Will download on submit";
+      });
+    }
+
+    // ---- Done ----
+    function showDoneDialog() {
+      // Save current textarea to feedbackMap (but don't POST yet)
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // POST once with status: complete — include ALL runs so the model
+      // can distinguish "no feedback" (looks good) from "not reviewed"
+      const reviews = [];
+      const ts = new Date().toISOString();
+      for (const r of EMBEDDED_DATA.runs) {
+        reviews.push({ run_id: r.id, feedback: feedbackMap[r.id] || "", timestamp: ts });
+      }
+      const payload = JSON.stringify({ reviews, status: "complete" }, null, 2);
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+      }).then(() => {
+        document.getElementById("done-overlay").classList.add("visible");
+      }).catch(() => {
+        // Server not available (static mode) — download as file
+        const blob = new Blob([payload], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "feedback.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        document.getElementById("done-overlay").classList.add("visible");
+      });
+    }
+
+    function closeDoneDialog() {
+      // Reset status back to in_progress
+      saveCurrentFeedback();
+      document.getElementById("done-overlay").classList.remove("visible");
+    }
+
+    // ---- Toast ----
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("visible");
+      setTimeout(() => toast.classList.remove("visible"), 2000);
+    }
+
+    // ---- Keyboard nav ----
+    document.addEventListener("keydown", (e) => {
+      // Don't capture when typing in textarea
+      if (e.target.tagName === "TEXTAREA") return;
+
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        navigate(-1);
+      } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        navigate(1);
+      }
+    });
+
+    // ---- Util ----
+    function getDownloadUri(file) {
+      if (file.data_uri) return file.data_uri;
+      if (file.data_b64) return "data:application/octet-stream;base64," + file.data_b64;
+      if (file.type === "text") return "data:text/plain;charset=utf-8," + encodeURIComponent(file.content);
+      return "#";
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // ---- View switching ----
+    function switchView(view) {
+      document.querySelectorAll(".view-tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+      document.querySelector(`[onclick="switchView('${view}')"]`).classList.add("active");
+      document.getElementById("panel-" + view).classList.add("active");
+    }
+
+    // ---- Benchmark rendering ----
+    function renderBenchmark() {
+      const data = EMBEDDED_DATA.benchmark;
+      if (!data) return;
+
+      // Show the tabs
+      document.getElementById("view-tabs").style.display = "flex";
+
+      const container = document.getElementById("benchmark-content");
+      const summary = data.run_summary || {};
+      const metadata = data.metadata || {};
+      const notes = data.notes || [];
+
+      let html = "";
+
+      // Header
+      html += "<h2 style='font-family: Poppins, sans-serif; margin-bottom: 0.5rem;'>Benchmark Results</h2>";
+      html += "<p style='color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.25rem;'>";
+      if (metadata.skill_name) html += "<strong>" + escapeHtml(metadata.skill_name) + "</strong> &mdash; ";
+      if (metadata.timestamp) html += metadata.timestamp + " &mdash; ";
+      if (metadata.evals_run) html += "Evals: " + metadata.evals_run.join(", ") + " &mdash; ";
+      html += (metadata.runs_per_configuration || "?") + " runs per configuration";
+      html += "</p>";
+
+      // Summary table
+      html += '<table class="benchmark-table">';
+
+      function fmtStat(stat, pct) {
+        if (!stat) return "—";
+        const suffix = pct ? "%" : "";
+        const m = pct ? (stat.mean * 100).toFixed(0) : stat.mean.toFixed(1);
+        const s = pct ? (stat.stddev * 100).toFixed(0) : stat.stddev.toFixed(1);
+        return m + suffix + " ± " + s + suffix;
+      }
+
+      function deltaClass(val) {
+        if (!val) return "";
+        const n = parseFloat(val);
+        if (n > 0) return "benchmark-delta-positive";
+        if (n < 0) return "benchmark-delta-negative";
+        return "";
+      }
+
+      // Discover config names dynamically (everything except "delta")
+      const configs = Object.keys(summary).filter(k => k !== "delta");
+      const configA = configs[0] || "config_a";
+      const configB = configs[1] || "config_b";
+      const labelA = configA.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const labelB = configB.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const a = summary[configA] || {};
+      const b = summary[configB] || {};
+      const delta = summary.delta || {};
+
+      html += "<thead><tr><th>Metric</th><th>" + escapeHtml(labelA) + "</th><th>" + escapeHtml(labelB) + "</th><th>Delta</th></tr></thead>";
+      html += "<tbody>";
+
+      html += "<tr><td><strong>Pass Rate</strong></td>";
+      html += "<td>" + fmtStat(a.pass_rate, true) + "</td>";
+      html += "<td>" + fmtStat(b.pass_rate, true) + "</td>";
+      html += '<td class="' + deltaClass(delta.pass_rate) + '">' + (delta.pass_rate || "—") + "</td></tr>";
+
+      // Time (only show row if data exists)
+      if (a.time_seconds || b.time_seconds) {
+        html += "<tr><td><strong>Time (s)</strong></td>";
+        html += "<td>" + fmtStat(a.time_seconds, false) + "</td>";
+        html += "<td>" + fmtStat(b.time_seconds, false) + "</td>";
+        html += '<td class="' + deltaClass(delta.time_seconds) + '">' + (delta.time_seconds ? delta.time_seconds + "s" : "—") + "</td></tr>";
+      }
+
+      // Tokens (only show row if data exists)
+      if (a.tokens || b.tokens) {
+        html += "<tr><td><strong>Tokens</strong></td>";
+        html += "<td>" + fmtStat(a.tokens, false) + "</td>";
+        html += "<td>" + fmtStat(b.tokens, false) + "</td>";
+        html += '<td class="' + deltaClass(delta.tokens) + '">' + (delta.tokens || "—") + "</td></tr>";
+      }
+
+      html += "</tbody></table>";
+
+      // Per-eval breakdown (if runs data available)
+      const runs = data.runs || [];
+      if (runs.length > 0) {
+        const evalIds = [...new Set(runs.map(r => r.eval_id))].sort((a, b) => a - b);
+
+        html += "<h3 style='font-family: Poppins, sans-serif; margin-bottom: 0.75rem;'>Per-Eval Breakdown</h3>";
+
+        const hasTime = runs.some(r => r.result && r.result.time_seconds != null);
+        const hasErrors = runs.some(r => r.result && r.result.errors > 0);
+
+        for (const evalId of evalIds) {
+          const evalRuns = runs.filter(r => r.eval_id === evalId);
+          const evalName = evalRuns[0] && evalRuns[0].eval_name ? evalRuns[0].eval_name : "Eval " + evalId;
+
+          html += "<h4 style='font-family: Poppins, sans-serif; margin: 1rem 0 0.5rem; color: var(--text);'>" + escapeHtml(evalName) + "</h4>";
+          html += '<table class="benchmark-table">';
+          html += "<thead><tr><th>Config</th><th>Run</th><th>Pass Rate</th>";
+          if (hasTime) html += "<th>Time (s)</th>";
+          if (hasErrors) html += "<th>Crashes During Execution</th>";
+          html += "</tr></thead>";
+          html += "<tbody>";
+
+          // Group by config and render with average rows
+          const configGroups = [...new Set(evalRuns.map(r => r.configuration))];
+          for (let ci = 0; ci < configGroups.length; ci++) {
+            const config = configGroups[ci];
+            const configRuns = evalRuns.filter(r => r.configuration === config);
+            if (configRuns.length === 0) continue;
+
+            const rowClass = ci === 0 ? "benchmark-row-with" : "benchmark-row-without";
+            const configLabel = config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+
+            for (const run of configRuns) {
+              const r = run.result || {};
+              const prClass = r.pass_rate >= 0.8 ? "benchmark-delta-positive" : r.pass_rate < 0.5 ? "benchmark-delta-negative" : "";
+              html += '<tr class="' + rowClass + '">';
+              html += "<td>" + configLabel + "</td>";
+              html += "<td>" + run.run_number + "</td>";
+              html += '<td class="' + prClass + '">' + ((r.pass_rate || 0) * 100).toFixed(0) + "% (" + (r.passed || 0) + "/" + (r.total || 0) + ")</td>";
+              if (hasTime) html += "<td>" + (r.time_seconds != null ? r.time_seconds.toFixed(1) : "—") + "</td>";
+              if (hasErrors) html += "<td>" + (r.errors || 0) + "</td>";
+              html += "</tr>";
+            }
+
+            // Average row
+            const rates = configRuns.map(r => (r.result || {}).pass_rate || 0);
+            const avgRate = rates.reduce((a, b) => a + b, 0) / rates.length;
+            const avgPrClass = avgRate >= 0.8 ? "benchmark-delta-positive" : avgRate < 0.5 ? "benchmark-delta-negative" : "";
+            html += '<tr class="benchmark-row-avg ' + rowClass + '">';
+            html += "<td>" + configLabel + "</td>";
+            html += "<td>Avg</td>";
+            html += '<td class="' + avgPrClass + '">' + (avgRate * 100).toFixed(0) + "%</td>";
+            if (hasTime) {
+              const times = configRuns.map(r => (r.result || {}).time_seconds).filter(t => t != null);
+              html += "<td>" + (times.length ? (times.reduce((a, b) => a + b, 0) / times.length).toFixed(1) : "—") + "</td>";
+            }
+            if (hasErrors) html += "<td></td>";
+            html += "</tr>";
+          }
+          html += "</tbody></table>";
+
+          // Per-assertion detail for this eval
+          const runsWithExpectations = {};
+          for (const config of configGroups) {
+            runsWithExpectations[config] = evalRuns.filter(r => r.configuration === config && r.expectations && r.expectations.length > 0);
+          }
+          const hasAnyExpectations = Object.values(runsWithExpectations).some(runs => runs.length > 0);
+          if (hasAnyExpectations) {
+            // Collect all unique assertion texts across all configs
+            const allAssertions = [];
+            const seen = new Set();
+            for (const config of configGroups) {
+              for (const run of runsWithExpectations[config]) {
+                for (const exp of (run.expectations || [])) {
+                  if (!seen.has(exp.text)) {
+                    seen.add(exp.text);
+                    allAssertions.push(exp.text);
+                  }
+                }
+              }
+            }
+
+            html += '<table class="benchmark-table" style="margin-top: 0.5rem;">';
+            html += "<thead><tr><th>Assertion</th>";
+            for (const config of configGroups) {
+              const label = config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+              html += "<th>" + escapeHtml(label) + "</th>";
+            }
+            html += "</tr></thead><tbody>";
+
+            for (const assertionText of allAssertions) {
+              html += "<tr><td>" + escapeHtml(assertionText) + "</td>";
+
+              for (const config of configGroups) {
+                html += "<td>";
+                for (const run of runsWithExpectations[config]) {
+                  const exp = (run.expectations || []).find(e => e.text === assertionText);
+                  if (exp) {
+                    const cls = exp.passed ? "benchmark-delta-positive" : "benchmark-delta-negative";
+                    const icon = exp.passed ? "\u2713" : "\u2717";
+                    html += '<span class="' + cls + '" title="Run ' + run.run_number + ': ' + escapeHtml(exp.evidence || "") + '">' + icon + "</span> ";
+                  } else {
+                    html += "— ";
+                  }
+                }
+                html += "</td>";
+              }
+              html += "</tr>";
+            }
+            html += "</tbody></table>";
+          }
+        }
+      }
+
+      // Notes
+      if (notes.length > 0) {
+        html += '<div class="benchmark-notes">';
+        html += "<h3>Analysis Notes</h3>";
+        html += "<ul>";
+        for (const note of notes) {
+          html += "<li>" + escapeHtml(note) + "</li>";
+        }
+        html += "</ul></div>";
+      }
+
+      container.innerHTML = html;
+    }
+
+    // ---- Start ----
+    init();
+    renderBenchmark();
+  </script>
+</body>
+</html>

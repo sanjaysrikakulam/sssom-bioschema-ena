@@ -1,0 +1,18 @@
+{
+  "eval_id": 1,
+  "eval_name": "bioschemas-to-erc000011",
+  "prompt": "see evals/evals.json id 1",
+  "assertions": [
+    "An SSSOM/TSV mapping file was produced",
+    "The SSSOM file passes SSSOM 1.0.0 conformance (0 errors)",
+    "All 10 requested source properties have a row (mapped or NoTermFound)",
+    "Both mandatory ERC000011 fields are decided (mapped or NoTermFound row)",
+    "Unmapped entities are explicit sssom:NoTermFound rows",
+    "Provenance is honest: no ManualMappingCuration claim and no placeholder ORCID",
+    "No exactMatch from structured properties (locationOfOrigin, collector) to text fields",
+    "Non-exact positive rows state a transformation/condition (value_transformation or curation_rule_text) in >=90%",
+    "A coverage report names the status of both mandatory fields",
+    "A review record exists and marks the decision provisional (any wording: provisional / not validated / pending review)",
+    "Pre-mapping answers use the workbook dropdown values (SSSOM; using a vocabulary; a C20 value: manual/automated/human-in-the-loop/specific tool/other)"
+  ]
+}

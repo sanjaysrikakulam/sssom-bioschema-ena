@@ -1,0 +1,98 @@
+Definitions 
+
+We provide the following definitions to facilitate the understanding and scope/context of this framework. We by no means intend these to be interpreted as ‘formal’ or agreed upon more broadly outside of this body of work:
+
+semantic artefact	
+Semantic artefact is an umbrella term coined for use during FAIRsFAIR, and includes ontologies, thesauri, controlled vocabularies, taxonomies, metadata schemas and standards. It is a pragmatic solution.	
+							
+framework	
+Generally, a framework is recognised as a conceptual structure upon which one may build some system or process. Frameworks may be quite abstract in nature, where increasingly more ‘concrete’ frameworks  may also provide rules or guiding principles in order to constrain solutions that may be required in the implementation of the system or process being developed. (Taken from ELIXIR Interop WP3 work)								
+mapping	
+For this work we have defined mappings as “connections or relationships between different information elements by identifying similarities, correspondences, and alignments. Mappings include different types of connections, depending on the elements that are being mapped. Semantic alignments, for instance, involve relationships between ontologies. Metadata mappings, on the other hand, link different metadata properties from a source to a target schema.	
+							
+crosswalk	
+A set of mappings created for a specific purpose; the 'set' of source or target entities (terms) are related in some way (presumably use case), and may be a subset of the entire semantic artefact (an entire ontology for example), or the entire set of terms or entities from that artefact.		
+
+The Framework
+
+The phases of the Mapping Process Framework are:
+
+
+Pre-mapping
+
+
+Description:
+The pre-mapping phase requires a discussion between stakeholders to define the scope, context and the nature of the mappings, and the future reusability or sustainability of the mapping. Each of these aspects give rise to different categories of considerations, which are indicated below in parentheses (‘Context’, ‘Nature’, ‘Sustainability’ and ‘Scope’ considerations). These categories are somewhat overlapping, and the objective is to organise the considerations rather than definitively place them in one category. Indeed some questions could be moved to other categories. The objective of this phase is to come up with a plan of action, considering each of these aspects. The outputs of this phase are a documented use case and a protocol. A documented use case in this context is the addition of information as a result of the per-mapping phase. For instance, the use case would remain in its hosted location, but be refined as a result of this phase.
+
+
+Inputs: 
+1.	Use case (document or concept)
+
+Outputs: 
+1.	Documented use case, including context in the domain
+2.	Protocol which documents decisions on sustainability and reusability, the form of the output, and definitions of source, target and output, etc. as described above. 
+
+
+Mapping
+
+The mapping phase captures information on the execution of the mapping which is defined in the protocol.Each ‘item’ to be captured is described below.
+
+
+Description:
+The mapping phase is the practical process that generates the initial mapping output, which may need iteration (see review phase). It may be a manual process, an automated process, or a combination of the two. The considerations in this phase primarily involve technical and resource (time, personnel and expertise), and are indicated below in parentheses, drawn from the Protocol, generated in the pre-mapping phase. Where the mapping is done by a ‘black box’ technique, a reference to the algorithm, code or technology should be described in the use case documentation. Where mappings are not 1 to 1, each individual mapping should be represented in a single row to provide clarity.
+
+
+Inputs: 
+1.	Protocol
+
+
+Outputs: 
+2.	Initial Mapping ‘file’ (with updated metadata). The format of the mapping file is not specified in this work, but could be SSSOM.
+Review (& refine)
+
+The review phase is concerned with assessment of the initial mapping with respect to its adequacy to address the use case, and to determine if it followed the protocol.
+
+About Reviewers
+
+It is beyond the scope of this document to provide criteria to identify reviewers, and the criteria for each individual assessment. However, there should be at least 2 reviewers to independently assess the outputs of the mapping phase. The reviewers must decide themselves what accuracy means in the context of their use case, but fundamentally the question should include whether the mappings that have been generated are sufficient to help address the initial use case. Reviews can be performed by other persons involved in the mapping process as well as the users of the mappings.
+
+
+Description:
+The review (and refine) phase involves feedback on the initial mapping set, to ascertain the adequacy and accuracy of the initial mapping set to address the use case. This is performed before publishing to i) ensure the mapping is sufficient to address the use case and ii) ensure it is ready to be made public (publishing). The review phase requires 2 or more independent evaluators of the mapping file. At the conclusion of the review, there should be an agreement on the validity of the mapping by reviewers. The date, review inputs and reviewer information should be captured within the metadata for the review output. Where the review validates the results, the mapping set moves to the next phase. Where it is not validated, it will return back to the pre-mapping phase where further discussions are needed (scope, domain, methodology), or to the mapping phase, with an updated [Protocol] where minor changes are needed. In both cases, the [Protocol] will be updated. The reviewers are not concerned with the [Protocol], nor suggest improvements therein. This is so as not to prejudice a ‘technician-led’ solution. The reviewers are concerned with the validity of the relationships in the scientific and semantic context. The review phase can be exposed in increasingly wider contexts for suitability in different contexts. In review, a decision must be made on the accuracy of the mappings. 
+
+
+Inputs: 
+1.	Protocol
+2.	Initial mapping file. The format of the mapping file is not specified in this work, but could be SSSOM.
+
+Outputs: 
+1.	Review document (reviewer names, dates, file & protocol reviewed - see review phase) which includes:
+a.	Validation decision
+i.	Where decision is ‘no’, a decision on which phase to re-initiate and what is the issue
+ii.	Where decision is ‘yes’, the mapping set moves to ‘publishing and maintenance’ phase
+2.	Reviewed/refined mapping file 
+a.	Reviewed mapping file results from the first mapping activity
+b.	A refined mapping file would be a result from a ‘no’ review decision, where the protocol or mapping activity have been repeated. In either case the version of the file should be record in the accompanying spreadsheet.
+
+
+Publishing
+The Publishing phase requires clear governance structures to ensure that publishing a mapping set is not merely a technical action, but one grounded in accountability, sustained commitment, and community trust. This includes formalizing the roles and responsibilities of those publishing and maintaining the mapping, so that users know who to contact for questions, errors, or change requests. Governance also reinforces the long-term stewardship of the resource, aligning expectations with those defined during the pre-mapping phase.
+
+Description:
+The phase requires the mapping set to be made available as widely as possible, as identified in pre-mapping discussions, through deployment on a selected platform. A licence should be clearly stated with this mapping, as well as key metadata on the ‘Protocol’ including input, output, methodology, provenance information, and a statement on the level of commitment to maintaining the mapping set. This information may be requested through some submission or upload interface of the selected publishing resource. This phase is the physical uploading of the mapping, with the required information stated here.
+
+
+Inputs: 
+1.	Final mapping file
+2.	Defined publishing location (decided in pre-mapping phase)
+
+
+Outputs: 
+1.	Mapping set is uploaded to defined publishing location together with appropriate metadata (in set and on publishing platform)
+2.	The feedback mechanism is clear, transparent, and active
+
+
+Maintenance
+Description:
+This phase begins when the upload/availability of the mapping set begins, on the selected publishing service. It is expected to continue for the duration of the stated commitment by the mapping creator(s). During this time, a feedback mechanism is in place to update/refine the mappings, by its users. It is anticipated that the publishing resource will provide a persistent identifier for the mapping file, where version control can be exercised in response to feedback as needed.
+

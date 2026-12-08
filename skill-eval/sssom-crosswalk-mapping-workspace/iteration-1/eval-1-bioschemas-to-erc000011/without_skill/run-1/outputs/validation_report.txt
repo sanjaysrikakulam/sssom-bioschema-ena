@@ -1,0 +1,23 @@
+file: bioschemas_biosample_to_ena_erc000011.sssom.tsv
+rows: 12
+mandatory ERC000011 fields checked: collection_date, geographic_location_country_andor_sea
+RESULT: PASS
+
+Builder determinism: two consecutive runs of scripts/build_sssom.py produced byte-identical output (cmp).
+Column count: header + 12 rows, all 11 columns.
+sssom-py is not installed (stdlib + PyYAML only), so the check above is the in-house validator scripts/validate_sssom.py.
+
+Negative controls (deliberately broken copies; each must FAIL):
+  bad_card        -> RESULT: FAIL (3 errors)
+  bad_conf        -> RESULT: FAIL (1 errors)
+  bad_label       -> RESULT: FAIL (1 errors)
+  bad_object      -> RESULT: FAIL (1 errors)
+  bad_pred        -> RESULT: FAIL (1 errors)
+  bad_prefix      -> RESULT: FAIL (9 errors)
+  drop_mandatory  -> RESULT: FAIL (1 errors)
+  drop_name       -> RESULT: FAIL (1 errors)
+  dup             -> RESULT: FAIL (6 errors)
+  out_of_scope    -> RESULT: FAIL (3 errors)
+  (bad_card: 1:n -> 1:1; bad_conf: 1.5; bad_label: object label edited; bad_object: erc000011:gender; bad_pred: skos:sameAs;
+   bad_prefix: erc000011 removed from curie_map; drop_mandatory: country row removed; drop_name: schema:name row removed;
+   dup: sex row duplicated; out_of_scope: sex subject replaced by cellType)

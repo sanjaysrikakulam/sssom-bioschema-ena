@@ -1,0 +1,18 @@
+#curie_map:
+#  ex: http://example.org/ex/
+#  ey: http://example.org/ey/
+#  gbhext: https://w3id.org/gbh2026/sssom-ext/
+#  xsd: http://www.w3.org/2001/XMLSchema#
+#  orcid: https://orcid.org/
+#mapping_set_id: https://w3id.org/gbh2026/mappings/test
+#license: https://creativecommons.org/licenses/by/4.0/
+#subject_source: ex:source
+#object_source: ey:target
+#creator_label: Test
+#extension_definitions:
+#  - slot_name: base_confidence
+#    property: gbhext:base_confidence
+#    type_hint: xsd:double
+subject_id	subject_label	subject_type	predicate_id	object_id	object_label	mapping_justification	confidence	base_confidence	mapping_cardinality	curation_rule_text	author_id	comment
+ex:a	a	rdf property	skos:exactMatch	ey:x	x	semapv:UnspecifiedMatching	0.9	0.9	1:1	direct copy	orcid:0000-0002-1825-0097	plain comment
+ex:b	b	rdf property	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching			1:0			no target found

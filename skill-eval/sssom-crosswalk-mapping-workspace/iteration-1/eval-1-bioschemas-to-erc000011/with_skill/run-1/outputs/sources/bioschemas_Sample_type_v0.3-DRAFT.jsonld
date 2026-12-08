@@ -1,0 +1,591 @@
+{
+  "@context": {
+    "schema": "http://schema.org/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "bioschemastypesdrafts": "http://discovery.biothings.io/ns/bioschemastypesdrafts/"
+  },
+  "@graph": [
+    {
+      "@id": "bioschemastypesdrafts:Sample",
+      "@type": "rdfs:Class",
+      "rdfs:comment": "A Sample is a material specimen taken from a larger source, system, or environment, collected for the purpose of analysis, testing, identification, or demonstration. Examples of Sample type include ice core samples, metal coupons, blood samples, plant samples, etc. Version 0.3-DRAFT. <h4>Summary of Changes</h4><ul><li>Added properties selected by the updated Sample/BioSample working group, which are all the properties except for 'additionalProperty'.</li></ul>",
+      "rdfs:label": "Sample",
+      "rdfs:subClassOf": {
+        "@id": "schema:Thing"
+      }
+    },
+    {
+      "@id": "bioschemastypesdrafts:additionalProperty",
+      "@type": "rdf:Property",
+      "rdfs:comment": "A property-value pair representing an additional characteristic of the entity, that is not representable by an existing property.",
+      "rdfs:label": "additionalProperty",
+      "schema:domainIncludes": {
+        "@id": "bioschemastypesdrafts:Sample"
+      },
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:PropertyValue"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:alternateIdentifier",
+      "@type": "rdf:Property",
+      "rdfs:comment": "An additional identifier for the same instance of the resource. ",
+      "rdfs:label": "alternateIdentifier",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:Text"
+        },
+        {
+          "@id": "schema:URL"
+        },
+        {
+          "@id": "schema:PropertyValue"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:keywords",
+      "@type": "rdf:Property",
+      "rdfs:comment": "Terms that capture the main topics e.g. cancer, plant biology.",
+      "rdfs:label": "keywords",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:Text"
+        },
+        {
+          "@id": "schema:URL"    
+        },
+        { 
+          "@id": "schema:DefinedTerm"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:dateCollected",
+      "@type": "rdf:Property",
+      "rdfs:comment": "The date on which the sample was collected.",
+      "rdfs:label": "dateCollected",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:Date"
+        },
+        {
+          "@id": "schema:DateTime"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:datePublished",
+      "@type": "rdf:Property",
+      "rdfs:comment": "The date when the record of the sample will be made publicly available.",
+      "rdfs:label": "datePublished",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:Date"
+        },
+        {
+          "@id": "schema:DateTime"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:dateModified",
+      "@type": "rdf:Property",
+      "rdfs:comment": "The date the sample record was last updated.",
+      "rdfs:label": "dateModified",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:Date"
+        },
+        {
+          "@id": "schema:DateTime"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:dateCreated",
+      "@type": "rdf:Property",
+      "rdfs:comment": "The date the sample was created or added to a DataFeed.",
+      "rdfs:label": "dateCreated",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:Date"
+        },
+        {
+          "@id": "schema:DateTime"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:dateProcessed",
+      "@type": "rdf:Property",
+      "rdfs:comment": "The date the sample was processed or used in a method.",
+      "rdfs:label": "dateProcessed",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:Date"
+        },
+        {
+          "@id": "schema:DateTime"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:submitter",
+      "@type": "rdf:Property",
+      "rdfs:comment": "The person or organization that registers the sample. ",
+      "rdfs:label": "submitter",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:Person"
+        },
+        {
+          "@id": "schema:Organization"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:maintainer",
+      "@type": "rdf:Property",
+      "rdfs:comment": "The Person or Organization who is responsible for the Sample.",
+      "rdfs:label": "maintainer",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:Person"
+        },
+        {
+          "@id": "schema:Organization"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:collector",
+      "@type": "rdf:Property",
+      "rdfs:comment": "The Person or Organization who collected the Sample.",
+      "rdfs:label": "collector",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:Person"
+        },
+        {
+          "@id": "schema:Organization"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:contributor",
+      "@type": "rdf:Property",
+      "rdfs:comment": "A person or organization that contributes to the work.",
+      "rdfs:label": "contributor",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:Person"
+        },
+        {
+          "@id": "schema:Organization"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:contactPoint",
+      "@type": "rdf:Property",
+      "rdfs:comment": "A person or organization that can be contacted for more information or support.",
+      "rdfs:label": "contactPoint",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:Person"
+        },
+        {
+          "@id": "schema:Organization"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:collectionMethod",
+      "@type": "rdf:Property",
+      "rdfs:comment": "Provide information about the conditions and methods of acquisition of samples. ",
+      "rdfs:label": "collectionMethod",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:Text"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:instrument",
+      "@type": "rdf:Property",
+      "rdfs:comment": "Provide description of instruments and devices used in collecting, processing and analysis of samples.",
+      "rdfs:label": "instrument",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:Text"
+        },
+        {
+          "@id": "schema:URL"
+        },
+        {
+          "@id": "schema:DefinedTerm"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:locationOfOrigin",
+      "@type": "rdf:Property",
+      "rdfs:comment": "The location from which the sample was originally collected.",
+      "rdfs:label": "locationOfOrigin",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:GeoCoordinates"
+        },
+        {
+          "@id": "schema:Place"
+        },
+        {
+          "@id": "schema:Text"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:environmentalSystem",
+      "@type": "rdf:Property",
+      "rdfs:comment": "A category or description of the habitat that describes elements of an ecosystem where the sample was collected. Where possible use controlled vocabulary such as ENVO.",
+      "rdfs:label": "environmentalSystem",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:Text"
+        },
+        {
+          "@id": "schema:URL"
+        },
+        {
+          "@id": "schema:DefinedTerm"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:locationCreated",
+      "@type": "rdf:Property",
+      "rdfs:comment": "The place where a sample underwent processing or creation, distinct from its original location.",
+      "rdfs:label": "locationCreated",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:GeoCoordinates"
+        },
+        {
+          "@id": "schema:Place"
+        },
+        {
+          "@id": "schema:Text"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:itemLocation",
+      "@type": "rdf:Property",
+      "rdfs:comment": "Current location of the sample.",
+      "rdfs:label": "itemLocation",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:GeoCoordinates"
+        },
+        {
+          "@id": "schema:Place"
+        },
+        {
+          "@id": "schema:Text"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:sampleQuantity",
+      "@type": "rdf:Property",
+      "rdfs:comment": "A numeric value for a measurement of the size  of a sample.",
+      "rdfs:label": "sampleQuantity",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:QuantitativeValue"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:sampleState",
+      "@type": "rdf:Property",
+      "rdfs:comment": "Specify the composition and state of the sample. This can be used to indicate its phsyical state (gas, liquid, solid), degradation status (deteriorated, partially degraded) or passage number.",
+      "rdfs:label": "sampleState",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:Text"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:sampleType",
+      "@type": "rdf:Property",
+      "rdfs:comment": "Indicate the type of sample. Note that this is intentionally broad to allow different types of specimens, i.e. cells, rock, sand.",
+      "rdfs:label": "sampleType",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:Text"
+        },
+        {
+          "@id": "schema:URL"
+        },
+        {
+          "@id": "schema:DefinedTerm"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:sampleStorageTemperature",
+      "@type": "rdf:Property",
+      "rdfs:comment": "The temperature at which the sample is stored.",
+      "rdfs:label": "sampleStorageTemperature",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:QuantitativeValue"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:sampleProcess",
+      "@type": "rdf:Property",
+      "rdfs:comment": "The processing technique that was applied to the sample, methods used to prepare the samples, including SOPs (Standard Operating Procedures).",
+      "rdfs:label": "sampleProcess",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:Text"
+        },
+        {
+          "@id": "schema:URL"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:experimentalPurpose",
+      "@type": "rdf:Property",
+      "rdfs:comment": "Describe the planned or executed experimental procedures involving the samples.",
+      "rdfs:label": "experimentalPurpose",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:Text"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:funding",
+      "@type": "rdf:Property",
+      "rdfs:comment": "Provide funding information.",
+      "rdfs:label": "funding",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:Grant"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:project",
+      "@type": "rdf:Property",
+      "rdfs:comment": "Information on the project.",
+      "rdfs:label": "project",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:ResearchProject"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:conditionsOfAccess",
+      "@type": "rdf:Property",
+      "rdfs:comment": "Sample access statement outlining conditions/requirements need to be fulfilled before access to the sample is granted.",
+      "rdfs:label": "conditionsOfAccess",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:Text"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:ethics",
+      "@type": "rdf:Property",
+      "rdfs:comment": "Indicate which ethics policies and/or social considerations are associated with the sample.",
+      "rdfs:label": "ethics",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:Text"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:studyTitle",
+      "@type": "rdf:Property",
+      "rdfs:comment": "Title of the study to which the samples belong",
+      "rdfs:label": "studyTitle",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:Text"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:studyID",
+      "@type": "rdf:Property",
+      "rdfs:comment": "Indicate the study ID.",
+      "rdfs:label": "studyID",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:Text"
+        },
+        {
+          "@id": "schema:URL"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:sampleAvailability",
+      "@type": "rdf:Property",
+      "rdfs:comment": "Indicate whether this resource is available for reuse.",
+      "rdfs:label": "sampleAvailability",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:Boolean"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:isRelatedTo",
+      "@type": "rdf:Property",
+      "rdfs:comment": "Describe related items including other resources related to the samples.",
+      "rdfs:label": "isRelatedTo",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "bioschemastypesdrafts:Sample"
+        },
+        {
+          "@id": "schema:CreativeWork"
+        },
+        {
+          "@id": "schema:ImageObject"
+        },
+        {
+          "@id": "schema:Text"
+        },
+        {
+          "@id": "schema:URL"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:hasPart",
+      "@type": "rdf:Property",
+      "rdfs:comment": "Describe related items including other resources related to the samples. For example a subsample of this sample.",
+      "rdfs:label": "hasPart",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "bioschemastypesdrafts:Sample"
+        },
+        {
+          "@id": "schema:CreativeWork"
+        },
+        {
+          "@id": "schema:ImageObject"
+        },
+        {
+          "@id": "schema:Text"
+        },
+        {
+          "@id": "schema:URL"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:isPartOf",
+      "@type": "rdf:Property",
+      "rdfs:comment": "Describe related items including other resources related to the samples. For example a supersample of this sample.",
+      "rdfs:label": "isPartOf",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "bioschemastypesdrafts:Sample"
+        },
+        {
+          "@id": "schema:CreativeWork"
+        },
+        {
+          "@id": "schema:ImageObject"
+        },
+        {
+          "@id": "schema:Text"
+        },
+        {
+          "@id": "schema:URL"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:citation",
+      "@type": "rdf:Property",
+      "rdfs:comment": "List publications where the sample is mentioned or described.",
+      "rdfs:label": "citation",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:CreativeWork"
+        },
+        {
+          "@id": "schema:Text"
+        }
+      ]
+    },
+    {
+      "@id": "bioschemastypesdrafts:isControl",
+      "@type": "rdf:Property",
+      "rdfs:comment": "Indicates whether the sample is being used as a normal control, may be in combination with another sample.",
+      "rdfs:label": "isControl",
+      "schema:domainIncludes": {"@id": "bioschemastypesdrafts:Sample"},
+      "schema:rangeIncludes": [
+        {
+          "@id": "schema:Boolean"
+        },
+        {
+          "@id": "schema:Enumeration"
+        }
+      ]
+    }
+  ]
+}

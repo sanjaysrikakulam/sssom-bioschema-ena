@@ -1,0 +1,64 @@
+# Set config for the main mapping set (BioSchemas BioSample 0.2-DRAFT -> ENA ERC000053).
+sssom_schema: ../sources/sssom_schema_v1.0.0.yaml
+subject_inventory: ../inventory/source_properties.tsv
+object_inventory: ../inventory/target_fields.tsv
+curation: curation.main.tsv
+out: bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv
+inherited_weight: 0.75
+require_subject_coverage: true
+require_object_coverage: true
+justification: semapv:UnspecifiedMatching
+subject_type: rdf property
+promote:
+  author_id: ""        # ORCID CURIE of the human curator, e.g. orcid:0000-0002-...
+  reviewer_id: ""      # ORCID CURIE of the second (human) reviewer
+  review_record: ../review/review_record.md
+metadata:
+  curie_map:
+    bioschemastypesdrafts: https://discovery.biothings.io/ns/bioschemastypesdrafts/
+    bioschemastypesdraftshttp: http://discovery.biothings.io/ns/bioschemastypesdrafts/
+    schema: http://schema.org/
+    ERC000053: https://www.ebi.ac.uk/ena/browser/view/ERC000053#
+    bioschemastype: https://bioschemas.org/types/
+    enabrowser: https://www.ebi.ac.uk/ena/browser/view/
+    gbhext: https://w3id.org/gbh2026/sssom-ext/
+    xsd: http://www.w3.org/2001/XMLSchema#
+    orcid: https://orcid.org/
+  mapping_set_id: https://w3id.org/gbh2026/mappings/bioschemas-biosample-to-ena-erc000053
+  mapping_set_version: 1.0.0
+  mapping_set_title: BioSchemas BioSample (0.2-DRAFT) to ENA Tree of Life sample checklist (ERC000053)
+  mapping_set_description: >-
+    Property-level crosswalk from every property listed on the BioSchemas BioSample type page 0.2-DRAFT (7 own,
+    5 from BioChemEntity, 37 from Sample 0.3-DRAFT, 11 from Thing) to every field of the ENA sample checklist
+    ERC000053. Rows read "BioSchemas property (subject) -> ENA checklist field (object)". subject_category is
+    the group the property comes from on the type page; object_category is the ENA field group. object_label is
+    the attribute tag used in an ENA submission. curation_rule_text gives the value path, transformation and
+    conditions; base_confidence is the evidence score; confidence applies the inheritance weighting.
+    Unmapped properties and fields are explicit sssom:NoTermFound rows.
+  license: https://creativecommons.org/licenses/by/4.0/
+  creator_label: "TODO: GBH2026 participant (add name and creator_id ORCID)"
+  subject_source: bioschemastype:BioSample/0.2-DRAFT
+  subject_source_version: 0.2-DRAFT (2026-04-10)
+  object_source: enabrowser:ERC000053
+  object_source_version: "retrieved 2026-12-08 from https://www.ebi.ac.uk/ena/browser/api/xml/ERC000053, sha256 see sources/manifest.tsv"
+  mapping_date: 2026-12-08
+  mapping_tool: "LLM-assisted curation (Claude Code, model claude-opus-5-5) with adversarial review (Codex CLI 0.170.0, model gpt-6.2-sol); assembled and validated with the sssom-crosswalk-mapping skill scripts"
+  mapping_tool_version: 0.1.0
+  see_also:
+    - https://bioschemas.org/types/BioSample/0.2-DRAFT
+    - https://www.ebi.ac.uk/ena/browser/view/ERC000053
+  extension_definitions:
+    - slot_name: base_confidence
+      property: gbhext:base_confidence
+      type_hint: xsd:double
+  comment: >-
+    (1) Weighting agreed with the use-case owner: for properties inherited from Sample, BioChemEntity or Thing,
+    confidence = base_confidence x 0.75 (rounded half-up to 3 decimals); BioSample's own properties keep the
+    base score. (2) Draft provenance: rows were drafted by an AI agent and reviewed by a second AI agent; no human
+    has curated them yet, hence semapv:UnspecifiedMatching and empty author_id/reviewer_id. A human review
+    promotes them to semapv:ManualMappingCuration. (3) Identifiers: source IRIs are kept exactly as declared in
+    the BioSchemas JSON-LD; the BioSample file uses https://discovery.biothings.io/..., the Sample file http://...
+    (two prefixes). Markup using "@context": "https://schema.org" expands names to http://schema.org/<name>;
+    row comments carry an identity note where these differ. ERC000053:<field name> identifiers are minted by this
+    project (ENA issues none). (4) SKOS predicates are applied to field definitions; do not draw OWL
+    entailments from them. Value-level mappings (controlled value lists) are out of scope.

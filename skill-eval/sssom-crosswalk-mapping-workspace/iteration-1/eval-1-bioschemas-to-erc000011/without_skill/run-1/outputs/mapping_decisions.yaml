@@ -1,0 +1,136 @@
+# Curated mapping decisions: BioSchemas BioSample 0.2-DRAFT -> ENA ERC000011.
+# One entry per SSSOM row. Labels, types and cardinality are filled in by scripts/build_sssom.py
+# from the inventories, so only the judgement lives here.
+# object "sssom:NoTermFound" = property explicitly left unmapped (no ERC000011 checklist field fits).
+# Predicates read subject -> object: skos:narrowMatch = object is narrower than subject;
+# skos:broadMatch = object is broader than subject.
+mapping_set:
+  mapping_set_id: https://example.org/gbh2026/mappings/bioschemas-biosample-0.2-draft-to-ena-erc000011.sssom.tsv
+  mapping_set_version: 0.1.0
+  mapping_set_title: BioSchemas BioSample (0.2-DRAFT) to ENA default sample checklist ERC000011
+  mapping_set_description: >-
+    Property-level crosswalk of 10 selected BioSchemas BioSample properties to the fields of the ENA default
+    sample checklist ERC000011, produced following the GBH2026 mapping process framework. Every in-scope
+    property and every mandatory ERC000011 field is either mapped or explicitly unmapped (sssom:NoTermFound).
+    Status: initial mapping file, self-checked only; the two independent reviews required by the GBH2026
+    framework are still outstanding.
+  license: https://creativecommons.org/publicdomain/zero/1.0/
+  creator_label: [AI mapping agent (Claude Code); pending human curator sign-off]
+  mapping_tool: Claude Code agent (claude-opus-5-5), manual reading of definitions; scripts/build_sssom.py
+  mapping_date: '2026-12-08'
+  subject_source: https://bioschemas.org/BioSample
+  subject_source_version: 0.2-DRAFT (type page dated 2026-04-10; JSON-LD pinned in inputs/)
+  object_source: https://www.ebi.ac.uk/ena/browser/view/ERC000011
+  comment: >-
+    Target field IRIs are minted locally as erc000011:<FIELD NAME> because ENA publishes no IRIs for checklist
+    fields. Source property IRIs use the namespace of the BioSample 0.2-DRAFT JSON-LD context (https://);
+    the Sample 0.3-DRAFT JSON-LD uses http:// for the same namespace. License CC0 is a placeholder pending the
+    stakeholders' decision (see pre_mapping_answers.tsv).
+
+mappings:
+  - subject: scientificName
+    predicate: skos:exactMatch
+    object: sssom:NoTermFound
+    confidence: 0.9
+    comment: >-
+      ERC000011 has no checklist field for the sampled organism; ENA captures it outside the checklist in
+      SAMPLE_NAME/SCIENTIFIC_NAME + TAXON_ID of the sample XML. Rejected candidates: host_scientific_name and
+      lab_host (they name a host, not the sampled organism), sub_species/variety/strain (infraspecific parts only).
+
+  - subject: sex
+    predicate: skos:exactMatch
+    object: sex
+    confidence: 0.95
+    comment: >-
+      Both describe the sex of the organism/individual the sample was obtained from. Value transform: ENA takes
+      free text, so use the DefinedTerm/URL label (e.g. 'female'), not the IRI.
+
+  - subject: developmentalStage
+    predicate: skos:closeMatch
+    object: dev_stage
+    confidence: 0.85
+    comment: >-
+      Same concept (developmental stage of the source organism). Not exact: the BioSchemas definition also allows
+      age as a QuantitativeValue, which dev_stage does not ask for. Value transform: DefinedTerm label as text;
+      a bare age value needs a curator decision.
+
+  - subject: anatomicalStructure
+    predicate: skos:closeMatch
+    object: tissue_type
+    confidence: 0.75
+    comment: >-
+      anatomicalStructure = organ or tissue the sample was collected from; tissue_type = tissue type the sample
+      was obtained from. Strictly the source also covers organs (candidate skos:narrowMatch), but tissue_type is
+      the only ERC000011 field for the anatomical part and is used for organs in practice. Rejected: tissue_lib
+      (a library, not a part), cell_type (corresponds to BioSchemas cellType, out of scope).
+
+  - subject: dateCollected
+    predicate: skos:exactMatch
+    object: collection_date
+    confidence: 0.9
+    comment: >-
+      Both are the date the sample was collected. schema:Date/DateTime (ISO 8601) values pass the ERC000011
+      regex, including right-truncated dates. ERC000011 makes this field MANDATORY: records without
+      dateCollected must send an INSDC missing-value term (e.g. 'not collected', 'missing: control sample').
+
+  - subject: collector
+    predicate: skos:exactMatch
+    object: collected_by
+    confidence: 0.9
+    comment: >-
+      Same role (person or organisation that collected the sample). Value transform: collector is a
+      Person/Organization object; collected_by takes the name as text (join several with ', ').
+      Rejected: identified_by (taxonomic identifier, different role).
+
+  - subject: locationOfOrigin
+    predicate: skos:narrowMatch
+    object: geographic_location_country_andor_sea
+    confidence: 0.8
+    comment: >-
+      1:n split of the location of origin; this row covers the country/sea part. MANDATORY in ERC000011 and
+      restricted to the INSDC country list: derive from Place.address.addressCountry or a Text value, normalise
+      to the INSDC list; reverse-geocoding GeoCoordinates needs a tool. Without a value send an INSDC
+      missing-value term.
+
+  - subject: locationOfOrigin
+    predicate: skos:narrowMatch
+    object: geographic_location_region_and_locality
+    confidence: 0.8
+    comment: >-
+      1:n split of the location of origin; this row covers region and locality (from Place name/address or
+      Text, without the country part).
+
+  - subject: locationOfOrigin
+    predicate: skos:narrowMatch
+    object: lat_lon
+    confidence: 0.85
+    comment: >-
+      1:n split of the location of origin; this row covers coordinates. Only when the value is (or contains)
+      schema:GeoCoordinates: format latitude and longitude as ENA lat_lon text, e.g. '50.586 N 9.677 E'.
+
+  - subject: environmentalSystem
+    predicate: skos:broadMatch
+    object: isolation_source
+    confidence: 0.7
+    comment: >-
+      environmentalSystem = habitat/ecosystem where the sample was collected (ENVO advised). isolation_source
+      is broader: physical, environmental and/or local geographical source. Value transform: ENVO term label as
+      text. Rejected: environmental_sample (Yes/No flag for bulk environmental DNA), ecotype (population trait).
+
+  - subject: identifier
+    predicate: skos:exactMatch
+    object: sssom:NoTermFound
+    confidence: 0.85
+    comment: >-
+      schema:identifier (any identifier of the sample record) has no ERC000011 field; ENA assigns its own
+      sample accessions. Rejected: bio_material, specimen_voucher, culture_collection (typed
+      institution:collection:id identifiers of the source material, not of the sample record). A value-level
+      rule may route a voucher-formatted PropertyValue to specimen_voucher; not asserted here.
+
+  - subject: name
+    predicate: skos:exactMatch
+    object: sssom:NoTermFound
+    confidence: 0.9
+    comment: >-
+      schema:name (name of the item) has no ERC000011 field; ENA takes sample alias and TITLE in the sample XML,
+      outside the checklist. Rejected: isolate, strain (name the source organism, not the sample record).
