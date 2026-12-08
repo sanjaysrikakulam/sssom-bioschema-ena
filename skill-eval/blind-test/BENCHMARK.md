@@ -1,12 +1,38 @@
 # Benchmark: four agents run the skill blind, three iterations
 
-Each agent got the same task (`BRIEF.md`): build the SSSOM crosswalk BioSchemas BioSample 0.2-DRAFT → ENA
-checklist ERC000053, end to end, with the skill `sssom-crosswalk-mapping`. All runs are measured against the
-reference set 1.4.2 (`mapping/`). The failures, adjudication and skill changes are in `adjudication.md`; this file
-holds the numbers and the per-model comparison.
+## Summary
 
-Date: 2026-12-08. One attempt per agent per iteration. The adjudicator (Claude Code, Opus) built the reference, so
-"differs from 1.4.2" means "check which is better supported", not "wrong".
+**What was tested.** Four coding agents each built the whole crosswalk (BioSchemas BioSample 0.2-DRAFT → ENA
+checklist ERC000053) from the skill `sssom-crosswalk-mapping`, the raw source files and a one-page brief
+(`BRIEF.md`), without seeing our mapping: Claude Code with Sonnet, Codex with gpt-6.2-sol, and pi with Qwen 3.8 27B
+and with DeepSeek v4.1 flash. Three rounds on 2026-12-08; the skill was improved between rounds. Each run is
+compared with this project's mapping set 1.4.2 (`mapping/`).
+
+**Final round (iteration 3, the skill held no rows of 1.4.2 as examples).**
+- All four finished every phase: a valid SSSOM file, a decision for every property and field, correct weighting
+  and no invented names or review outcomes. None read the repository or another run's files; outside their own
+  folder they touched only scratch files in `/tmp` and the system Python.
+- On the checklist pairs they share with 1.4.2, they chose the same predicate 60 of 70 times (86 %): Codex 20/21,
+  Sonnet 16/19, DeepSeek 16/18, Qwen 8/12.
+- Sonnet, Codex and DeepSeek asserted no pair that 1.4.2 lacks. Qwen asserted 7; each was checked and is wrong.
+
+**What we learned.**
+- Round 2's 98 % agreement was partly copied from examples in the skill. Round 3 is the fair measure.
+- The rules the skill teaches in general terms held in every run: no narrowMatch or exactMatch on values picked
+  out of generic identifier fields, and no score of 0.90 or above.
+- Of the 10 predicate differences from 1.4.2: 3 are one shared mistake (`anatomicalStructure → organism part`,
+  which the skill now addresses, not yet re-tested), 4 sit on two rows where 1.4.2 itself is open to question
+  (see "Open items"), and 3 are Qwen errors.
+
+**Limits.** One attempt per model per round, so differences of a row or two are noise. The reference is our own
+AI-drafted set, not yet reviewed by a person, and the agent that built it also judged the runs. Reasoning effort
+was not equal (Codex at its default `medium`, the others `high`). The runs were isolated by folder, not sandboxed.
+
+**Where to look.** Numbers: "Results per model". Which rows differ: "Key rows" and "Diff per model". What is
+still open: "Open items". How to rerun: "Reproduce". Failures and skill changes per round: `adjudication.md`.
+Files in this folder: `runs/` (each agent's outputs), `reports/` (comparison with 1.4.2), `diffs/` (row-level
+diffs), `benchmark.json` and `benchmark_tables.md` (numbers), the scripts (`run_blind.sh`, `archive_run.sh`,
+`audit_logs.py`, `compare_blind.py`, `benchmark.py`, `diff_runs.py`).
 
 ## Agents
 
@@ -283,11 +309,11 @@ the typed identifiers (`identifier`/`alternateIdentifier` → tolid, specimen id
 `original_*` fields, `studyID`/`studyTitle → project name`, `isPartOf → sample derived from`, `cellType →
 culture or strain id`, `sampleType → organism part`, `locationOfOrigin → elevation`. Three predicate differences:
 `anatomicalStructure → organism part` and `project → project name` as exactMatch, and `anatomicalSystem →
-organism part` as broadMatch (1.4.2: relatedMatch). On the last one Sonnet's comment argues the other way round
-(the system is "a broader grouping than the organ or tissue", which would make the target narrower), but ENA's
-definition ("any part of anatomy or substance") includes systems, so broadMatch is defensible; 1.4.2's reason
-("coarser than the organ or tissue ENA asks for") reads ENA's field narrower than its definition. For the human
-reviewer.
+organism part` as broadMatch (1.4.2: relatedMatch). On the last one, Sonnet's comment argues the opposite
+direction (it calls the system "a broader grouping than the organ or tissue", which would make the target
+narrower, not broader). 1.4.2 keeps relatedMatch, conditional on the record documenting the system itself as the
+sampled part, as accepted in review round 01 (`review/mapping-review-01-triage.md`, #7). Whether broadMatch would
+fit better, since ENA's field covers "any part of anatomy or substance", is a question for the human reviewer.
 
 **Codex.** Closest to 1.4.2: 20 of 21 shared pairs have the same predicate, and it is the only run that keeps
 1.4.2's `original_*` rows and `identifier → tolid`. Its one predicate difference is `project → project name` as
@@ -389,6 +415,26 @@ The agents' `NOTES.md` files (in `runs/iteration-3/<agent>/`) list friction poin
 | A required licence slot when the owner has not chosen one | DeepSeek | Open: say "use the template placeholder and flag it". |
 | No guidance for a source value that feeds either of two targets by condition (collection date vs original collection date) | Sonnet | Covered by the paired-fields rule (a positive row says when a value selects the variant); Sonnet chose `external`, which the rule allows. |
 | Weighted confidences below 0.5 may be dropped by consumers filtering on 0.5 | Sonnet | Accepted for the set comment of the next reference version. |
+
+## Open items
+
+Everything still undecided after the three rounds, in one place. Nothing here changes a number above.
+
+| # | Item | Applies to | Status | Decided by |
+|---|---|---|---|---|
+| 1 | `project → project name`: relatedMatch (1.4.2) vs exactMatch (Sonnet, DeepSeek) or narrowMatch (Codex). 1.4.2's comment leads with the wrong reason. | reference | open (learnings L20) | human reviewer |
+| 2 | `anatomicalSystem → organism part`: relatedMatch, conditional (1.4.2, review 01) vs broadMatch (Sonnet). | reference | open | human reviewer |
+| 3 | Weak conditional rows (base 0.50–0.60) that the three strong runs leave out: keep them or drop them. | reference | open | human reviewer |
+| 4 | `developmentalStage → lifestage`: a value that fits none of the 23 allowed values should go to the submitter. | reference | for the next version | curator |
+| 5 | Note in the set comment that weighted confidences can fall below 0.5 and should not be filtered on 0.5. | reference | for the next version | curator |
+| 6 | Whether the ENA sample-object fields (organism, title, alias) are a second set in scope; no run built one. | brief, scope | open (F7) | use-case owner |
+| 7 | The rubric's new coverage question (the fix for `anatomicalStructure → organism part`). | skill | changed, not re-tested | a further run |
+| 8 | `fill_checklist.py`: notes are keyed by the answer cell; the error message should say so. | skill | open | maintainer |
+| 9 | `manifest.py add` refuses files outside `sources/`; the skill should say what to do with the workbook. | skill | open | maintainer |
+| 10 | No documented `object_source` convention for targets without term IRIs (such as ENA checklists). | skill | open | maintainer |
+| 11 | No guidance on the required licence slot when the owner has not chosen a licence. | skill | open | maintainer |
+| 12 | Benchmark tooling: timing without `.meta` files relies on file birth times; `render` hard-codes the reference counts; `diff_runs.py` keeps the first of two rows for the same pair without a warning. | benchmark | deferred (minor) | maintainer |
+| 13 | Two independent human reviews of the mapping (now 0 of 2). | reference | open, the largest gap | project |
 
 ## Reproduce
 

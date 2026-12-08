@@ -262,5 +262,6 @@ Predicate agreement on shared checklist pairs: 60/70 (86 %), down from 78/80 (98
 | The three strong runs leave 1.4.2's weak conditional rows (base 0.50–0.60) unasserted. | Within the rubric, as in iteration 2. For the human reviewer. |
 | No core-field set in any run. | F7, unchanged: the brief bounds the target. |
 
-The skill notes from the agents' `NOTES.md` are triaged in `BENCHMARK.md` ("Skill notes from iteration 3"). One
+Everything still undecided is collected in one table: `BENCHMARK.md`, "Open items". The skill notes from the
+agents' `NOTES.md` are triaged in `BENCHMARK.md` ("Skill notes from iteration 3"). One
 was rejected after checking: DeepSeek's claim that the template puts the version in `mapping_set_id` (it does not).

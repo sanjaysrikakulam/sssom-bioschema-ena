@@ -164,7 +164,8 @@ on shared checklist pairs from 74 % to 98 %, with no download and no new checkli
 copied: the rubric then used some 1.4.2 rows as examples. A final third round, with every example replaced by a
 neutral one (schema.org Dataset → DataCite 4) and each agent in a fresh random `/tmp` folder, gave 86 % (Codex
 20/21, Sonnet 16/19, DeepSeek 16/18, Qwen 8/12). Sonnet, Codex and DeepSeek asserted no pair outside 1.4.2; Qwen
-asserted 7. Times, tokens, per-model diffs and the analysis are in `skill-eval/blind-test/BENCHMARK.md`. Caveats:
+asserted 7. `skill-eval/blind-test/BENCHMARK.md` starts with a one-page summary and has the times, tokens,
+per-model diffs, the analysis and one list of open items. Caveats:
 one attempt per agent per round; the adjudicator built the reference. The runs are more conservative than 1.4.2
 on weak conditional rows, and none built the ENA core-field set because the brief named only the checklist.
 
