@@ -16,6 +16,17 @@ deliverable that may later help turn BioSchemas markup into ENA submissions.
 - **Format:** SKOS predicates, always read *BioSchemas property → ENA field*; one row per pair; explicit
   `sssom:NoTermFound` rows for anything unmapped; SSSOM output.
 - **Review:** GPT Codex acts as the independent, adversarial reviewer.
+- **Strictness level 2** (protocol 1.4, P9): predicates are judged on name, definition and value types. An
+  `exactMatch` whose value types differ only in form carries a note in the comment.
+- **Five rulings at level 2** (exactMatch):
+  - `sex → sex`: Text is shared; a DefinedTerm or URL converts to its label;
+  - `environmentalSystem → habitat`: Text is shared; ENVO terms convert to their labels;
+  - `collector → collected_by`: a Person or Organization converts to its name, which counts as a change of form
+    only;
+  - `dateCollected → collection date`: the same date (see the intent rule);
+  - `collectionMethod → sample collection method`: "conditions and methods" and "method" are the same concept.
+- **Intent rule** (P5): ENA's "with the intention of sequencing" states a purpose and does not change the concept.
+- **Version handling:** keep the old and new output files side by side for comparison (`mapping/comparison/`).
 
 ## Calls the agent made while the user was away (please check)
 
