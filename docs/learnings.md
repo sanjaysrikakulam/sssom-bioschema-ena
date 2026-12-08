@@ -224,3 +224,29 @@ One entry per question, case or lesson. Newest last. Each entry has the same fie
 - **Status:** adopted. Describes current practice.
 - **Sources:** `inventory/*.tsv` headers; skill `references/inventory_format.md` and
   `references/predicate_and_confidence_rubric.md`.
+
+## L12. What is `mapping_justification`, and why is every row `semapv:UnspecifiedMatching`?
+
+- **Question:** What does the column say, and why does no row say `ManualMappingCuration`?
+- **Example:** All 92 main and 10 core rows carry `semapv:UnspecifiedMatching`.
+- **Reasoning:**
+  - The column is required. It records *how* the mapping was established (the method), not how good it is
+    (that is `confidence`) or why it holds (that is `comment`).
+  - SSSOM 1.0 allows nine values: `ManualMappingCuration`, `MappingReview`, `LexicalMatching`,
+    `LogicalReasoning`, `CompositeMatching`, `SemanticSimilarityThresholdMatching`,
+    `LexicalSimilarityThresholdMatching`, `MappingChaining` and `UnspecifiedMatching`.
+  - The rows were drafted by an AI from definitions and constraints (L11). That is neither lexical, logical nor
+    threshold matching, and `ManualMappingCuration` means a person curated each row. SSSOM 1.0 has no value for
+    AI or LLM matching, so `UnspecifiedMatching` is the honest choice.
+  - SSSOM 1.1 (pre-release) adds `semapv:LLMBasedMatching`. sssom-py rewrites it to `UnspecifiedMatching` when it
+    writes 1.0, so the 1.0 encoding agrees. The set `comment`, `mapping_tool` and `mapping_tool_version` say what
+    really happened.
+  - Protocol P8: `build_sssom.py --promote` switches the rows to `ManualMappingCuration` with `author_id` and
+    `reviewer_id` only after a human curator has checked and corrected every row. An AI review alone is not
+    curation.
+- **Conclusion:** `UnspecifiedMatching` means "no SSSOM 1.0 method fits", not "no method". The method is described
+  in the set comment. It changes on promotion (P8), or to `LLMBasedMatching` if we move to SSSOM 1.1.
+- **Status:** adopted (P8).
+- **Sources:** `sources/sssom_schema_v1.0.0.yaml` (`mapping_justification`, lines 268–285);
+  `protocol/conventions.md` P8; skill `references/provenance_rules.md`; `review/web-research-notes.md`
+  (sssom-py #704/#705, sssom #586).
