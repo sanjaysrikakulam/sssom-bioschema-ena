@@ -286,3 +286,31 @@ One entry per question, case or lesson. Newest last. Each entry has the same fie
 - **Status:** adopted (P7; rubric).
 - **Sources:** `mapping/set_config.main.yaml` comment item (5) and `extension_definitions`;
   `protocol/conventions.md` P7; skill `references/predicate_and_confidence_rubric.md` (dispositions).
+
+## L14. Why is `collector` not mapped to ENA `GAL`?
+
+- **Question:** BioSchemas `collector` names who collected the sample. Why is it not mapped to `GAL`?
+- **Example:**
+  - `collector` → `collected_by`: `closeMatch`, 0.85.
+  - `collector` → `collecting_institution`: `relatedMatch`, 0.7, through the collector's affiliation.
+  - `GAL`: `external`.
+- **Reasoning:**
+  - The two fields name different roles:
+    - `collector`: "the Person or Organization who collected the Sample", that is, whoever took it in the field;
+    - `GAL`: "the genome acquisition lab responsible for the sample", that is, the Tree of Life partner lab
+      that takes responsibility for the sample and its sequencing.
+
+    A museum field team can collect a specimen that a different lab acquires. The two can coincide, but
+    nothing in a BioSchemas record says when they do.
+  - `GAL` takes a value from a controlled list of 55 labs (e.g. "Earlham Institute"). A collector's name, or its
+    affiliation, is not guaranteed to be on that list.
+  - Mapping it would mean inventing a convention ("treat the collector's institute as the GAL"). Review round 1
+    rejected that ("Collector affiliation is insufficient"), and AGENTS.md forbids invented role conventions.
+  - At best this would be a `relatedMatch` with low evidence: a base below 0.5, and × 0.75 because `collector`
+    is inherited. That is below the floor for asserting a row (L7).
+- **Conclusion:** `GAL` stays `external`: the submitter supplies it, and it is checked against the 55-value
+  list. `collector` already feeds `collected_by` and `collecting_institution`. A row would be justified only if a
+  record carried a typed role, for example an organisation explicitly marked as the GAL.
+- **Status:** adopted (review round 1, finding 12; triage accepted).
+- **Sources:** `inventory/target_fields.tsv` (`ERC000053:gal`); `sources/ENA_ERC000053.xml` (GAL value list);
+  `mapping/curation.main.tsv`; `review/mapping-review-01-codex.md`; `review/mapping-review-01-triage.md` #12.
