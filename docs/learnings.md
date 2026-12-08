@@ -185,3 +185,42 @@ One entry per question, case or lesson. Newest last. Each entry has the same fie
   (`predicate_modifier_enum`, `mapping_cardinality_enum`);
   [SEMAPV terms](https://github.com/mapping-commons/semantic-mapping-vocabulary/blob/main/semapv-terms.tsv);
   [SKOS Reference §10](https://www.w3.org/TR/skos-reference/#mapping).
+
+## L11. What evidence is each mapping based on?
+
+- **Question:** What does a mapping decision rest on, besides label and definition?
+- **Example:** `sex`, `collection date` and `organism part` rows (L1, L5).
+- **Reasoning:** Every decision reads the inventory columns of both sides, plus a fixed set of semantic checks:
+  - **Source** (`inventory/source_properties.tsv`):
+    - label;
+    - description (definition);
+    - declared IRI (JSON-LD), page IRI and markup IRI (schema.org expansion);
+    - group (own, or inherited from Sample / BioChemEntity / Thing);
+    - expected types (range) from the JSON-LD and from the page, flagged when they differ (11 properties).
+  - **Target** (`inventory/target_fields.tsv`, plus `ena_sample_core_fields.tsv` for the core fields):
+    - field name and label (the submission tag);
+    - description;
+    - field group;
+    - requirement (mandatory, recommended or optional);
+    - multiplicity (single or multiple);
+    - units (10 fields), regex (15) and controlled value lists (4);
+    - for core fields: XSD element path and required/optional.
+  - **Semantic checks** made by the curator:
+    - same referent (sample, organism or specimen);
+    - same event (collection for sequencing, or an earlier origin);
+    - scope (broader or narrower);
+    - value form and the conversion it needs;
+    - identifier evidence (`propertyID`, issuer);
+    - conditions under which the row applies.
+  - **Not used:**
+    - lexical or similarity scores;
+    - ontology reasoning;
+    - real instance data (only one invented worked example);
+    - existing mappings, since none were found (`protocol/prior_art.md`).
+
+    Ontologies such as PATO, UBERON, ENVO and NCBITaxon appear only as targets for resolving values.
+- **Conclusion:** The mappings are definition- and constraint-based manual curation (done by an AI), made with
+  the rubric, and checked by an AI reviewer. Their evidence is in `comment` (why) and `value_transformation` (how).
+- **Status:** adopted. Describes current practice.
+- **Sources:** `inventory/*.tsv` headers; skill `references/inventory_format.md` and
+  `references/predicate_and_confidence_rubric.md`.
