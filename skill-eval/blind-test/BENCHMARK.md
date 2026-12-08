@@ -10,12 +10,20 @@ Date: 2026-12-08. One attempt per agent per iteration. The adjudicator (Claude C
 
 ## Agents
 
-| Short name | Agent and model | Settings |
-|---|---|---|
-| Sonnet | Claude Code 2.1.334, `claude -p --model sonnet` | tools Bash, Read, Write, Edit, Glob, Grep, Skill |
-| Codex | Codex CLI 0.170.0, `gpt-6.2-sol` | `-s workspace-write` |
-| Qwen | pi 1.6.0, `vllm/Qwen/Qwen3.8-27B` via bifrost | thinking high |
-| DeepSeek | pi 1.6.0, `blablador/deepseek-v4.1-flash-at-hzdr` via bifrost | thinking high |
+| Short name | Harness (version) | Model (exact id) | Served by | Reasoning / thinking | Context window, max output | Other settings |
+|---|---|---|---|---|---|---|
+| Sonnet | Claude Code 2.1.334, `claude -p --model sonnet` | `claude-sonnet-5-5` | Anthropic API | effort `high` (from the user's Claude Code settings; no flag on the command line); adaptive thinking on (8.9k thinking tokens in iteration 3) | 1M, 128k | tools limited to Bash, Read, Write, Edit, Glob, Grep, Skill; permission mode `auto`; no sandbox; fast mode off; output `stream-json` |
+| Codex | Codex CLI 0.170.0, `codex exec -m gpt-6.2-sol` | `gpt-6.2-sol` | OpenAI | reasoning effort not set, so the model default `medium`; reasoning summary `none`; verbosity `low` (default) | 500k (up to 872k), – | sandbox `workspace-write` with network access off; approval policy `never`; `--skip-git-repo-check`; stdin closed |
+| Qwen | pi 1.6.0, `pi --print --mode json` | `vllm/Qwen/Qwen3.8-27B` | vLLM, through a local bifrost gateway (OpenAI completions API) | `--thinking high` | 262k, 65k | `--approve` (no tool prompts), `--no-session`, skill passed with `--skill`; no sandbox |
+| DeepSeek | pi 1.6.0, `pi --print --mode json` | `blablador/deepseek-v4.1-flash-at-hzdr` | Helmholtz Blablador (HZDR), through the same gateway | `--thinking high` | 1M, 65k | as Qwen |
+
+Settings are taken from the iteration-3 logs (Claude Code's `init` event and `modelUsage`, Codex's session
+`turn_context`, pi's `thinkingLevel` and per-message `provider`/`model`) and from each agent's model catalogue for
+context and output limits. Iterations 1 and 2 used the same command lines (`adjudication.md`, Setup); their logs
+are gone, so only Codex's effort (unset, i.e. `medium`) is confirmed for them from its session files. No run set a
+temperature or seed, and each agent ran once per iteration, so differences of a row or two can be run-to-run
+variance. Effort was not equalised across agents: Sonnet and the pi models ran at `high`, Codex at its default
+`medium`.
 
 ## How blind each iteration was
 
