@@ -11,7 +11,7 @@ and use that one throughout. Don't download or install packages unless the user 
 ## Pre-mapping
 1. Download sources into `sources/` (data only), or use the files the user gave you. Record each one:
    `python3 -I $S/manifest.py add sources/manifest.tsv <file> --url <URL> --retrieved <YYYY-MM-DD> [--licence …]`
-   (the file path is relative to the manifest's folder: for `sources/ENA_ERC000053.xml` write `ENA_ERC000053.xml`;
+   (the file path is relative to the manifest's folder: for `sources/checklist.xml` write `checklist.xml`;
    computes the sha256; the licence stays `TODO` until you have checked it), then
    `python3 -I $S/manifest.py check sources/manifest.tsv`.
 2. Write `protocol/use_case.md` and `protocol/prior_art.md` (search for existing crosswalks; say why each doesn't fit).

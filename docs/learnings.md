@@ -472,3 +472,31 @@ One entry per question, case or lesson. Newest last. Each entry has the same fie
 - **Sources:** `skill-eval/blind-test/adjudication.md` (F1, F6); `references/predicate_and_confidence_rubric.md`;
   `protocol/conventions.md` P6; SKOS Reference §10 (mapping properties).
 
+
+## L20. Do `anatomicalStructure → organism part` and `project → project name` hold once the skill stops showing them? (blind test, iteration 3)
+
+- **Question:** In the second blind round all four agents agreed with 1.4.2 on these two rows. Both rows were
+  examples in the skill's rubric then. Without the examples, do agents reach the same predicates?
+- **Example:** In iteration 3 (examples replaced by neutral schema.org Dataset → DataCite 4 ones), Sonnet,
+  DeepSeek and Qwen made `anatomicalStructure → organism part` exactMatch; Codex kept broadMatch. For `project →
+  project name`, Sonnet and DeepSeek said exactMatch, Codex narrowMatch; 1.4.2 says relatedMatch.
+- **Reasoning:**
+  - ENA's `organism part` is "the part of organism's anatomy *or substance* arising from an organism"; BioSchemas'
+    `anatomicalStructure` is "the organ or tissues the sample was collected from". The target covers more kinds
+    of thing, so it is the broader concept. That holds at every strictness level (rubric: "a field that covers
+    more or less"). The three agents quoted "or substance" and still said exact, so the rule must sit in the
+    per-row check, not only in the general rules.
+  - `project` is "information on the project" (a `ResearchProject`); ENA's `project name` is the "name of the
+    project within which the sequencing was organized". At level 2, writing the object as its name is a
+    re-encoding, so 1.4.2's lead reason ("the name is a component") is wrong. The real question is the referent:
+    is the sample's project the sequencing project? 1.4.2 says not necessarily (relatedMatch); the agents say it
+    usually is (exact) or that the target is a narrower kind of project (narrow).
+- **Conclusion:** `anatomicalStructure → organism part` stays broadMatch; the skill's per-row check now asks about
+  coverage. `project → project name` is a judgement call between related and exact/narrow; 1.4.2 keeps
+  relatedMatch until the human review, and its comment should lead with the referent reason. Agreement measured
+  with leaked examples (iteration 2, 98 %) overstates what the skill teaches; iteration 3 (86 %) is the measure.
+- **Status:** rubric changed (coverage question), not re-tested. Reference comment change open for the next
+  version. Second-reviewer question.
+- **Sources:** `skill-eval/blind-test/BENCHMARK.md`; `skill-eval/blind-test/adjudication.md` (iteration 3);
+  `sources/ENA_ERC000053.xml` (`organism part`, `project name`); `sources/bioschemas_BioSample_type_v0.2-DRAFT.jsonld`
+  (`anatomicalStructure`); `sources/bioschemas_Sample_type_v0.3-DRAFT.jsonld` (`project`).

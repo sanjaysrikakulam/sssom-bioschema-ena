@@ -73,12 +73,12 @@ Work through the phases in order. Each one ends with a gate: a check that must p
   in the protocol, in the Pre-mapping C18 note and in the set header comment. A level the owner already stated (in
   the task, a brief or the project files) is their answer: keep it. Only if there is none and nobody can be asked,
   use level 3 and say it was your call.
-- Settle the target scope. When the use case is ENA sample submission, the checklist is not the whole sample:
-  the organism (TAXON_ID, required; SCIENTIFIC_NAME), TITLE and alias live in the ENA sample object
-  (`assets/ena_sample_core_fields.tsv`, which records what the XSD requires). Ask whether to map them as a second
-  set. If nobody can be asked and the task does not bound the target to the checklist alone, build that set and
-  record it as your call. If the scope is bounded, say in the no-match comments (e.g. on `scientificName`) where
-  the value goes instead.
+- Settle the target scope. A target field list is often one part of a larger submission object; for an ENA
+  checklist, some sample fields (e.g. the organism) live in the ENA sample object instead
+  (`assets/ena_sample_core_fields.tsv` lists them and what the XSD requires). Ask whether to map that part as a
+  second set. If nobody can be asked and the task does not bound the target to the field list alone, build that
+  set and record it as your call. If the scope is bounded, say in the no-match comments where such values go
+  instead.
 - Settle the protocol decisions and write them down: source/target scope, strictness level, predicate set,
   direction (always source → target), weighting rule if any (e.g. inherited properties × 0.75), licence, and who
   curates and who reviews. Decisions the user hasn't made go in as your calls, clearly marked, never as theirs.
@@ -93,7 +93,7 @@ Work through the phases in order. Each one ends with a gate: a check that must p
 - When the user scopes the mapping to a subset (e.g. "these 10 properties"), extract the full inventory to
   `inventory/source_properties.all.tsv`, then keep only the in-scope rows in `source_properties.tsv` (same
   columns) and record the scope in `use_case.md`. Coverage then means the subset, not the whole type.
-- **Gate:** the inventory counts match the source documents. Say the numbers out loud, e.g. "60 properties: 7/5/37/11".
+- **Gate:** the inventory counts match the source documents. Say the numbers out loud, e.g. "24 properties: 10 own, 14 inherited".
 
 ### 3. Mapping (curation)
 - Fill `mapping/curation.<set>.tsv` from `assets/curation.template.tsv`: **one row per subject–object pair**,
@@ -155,27 +155,30 @@ Record what has happened, not what you hope will happen. If nothing is published
   (participant name, ORCID), the calls you made for the user, and the review status (provisional or final).
 
 ## Pitfalls seen in practice
-- Treating a purpose clause as a different event, or ignoring a real one. "The date the sample was collected"
-  vs ENA's "collected *with the intention of sequencing*" is the same date. At levels 1–2 that is `exactMatch`;
-  at level 3 the purpose clause narrows it. An earlier origin of an ex-situ specimen (zoo, garden, culture
-  collection) is a different event at every level: route it to the `original_*` fields. Also check that both
-  sides mean the same entity (sample, specimen or material) and the same organism.
-- Mapping a generic identifier to typed identifier fields (ToLID, voucher) without a `propertyID` condition, or
-  with one but as `narrowMatch`/`exactMatch` at a high score. A value selected from a carrier is `relatedMatch`;
+- Treating a purpose clause as a different event, or ignoring a real one. A target definition that adds a
+  purpose ("the date the material was collected *for this study*") records the same date as a plain "date
+  collected": at levels 1–2 that is `exactMatch`, at level 3 the purpose clause narrows it. An earlier event of
+  the same object (an earlier collection, a first release) is a different event at every level: route it to the
+  target's field for that event, if there is one. Also check that both sides mean the same entity (a record, the
+  physical object, the material it came from).
+- Mapping a generic identifier to typed identifier fields (e.g. an ISBN or a catalogue number) without a type
+  condition, or with one but as `narrowMatch`/`exactMatch` at a high score. A value selected from a carrier is `relatedMatch`;
   a key convention the project wrote itself scores at most 0.60 (rubric, "Selected values from generic carriers").
-- Event-bound fields need the event named in the rule: the default ("the date the sample was collected") and the
-  exception (a documented earlier origin goes to `original_*`, and need not be wild). Validate dates as real
-  calendar dates *and* against the target regex (ENA's rejects `+hh:mm` offsets and fractional seconds).
-- Typed identifier fields need a written `propertyID` contract (value per target, issuer, referent). Writing the
-  contract makes the condition explicit; it does not make the convention established, so it doesn't raise the
-  predicate or the score. A voucher or source-material ID names a different object than the sample, so the link
-  must be confirmed.
+- Event-bound fields need the event named in the rule: the default (the event the record describes) and the
+  exception (a documented earlier event of the same object goes to the earlier-event field). Validate dates as
+  real calendar dates *and* against the target regex, which may reject forms the source allows (time-zone offsets,
+  fractional seconds, intervals).
+- Typed identifier fields need a written key contract (e.g. which schema.org `PropertyValue.propertyID` value
+  feeds which target, with issuer and referent). Writing the contract makes the condition explicit; it does not
+  make the convention established, so it doesn't raise the predicate or the score. An identifier of a related
+  object (a voucher, a parent or source record) names a different object than the record, so the link must be
+  confirmed.
 - Transformations that "truncate as needed" or drop meaning the target asks for (fractional seconds it cannot
   store). The affected value goes to the submitter; say so in `value_transformation`. A conversion that keeps the
   meaning (an offset converted to UTC for the same instant) is fine and documented.
-- Forgetting the paired target fields: an `original_*` / earlier-event variant, or start/end variants. Decide
+- Forgetting the paired target fields: an "original" / earlier-event variant, or start/end variants. Decide
   each one: a positive row says when a value selects it, a no-match row says what evidence is missing.
-- Inventing role conventions (e.g. a "proxy" link) to fill external fields. Keep them `external` and name the
+- Inventing role conventions (a role or link the source never names) to fill external fields. Keep them `external` and name the
   candidate in the comment.
 - A header value for `subject_type` also types the `sssom:NoTermFound` sentinel. Put the type on rows instead.
 - Extension slots, here `base_confidence`, need `extension_definitions` with **CURIE** `property` and `type_hint`.

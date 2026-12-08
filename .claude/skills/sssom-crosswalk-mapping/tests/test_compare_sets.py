@@ -15,8 +15,8 @@ def _tsv(path, version, rows):
             f.write("\t".join(r.get(c, "") for c in COLS) + "\n")
 
 
-SEX = {"subject_id": "s:sex", "subject_label": "sex", "predicate_id": "skos:closeMatch", "object_id": "o:sex",
-       "object_label": "sex", "mapping_justification": "semapv:UnspecifiedMatching", "confidence": "0.85",
+SEX = {"subject_id": "s:title", "subject_label": "title", "predicate_id": "skos:closeMatch", "object_id": "o:title",
+       "object_label": "title", "mapping_justification": "semapv:UnspecifiedMatching", "confidence": "0.85",
        "disposition": "conditional", "comment": "Same meaning."}
 NOMATCH = {"subject_id": "s:name", "subject_label": "name", "predicate_id": "skos:exactMatch",
            "object_id": "sssom:NoTermFound", "mapping_justification": "semapv:UnspecifiedMatching",
@@ -37,7 +37,7 @@ class CompareSetsTest(unittest.TestCase):
         _tsv(self.old, "1.0.0", [SEX, NOMATCH])
         _tsv(self.new, "1.1.0", [dict(SEX, predicate_id="skos:exactMatch", comment="Same meaning; note."), NOMATCH])
         md = compare_sets.compare(self.old, self.new)
-        self.assertIn("| sex → sex (s:sex → o:sex) | predicate_id | skos:closeMatch | skos:exactMatch |", md)
+        self.assertIn("| title → title (s:title → o:title) | predicate_id | skos:closeMatch | skos:exactMatch |", md)
         self.assertIn("Changed rows: 1", md)
         self.assertIn("Same meaning; note.", md)  # text changes shown in full
 
@@ -90,7 +90,7 @@ class CompareSetsTest(unittest.TestCase):
             cols = [c for c in COLS if c != "confidence"]
             f.write("\t".join(cols) + "\n" + "\t".join(SEX.get(c, "") for c in cols) + "\n")
         md = compare_sets.compare(self.old, self.new)
-        self.assertIn("| sex → sex (s:sex → o:sex) | confidence | 0.85 |  |", md)
+        self.assertIn("| title → title (s:title → o:title) | confidence | 0.85 |  |", md)
         self.assertIn("Columns removed: confidence", md)
 
     def test_duplicate_pair_is_rejected(self):

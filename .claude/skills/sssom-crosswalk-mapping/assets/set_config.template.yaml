@@ -6,7 +6,7 @@ sssom_schema: ../sources/sssom_schema_v1.0.0.yaml   # pinned SSSOM schema (copy 
 subject_inventory: ../inventory/source_properties.tsv
 object_inventory: ../inventory/target_fields.tsv
 curation: curation.main.tsv
-out: <source>_to_<target>.sssom.tsv        # e.g. bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv
+out: <source>_to_<target>.sssom.tsv        # e.g. schemaorg-dataset_to_datacite-4.sssom.tsv
 inherited_weight: 1         # 1 = no weighting. Another value (e.g. 0.75) only if the use-case owner asked for one.
 require_subject_coverage: true
 require_object_coverage: true
@@ -19,7 +19,7 @@ promote:
 metadata:
   curie_map:                # one prefix per namespace exactly as the sources declare it; add your target prefix
     <source_prefix>: <source namespace IRI>      # e.g. schema: http://schema.org/
-    <target_prefix>: <target namespace IRI>      # e.g. ERC000053: https://www.ebi.ac.uk/ena/browser/view/ERC000053#
+    <target_prefix>: <target namespace IRI>      # e.g. datacite: https://schema.datacite.org/meta/kernel-4/#
     gbhext: https://w3id.org/gbh2026/sssom-ext/
     xsd: http://www.w3.org/2001/XMLSchema#
     orcid: https://orcid.org/

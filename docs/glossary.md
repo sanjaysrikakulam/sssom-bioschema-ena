@@ -128,4 +128,4 @@ sit outside the checklist. Example: `ENASAMPLEXSD:SAMPLE/SAMPLE_NAME/TAXON_ID`, 
 | Event routing | Which field a date, place or habitat goes to (P5). The value goes to the ordinary field when the record identifies the sampling event, or by default. If the record points to another event, the submitter decides first. A documented earlier collection of the same specimen goes only to `original_*`. | The botanic-garden plant in `mapping/worked_example.md` |
 | Strictness level | How strict the predicates are, chosen by the use-case owner: 1 (name + definition), 2 (+ value types), 3 (+ event, purpose, units, patterns). P9. | This set: level 2 |
 | Version comparison | Old and new versions of a set side by side, with a report of every changed row (`compare_sets.py`). | `mapping/comparison/1.3.1_vs_1.4.2/` |
-| Learnings L1–L18 | Recorded questions and decisions. | `docs/learnings.md` L16: strictness levels |
+| Learnings L1–L20 | Recorded questions and decisions. | `docs/learnings.md` L16: strictness levels |

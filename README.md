@@ -108,7 +108,7 @@ expected until a person signs off.
 | `review/` | Every mapping review report from Codex (rounds 01–05), the triage of each one (what was accepted or rejected and why), and `review_record.md`. |
 | `docs/` | `approach.md` (what was done and why), `new-mapping.md` (how to do a new one), `learnings.md` (questions, cases and conclusions; maintained), `glossary.md` (every column and header key, and whether it is SSSOM or a project addition). |
 | `.claude/skills/sssom-crosswalk-mapping/` | The skill: `SKILL.md`, `scripts/`, `references/`, `assets/`, `tests/`. |
-| `skill-eval/` | Tests of the skill: a small with/without test and a four-agent blind test (below). |
+| `skill-eval/` | Tests of the skill: a small with/without test and a four-agent blind test in three rounds, with a benchmark (below). |
 | `AGENTS.md`, `CLAUDE.md` | Rules, guidelines and skills for coding agents working in this repository |
 | `reproduce.sh` | Re-runs all checks without changing anything |
 
@@ -160,10 +160,13 @@ Codex with gpt-6.2-sol, and Claude Code with Sonnet. All four finished every pha
 honest provenance. Their failures (values picked from generic identifiers as `narrowMatch` at high scores, wrong
 referents as `exactMatch`, missed `original_*` fields, silent date truncation, a package download) led to skill
 changes, which a Codex review checked. A second round on the changed skill raised predicate agreement with 1.4.2
-on shared checklist pairs from 74 % to 98 %, with no download and no new checklist pair. Caveats: one attempt per
-agent; the adjudicator built the reference; the skill's rubric uses some 1.4.2 rows as examples. The runs are
-more conservative than 1.4.2 on weak conditional rows, and three of four skipped the ENA core-field set because
-the brief named only the checklist.
+on shared checklist pairs from 74 % to 98 %, with no download and no new checklist pair. That 98 % was partly
+copied: the rubric then used some 1.4.2 rows as examples. A final third round, with every example replaced by a
+neutral one (schema.org Dataset → DataCite 4) and each agent in a fresh random `/tmp` folder, gave 86 % (Codex
+20/21, Sonnet 16/19, DeepSeek 16/18, Qwen 8/12). Sonnet, Codex and DeepSeek asserted no pair outside 1.4.2; Qwen
+asserted 7. Times, tokens, per-model diffs and the analysis are in `skill-eval/blind-test/BENCHMARK.md`. Caveats:
+one attempt per agent per round; the adjudicator built the reference. The runs are more conservative than 1.4.2
+on weak conditional rows, and none built the ENA core-field set because the brief named only the checklist.
 
 ## Use the skill with a coding agent
 

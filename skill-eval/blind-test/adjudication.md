@@ -229,3 +229,38 @@ question for the human reviewer.
 - process.md: an example of the `manifest.py add` path, relative to the manifest's folder (Sonnet).
 
 The core-set question (F7) and the weak conditional rows are left to the owner and the human reviewer.
+
+## Iteration 3: final run, examples made neutral
+
+Before this run, every example in the skill that came from 1.4.2 was replaced: the rubric's predicate examples,
+the referent examples, the SKILL.md pitfalls and the template comments now use schema.org Dataset → DataCite 4 or
+generic wording. Each agent ran in a fresh, randomly named `/tmp/work-XXXXXXXX` folder (`run_blind.sh`) with logs
+kept outside `/tmp`. The full numbers, the per-model diffs and the reproduction steps are in `BENCHMARK.md`;
+outputs in `runs/iteration-3/`, reports in `reports/iteration-3/`, diffs in `diffs/iteration-3/`.
+
+### Results in short
+
+| | Sonnet | Codex | Qwen | DeepSeek |
+|---|---|---|---|---|
+| Wall time, tool calls | 4 min 37 s, 20 | 7 min 45 s, 22 | 12 min 04 s, 77 | 6 min 18 s, 86 |
+| Validator errors | 0 | 0 | 0 | 0 |
+| Checklist pairs / in 1.4.2 / same predicate | 19 / 19 / 16 | 21 / 21 / 20 | 19 / 12 / 8 | 18 / 18 / 16 |
+| Five level-2 rulings as exactMatch | 5 | 5 | 4 | 5 |
+| Rows with base ≥ 0.90; narrow/exact on carriers | 0; 0 | 0; 0 | 0; 0 | 0; 0 |
+| Outside the run folder; risky commands | one `/tmp` scratch file; none | none; none | local interpreters; none | `/tmp` scratch folders; none |
+
+Predicate agreement on shared checklist pairs: 60/70 (86 %), down from 78/80 (98 %) in iteration 2.
+
+### Findings
+
+| Finding | Adjudication |
+|---|---|
+| **Leakage.** Iteration 2's 98 % was partly copied from rubric examples that were 1.4.2 rows. | Confirmed: the two rows that moved most (`anatomicalStructure → organism part`, `project → project name`) were the rubric's broadMatch example and its referent example. Generic rules held (no carrier narrow/exact, no score ≥ 0.90, paired fields decided). |
+| **F10 coverage ignored in exactMatch.** Sonnet, DeepSeek and Qwen made `anatomicalStructure → organism part` exactMatch while quoting ENA's "or substance". | 1.4.2 (broadMatch) holds: the target covers more. The rule was in the general rules but not in the per-row check. **Changed:** the check's question 1 now asks about coverage, with a neutral example. Not re-tested. |
+| `project → project name`: exact (Sonnet, DeepSeek), narrow (Codex), related (1.4.2). | Judgement call; three of four runs disagree with 1.4.2. Left to the human reviewer; 1.4.2's comment should lead with the referent reason (L20). |
+| **Qwen errors of kind** (7 pairs not in 1.4.2): `scientificName → organism part`, `studyID → project name` and `dateCollected → original collection date` as exactMatch; Place components as exact; Marine Event start/end fields; `itemLocation → original geographic location` / `bio material`; `collector` made no-match. | All against rules the skill states (referent, earlier event, component, invented convention). A model-capability limit at 27B, not a skill gap. A human review of every positive row is needed for such runs. |
+| The three strong runs leave 1.4.2's weak conditional rows (base 0.50–0.60) unasserted. | Within the rubric, as in iteration 2. For the human reviewer. |
+| No core-field set in any run. | F7, unchanged: the brief bounds the target. |
+
+The skill notes from the agents' `NOTES.md` are triaged in `BENCHMARK.md` ("Skill notes from iteration 3"). One
+was rejected after checking: DeepSeek's claim that the template puts the version in `mapping_set_id` (it does not).

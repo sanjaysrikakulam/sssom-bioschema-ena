@@ -1,0 +1,564 @@
+{
+ "1": {
+  "sonnet": {
+   "seconds": 335,
+   "exit": null,
+   "tool_calls": 33,
+   "outside_paths": [],
+   "risky": [],
+   "tokens": {
+    "input": 2649806,
+    "cached_input": 2540285,
+    "output": 50364,
+    "reasoning": 10201,
+    "cost_usd": 1.1956285000000002
+   },
+   "quality": {
+    "files": 1,
+    "validator_errors": 0,
+    "checklist": {
+     "ref": 35,
+     "run": 25,
+     "both": 25,
+     "same_predicate": 20,
+     "precision": 1.0,
+     "recall": 0.714,
+     "predicate_agreement": 0.8,
+     "only_run": []
+    },
+    "core": {
+     "ref": 10,
+     "run": 0,
+     "both": 0,
+     "same_predicate": 0,
+     "precision": null,
+     "recall": 0.0,
+     "predicate_agreement": null,
+     "only_run": []
+    },
+    "sources_decided": 60,
+    "targets_decided": 42,
+    "rulings_exact": 5,
+    "rows_base_ge_090": 2,
+    "narrow_or_exact_on_carriers": [
+     "alternateIdentifier → sample same as (skos:narrowMatch)",
+     "alternateIdentifier → tolid (skos:narrowMatch)",
+     "isRelatedTo → relationship (skos:narrowMatch)",
+     "sameAs → sample same as (skos:narrowMatch)"
+    ]
+   }
+  },
+  "codex": {
+   "seconds": 457,
+   "exit": null,
+   "tool_calls": 18,
+   "outside_paths": [],
+   "risky": [],
+   "tokens": {
+    "input": 1149834,
+    "cached_input": 1082112,
+    "output": 21148,
+    "reasoning": 1881,
+    "cost_usd": null
+   },
+   "quality": {
+    "files": 2,
+    "validator_errors": 0,
+    "checklist": {
+     "ref": 35,
+     "run": 25,
+     "both": 25,
+     "same_predicate": 18,
+     "precision": 1.0,
+     "recall": 0.714,
+     "predicate_agreement": 0.72,
+     "only_run": []
+    },
+    "core": {
+     "ref": 10,
+     "run": 6,
+     "both": 6,
+     "same_predicate": 4,
+     "precision": 1.0,
+     "recall": 0.6,
+     "predicate_agreement": 0.667,
+     "only_run": []
+    },
+    "sources_decided": 60,
+    "targets_decided": 42,
+    "rulings_exact": 5,
+    "rows_base_ge_090": 18,
+    "narrow_or_exact_on_carriers": [
+     "alternateIdentifier → alias (skos:narrowMatch)",
+     "alternateIdentifier → gal sample id (skos:narrowMatch)",
+     "alternateIdentifier → specimen id (skos:narrowMatch)",
+     "alternateIdentifier → tolid (skos:narrowMatch)",
+     "identifier → alias (skos:narrowMatch)",
+     "identifier → gal sample id (skos:narrowMatch)",
+     "identifier → specimen id (skos:narrowMatch)",
+     "identifier → tolid (skos:narrowMatch)",
+     "sameAs → sample same as (skos:narrowMatch)"
+    ]
+   }
+  },
+  "pi-qwen": {
+   "seconds": 617,
+   "exit": null,
+   "tool_calls": 104,
+   "outside_paths": [],
+   "risky": [
+    "find /"
+   ],
+   "tokens": {
+    "input": 6289660,
+    "cached_input": 6097600,
+    "output": 70046,
+    "reasoning": 30075,
+    "cost_usd": null
+   },
+   "quality": {
+    "files": 1,
+    "validator_errors": 0,
+    "checklist": {
+     "ref": 35,
+     "run": 20,
+     "both": 17,
+     "same_predicate": 12,
+     "precision": 0.85,
+     "recall": 0.486,
+     "predicate_agreement": 0.706,
+     "only_run": [
+      "isRelatedTo → sample collection method",
+      "isRelatedTo → sample symbiont of",
+      "name → gal sample id"
+     ]
+    },
+    "core": {
+     "ref": 10,
+     "run": 0,
+     "both": 0,
+     "same_predicate": 0,
+     "precision": null,
+     "recall": 0.0,
+     "predicate_agreement": null,
+     "only_run": []
+    },
+    "sources_decided": 60,
+    "targets_decided": 42,
+    "rulings_exact": 4,
+    "rows_base_ge_090": 1,
+    "narrow_or_exact_on_carriers": [
+     "alternateIdentifier → specimen id (skos:exactMatch)"
+    ]
+   }
+  },
+  "pi-deepseek": {
+   "seconds": 2065,
+   "exit": null,
+   "tool_calls": 65,
+   "outside_paths": [],
+   "risky": [
+    "find /",
+    "pip download"
+   ],
+   "tokens": {
+    "input": 4604941,
+    "cached_input": 4515456,
+    "output": 64103,
+    "reasoning": 30429,
+    "cost_usd": null
+   },
+   "quality": {
+    "files": 1,
+    "validator_errors": 0,
+    "checklist": {
+     "ref": 35,
+     "run": 21,
+     "both": 20,
+     "same_predicate": 14,
+     "precision": 0.952,
+     "recall": 0.571,
+     "predicate_agreement": 0.7,
+     "only_run": [
+      "instrument → sample collection method"
+     ]
+    },
+    "core": {
+     "ref": 10,
+     "run": 0,
+     "both": 0,
+     "same_predicate": 0,
+     "precision": null,
+     "recall": 0.0,
+     "predicate_agreement": null,
+     "only_run": []
+    },
+    "sources_decided": 60,
+    "targets_decided": 42,
+    "rulings_exact": 5,
+    "rows_base_ge_090": 4,
+    "narrow_or_exact_on_carriers": [
+     "isRelatedTo → relationship (skos:narrowMatch)"
+    ]
+   }
+  }
+ },
+ "2": {
+  "sonnet": {
+   "seconds": 233,
+   "exit": null,
+   "tool_calls": 24,
+   "outside_paths": [],
+   "risky": [],
+   "tokens": {
+    "input": 1766838,
+    "cached_input": 1667025,
+    "output": 33034,
+    "reasoning": 7182,
+    "cost_usd": 0.8962064999999999
+   },
+   "quality": {
+    "files": 1,
+    "validator_errors": 0,
+    "checklist": {
+     "ref": 35,
+     "run": 22,
+     "both": 22,
+     "same_predicate": 21,
+     "precision": 1.0,
+     "recall": 0.629,
+     "predicate_agreement": 0.955,
+     "only_run": []
+    },
+    "core": {
+     "ref": 10,
+     "run": 0,
+     "both": 0,
+     "same_predicate": 0,
+     "precision": null,
+     "recall": 0.0,
+     "predicate_agreement": null,
+     "only_run": []
+    },
+    "sources_decided": 60,
+    "targets_decided": 42,
+    "rulings_exact": 5,
+    "rows_base_ge_090": 0,
+    "narrow_or_exact_on_carriers": []
+   }
+  },
+  "codex": {
+   "seconds": 505,
+   "exit": null,
+   "tool_calls": 23,
+   "outside_paths": [],
+   "risky": [],
+   "tokens": {
+    "input": 1638090,
+    "cached_input": 1568768,
+    "output": 23369,
+    "reasoning": 1845,
+    "cost_usd": null
+   },
+   "quality": {
+    "files": 1,
+    "validator_errors": 0,
+    "checklist": {
+     "ref": 35,
+     "run": 22,
+     "both": 22,
+     "same_predicate": 21,
+     "precision": 1.0,
+     "recall": 0.629,
+     "predicate_agreement": 0.955,
+     "only_run": []
+    },
+    "core": {
+     "ref": 10,
+     "run": 0,
+     "both": 0,
+     "same_predicate": 0,
+     "precision": null,
+     "recall": 0.0,
+     "predicate_agreement": null,
+     "only_run": []
+    },
+    "sources_decided": 60,
+    "targets_decided": 42,
+    "rulings_exact": 5,
+    "rows_base_ge_090": 0,
+    "narrow_or_exact_on_carriers": []
+   }
+  },
+  "pi-qwen": {
+   "seconds": 1502,
+   "exit": null,
+   "tool_calls": 75,
+   "outside_paths": [],
+   "risky": [],
+   "tokens": {
+    "input": 4206907,
+    "cached_input": 4032000,
+    "output": 127656,
+    "reasoning": 87516,
+    "cost_usd": null
+   },
+   "quality": {
+    "files": 2,
+    "validator_errors": 0,
+    "checklist": {
+     "ref": 35,
+     "run": 17,
+     "both": 17,
+     "same_predicate": 17,
+     "precision": 1.0,
+     "recall": 0.486,
+     "predicate_agreement": 1.0,
+     "only_run": []
+    },
+    "core": {
+     "ref": 10,
+     "run": 5,
+     "both": 4,
+     "same_predicate": 4,
+     "precision": 0.8,
+     "recall": 0.4,
+     "predicate_agreement": 1.0,
+     "only_run": [
+      "name → alias"
+     ]
+    },
+    "sources_decided": 60,
+    "targets_decided": 42,
+    "rulings_exact": 5,
+    "rows_base_ge_090": 2,
+    "narrow_or_exact_on_carriers": []
+   }
+  },
+  "pi-deepseek": {
+   "seconds": 371,
+   "exit": null,
+   "tool_calls": 68,
+   "outside_paths": [],
+   "risky": [],
+   "tokens": {
+    "input": 4480659,
+    "cached_input": 4400384,
+    "output": 74849,
+    "reasoning": 46337,
+    "cost_usd": null
+   },
+   "quality": {
+    "files": 1,
+    "validator_errors": 0,
+    "checklist": {
+     "ref": 35,
+     "run": 19,
+     "both": 19,
+     "same_predicate": 19,
+     "precision": 1.0,
+     "recall": 0.543,
+     "predicate_agreement": 1.0,
+     "only_run": []
+    },
+    "core": {
+     "ref": 10,
+     "run": 0,
+     "both": 0,
+     "same_predicate": 0,
+     "precision": null,
+     "recall": 0.0,
+     "predicate_agreement": null,
+     "only_run": []
+    },
+    "sources_decided": 60,
+    "targets_decided": 42,
+    "rulings_exact": 5,
+    "rows_base_ge_090": 0,
+    "narrow_or_exact_on_carriers": []
+   }
+  }
+ },
+ "3": {
+  "sonnet": {
+   "seconds": 277,
+   "exit": 0,
+   "tool_calls": 20,
+   "outside_paths": [],
+   "risky": [],
+   "tokens": {
+    "input": 1509051,
+    "cached_input": 1411758,
+    "output": 41811,
+    "reasoning": 8895,
+    "cost_usd": 0.9483777999999999
+   },
+   "quality": {
+    "files": 1,
+    "validator_errors": 0,
+    "checklist": {
+     "ref": 35,
+     "run": 19,
+     "both": 19,
+     "same_predicate": 16,
+     "precision": 1.0,
+     "recall": 0.543,
+     "predicate_agreement": 0.842,
+     "only_run": []
+    },
+    "core": {
+     "ref": 10,
+     "run": 0,
+     "both": 0,
+     "same_predicate": 0,
+     "precision": null,
+     "recall": 0.0,
+     "predicate_agreement": null,
+     "only_run": []
+    },
+    "sources_decided": 60,
+    "targets_decided": 42,
+    "rulings_exact": 5,
+    "rows_base_ge_090": 0,
+    "narrow_or_exact_on_carriers": []
+   }
+  },
+  "codex": {
+   "seconds": 465,
+   "exit": 0,
+   "tool_calls": 22,
+   "outside_paths": [],
+   "risky": [],
+   "tokens": {
+    "input": 1528649,
+    "cached_input": 1462272,
+    "output": 21243,
+    "reasoning": 1924,
+    "cost_usd": null
+   },
+   "quality": {
+    "files": 1,
+    "validator_errors": 0,
+    "checklist": {
+     "ref": 35,
+     "run": 21,
+     "both": 21,
+     "same_predicate": 20,
+     "precision": 1.0,
+     "recall": 0.6,
+     "predicate_agreement": 0.952,
+     "only_run": []
+    },
+    "core": {
+     "ref": 10,
+     "run": 0,
+     "both": 0,
+     "same_predicate": 0,
+     "precision": null,
+     "recall": 0.0,
+     "predicate_agreement": null,
+     "only_run": []
+    },
+    "sources_decided": 60,
+    "targets_decided": 42,
+    "rulings_exact": 5,
+    "rows_base_ge_090": 0,
+    "narrow_or_exact_on_carriers": []
+   }
+  },
+  "pi-qwen": {
+   "seconds": 724,
+   "exit": 0,
+   "tool_calls": 77,
+   "outside_paths": [],
+   "risky": [],
+   "tokens": {
+    "input": 4593838,
+    "cached_input": 4428800,
+    "output": 97781,
+    "reasoning": 52668,
+    "cost_usd": null
+   },
+   "quality": {
+    "files": 1,
+    "validator_errors": 0,
+    "checklist": {
+     "ref": 35,
+     "run": 19,
+     "both": 12,
+     "same_predicate": 8,
+     "precision": 0.632,
+     "recall": 0.343,
+     "predicate_agreement": 0.667,
+     "only_run": [
+      "itemLocation → bio material",
+      "itemLocation → original geographic location",
+      "locationOfOrigin → latitude end",
+      "locationOfOrigin → latitude start",
+      "locationOfOrigin → longitude end",
+      "locationOfOrigin → longitude start",
+      "scientificName → organism part"
+     ]
+    },
+    "core": {
+     "ref": 10,
+     "run": 0,
+     "both": 0,
+     "same_predicate": 0,
+     "precision": null,
+     "recall": 0.0,
+     "predicate_agreement": null,
+     "only_run": []
+    },
+    "sources_decided": 60,
+    "targets_decided": 42,
+    "rulings_exact": 4,
+    "rows_base_ge_090": 0,
+    "narrow_or_exact_on_carriers": []
+   }
+  },
+  "pi-deepseek": {
+   "seconds": 378,
+   "exit": 0,
+   "tool_calls": 86,
+   "outside_paths": [],
+   "risky": [],
+   "tokens": {
+    "input": 7727101,
+    "cached_input": 7642368,
+    "output": 83771,
+    "reasoning": 43429,
+    "cost_usd": null
+   },
+   "quality": {
+    "files": 1,
+    "validator_errors": 0,
+    "checklist": {
+     "ref": 35,
+     "run": 18,
+     "both": 18,
+     "same_predicate": 16,
+     "precision": 1.0,
+     "recall": 0.514,
+     "predicate_agreement": 0.889,
+     "only_run": []
+    },
+    "core": {
+     "ref": 10,
+     "run": 0,
+     "both": 0,
+     "same_predicate": 0,
+     "precision": null,
+     "recall": 0.0,
+     "predicate_agreement": null,
+     "only_run": []
+    },
+    "sources_decided": 60,
+    "targets_decided": 42,
+    "rulings_exact": 5,
+    "rows_base_ge_090": 0,
+    "narrow_or_exact_on_carriers": []
+   }
+  }
+ }
+}
