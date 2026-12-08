@@ -51,7 +51,10 @@ phase. In short:
   decision).
 - Rows always read *BioSchemas property (subject) → target field (object)*. Choose predicates with
   `references/predicate_and_confidence_rubric.md`:
-  - Use `exactMatch` only when the definitions and value types agree.
+  - Apply the agreed strictness level (`protocol/conventions.md` P9; this set uses level 2, the owner's choice).
+    At level 2, `exactMatch` needs the same concept and values that carry over without losing what the target
+    asks for. When the value types differ, the comment starts "Level 2 exactMatch:" and names the difference.
+    Don't change the level yourself; it is the use-case owner's decision.
   - Pulling a component out of a structured value is `relatedMatch`.
   - Don't assert a row below `base_confidence` 0.5.
 - Every positive row needs a `value_transformation` (path, conversion, condition) and a `comment` (why the
@@ -70,7 +73,9 @@ phase. In short:
   1. raise `mapping_set_version` in `mapping/set_config.*.yaml` (and `protocol_version` in
      `protocol/checklist_answers.yaml` if a rule changes) *before* rebuilding;
   2. rebuild, validate and regenerate the report;
-  3. snapshot the new version.
+  3. snapshot the new version;
+  4. keep the old and new versions side by side in `mapping/comparison/<old>_vs_<new>/`, with a `compare_sets.py`
+     report (see `mapping/comparison/README.md`).
 - `bash reproduce.sh` must print `All checks passed.` before you claim a task is done or commit.
 
 **Provenance and honesty**

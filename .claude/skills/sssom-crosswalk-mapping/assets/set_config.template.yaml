@@ -1,6 +1,6 @@
 # Template set config (filled example: BioSchemas BioSample 0.2-DRAFT -> ENA ERC000053). Paths are relative to this file.
 # Replace every value; keep keys. See references/process.md.
-# The decisions in this example (licence, weighting, scope, event semantics in comment (8)) were made for the ERC000053
+# The decisions in this example (licence, weighting, scope, event semantics in (8), strictness level in (12)) were made for the ERC000053
 # project. They are NOT defaults: carry one over only if your use-case owner agrees, and record it as their decision.
 sssom_schema: ../sources/sssom_schema_v1.0.0.yaml
 subject_inventory: ../inventory/source_properties.tsv
@@ -28,7 +28,7 @@ metadata:
     xsd: http://www.w3.org/2001/XMLSchema#
     orcid: https://orcid.org/
   mapping_set_id: https://w3id.org/gbh2026/mappings/bioschemas-biosample-to-ena-erc000053
-  mapping_set_version: 1.1.0
+  mapping_set_version: 1.4.1
   mapping_set_title: BioSchemas BioSample (0.2-DRAFT) to ENA Tree of Life sample checklist (ERC000053)
   mapping_set_description: Property-level crosswalk from every property listed on the BioSchemas BioSample type page 0.2-DRAFT
     (7 own, 5 from BioChemEntity, 37 from Sample 0.3-DRAFT, 11 from Thing) to every field of the ENA sample checklist ERC000053.
@@ -68,7 +68,7 @@ metadata:
     from Sample, BioChemEntity or Thing, confidence = base_confidence x 0.75 (rounded half-up to 3 decimals); BioSample''s own
     properties keep the base score. (2) Draft provenance:
     rows were drafted by an AI agent and reviewed by a second AI agent; no human has curated them yet, hence semapv:UnspecifiedMatching
-    and empty author_id/reviewer_id. A human review promotes them to semapv:ManualMappingCuration. Under SSSOM 1.1 (pre-release)
+    and empty author_id/reviewer_id. Promotion to semapv:ManualMappingCuration needs a human curator who checked, and where needed corrected, every row (author_id) and an independently identified reviewer (reviewer_id); reviewing alone is not curation. Under SSSOM 1.1 (pre-release)
     these rows would carry semapv:LLMBasedMatching; sssom-py maps that value to semapv:UnspecifiedMatching when enforcing
     1.0. (3) Identifiers: source IRIs are kept exactly as declared in the BioSchemas JSON-LD; the BioSample file uses https://discovery.biothings.io/...,
     the Sample file http://... (two prefixes). Markup using "@context": "https://schema.org" expands names to http://schema.org/<name>;
@@ -81,8 +81,9 @@ metadata:
     its parent class https://discovery.biothings.io/ns/bioschemastypesdrafts/Sample while the Sample JSON-LD declares the
     class and its properties under http://; the join from schema.org-context markup to these IRIs is a convention of this
     crosswalk. (7) CC-BY 4.0 covers this mapping contribution; the source definitions keep their own terms. mapping_set_id
-    is a provisional, unregistered w3id IRI. (8) Event semantics (protocol 1.1): dateCollected/locationOfOrigin fill ENA collection-event
-    fields only when they describe the collection of the submitted material; for ex-situ specimens they fill the original_*
-    fields. (11) No-match rows: sssom:NoTermFound in subject_id or object_id means the entity has no counterpart in the other
+    is a provisional, unregistered w3id IRI. (8) Event semantics (protocol 1.4.1): dateCollected/locationOfOrigin fill ENA collection-event
+    fields by default; when the record points to another event the submitter decides first; a documented earlier origin
+    of an ex-situ specimen fills only the original_* fields. (11) No-match rows: sssom:NoTermFound in subject_id or object_id means the entity has no counterpart in the other
     source under any predicate; skos:exactMatch on these rows follows the SSSOM example file (SSSOM 1.0 does not prescribe
-    a predicate). The reason is in disposition and comment.'
+    a predicate). The reason is in disposition and comment. (12) Strictness level (ask the use-case owner: 1 name + definition,
+    2 plus value types, 3 strict): level 2 here; exactMatch rows whose value types differ say ''Level 2 exactMatch'' in comment.'

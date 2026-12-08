@@ -1,7 +1,7 @@
 # Glossary: columns, header keys and terms
 
 This file lists every column and key in the project files. For each one it gives what it means, where it comes
-from and a short example. All examples are real values from the files (main set, version 1.3.1).
+from and a short example. All examples are real values from the files (main set, version 1.4.2).
 
 **Origin** says where a column comes from:
 - **SSSOM**: a slot of SSSOM 1.0.0, checked against the pinned schema `sources/sssom_schema_v1.0.0.yaml`.
@@ -20,8 +20,8 @@ from and a short example. All examples are real values from the files (main set,
 
 The `sex` row, read as a sentence:
 
-> The BioSchemas property **sex** (`subject_id`) is a **close match** (`predicate_id`) to the ENA field **sex**
-> (`object_id`). Use it **with a conversion** (`disposition` = `conditional`): if the record gives a PATO link,
+> The BioSchemas property **sex** (`subject_id`) is an **exact match** (`predicate_id`) to the ENA field **sex**
+> (`object_id`): the same concept, at strictness level 2. Use it **with a conversion** (`disposition` = `conditional`): if the record gives a PATO link,
 > write its label, for example "female" (`value_transformation`). It is the **only row** that fills that field
 > (`combination` = `alone`), and we are **0.85 sure** it is right (`confidence`).
 
@@ -33,7 +33,7 @@ The `sex` row, read as a sentence:
 | `subject_label` | SSSOM · inventory | The property's name. | `sex` |
 | `subject_category` | SSSOM · inventory | Where the property comes from: BioSample itself, or a parent type it inherits from. | `BioSample` (own); `Sample` for `studyID` (inherited) |
 | `subject_type` | SSSOM · config | What kind of thing the subject is. Empty when the subject is NoTermFound. | `rdf property` |
-| `predicate_id` | SSSOM · curator | How close the two meanings are (see SKOS in section 5). | `skos:closeMatch` (sex); `skos:relatedMatch` (studyID → project name) |
+| `predicate_id` | SSSOM · curator | How close the two meanings are (see SKOS in section 5). | `skos:exactMatch` (sex); `skos:closeMatch` (developmentalStage → lifestage); `skos:relatedMatch` (studyID → project name) |
 | `object_id` | SSSOM · curator | The ENA field the row ends at. `sssom:NoTermFound` when the property has no ENA field. | `ERC000053:sex`; `sssom:NoTermFound` for `scientificName` |
 | `object_label` | SSSOM · inventory | The field name as written in an ENA submission. | `sex`; `project name` |
 | `object_category` | SSSOM · inventory | The ENA section the field belongs to. | `Organism characteristics` |
@@ -56,7 +56,7 @@ These describe the whole file. All of them are SSSOM slots; they are copied from
 |---|---|---|
 | `curie_map` | Expands the short prefixes into full IRIs. | `ERC000053: https://www.ebi.ac.uk/ena/browser/view/ERC000053#` |
 | `mapping_set_id` | A unique IRI for this mapping set. Not registered yet. | `https://w3id.org/gbh2026/mappings/bioschemas-biosample-to-ena-erc000053` |
-| `mapping_set_version` | The set's version. It matches a frozen copy in `mapping/versions/`. | `1.3.1` |
+| `mapping_set_version` | The set's version. It matches a frozen copy in `mapping/versions/`. | `1.4.2` |
 | `mapping_set_title` | The set's name. | "BioSchemas BioSample (0.2-DRAFT) to ENA Tree of Life sample checklist (ERC000053)" |
 | `mapping_set_description` | What the set covers and how its rows read. | "Rows read 'BioSchemas property (subject) → ENA checklist field (object)' …" |
 | `license` | The licence of the mapping. Declared, but not confirmed yet. | `https://creativecommons.org/licenses/by/4.0/` |
@@ -67,7 +67,7 @@ These describe the whole file. All of them are SSSOM slots; they are copied from
 | `mapping_tool`, `mapping_tool_version` | What made the mappings, and the skill version. | "LLM-assisted curation (Claude Code, model claude-opus-5-5); adversarial review rounds by Codex CLI …", `0.1.0` |
 | `see_also` | Links to the two sources. | `https://bioschemas.org/types/BioSample/0.2-DRAFT` |
 | `extension_definitions` | Declares the four extension columns, so SSSOM tools accept them. | `slot_name: disposition`, `property: gbhext:disposition`, `type_hint: xsd:string` |
-| `comment` | Set-level notes, numbered (1)–(11). | (11): "No-match rows: sssom:NoTermFound … means the entity has no counterpart …" |
+| `comment` | Set-level notes, numbered (1)–(12). | (12): "Strictness level 2 (protocol 1.4, P9; chosen by the use-case owner) …" |
 
 ## 3. Inventories (`inventory/*.tsv`, Project)
 
@@ -105,7 +105,7 @@ sit outside the checklist. Example: `ENASAMPLEXSD:SAMPLE/SAMPLE_NAME/TAXON_ID`, 
 | `set_config` · `require_subject_coverage`, `require_object_coverage` | Require a row for every property and every field, so none is forgotten. | `true` |
 | `set_config` · `justification`, `subject_type` | The values written into those row columns. | `semapv:UnspecifiedMatching`, `rdf property` |
 | `set_config` · `promote` | Who curated and who reviewed, used only by `--promote`. | *(empty until a human curates)* |
-| `set_config` · `metadata` | The header keys in section 2. | `mapping_set_version: 1.3.1` |
+| `set_config` · `metadata` | The header keys in section 2. | `mapping_set_version: 1.4.2` |
 
 ## 5. Terms
 
@@ -114,15 +114,17 @@ sit outside the checklist. Example: `ENASAMPLEXSD:SAMPLE/SAMPLE_NAME/TAXON_ID`, 
 | SSSOM | A standard way to share mappings: a TSV table with a YAML header. Version 1.0.0 is pinned. | `mapping/*.sssom.tsv` |
 | CURIE | A short identifier, `prefix:name`. The prefix expands through `curie_map`. | `ERC000053:sex` → `https://www.ebi.ac.uk/ena/browser/view/ERC000053#sex` |
 | `sssom:NoTermFound` | A placeholder that means "nothing matches on the other side" (L3). | `scientificName → sssom:NoTermFound` |
-| `skos:exactMatch` | The same meaning; the values can be used interchangeably. Here it appears only on no-match rows. | `scientificName → NoTermFound` |
-| `skos:closeMatch` | Nearly the same meaning; fine for most uses. | sex → sex (the values need converting) |
-| `skos:broadMatch` / `skos:narrowMatch` | The ENA field is broader / narrower than the property. | anatomicalStructure → organism part: `broadMatch` |
+| `skos:exactMatch` | The same concept. At level 2 the values may differ in form; the comment then says "Level 2 exactMatch" and names the difference. No-match rows also use it, by convention (L3). | sex → sex; `scientificName → NoTermFound` |
+| `skos:closeMatch` | The same concept, but converting values can lose meaning. | developmentalStage → lifestage (free text → one of 23 values) |
+| `skos:broadMatch` / `skos:narrowMatch` | The ENA field is broader / narrower than the property. | anatomicalStructure → organism part: `broadMatch` (none are `narrowMatch` in 1.4.2) |
 | `skos:relatedMatch` | Linked, but not the same meaning, e.g. one part of a bigger value. | studyID → project name |
 | SEMAPV | The vocabulary of values for `mapping_justification`. | `semapv:UnspecifiedMatching` |
 | Positive row | A row with a real property and a real field. | sex → sex |
 | No-match row | A row with `sssom:NoTermFound` on one side. | latitude_start: `external` |
 | Own / inherited property | Defined on BioSample itself, or taken over from Sample, BioChemEntity or Thing. | sex (own); studyID (from Sample) |
-| Conventions P1–P8 | The project's rules in `protocol/conventions.md`. | P7: how rows for one field combine |
+| Conventions P1–P9 | The project's rules: all summarised in `docs/approach.md`, P5–P9 written out in `protocol/conventions.md`. | P7: how rows for one field combine |
 | Promotion | After a person has checked every row, `--promote` sets `ManualMappingCuration`, `author_id` and `reviewer_id`. | Not done yet |
-| Snapshot | A frozen copy of one version. | `mapping/versions/1.3.1/` |
-| Learnings L1–L13 | Recorded questions and decisions. | `docs/learnings.md` L13: disposition and combination |
+| Snapshot | A frozen copy of one version. | `mapping/versions/1.4.2/` |
+| Strictness level | How strict the predicates are, chosen by the use-case owner: 1 (name + definition), 2 (+ value types), 3 (+ event, purpose, units, patterns). P9. | This set: level 2 |
+| Version comparison | Old and new versions of a set side by side, with a report of every changed row (`compare_sets.py`). | `mapping/comparison/1.3.1_vs_1.4.2/` |
+| Learnings L1–L18 | Recorded questions and decisions. | `docs/learnings.md` L16: strictness levels |

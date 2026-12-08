@@ -70,6 +70,23 @@ step "10. Skill unit tests"
 if (cd .claude/skills/sssom-crosswalk-mapping && python3 -I -m unittest discover -s tests -t . >"$T/log" 2>&1); then
   echo "PASS  ($(grep -o 'Ran [0-9]* tests' "$T/log"))"; else bad "$(tail -3 "$T/log" | tr '\n' ' ')"; fi
 
+step "11. Version comparisons match their snapshots and regenerate"
+cmpok=1
+for d in mapping/comparison/*_vs_*/; do
+  [ -d "$d" ] || continue
+  for f in "$d"*.v*.sssom.tsv; do                      # <set>.v<version>.sssom.tsv == mapping/versions/<version>/<set>.sssom.tsv
+    b="$(basename "$f" .sssom.tsv)"; ver="${b##*.v}"; set="${b%.v*}"
+    cmp -s "$f" "mapping/versions/$ver/$set.sssom.tsv" || cmpok=0
+  done
+  pair="$(basename "$d")"; old="${pair%_vs_*}"; new="${pair#*_vs_}"
+  for r in "$d"*.diff.md; do
+    set="$(basename "$r" .diff.md)"
+    (cd "$d" && python3 -I "$S/compare_sets.py" "$set.v$old.sssom.tsv" "$set.v$new.sssom.tsv" --out "$T/diff.md" >/dev/null 2>&1) \
+      && cmp -s "$T/diff.md" "$r" || cmpok=0
+  done
+done
+if [ "$cmpok" = 1 ]; then ok; else bad "a file in mapping/comparison/ differs from its snapshot or report"; fi
+
 echo
 if [ "$fails" = 0 ]; then echo "All checks passed."; else echo "$fails check(s) failed."; fi
 exit "$fails"

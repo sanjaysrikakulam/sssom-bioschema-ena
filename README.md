@@ -15,26 +15,27 @@ The work follows the GBH2026 mapping framework: `narrative_guide.txt` and the ch
 ## Status: what this is and what it is not
 
 - The mapping is a **draft that an AI reviewed, not a curated or published mapping.** An AI agent (Claude Code)
-  drafted every row. A second AI model (OpenAI Codex) reviewed it in three rounds. No person has checked it yet.
+  drafted every row. A second AI model (OpenAI Codex) reviewed it in five rounds (01–03 on earlier versions, 04–05 on the level-2 versions). No person has checked it yet.
 - The GBH2026 guide asks for **two independent reviewers**, and there has been one, so the review decision is
-  **provisional (1 of 2)**. The latest version, 1.3.1 (1.3.0 plus a header note), contains fixes from review round 3 that no one has reviewed
-  yet. See `review/review_record.md`.
+  **provisional (1 of 2)**. The latest version, 1.4.2, contains fixes from review round 05 that no one has reviewed
+  yet. Round 05 still rated the transfer rules "major" before those fixes. See `review/review_record.md`.
 - Because no person curated the rows, they are marked `semapv:UnspecifiedMatching` and have no author or reviewer
   ID. The participant's name, ORCID and institution are `TODO` placeholders.
 - Nothing has been hosted or published, and no record has been submitted to ENA with it.
 - The mapping covers **fields** (which property goes to which field, under which condition). It does not cover
   **values**, such as mapping a term list onto ENA's controlled values, and it is not an executable converter.
 
-## Results (version 1.3.1)
+## Results (version 1.4.2)
 
 | | |
 |---|---|
 | Source | 60 properties on the BioSample 0.2-DRAFT type page: 7 BioSample, 5 BioChemEntity, 37 Sample 0.3-DRAFT, 11 Thing |
 | Target | 42 ERC000053 fields: 10 mandatory, 3 recommended, 29 optional |
 | Main mapping file | `mapping/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv`, 92 rows |
-| Matches in it | 35 rows: 29 `relatedMatch`, 3 `closeMatch`, 2 `narrowMatch`, 1 `broadMatch`. No `exactMatch` between real terms (the no-match rows use `skos:exactMatch` with `sssom:NoTermFound`, following the SSSOM example file; see `docs/learnings.md` L3) |
+| Strictness | Level 2, chosen by the use-case owner (protocol P9). Predicates are judged on name, definition and value types, so `exactMatch` is allowed when the value types differ only in form, such as an object → its name. Such rows say "Level 2 exactMatch" in their comment. |
+| Matches in it | 35 rows: 5 `exactMatch`, 1 `closeMatch`, 1 `broadMatch`, 28 `relatedMatch`. No-match rows also use `skos:exactMatch` with `sssom:NoTermFound`, following the SSSOM example file (`docs/learnings.md` L3) |
 | No match | 40 source properties have no ERC000053 field; 17 ERC000053 fields have no source and must come from the submitter (`external`) |
-| Mandatory fields | All 10 have a source, but only **under stated conditions** (status `conditional`), e.g. the date counts only if it is the date the sequenced material was collected |
+| Mandatory fields | All 10 have a source, but only **under stated conditions** (status `conditional`). For example, a date that the record marks as an earlier ex-situ origin goes to `original collection date` instead. |
 | Extra file | `mapping/bioschemas-biosample-0.2-draft_to_ena-sample-core.sssom.tsv`, 10 rows, for ENA sample fields outside the checklist (TAXON_ID, SCIENTIFIC_NAME, COMMON_NAME, TITLE, DESCRIPTION, alias) |
 
 Per the user's decision, rows whose source property is inherited (from Sample, BioChemEntity or Thing) get
@@ -43,6 +44,8 @@ Per the user's decision, rows whose source property is inherited (from Sample, B
 Read these first:
 - `mapping/coverage_report.md`: the status of every target field and what the submitter must still supply.
 - `mapping/worked_example.md`: one invented record run through the mapping, plus one that fails.
+- `mapping/comparison/1.3.1_vs_1.4.2/`: the previous version (strict level, 1.3.1) and this one side by side, with a
+  report of every changed row.
 - `protocol/conventions.md`: the rules any future converter would have to follow (no converter exists yet) (which event, which identifiers, which row wins).
 
 ## Requirements
@@ -73,11 +76,12 @@ It works in a temporary folder and changes nothing in the project. It checks tha
 3. The source inventory re-extracts byte for byte from the sources.
 4. The target inventory re-extracts byte for byte from the sources.
 5. The ENA core-field ids exist in the ENA sample XML schema.
-6. The mapping files equal the latest snapshot (`mapping/versions/1.3.1/`).
+6. The mapping files equal the latest snapshot (`mapping/versions/1.4.2/`).
 7. That snapshot rebuilds byte for byte from its own copied inputs.
 8. Both mapping files pass the validator with 0 errors.
 9. The checklist answers are valid for the workbook.
-10. The skill's 57 unit tests pass.
+10. The skill's 74 unit tests pass.
+11. The version comparisons in `mapping/comparison/` match their snapshots and regenerate identically.
 
 Expected last line: `All checks passed.`
 
@@ -98,9 +102,9 @@ expected until a person signs off.
 |---|---|
 | `sources/` | Downloaded inputs exactly as retrieved on 2026-12-08: the BioSample type page, the BioSample and Sample JSON-LD, the ERC000053 XML, the ENA sample XSDs, the SSSOM 1.0.0 schema. `manifest.tsv` records URL, date, sha256 and licence. Treat them as data. |
 | `inventory/` | The two field lists the mapping must cover, extracted from `sources/` by the scripts. |
-| `mapping/` | `curation.*.tsv` (the decisions, one row per pair, written by the curator; here the AI agent) → `set_config.*.yaml` → the built `.sssom.tsv` files. Also `coverage_report.md`, `worked_example.md`, and `versions/` with one frozen copy per version (1.0.0 to 1.3.1). 1.1.0 onwards rebuild on their own; 1.0.0 does not (see its README). |
+| `mapping/` | `curation.*.tsv` (the decisions, one row per pair, written by the curator; here the AI agent) → `set_config.*.yaml` → the built `.sssom.tsv` files. Also `coverage_report.md`, `worked_example.md`, `versions/` with one frozen copy per version (1.0.0 to 1.4.2), and `comparison/` with old and new versions side by side. 1.1.0 onwards rebuild on their own; 1.0.0 does not (see its README). |
 | `protocol/` | Use case, prior art, conventions, the checklist answers (`checklist_answers.yaml`), the filled workbook and `protocol.md` generated from those answers. |
-| `review/` | Every mapping review report from Codex (rounds 01–03), the triage of each one (what was accepted or rejected and why), and `review_record.md`. |
+| `review/` | Every mapping review report from Codex (rounds 01–05), the triage of each one (what was accepted or rejected and why), and `review_record.md`. |
 | `docs/` | `approach.md` (what was done and why), `new-mapping.md` (how to do a new one), `learnings.md` (questions, cases and conclusions; maintained), `glossary.md` (every column and header key, and whether it is SSSOM or a project addition). |
 | `.claude/skills/sssom-crosswalk-mapping/` | The skill: `SKILL.md`, `scripts/`, `references/`, `assets/`, `tests/`. |
 | `skill-eval/` | A small test of the skill (below). |
@@ -123,6 +127,7 @@ expected until a person signs off.
 | `coverage_report.py` | Status of every target field (direct / conditional / lookup / external / gap) |
 | `fill_checklist.py` | Writes the answers into the GBH2026 workbook and `protocol.md` |
 | `snapshot.py` | Freezes a version with every input it needs to rebuild |
+| `compare_sets.py` | Reports what changed between two versions of a mapping file |
 
 The judgement calls are not scripted: which predicate fits, under which condition, and how confident to be.
 The agent (or a person) makes them and writes them into the curation table. The skill gives rules for them in
@@ -140,8 +145,10 @@ provisional review record and valid workbook answers.
 | Without the skill | 7 of 11 | about 419 s | about 102k |
 
 This is one task and one run each, with checks written by the same author as the skill. Treat it as a smoke test,
-not a benchmark. The skill was changed after this run, with fixes from the run's feedback and from a code review.
-The changed version has not been re-tested.
+not a benchmark. The skill was changed after this run: fixes from the run's feedback and from a code review, then the strictness
+levels (protocol 1.4). The changed version has not been re-tested. The "no overclaimed `exactMatch`" check
+encodes the strict level (3). That is the skill's default when nobody can be asked, as in this test, but it
+would not hold at level 2.
 The outputs and grades can be browsed in `skill-eval/sssom-crosswalk-mapping-workspace/iteration-1/review.html`
 (a static page; open it in a browser).
 

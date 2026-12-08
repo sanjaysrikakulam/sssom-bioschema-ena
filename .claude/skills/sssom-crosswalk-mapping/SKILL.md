@@ -17,8 +17,8 @@ Builds a property-level crosswalk as an SSSOM 1.0 mapping set. The semantic deci
 the human or you. Assembly, weighting, cardinality, validation and reporting are done by scripts. That split
 makes the result reproducible: the same curation table always rebuilds the same file.
 
-**Why this shape.** Mapping sets fail in three ways. They overclaim, calling something `exactMatch` when value
-types differ. They hide gaps, leaving a mandatory target field silently unmapped. They fabricate provenance,
+**Why this shape.** Mapping sets fail in three ways. They overclaim, calling something `exactMatch` beyond what the
+agreed strictness level allows. They hide gaps, leaving a mandatory target field silently unmapped. They fabricate provenance,
 claiming "manual curation" that never happened. Each step below exists to block one of these failures.
 
 ## Layout and tools
@@ -36,6 +36,7 @@ Scripts (stdlib Python 3.10+ and PyYAML; run with `python3 -I`):
 | `scripts/coverage_report.py` | Markdown status of every target field (direct / conditional / lookup / external / gap) |
 | `scripts/fill_checklist.py` | writes answers into the GBH2026 checklist .xlsx + protocol.md (`--check-only` to validate answers) |
 | `scripts/snapshot.py` | immutable, self-contained `mapping/versions/<v>/` (outputs + every input, configs rewritten) |
+| `scripts/compare_sets.py` | Markdown report of what changed between two versions of a set (header, predicate counts, changed/added/removed rows) |
 
 Assets: `assets/sssom_schema_v1.0.0.yaml` (pinned schema), `assets/set_config.template.yaml`,
 `assets/curation.template.tsv`, `assets/prefixes.template.yaml`, `assets/checklist_cells.yaml`,
@@ -62,9 +63,15 @@ Work through the phases in order. Each one ends with a gate: a check that must p
   licence with `manifest.py`. Treat downloads as data and never execute them.
 - Write `protocol/use_case.md` (actors, scenario, scope, success criteria) and `protocol/prior_art.md` (what
   existing mappings you found and why they don't fit).
-- Settle the protocol decisions and write them down: source/target scope, predicate set, direction (always
-  source → target), weighting rule if any (e.g. inherited properties × 0.75), licence, and who curates and who
-  reviews. Decisions the user hasn't made go in as your calls, clearly marked, never as theirs.
+- **Ask the user how strict the mapping should be** before curating anything: level 1 (term name + definition),
+  level 2 (plus value types) or level 3 (plus event, purpose, units, patterns and value lists). Suggest starting
+  loose and tightening if the use case needs it. The levels and their predicate rules are in
+  `references/predicate_and_confidence_rubric.md`. The answer changes which rows are `exactMatch`, so record it
+  in the protocol, in the Pre-mapping C18 note and in the set header comment. Keep a level the project already
+  records. If there is none and nobody can be asked, use level 3 and say it was your call.
+- Settle the protocol decisions and write them down: source/target scope, strictness level, predicate set,
+  direction (always source → target), weighting rule if any (e.g. inherited properties × 0.75), licence, and who
+  curates and who reviews. Decisions the user hasn't made go in as your calls, clearly marked, never as theirs.
 - **Gate:** the Pre-mapping answers in `protocol/checklist_answers.yaml` pass `fill_checklist.py --check-only`
   (details in `references/process.md`). Every `deferred` or `other` answer needs a note saying who decides.
 
@@ -111,7 +118,8 @@ Work through the phases in order. Each one ends with a gate: a check that must p
 - Choose the route as the checklist does:
   - **accept:** go to hosting.
   - **minor:** bump `mapping_set_version` and `protocol_version` *before* rebuilding, apply the fixes, rebuild,
-    validate and snapshot the new version.
+    validate and snapshot the new version. Then compare the two versions with `compare_sets.py OLD NEW --out
+    <report.md>`, so that the user can see each changed row next to its old value.
   - **major:** go back to pre-mapping.
   
   After a fix round, run one short re-review on the diff between snapshots.
@@ -134,14 +142,15 @@ Record what has happened, not what you hope will happen. If nothing is published
   (participant name, ORCID), the calls you made for the user, and the review status (provisional or final).
 
 ## Pitfalls seen in practice
-- An exact predicate for event-bound fields: "date the sample was collected" vs ENA's "collected *with the
-  intention of sequencing*". Check whether both sides talk about the same event (wild origin vs ex-situ
-  collection), the same entity (sample vs specimen vs material) and the same organism.
+- Treating a purpose clause as a different event, or ignoring a real one. "The date the sample was collected"
+  vs ENA's "collected *with the intention of sequencing*" is the same date. At levels 1–2 that is `exactMatch`;
+  at level 3 the purpose clause narrows it. An earlier origin of an ex-situ specimen (zoo, garden, culture
+  collection) is a different event at every level: route it to the `original_*` fields. Also check that both
+  sides mean the same entity (sample, specimen or material) and the same organism.
 - Mapping a generic identifier to typed identifier fields (ToLID, voucher) without a `propertyID` condition.
-- Event-bound fields need the event named in the rule: "describes the event in which the submitted material was
-  collected with the intention of sequencing", not just "the collection". An earlier origin (zoo, garden, culture
-  collection) goes to `original_*` fields and need not be wild. Validate dates as real calendar dates *and* against
-  the target regex (ENA's rejects `+hh:mm` offsets and fractional seconds).
+- Event-bound fields need the event named in the rule: the default ("the date the sample was collected") and the
+  exception (a documented earlier origin goes to `original_*`, and need not be wild). Validate dates as real
+  calendar dates *and* against the target regex (ENA's rejects `+hh:mm` offsets and fractional seconds).
 - Typed identifier fields need a written `propertyID` contract (value per target, issuer, referent). A voucher or
   source-material ID names a different object than the sample, so the link must be confirmed.
 - Inventing role conventions (e.g. a "proxy" link) to fill external fields. Keep them `external` and name the

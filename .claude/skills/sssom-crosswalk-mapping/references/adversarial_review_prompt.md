@@ -17,6 +17,7 @@ Inputs (read them yourself):
 - Raw sources: {SOURCE_FILES}
 - Method and rules: {DESIGN_DOC} (predicate tests, confidence rubric, no-match rules, weighting rule)
 - Use case: {USE_CASE}; coverage report: {COVERAGE_REPORT}; worked example: {WORKED_EXAMPLE}
+- Agreed strictness level: {STRICTNESS_LEVEL} (1 loose, 2 standard, 3 strict; see the predicate tests in the method)
 
 Do this:
 1. For **every positive row**, check the predicate against the definitions in the raw sources and the
@@ -25,8 +26,10 @@ Do this:
    `value_transformation` state a correct condition, path, conversion and validation? Is the `comment` a sound rationale, and are `disposition`/`combination` right?
 2. For **every no-match row**, check whether a mapping was missed. For every target field with
    `external`/`gap`, name any source property that could supply it.
-3. Look for **overclaims**: exactMatch or closeMatch where value type, granularity, referent or cardinality
-   differ, and hierarchy predicates used for component extraction.
+3. Look for **overclaims and underclaims against the agreed strictness level**: an exactMatch the level does not
+   allow (at level 2, values that cannot carry over without losing what the target asks for; at level 3, any
+   difference in value type, event or purpose qualifier), a weaker predicate where the level allows exactMatch,
+   differences in granularity, referent or cardinality, and hierarchy predicates used for component extraction.
 4. Look for **missed mappings** between any source property and any target field.
 5. Check identities: do subject/object IDs denote the declared terms (namespace, scheme)?
 6. Check the set metadata and provenance claims (justification, author/reviewer, licence, versions) for honesty.

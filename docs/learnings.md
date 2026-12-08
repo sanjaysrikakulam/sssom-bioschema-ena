@@ -25,7 +25,7 @@ One entry per question, case or lesson. Newest last. Each entry has the same fie
   - `sex` is BioSample's own property, so the ×0.75 weighting doesn't apply.
 - **Conclusion:** The predicate follows the current rubric. The score is a judgement (the reviewer's value,
   accepted), not a measurement.
-- **Status:** adopted in 1.1.0. Could change under L2.
+- **Status:** superseded in 1.4.0 (current: 1.4.1). At strictness level 2, `sex` is `exactMatch` with a note (L16).
 - **Sources:** `mapping/curation.main.tsv`; `review/mapping-review-01-codex.md` finding 6;
   `review/mapping-review-01-triage.md` row 6; skill `references/predicate_and_confidence_rubric.md`.
 
@@ -51,8 +51,9 @@ One entry per question, case or lesson. Newest last. Each entry has the same fie
      … because …".
 
   Affected rows: `sex`, probably `description`. `collector` and `scientificName` are undecided.
-- **Status:** proposed, waiting for the owner's decision. It would mean protocol 1.4, mapping set 1.4.0, a rubric
-  update and an eval grader update.
+- **Status:** adopted as protocol 1.4, P9 (level 2), set 1.4.0. The owner also counted object → name
+  (`collector`) as a representation change (L16). The eval grader still checks the level-3 rule, which is the
+  skill's default when nobody can be asked.
 - **Sources:** [SKOS Reference §10](https://www.w3.org/TR/skos-reference/#mapping); `protocol/conventions.md`.
 
 ## L3. Why do no-match rows use `skos:exactMatch`, not "notApplicable"?
@@ -96,7 +97,8 @@ One entry per question, case or lesson. Newest last. Each entry has the same fie
   (rounds 01–03).
 - **Conclusion:** A row is used only when the record or submitter states the event (protocol P5). An earlier
   origin goes to the `original_*` fields. The date row is `narrowMatch`.
-- **Status:** adopted in protocol 1.1–1.3.
+- **Status:** superseded in protocol 1.4 (L17). The purpose clause is no longer checked, and the ordinary fields
+  are the default. The earlier-origin exception stays.
 - **Sources:** `protocol/conventions.md` P5; `review/mapping-review-0{1,2,3}-triage.md`.
 
 ## L6. Can the sample's own identifier carry a voucher ID?
@@ -357,3 +359,91 @@ One entry per question, case or lesson. Newest last. Each entry has the same fie
 - **Sources:** `mapping/curation.main.tsv`; `inventory/*.tsv` (definitions); skill
   `references/predicate_and_confidence_rubric.md` lines 12–16; `protocol/conventions.md` P5;
   [SKOS Primer §2.3, §2.3.1, §4.7](https://www.w3.org/TR/skos-primer/).
+
+## L16. How strict should a mapping be? (strictness levels)
+
+- **Question:** Should the skill always use the strictest predicates, or should the owner choose, starting loose?
+- **Example:** The same BioSchemas property, mapped at each level:
+
+  | Row | Level 1 | Level 2 | Level 3 (1.0–1.3) |
+  |---|---|---|---|
+  | `sex` → `sex` | exact | exact (Text shared) | close |
+  | `collector` → `collected_by` | exact | exact (Person → name) | close |
+  | `dateCollected` → `collection date` | exact | exact | narrow |
+  | `developmentalStage` → `lifestage` | exact | close (free text → 23 values) | related |
+  | `locationOfOrigin` → `latitude` | related | related | related |
+
+- **Reasoning:**
+  - The strictness is a use-case decision: a loose crosswalk helps discovery, a strict one helps automatic
+    conversion.
+  - The user set three levels to choose from (2026-12-08):
+    - level 1: term name + definition;
+    - level 2: plus value types;
+    - level 3: plus event, purpose, units, patterns and value lists.
+  - Differences in kind stay at every level: components, different events, and broader or narrower coverage.
+  - Level 2 decisions made by the user:
+    - `exactMatch` with a note when the ranges differ only in representation (L2);
+    - object → name counts as a representation change (`collector`);
+    - "conditions and methods" vs "method" is the same concept (`collectionMethod`).
+  - Rows the agent changed for consistency, flagged for review:
+    - `developmentalStage → lifestage`: related → close;
+    - core `scientificName → SCIENTIFIC_NAME`, `name → TITLE` and `description → DESCRIPTION`: close → exact.
+- **Conclusion:**
+  - The skill asks for the level before curating and records it in the protocol (P9), the C18 note and the
+    header comment (12).
+  - When nobody can be asked, it uses level 3 as its own call.
+  - This set uses level 2. Main: 5 exact, 1 close, 1 broad, 0 narrow, 28 related (was 0/3/1/2/29). Core:
+    3 exact (was 0).
+- **Status:** adopted in protocol 1.4, set 1.4.0. Review round 04 kept all predicates. Its fixes are in 1.4.1
+  (L18). The comparison is in `mapping/comparison/1.3.1_vs_1.4.2/`.
+- **Sources:** `protocol/conventions.md` P9; skill `references/predicate_and_confidence_rubric.md`;
+  `mapping/comparison/1.3.1_vs_1.4.0/*.diff.md`.
+
+## L17. Does "with the intention of sequencing" make ENA's collection date a different concept?
+
+- **Question:** ENA's collection date is "the date the sample was collected *with the intention of sequencing*".
+  Does the purpose make it narrower than BioSchemas `dateCollected`?
+- **Example:**
+  - `dateCollected → collection date`: narrowMatch in 1.0–1.3, exactMatch in 1.4.0.
+  - The same rule applies to the `locationOfOrigin` and `environmentalSystem` rows.
+- **Reasoning:**
+  - The intent describes what the sample will be used for, and it is decided later. It has no bearing on when
+    or where the sample was collected (user, 2026-12-08). The date is the same date.
+  - A genuinely different event still matters. The wild origin of a zoo animal sampled years later is a
+    different date and place, and it goes to the `original_*` fields.
+  - So the ordinary fields are the default, and the exception needs the record or the submitter to document an
+    ex-situ origin.
+- **Conclusion:** Purpose clauses do not change the concept at levels 1–2. At level 3 they still narrow it. The
+  earlier-origin rule applies at every level.
+- **Status:** adopted in protocol 1.4 (P5 revised). Supersedes part of L5.
+- **Sources:** `inventory/target_fields.tsv` (collection date); `protocol/conventions.md` P5; `mapping/curation.main.tsv`.
+
+## L18. A level-2 `exactMatch` still needs guarded values (review round 04)
+
+- **Question:** If two fields are the same concept, can every value be copied across?
+- **Example:**
+  - `collectionMethod → sample collection method` is `exactMatch`, but "kept on ice during transport" states
+    only a condition, not a method.
+  - `locationOfOrigin` can name an ancestral site ("native range").
+  - ENA cannot store fractional seconds.
+- **Reasoning:**
+  - The predicate describes the *fields*. Individual *values* can still fail to carry the meaning the target
+    asks for.
+  - Weakening the predicate for those cases would misdescribe the fields. Copying the values silently would
+    give wrong ENA values.
+  - The same holds for events: missing evidence (use the default) differs from evidence pointing to another
+    event (ask first).
+- **Conclusion:**
+  - **P9, single values that do not fit:** such values go to the submitter or to review, as stated in
+    `value_transformation`, and the predicate stays.
+  - **P5, routing value by value:** default → ordinary field; another event indicated → the submitter first;
+    documented earlier origin → only `original_*`.
+- **Status:** adopted in protocol 1.4.1, refined in 1.4.2 after round 05 (conservative options for the owner to
+  confirm):
+  - values the record identifies go to the ordinary field;
+  - `original_*` needs an earlier collection of the same specimen;
+  - a shortened date needs the submitter's confirmation.
+
+  Comparisons: `mapping/comparison/1.4.0_vs_1.4.1/` and `1.4.1_vs_1.4.2/`.
+- **Sources:** `review/mapping-review-0{4,5}-codex.md` and `-triage.md`; `protocol/conventions.md` P5, P9.
+

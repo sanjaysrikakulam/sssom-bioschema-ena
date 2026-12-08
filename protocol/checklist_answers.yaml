@@ -1,4 +1,4 @@
-protocol_version: '1.3'
+protocol_version: '1.4.2'
 sheets:
   Top sheet:
     B2: '2026-12-08'
@@ -27,13 +27,13 @@ sheets:
     E6: deferred
     F6: deferred
     B7: protocol/protocol.md; protocol/use_case.md
-    C7: mapping/versions/1.3.1/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv
+    C7: mapping/versions/1.4.2/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv
     D7: review/review_record.md
     E7: deferred
     F7: deferred
-    B8: protocol 1.3 (2026-12-08; 1.0 revised after reviews 01-03)
-    C8: mapping set 1.3.1 (2026-12-08; first output 1.0.0)
-    D8: reviewed 1.0.0, 1.1.0, 1.2.0 (rounds 01-03); 1.3.0/1.3.1 unreviewed
+    B8: protocol 1.4.1 (2026-12-08; 1.0 revised after reviews 01-03; 1.4 sets strictness level 2, chosen by the use-case owner; 1.4.1 and 1.4.2 after reviews 04-05)
+    C8: mapping set 1.4.2 (2026-12-08; first output 1.0.0)
+    D8: reviewed 1.0.0, 1.1.0, 1.2.0, 1.4.0, 1.4.1 (rounds 01-05); 1.3.0, 1.3.1 and 1.4.2 unreviewed
     E8: deferred
     F8: deferred
   Pre-mapping:
@@ -70,15 +70,15 @@ sheets:
     C8: about 1 hour of curation compute plus tooling (single session)
     C9: mapping/versions/1.0.0/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv
   Review:
-    C2: 'mapping/versions/1.2.0/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv (latest reviewed; earlier rounds:
-      1.0.0, 1.1.0)'
+    C2: 'mapping/versions/1.4.1/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv (round 05, re-review; round 04 on 1.4.0;
+      earlier rounds: 1.0.0, 1.1.0, 1.2.0)'
     C3: 'Reviewer 1: Codex CLI 0.170.0, model gpt-6.2-sol (AI, read-only). Reviewer 2: human, pending.'
     C4: '2026-12-08'
     C5: 'yes'
     C6: 'no'
     C7: 'no'
     C8: 'yes'
-    C9: if no - major changes -> go to 'pre-mapping' and recreate protocol
+    C9: If no - minor changes needed -> update protocol
   Hosting:
     C2: deferred
     C3: deferred
@@ -110,6 +110,9 @@ notes:
     F8: Filled when the phase takes place.
     D8: Decision provisional (1 of 2 independent reviewers); see review/review_record.md.
   Pre-mapping:
+    C18: 'SKOS predicates at strictness level 2 (protocol P9, chosen by the use-case owner on 2026-12-08): judged on term name, definition
+      and value types; exactMatch also when value types differ only in representation, with a note in comment. Levels 1 and 3 are
+      described in protocol/conventions.md.'
     C4: Prior-art search 2026-12-08, see protocol/prior_art.md.
     C6: Decision belongs to the participant/stakeholders.
     C7: Files are kept in the local project folder for now.
@@ -122,9 +125,9 @@ notes:
     C3: Only one independent reviewer so far, so the decision is provisional (1 of 2). See review/review_record.md.
     C5: Both TSVs pass the pinned SSSOM 1.0.0 schema check and the project rules.
     C6: 40 source properties have no ERC000053 counterpart; 17 target fields need submitter input (1.3.0).
-    C7: Round 3 found rules that could give wrong values; fixed in 1.3.0, which is not yet reviewed.
+    C7: Rounds 4-5 (level 2) found transfer rules that could give wrong values; fixed in 1.4.1 and 1.4.2; 1.4.2 is unreviewed.
     C8: The conditional crosswalk can guide ENA submissions, given submitter evidence and external lookups.
-    C9: 'Route followed three times: protocol 1.1, 1.2, 1.3 (review/mapping-review-0N-triage.md).'
+    C9: 'Rounds 01-03: major route, protocol 1.1, 1.2, 1.3. Rounds 04-05: the reviewer proposed the major route; the curator (AI agent) took the minor route as its own call, chose the conservative rules and bumped the protocol to 1.4.1 and 1.4.2 (review/mapping-review-0{4,5}-triage.md). The owner should confirm these choices.'
   Hosting:
     C2: 'Hosting deferred: not part of this exercise; participant decides location, licence statement and uploader.'
     C3: 'Hosting deferred: not part of this exercise; participant decides location, licence statement and uploader.'
@@ -139,4 +142,4 @@ notes:
     C4: Maintenance deferred until hosting; feedback route and commitment to be decided by the participant.
     C5: Maintenance deferred until hosting; feedback route and commitment to be decided by the participant.
   Mapping:
-    C9: 'First output 1.0.0 (kept unchanged). Revised after reviews 01-03: mapping/versions/1.1.0/, 1.2.0/, 1.3.0/; 1.3.1/ adds a header note on no-match rows.'
+    C9: 'First output 1.0.0 (kept unchanged). Revised after reviews 01-03: mapping/versions/1.1.0/, 1.2.0/, 1.3.0/; 1.3.1/ adds a header note on no-match rows; 1.4.0/ applies strictness level 2; 1.4.1/ and 1.4.2/ apply the review-04 and review-05 triage (comparisons in mapping/comparison/).'

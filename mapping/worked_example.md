@@ -1,6 +1,6 @@
 # Worked example: one BioSchemas BioSample record → ENA ERC000053 attributes
 
-Mapping set version 1.3.1 (protocol 1.3). The record is invented for illustration (a Tree of Life–style insect sample).
+Mapping set version 1.4.2 (protocol 1.4.2, strictness level 2). The record is invented for illustration (a Tree of Life–style insect sample).
 
 ## Input (BioSchemas markup as typically published)
 
@@ -47,25 +47,25 @@ IRIs differ says so in an "Identity note" in its comment.
 | ENA tag (object_label) | Value | Row (subject → predicate) | Path / rule applied |
 |---|---|---|---|
 | organism part | thorax | anatomicalStructure → broadMatch | DefinedTerm.name |
-| lifestage | adult | developmentalStage → relatedMatch | value is already one of the 23 ENA values; the stage was recorded for the organism at collection |
-| sex | female | sex → closeMatch | Text as is |
-| collection date | 2026-06-14 | dateCollected → narrowMatch | real calendar date in ISO 8601, matches the ERC000053 regex |
-| collected_by | Ada Example | collector → closeMatch | Person.name |
+| lifestage | adult | developmentalStage → closeMatch | value is already one of the 23 ENA values; the sample was collected directly, so its stage is the organism's stage at collection |
+| sex | female | sex → exactMatch | Text as is |
+| collection date | 2026-06-14 | dateCollected → exactMatch | real calendar date in ISO 8601, matches the ERC000053 regex |
+| collected_by | Ada Example | collector → exactMatch | Person.name |
 | collecting institution | Natural History Museum, Cromwell Road, London, UK | collector → relatedMatch | affiliation.name + address |
-| sample collection method | hand netting | collectionMethod → narrowMatch | Text states only the method, so it is copied |
+| sample collection method | hand netting | collectionMethod → exactMatch | Text as is |
 | geographic location (latitude) | 51.7722 | locationOfOrigin → relatedMatch (joint) | Place.geo.latitude, paired with the longitude from the same point |
 | geographic location (longitude) | -1.3384 | locationOfOrigin → relatedMatch (joint) | Place.geo.longitude, paired with the latitude from the same point |
 | geographic location (region and locality) | Oxfordshire:Wytham | locationOfOrigin → relatedMatch | address.addressRegion + addressLocality |
 | geographic location (country and/or sea) | United Kingdom | locationOfOrigin → relatedMatch | address.addressCountry, checked against the INSDC list |
 | elevation | 110 | locationOfOrigin → relatedMatch | Place.geo.elevation (metres) |
-| habitat | forested area | environmentalSystem → closeMatch | verified ENVO label of ENVO_00000111 |
+| habitat | forested area | environmentalSystem → exactMatch | verified ENVO label of ENVO_00000111 |
 | project name | DToL | project → relatedMatch | ResearchProject.name (submitter confirms DToL is the sequencing project); project has precedence over studyID and studyTitle |
 | GAL | Natural History Museum | — | **convention-supplied, not a mapping row**: carried by the BioSamples `additionalProperty` convention (name = exact ENA tag); value checked against the 55-value GAL list |
 
-From the supplementary core-field set: `SCIENTIFIC_NAME` = Bombus terrestris (scientificName → closeMatch),
+From the supplementary core-field set: `SCIENTIFIC_NAME` = Bombus terrestris (scientificName → exactMatch),
 `TAXON_ID` = 30195 (scientificName → relatedMatch, lookup; here direct from the NCBITaxon termCode, namespace verified),
 `COMMON_NAME` = buff-tailed bumblebee (scientificName → relatedMatch, GenBank common name of taxon 30195),
-`TITLE` = the record name (name → closeMatch), `DESCRIPTION` (description → closeMatch; disambiguatingDescription
+`TITLE` = the record name (name → exactMatch), `DESCRIPTION` (description → exactMatch; disambiguatingDescription
 → broadMatch only when description is absent), and `alias` = DTOL-INS-0042 (identifier → relatedMatch). The alias is
 valid only if the submitter designates it as the alias and it is unique in their Webin account.
 
@@ -83,11 +83,15 @@ valid only if the submitter designates it as the alias and it is unique in their
   identified_by, identifier_affiliation, barcoding center, sample coordinator, symbiont fields, proxy fields,
   depth and the marine start/end coordinates have no BioSchemas source (`external`).
 
-**Conditions this record satisfies** (stated by the record owner, not inferable from the markup alone): the
-material submitted for sequencing was collected at the stated place and date with the intention of sequencing for
-this project. So `locationOfOrigin`, `dateCollected` and `environmentalSystem` describe the submission collection
-event (P5) and fill the ordinary collection fields, not the `original_*` ones; the stage "adult" was recorded at
-collection; elevation 110 is metres above mean sea level.
+**Conditions this record satisfies:**
+- Nothing in the record points to another event: no ex-situ, banked or derived specimen, and no conflicting
+  values. So, by default (P5), `locationOfOrigin`, `dateCollected` and `environmentalSystem` fill the ordinary
+  collection fields, not the `original_*` ones.
+- The thorax tissue was taken directly from the bee, so "adult" is the stage of the organism at collection.
+- "hand netting" states a method, not only conditions.
+- Elevation 110 is metres above mean sea level, as stated by the record owner.
+- *Assumption for this example:* the submitter has confirmed that DToL is the sequencing project. Without that
+  confirmation, project name stays empty and is asked for.
 
 **In an ENA sample XML** the attributes go into `SAMPLE_ATTRIBUTES` with these tags, plus
 `<SAMPLE_ATTRIBUTE><TAG>ENA-CHECKLIST</TAG><VALUE>ERC000053</VALUE></SAMPLE_ATTRIBUTE>` so that ENA validates
@@ -105,3 +109,28 @@ The same record with `"locationOfOrigin": "near Oxford"` (Text) and
   gazetteer lookup or submitter input.
 
 So the record cannot be submitted until the submitter provides the collecting institution, the country and the region/locality (or ENA missing-value terms where allowed).
+
+## An ex-situ record and an unclear record (P5 routing)
+
+**Ex situ.** A leaf is sampled on 2026-05-02 from a plant growing in a botanic garden. The garden's accession record
+documents that this same plant was collected from the wild in 2019. The BioSchemas record says in `description`:
+"Leaf sampled in the garden on 2026-05-02; the plant itself was collected from the wild at the place given below". It
+gives `dateCollected` 2026-05-02, `locationOfOrigin` Place "Ankarafantsika, Madagascar" (with coordinates) and
+`environmentalSystem` "tropical dry forest".
+- `dateCollected`: the record identifies it as the date of this sampling, so **collection date = 2026-05-02**.
+- `locationOfOrigin`: documented as the place where this same plant was collected earlier, so it goes **only** to
+  `original geographic location` ("Madagascar | Ankarafantsika") and the original latitude and longitude. The
+  ordinary geographic location fields (country, region and locality are mandatory) must come from the submitter:
+  the garden's location. Ordinary and original coordinates are never mixed.
+- `environmentalSystem`: it describes the wild site. ERC000053 has no original habitat field, so it goes nowhere,
+  and the mandatory **habitat** of the garden comes from the submitter.
+- `original collection date` (2019) is not in the record. BioSchemas has only one `dateCollected`, so the submitter
+  supplies it, or it stays empty (it is optional).
+
+A founder's or parent's origin, such as the wild origin of a zoo animal's parents, would **not** qualify for
+`original_*`. Those fields describe an earlier collection of the same specimen or of its source material.
+
+**Unclear.** A record with `locationOfOrigin` "native range: Western Ghats" and no other information points to
+another event ("native range" is not a collection site), so none of the geographic location fields is filled. The
+submitter is asked which event the place describes before it is used.
+

@@ -23,6 +23,13 @@ A shortened version of the prompt from the single test run (full text in
 
 Say up front what only you can decide. If you don't, the skill tells the agent to make a choice and mark it as
 its own call, for you to confirm:
+- **how strict the predicates are.** The agent asks you; if it can't, it uses level 3 (strict). The levels:
+  - level 1: name + definition;
+  - level 2: plus value types, so an object → its name can still be `exactMatch`, with a note;
+  - level 3: plus event, purpose, units and patterns.
+
+  Starting loose and tightening later is fine. Each change is a new version, and
+  `mapping/comparison/<old>_vs_<new>/` shows what moved;
 - the scope (all properties, or a list);
 - whether inherited properties get a lower confidence;
 - the licence;

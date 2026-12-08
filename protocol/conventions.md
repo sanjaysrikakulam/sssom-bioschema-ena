@@ -1,25 +1,38 @@
-# Conventions the crosswalk relies on (protocol 1.3)
+# Conventions the crosswalk relies on (protocol 1.4.2)
 
 These conventions belong to this crosswalk. They are not BioSchemas or ENA rules. A converter applies a row only
 when the record follows the convention, or when the submitter confirms the fact the convention would carry.
 
 ## P5 Collection events
 
-- **Submission collection event**: the event in which the material submitted for sequencing was collected with the
-  intention of sequencing (ENA's "collection date" definition). The ordinary collection fields come from
-  `dateCollected`, `locationOfOrigin` and `environmentalSystem` only when the record or the submitter states that the
-  value describes this event. Those fields are collection date, geographic location (latitude, longitude, region
-  and locality, country and/or sea), elevation and habitat.
+- **Submission collection event**: the event in which the sample (the material submitted) was collected. ENA's
+  "collection date" adds "with the intention of sequencing". That clause states a purpose. It does not change
+  which event is meant, so it is not checked (protocol 1.4, user decision; learnings L17). The ordinary collection
+  fields are collection date, geographic location (latitude, longitude, region and locality, country and/or
+  sea), elevation and habitat.
+- **Routing, value by value** (protocol 1.4.1, refined in 1.4.2 after reviews 04–05):
+
+  | Case | When | The value goes to |
+  |---|---|---|
+  | Identified | The record says the value describes the collection of this sample (e.g. "sampled in the garden on …") | the ordinary field, even when the record also documents an earlier origin |
+  | Default | No evidence either way | the ordinary field (BioSchemas defines `dateCollected`, `locationOfOrigin` and `environmentalSystem` for the collection of the sample) |
+  | Unclear | Evidence of another event (an ex-situ, banked or derived specimen; "native range" wording), or conflicting values | nowhere until the submitter says which event and which value; a single-valued field gets one resolved value |
+  | Earlier collection | The record or the submitter documents that the value describes an earlier collection of this same specimen, or of the material it came from (not the origin of a founder, parent or population) | only the matching `original_*` field; the ordinary value is asked for separately |
+
+  Ordinary and original coordinates each come from their own site and are never mixed. ERC000053 has no original
+  habitat or original elevation field, so such values go nowhere.
 - **Documented earlier origin**: for a specimen held ex situ (zoo, botanic garden, culture collection etc.), an
-  earlier collection or origin that is distinct from the submission event. It need not be wild. It fills the
-  `original_*` fields.
-- **Dates**: keep the given precision (YYYY, YYYY-MM, YYYY-MM-DD, date-time) or a `start/end` interval. Values
-  must be real calendar dates (reject 2026-02-31) and must match the target field's regex. The pinned regexes accept
-  `Z` or an hour-only offset (`+01`), so convert `±hh:mm` offsets (either sign) to UTC with `Z`. They reject
-  fractional seconds, so truncate them. Times must be valid, and an interval's start must not be after its end (the
-  regexes accept `2026-03-01/2025-03-01`). Failures go to review.
+  earlier collection or origin that is distinct from the submission event. It need not be wild.
+- **Dates**: keep the given precision (YYYY, YYYY-MM, YYYY-MM-DD, date-time). Values must be real calendar dates
+  (reject 2026-02-31) and must match the target field's regex. The pinned regexes accept `Z` or an hour-only offset
+  (`+01`), so convert `±hh:mm` offsets (either sign) to UTC with `Z`. They reject fractional seconds, so the submitter
+  confirms before a shortened value is written (P9; protocol 1.4.2). Times must be valid. Interval text (`start/end`)
+  is outside the declared Date/DateTime range and goes to review; an accepted interval's start must not be after its
+  end (the regexes accept `2026-03-01/2025-03-01`). Failures go to review.
 - **original collection date** is the documented date on which the original specimen was itself collected, not
   just any earlier date.
+  A documented earlier date that is not that date (e.g. a date of arrival at the zoo) goes to neither field; it is
+  submitter input.
 
 ## P6 Identifier evidence: `propertyID` contract
 
@@ -79,3 +92,34 @@ Rows are drafted by an AI agent and reviewed by AI reviewers, so they carry `sem
 empty author_id and reviewer_id. `build_sssom.py --promote` (→ `semapv:ManualMappingCuration`) is allowed only after a
 human curator has checked every row and corrected it where needed. That curator is author_id; a second person who
 reviewed the set is reviewer_id. Reviewing alone is not curation.
+
+## P9 Strictness level (from protocol 1.4)
+
+Before mapping, the use-case owner chooses how strict the predicates are. The level is recorded here and in the
+set header comment. **This crosswalk uses level 2** (user decision, 2026-12-08).
+
+| Level | A row is judged on | `exactMatch` when | Otherwise |
+|---|---|---|---|
+| 1, loose | term name + definition | the concepts are the same | broad / narrow / related by concept |
+| 2, standard | level 1 + value types (ranges) | same concept, and the values carry over without losing what the target asks for: a shared value type (e.g. Text on both sides), or a representation-only conversion (object → its name or label, date/datetime → ISO text, unit conversion) | `closeMatch` when the conversion can lose meaning (free text → a controlled list); broad / narrow / related by concept |
+| 3, strict | level 2 + event, entity, scope qualifiers, units, patterns, value lists | definitions, value types and constraints all agree, and values transfer unchanged or with a syntactic change | close / broad / narrow / related (protocol 1.0–1.3 behaviour) |
+
+Rules at every level:
+- **Same concept** is judged on what the field records. A purpose clause ("with the intention of sequencing") or a
+  wording difference that does not change what is recorded ("conditions and methods" vs "method") is not a scope
+  difference at levels 1–2.
+- **A real difference in kind still decides the predicate:**
+  - a component of a structured value is `relatedMatch`;
+  - a different event (an earlier ex-situ origin) is `relatedMatch`;
+  - a field that covers more (organ vs organ or substance) is `broadMatch` / `narrowMatch`.
+- **`exactMatch` with a note:** when the value types differ, the `comment` says so ("Level 2 exactMatch: same
+  concept; ranges differ only in representation …"), and the `value_transformation` gives the conversion.
+- **Conditions do not change the predicate at levels 1–2.** They stay in `value_transformation` and make the row
+  `conditional`.
+- **Single values that do not fit** (protocol 1.4.1, after review 04). The predicate describes the fields. Some
+  values cannot carry over with their meaning: a method text that gives only conditions, a name not registered in
+  INSDC Taxonomy, a time with fractional seconds. The `value_transformation` sends those values to the submitter or
+  to review. It never transfers them silently, and they do not weaken the predicate.
+- **`base_confidence` scores the evidence for the chosen predicate**, as before. A level change re-scores only the
+  rows whose predicate changed.
+

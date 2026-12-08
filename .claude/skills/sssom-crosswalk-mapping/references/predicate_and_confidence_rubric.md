@@ -3,17 +3,48 @@
 Rows always read **source property (subject) → target field (object)**. SKOS is applied to the *definitions* of
 fields, so tell consumers not to draw OWL entailments from the result.
 
+## Strictness level: ask before curating
+
+How strict the predicates are is the use-case owner's choice, not yours. Ask them before the first row. Suggest
+starting loose and tightening if the use case needs it. Record the answer in the protocol (e.g. a "strictness
+level" convention), in the Pre-mapping C18 note and in the set header `comment`. If the project already records a
+level, keep it. If there is none and nobody can be asked (a non-interactive run), use level 3 and record it as your
+call. It is the level least likely to overclaim equivalence, though a wrong referent or a wrong hierarchy
+predicate is still possible.
+
+| Level | A row is judged on | `exactMatch` when | Otherwise |
+|---|---|---|---|
+| 1, loose | term name + definition | the concepts are the same | broad / narrow / related by concept |
+| 2, standard | level 1 + value types (ranges) | same concept, and the values carry over without losing what the target asks for: a shared value type (Text on both sides), or a representation-only conversion (object → its name or label, Date/DateTime → ISO text, a unit conversion) | `closeMatch` when the conversion can lose meaning (free text → a controlled list); broad / narrow / related by concept |
+| 3, strict | level 2 + event, entity and purpose qualifiers, units, patterns, value lists | definitions, value types and constraints all agree, and values transfer unchanged or with a syntactic change | close / broad / narrow / related |
+
+Rules at every level:
+- **Same concept** means the field records the same thing. At levels 1–2, a purpose clause ("collected *with the
+  intention of sequencing*") or a wording difference that does not change what is recorded ("conditions and
+  methods" vs "method") is not a scope difference. At level 3 it is.
+- **A real difference in kind decides the predicate at every level:** a component of a structured value, a
+  different event (an earlier ex-situ origin), or a field that covers more or less.
+- **An `exactMatch` whose value types differ carries a note.** The `comment` starts "Level N exactMatch:" and
+  names the difference, and the `value_transformation` gives the conversion.
+- **Conditions** (event confirmation, typed identifiers) go in `value_transformation` and make the row
+  `conditional`. At levels 1–2 they do not change the predicate.
+- **Single values that do not fit** go to the submitter or to review, as stated in `value_transformation`.
+  Examples: a method text that gives only conditions, an unregistered name, a time with fractional seconds the
+  target cannot store. Never transfer them silently. They do not change the predicate either.
+
 ## Predicate tests (apply in this order)
 | Predicate | Use when | Example (BioSchemas → ENA ERC000053) |
 |---|---|---|
-| `skos:exactMatch` | Same referent and meaning; values transfer unchanged or with a purely syntactic change | `dateCollected` → `collection date` (ISO date) |
-| `skos:closeMatch` | Same referent and meaning, but values need conversion: format, unit, controlled list, object → name | `developmentalStage` → `lifestage` (23 allowed values) |
+| `skos:exactMatch` | Same concept, and the level's value test passes (table above) | `sex` → `sex` at level 2 (Text on both sides; DefinedTerm/URL → label); `dateCollected` → `collection date` at level 2 |
+| `skos:closeMatch` | Same concept, but the values need a conversion that can lose meaning (level 2: free text → a controlled list; level 3: also a unit or object → name conversion; a purely syntactic change, such as date notation or whitespace, stays exact) | `developmentalStage` → `lifestage` (23 allowed values) |
 | `skos:broadMatch` | The **target** is a broader concept that includes the source | `anatomicalStructure` → `organism part` (which also covers substances) |
-| `skos:narrowMatch` | The **target** is a narrower concept | a generic "date" → "collection date" |
-| `skos:relatedMatch` | The target value is **derived from part of** the source value (component extraction), or depends on a condition, or the two describe related but different things | `locationOfOrigin` → `latitude` (only from GeoCoordinates) |
+| `skos:narrowMatch` | The **target** is a narrower concept (at level 3, also a purpose or event qualifier) | a generic "date" → "collection date"; `dateCollected` → `collection date` at level 3 |
+| `skos:relatedMatch` | The target value is **derived from part of** the source value (component extraction), or refers to a different event, or the two describe related but different things | `locationOfOrigin` → `latitude` (only from GeoCoordinates) |
 
 Hierarchy predicates (broad/narrow) mean semantic subsumption only. Pulling one component out of a structured
-value is `relatedMatch`, with the extraction path written in `value_transformation`.
+value is `relatedMatch`, with the extraction path written in `value_transformation`. A part–whole reading would
+point both ways: the part is narrower as information but the named area is broader as space. That ambiguity is why
+components stay `relatedMatch`.
 
 ## base_confidence = evidence that the asserted predicate is right
 Score the evidence for the chosen predicate, not the strength of the predicate. A well-supported `relatedMatch`
@@ -52,6 +83,8 @@ rows count at their weakest.
   (`Text → no value`, `conflict → review`).
 - `comment`: the curation rationale, i.e. why this predicate and score, quoting the decisive words of both definitions.
 - Event, entity and organism: check that both sides are about the same collection event, the same entity
-  (sample, specimen or material) and the same organism. If one side qualifies the event ("with the intention of
-  sequencing", "known origin elsewhere"), use a hierarchy or related predicate plus a condition, not exactMatch.
+  (sample, specimen or material) and the same organism. A genuinely different event, such as an earlier origin of an
+  ex-situ specimen, gets its own `relatedMatch` row to the `original_*` field. A purpose clause ("with the intention
+  of sequencing") narrows the concept only at level 3. At levels 1–2 it changes nothing, and a condition is needed
+  only where the event can really differ.
 - No-match `comment`: why there's no target, and where the information lives instead (another set, a convention).

@@ -1,6 +1,6 @@
 # Mapping protocol (GBH2026 checklist answers)
 
-Protocol version: 1.3
+Protocol version: 1.4.2
 
 ## Top sheet
 
@@ -32,13 +32,13 @@ Protocol version: 1.3
 | E6 | Participant role (optional)* — Hosting | deferred | Filled when the phase takes place. |
 | F6 | Participant role (optional)* — Maintenance | deferred | Filled when the phase takes place. |
 | B7 | Document location — Premapping | protocol/protocol.md; protocol/use_case.md |  |
-| C7 | Document location — Mapping | mapping/versions/1.3.1/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv |  |
+| C7 | Document location — Mapping | mapping/versions/1.4.2/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv |  |
 | D7 | Document location — Review | review/review_record.md |  |
 | E7 | Document location — Hosting | deferred | Filled when the phase takes place. |
 | F7 | Document location — Maintenance | deferred | Filled when the phase takes place. |
-| B8 | Document version — Premapping | protocol 1.3 (2026-12-08; 1.0 revised after reviews 01-03) |  |
-| C8 | Document version — Mapping | mapping set 1.3.1 (2026-12-08; first output 1.0.0) |  |
-| D8 | Document version — Review | reviewed 1.0.0, 1.1.0, 1.2.0 (rounds 01-03); 1.3.0/1.3.1 unreviewed | Decision provisional (1 of 2 independent reviewers); see review/review_record.md. |
+| B8 | Document version — Premapping | protocol 1.4.1 (2026-12-08; 1.0 revised after reviews 01-03; 1.4 sets strictness level 2, chosen by the use-case owner; 1.4.1 and 1.4.2 after reviews 04-05) |  |
+| C8 | Document version — Mapping | mapping set 1.4.2 (2026-12-08; first output 1.0.0) |  |
+| D8 | Document version — Review | reviewed 1.0.0, 1.1.0, 1.2.0, 1.4.0, 1.4.1 (rounds 01-05); 1.3.0, 1.3.1 and 1.4.2 unreviewed | Decision provisional (1 of 2 independent reviewers); see review/review_record.md. |
 | E8 | Document version — Hosting | deferred | Filled when the phase takes place. |
 | F8 | Document version — Maintenance | deferred | Filled when the phase takes place. |
 
@@ -61,7 +61,7 @@ Protocol version: 1.3
 | C15 | Nature / Does the mapping involve any standard or established vocabulary as target? | yes |  |
 | C16 | Nature / What is the target? * | https://www.ebi.ac.uk/ena/browser/view/ERC000053 |  |
 | C17 | Scope / What will the solution look like? | SSSOM |  |
-| C18 | Scope / What are the relationships between source and target terms? (semantic terms to be used) | using a vocabulary |  |
+| C18 | Scope / What are the relationships between source and target terms? (semantic terms to be used) | using a vocabulary | SKOS predicates at strictness level 2 (protocol P9, chosen by the use-case owner on 2026-12-08): judged on term name, definition and value types; exactMatch also when value types differ only in representation, with a note in comment. Levels 1 and 3 are described in protocol/conventions.md. |
 | C19 | Scope / If applicable, which relationships will be used? | http://www.w3.org/2004/02/skos/core# (exactMatch, closeMatch, narrowMatch, broadMatch, relatedMatch); https://w3id.org/semapv/vocab/ (justification); https://w3id.org/sssom/NoTermFound |  |
 | C20 | Scope / Will the mapping be manual or automated? | human-in-the-loop | AI agent drafts each row from the source definitions; a second AI model reviews adversarially; human sign-off pending. Protocol 1.1-1.3 add event semantics, identifier-evidence rules, combination semantics and the value_transformation/disposition/combination extension slots (review/mapping-review-0N-triage.md, protocol/conventions.md). |
 | C21 | Scope / Source - identify the concepts to be mapped | All 60 properties on the BioSample 0.2-DRAFT type page (7 own, 5 BioChemEntity, 37 Sample, 11 Thing): inventory/source_properties.tsv |  |
@@ -77,20 +77,20 @@ Protocol version: 1.3
 | C6 | Resource / People * | TODO: participant ORCID |  |
 | C7 | Resource / date & time (completed) | 2026-12-08 |  |
 | C8 | Resource / time taken | about 1 hour of curation compute plus tooling (single session) |  |
-| C9 | output file (versioned) | mapping/versions/1.0.0/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv | First output 1.0.0 (kept unchanged). Revised after reviews 01-03: mapping/versions/1.1.0/, 1.2.0/, 1.3.0/; 1.3.1/ adds a header note on no-match rows. |
+| C9 | output file (versioned) | mapping/versions/1.0.0/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv | First output 1.0.0 (kept unchanged). Revised after reviews 01-03: mapping/versions/1.1.0/, 1.2.0/, 1.3.0/; 1.3.1/ adds a header note on no-match rows; 1.4.0/ applies strictness level 2; 1.4.1/ and 1.4.2/ apply the review-04 and review-05 triage (comparisons in mapping/comparison/). |
 
 ## Review
 
 | Cell | Question | Answer | Note |
 |---|---|---|---|
-| C2 | 1st output file | mapping/versions/1.2.0/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv (latest reviewed; earlier rounds: 1.0.0, 1.1.0) |  |
+| C2 | 1st output file | mapping/versions/1.4.1/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv (round 05, re-review; round 04 on 1.4.0; earlier rounds: 1.0.0, 1.1.0, 1.2.0) |  |
 | C3 | Resource / People * | Reviewer 1: Codex CLI 0.170.0, model gpt-6.2-sol (AI, read-only). Reviewer 2: human, pending. | Only one independent reviewer so far, so the decision is provisional (1 of 2). See review/review_record.md. |
 | C4 | Resource / date & time (completed) | 2026-12-08 |  |
 | C5 | Nature / is the mapping in the agreed format | yes | Both TSVs pass the pinned SSSOM 1.0.0 schema check and the project rules. |
 | C6 | Nature / were all concepts mappable | no | 40 source properties have no ERC000053 counterpart; 17 target fields need submitter input (1.3.0). |
-| C7 | Nature / were all mappings accurate | no | Round 3 found rules that could give wrong values; fixed in 1.3.0, which is not yet reviewed. |
+| C7 | Nature / were all mappings accurate | no | Rounds 4-5 (level 2) found transfer rules that could give wrong values; fixed in 1.4.1 and 1.4.2; 1.4.2 is unreviewed. |
 | C8 | Nature / is the use case addressable | yes | The conditional crosswalk can guide ENA submissions, given submitter evidence and external lookups. |
-| C9 | Feedback loop / Select the appropriate answer based on review outcome | if no - major changes -> go to 'pre-mapping' and recreate protocol | Route followed three times: protocol 1.1, 1.2, 1.3 (review/mapping-review-0N-triage.md). |
+| C9 | Feedback loop / Select the appropriate answer based on review outcome | If no - minor changes needed -> update protocol | Rounds 01-03: major route, protocol 1.1, 1.2, 1.3. Rounds 04-05: the reviewer proposed the major route; the curator (AI agent) took the minor route as its own call, chose the conservative rules and bumped the protocol to 1.4.1 and 1.4.2 (review/mapping-review-0{4,5}-triage.md). The owner should confirm these choices. |
 
 ## Hosting
 

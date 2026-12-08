@@ -7,6 +7,9 @@ Paths assume the project layout in SKILL.md; `S=<skill dir>/scripts`.
    `python3 -I $S/manifest.py hash sources/*`, write `sources/manifest.tsv`
    (`file, url, retrieved, sha256, licence, note`), then `python3 -I $S/manifest.py check sources/manifest.tsv`.
 2. Write `protocol/use_case.md` and `protocol/prior_art.md` (search for existing crosswalks; say why each doesn't fit).
+   Ask the user for the strictness level (1 loose, 2 standard, 3 strict; `predicate_and_confidence_rubric.md`) and
+   record it in the protocol, in the Pre-mapping C18 note and in the set header comment. Keep a level the project
+   already records. If there is none and nobody can be asked, use level 3 and mark it as your call.
 3. Copy the SSSOM schema (`assets/sssom_schema_v1.0.0.yaml`) to `sources/` or point the config at the asset.
 4. Answers: copy the structure from `references/checklist_questions.md` into `protocol/checklist_answers.yaml`.
    Check them: `python3 -I $S/fill_checklist.py --template <checklist.xlsx> --answers protocol/checklist_answers.yaml
@@ -34,7 +37,9 @@ See `inventory_format.md`. Print the counts and compare them with the source doc
    the reviewer read-only.
 2. Write `review/mapping-review-NN-triage.md` (finding → accepted/rejected + evidence → fix).
 3. Minor route: bump versions in the configs and answers first, then edit the curation, rebuild, validate,
-   regenerate the report, snapshot, and run a short re-review on the diff.
+   regenerate the report, snapshot, and run a short re-review on the diff. Keep both versions for comparison:
+   `python3 -I $S/compare_sets.py mapping/versions/<old>/<set>.sssom.tsv mapping/versions/<new>/<set>.sssom.tsv
+   --out mapping/comparison/<old>_vs_<new>/<set>.diff.md`.
 4. Write `review/review_record.md`: reviewers (person or model), date, file and protocol versions, answers to
    Review C5–C8, route, and whether the decision is provisional.
 5. Fill the Review sheet. Hosting/Maintenance: actual events, or `deferred` + note.
