@@ -101,7 +101,7 @@ expected until a person signs off.
 | `mapping/` | `curation.*.tsv` (the decisions, one row per pair, written by the curator; here the AI agent) → `set_config.*.yaml` → the built `.sssom.tsv` files. Also `coverage_report.md`, `worked_example.md`, and `versions/` with one frozen copy per version (1.0.0 to 1.3.1). 1.1.0 onwards rebuild on their own; 1.0.0 does not (see its README). |
 | `protocol/` | Use case, prior art, conventions, the checklist answers (`checklist_answers.yaml`), the filled workbook and `protocol.md` generated from those answers. |
 | `review/` | Every mapping review report from Codex (rounds 01–03), the triage of each one (what was accepted or rejected and why), and `review_record.md`. |
-| `docs/` | `approach.md` (what was done and why), `new-mapping.md` (how to do a new one), `learnings.md` (questions, cases and conclusions; maintained). |
+| `docs/` | `approach.md` (what was done and why), `new-mapping.md` (how to do a new one), `learnings.md` (questions, cases and conclusions; maintained), `glossary.md` (every column and header key, and whether it is SSSOM or a project addition). |
 | `.claude/skills/sssom-crosswalk-mapping/` | The skill: `SKILL.md`, `scripts/`, `references/`, `assets/`, `tests/`. |
 | `skill-eval/` | A small test of the skill (below). |
 | `AGENTS.md`, `CLAUDE.md` | Rules, guidelines and skills for coding agents working in this repository |
