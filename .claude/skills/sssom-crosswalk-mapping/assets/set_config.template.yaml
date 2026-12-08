@@ -1,56 +1,44 @@
-# Template set config (filled example: BioSchemas BioSample 0.2-DRAFT -> ENA ERC000053). Paths are relative to this file.
-# Replace every value; keep keys. See references/process.md.
-# The decisions in this example (licence, weighting, scope, event semantics in (8), strictness level in (12)) were made for the ERC000053
-# project. They are NOT defaults: carry one over only if your use-case owner agrees, and record it as their decision.
-sssom_schema: ../sources/sssom_schema_v1.0.0.yaml
+# Set config template. Paths are relative to this file. Keep the keys; replace every <...> placeholder.
+# Nothing here is a decision: each value is either a fact about your sources or a choice your use-case owner makes
+# (or, in a run where nobody can be asked, a call you record as yours in the notes and the protocol).
+# "e.g." values come from a BioSchemas -> ENA checklist mapping and are only examples of the form.
+sssom_schema: ../sources/sssom_schema_v1.0.0.yaml   # pinned SSSOM schema (copy it from the skill's assets/)
 subject_inventory: ../inventory/source_properties.tsv
 object_inventory: ../inventory/target_fields.tsv
 curation: curation.main.tsv
-out: bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv
-inherited_weight: 1         # 1 = no weighting. Set e.g. 0.75 only if the use-case owner asked to down-weight inherited properties.
+out: <source>_to_<target>.sssom.tsv        # e.g. bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv
+inherited_weight: 1         # 1 = no weighting. Another value (e.g. 0.75) only if the use-case owner asked for one.
 require_subject_coverage: true
 require_object_coverage: true
-justification: semapv:UnspecifiedMatching
-subject_type: rdf property
+justification: semapv:UnspecifiedMatching   # AI-drafted rows; see references/provenance_rules.md
+subject_type: rdf property  # optional: the type of real subjects (e.g. rdf property); leave out if not applicable
 promote:
-  author_id: ''
+  author_id: ''             # filled only by --promote, with the ORCID of a human curator who checked every row
   reviewer_id: ''
   review_record: ../review/review_record.md
 metadata:
-  curie_map:
-    bioschemastypesdrafts: https://discovery.biothings.io/ns/bioschemastypesdrafts/
-    bioschemastypesdraftshttp: http://discovery.biothings.io/ns/bioschemastypesdrafts/
-    schema: http://schema.org/
-    ERC000053: https://www.ebi.ac.uk/ena/browser/view/ERC000053#
-    bioschemastype: https://bioschemas.org/types/
-    enabrowser: https://www.ebi.ac.uk/ena/browser/view/
+  curie_map:                # one prefix per namespace exactly as the sources declare it; add your target prefix
+    <source_prefix>: <source namespace IRI>      # e.g. schema: http://schema.org/
+    <target_prefix>: <target namespace IRI>      # e.g. ERC000053: https://www.ebi.ac.uk/ena/browser/view/ERC000053#
     gbhext: https://w3id.org/gbh2026/sssom-ext/
     xsd: http://www.w3.org/2001/XMLSchema#
     orcid: https://orcid.org/
-  mapping_set_id: https://w3id.org/gbh2026/mappings/bioschemas-biosample-to-ena-erc000053
-  mapping_set_version: 1.4.2
-  mapping_set_title: BioSchemas BioSample (0.2-DRAFT) to ENA Tree of Life sample checklist (ERC000053)
-  mapping_set_description: Property-level crosswalk from every property listed on the BioSchemas BioSample type page 0.2-DRAFT
-    (7 own, 5 from BioChemEntity, 37 from Sample 0.3-DRAFT, 11 from Thing) to every field of the ENA sample checklist ERC000053.
-    Rows read "BioSchemas property (subject) -> ENA checklist field (object)". subject_category is the group the property
-    comes from on the type page; object_category is the ENA field group. object_label is the attribute tag used in an ENA
-    submission. value_transformation gives the value path, transformation and conditions; base_confidence is the evidence score;
-    confidence applies the inheritance weighting. Unmapped properties and fields are explicit sssom:NoTermFound rows.
-  license: https://creativecommons.org/licenses/by/4.0/
-  creator_label: 'TODO: GBH2026 participant (add name and creator_id ORCID)'
-  subject_source: bioschemastype:BioSample/0.2-DRAFT
-  subject_source_version: BioSample type 0.2-DRAFT (2026-04-10), with inherited Sample type 0.3-DRAFT (JSON-LD from BioSchemas/specifications,
-    retrieved 2026-12-08)
-  object_source: enabrowser:ERC000053
-  object_source_version: retrieved 2026-12-08 from https://www.ebi.ac.uk/ena/browser/api/xml/ERC000053, sha256 see sources/manifest.tsv
-  mapping_date: 2026-12-08
-  mapping_tool: LLM-assisted curation (Claude Code, model claude-opus-5-5); adversarial review rounds by Codex CLI 0.170.0
-    (model gpt-6.2-sol), recorded in review/; no human review yet; assembled and validated with the sssom-crosswalk-mapping
-    skill scripts
+  mapping_set_id: <IRI for this set>             # say in comment (7) if it is provisional or unregistered
+  mapping_set_version: 0.1.0                     # raise it before every rebuild that changes a released set (rows or metadata)
+  mapping_set_title: <Source (version) to Target (version)>
+  mapping_set_description: <what is mapped to what, the row direction, and what each extension column means>
+  license: <licence IRI chosen by the use-case owner>   # e.g. https://creativecommons.org/licenses/by/4.0/
+  creator_label: 'TODO: participant name (add creator_id with an ORCID)'
+  subject_source: <CURIE of the source schema/type>
+  subject_source_version: <version and retrieval date of the source files>
+  object_source: <CURIE of the target checklist or schema>    # must be a CURIE, not a URL
+  object_source_version: <version, or retrieval date + "sha256 see sources/manifest.tsv">
+  mapping_date: <YYYY-MM-DD>
+  mapping_tool: <who drafted and who reviewed, e.g. "LLM-assisted curation (<agent>, model <model>); review pending">
   mapping_tool_version: 0.1.0
   see_also:
-  - https://bioschemas.org/types/BioSample/0.2-DRAFT
-  - https://www.ebi.ac.uk/ena/browser/view/ERC000053
+  - <URL of the source definition>
+  - <URL of the target definition>
   extension_definitions:
   - slot_name: base_confidence
     property: gbhext:base_confidence
@@ -64,26 +52,15 @@ metadata:
   - slot_name: value_transformation
     property: gbhext:value_transformation
     type_hint: xsd:string
-  comment: '(1) Weighting (ERC000053 example; state your own use-case owner decision or write "no weighting"): for properties inherited
-    from Sample, BioChemEntity or Thing, confidence = base_confidence x 0.75 (rounded half-up to 3 decimals); BioSample''s own
-    properties keep the base score. (2) Draft provenance:
-    rows were drafted by an AI agent and reviewed by a second AI agent; no human has curated them yet, hence semapv:UnspecifiedMatching
-    and empty author_id/reviewer_id. Promotion to semapv:ManualMappingCuration needs a human curator who checked, and where needed corrected, every row (author_id) and an independently identified reviewer (reviewer_id); reviewing alone is not curation. Under SSSOM 1.1 (pre-release)
-    these rows would carry semapv:LLMBasedMatching; sssom-py maps that value to semapv:UnspecifiedMatching when enforcing
-    1.0. (3) Identifiers: source IRIs are kept exactly as declared in the BioSchemas JSON-LD; the BioSample file uses https://discovery.biothings.io/...,
-    the Sample file http://... (two prefixes). Markup using "@context": "https://schema.org" expands names to http://schema.org/<name>;
-    row comments carry an identity note where these differ. ERC000053:<field name> identifiers are minted by this project
-    (ENA issues none). (4) SKOS predicates are applied to field definitions; do not draw OWL entailments from them. Value-level
-    mappings (controlled value lists) are out of scope. (5) Extension slots: base_confidence = evidence score before weighting;
-    disposition = direct | conditional | lookup (positive) or no-match | external | gap; combination = alone | alternative
-    | joint (how several rows to one target combine); value_transformation = how values move (path, conversion, condition),
-    separate from the curation rationale in comment. (6) Scope authority is the type page roster; the BioSample JSON-LD names
-    its parent class https://discovery.biothings.io/ns/bioschemastypesdrafts/Sample while the Sample JSON-LD declares the
-    class and its properties under http://; the join from schema.org-context markup to these IRIs is a convention of this
-    crosswalk. (7) CC-BY 4.0 covers this mapping contribution; the source definitions keep their own terms. mapping_set_id
-    is a provisional, unregistered w3id IRI. (8) Event semantics (protocol 1.4.2): dateCollected/locationOfOrigin fill ENA collection-event
-    fields by default or when the record identifies the sampling event; when the record points to another event the
-    submitter decides first; a documented earlier collection of the same specimen fills only the original_* fields. (11) No-match rows: sssom:NoTermFound in subject_id or object_id means the entity has no counterpart in the other
-    source under any predicate; skos:exactMatch on these rows follows the SSSOM example file (SSSOM 1.0 does not prescribe
-    a predicate). The reason is in disposition and comment. (12) Strictness level (ask the use-case owner: 1 name + definition,
-    2 plus value types, 3 strict): level 2 here; exactMatch rows whose value types differ say ''Level 2 exactMatch'' in comment.'
+  # comment: state each point in your own words; keep the numbers so readers can cite them.
+  comment: '(1) Weighting: <the owner''s rule, or "no weighting">. (2) Provenance: <who drafted the rows, who reviewed
+    them, and why the justification is what it is>. (3) Identifiers: <how source and target ids were chosen; any ids
+    minted by this project>. (4) SKOS predicates are applied to field definitions; do not draw OWL entailments from them.
+    (5) Extension slots: base_confidence = evidence score before weighting; disposition = direct | conditional | lookup
+    (positive) or no-match | external | gap; combination = alone | alternative | joint; value_transformation = how values
+    move (path, conversion, condition), separate from the rationale in comment. (6) Scope: <what is in scope and which
+    document is the authority for it>. (7) Licence and set id: <licence scope; whether mapping_set_id is registered>.
+    (8) Events, if the target has event-bound fields (leave this point out otherwise): <which collection event each
+    field describes, and when a value goes to an "original"/earlier event field instead>. (11) No-match rows: sssom:NoTermFound in subject_id or object_id means no counterpart under any
+    predicate; the reason is in disposition and comment. (12) Strictness level <1|2|3>, chosen by <the owner | the
+    curator, because nobody could be asked>.'

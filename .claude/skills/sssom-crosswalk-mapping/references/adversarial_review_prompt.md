@@ -18,6 +18,8 @@ Inputs (read them yourself):
 - Method and rules: {DESIGN_DOC} (predicate tests, confidence rubric, no-match rules, weighting rule)
 - Use case: {USE_CASE}; coverage report: {COVERAGE_REPORT}; worked example: {WORKED_EXAMPLE}
 - Agreed strictness level: {STRICTNESS_LEVEL} (1 loose, 2 standard, 3 strict; see the predicate tests in the method)
+- Calls the curator made without the owner (scope, licence, conventions, identifier contracts, event rules):
+  {CURATOR_CALLS} (e.g. the notes file or the "calls" section of the use case). Leave it out if there are none.
 
 Do this:
 1. For **every positive row**, check the predicate against the definitions in the raw sources and the
@@ -33,6 +35,9 @@ Do this:
 4. Look for **missed mappings** between any source property and any target field.
 5. Check identities: do subject/object IDs denote the declared terms (namespace, scheme)?
 6. Check the set metadata and provenance claims (justification, author/reviewer, licence, versions) for honesty.
+7. Judge each of the curator's own calls: is it needed, is it recorded as the curator's (not the owner's), and does
+   any row rely on a convention the curator wrote itself (e.g. a key or `propertyID` contract) with a predicate or
+   score stronger than that evidence supports?
 
 Report as a numbered list ranked by severity (critical / major / minor). Each finding gives the row (subject_id →
 object_id), what is wrong, the evidence (quote the definition), and a concrete fix (new predicate, score, rule,

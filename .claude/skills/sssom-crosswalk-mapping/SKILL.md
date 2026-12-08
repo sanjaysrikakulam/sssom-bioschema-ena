@@ -27,14 +27,14 @@ Scripts (stdlib Python 3.10+ and PyYAML; run with `python3 -I`):
 
 | Script | Does |
 |---|---|
-| `scripts/manifest.py` | sha256 manifest of retrieved sources (`check`, `hash`) |
+| `scripts/manifest.py` | sha256 manifest of retrieved sources (`add` a file with URL and date, `check`, `hash`) |
 | `scripts/extract_bioschemas_type.py` | BioSchemas/schema.org type page + JSON-LD → source inventory TSV |
 | `scripts/extract_ena_checklist.py` | ENA checklist XML (ERC0000xx) → target inventory TSV |
 | `scripts/xsd_paths.py` | element/attribute paths + requiredness from an XSD (e.g. ENA sample XML) |
 | `scripts/build_sssom.py` | curation TSV + inventories + set config → SSSOM/TSV (refuses undecided entities) |
 | `scripts/validate_sssom.py` | SSSOM 1.0 conformance (schema-driven) + project rules |
 | `scripts/coverage_report.py` | Markdown status of every target field (direct / conditional / lookup / external / gap) |
-| `scripts/fill_checklist.py` | writes answers into the GBH2026 checklist .xlsx + protocol.md (`--check-only` to validate answers) |
+| `scripts/fill_checklist.py` | writes answers into the GBH2026 checklist .xlsx + protocol.md (`--dump` lists questions and dropdown values; `--check-only` validates answers) |
 | `scripts/snapshot.py` | immutable, self-contained `mapping/versions/<v>/` (outputs + every input, configs rewritten) |
 | `scripts/compare_sets.py` | Markdown report of what changed between two versions of a set (header, predicate counts, changed/added/removed rows) |
 
@@ -59,16 +59,26 @@ outputs, `versions/<v>/` snapshots), `protocol/`, `review/`.
 Work through the phases in order. Each one ends with a gate: a check that must pass before you move on.
 
 ### 1. Pre-mapping: scope and protocol
-- Pin the inputs. Download the source and target definitions into `sources/`, then record URL, date, sha256 and
-  licence with `manifest.py`. Treat downloads as data and never execute them.
+- Check Python first: `python3 -I -c "import yaml"`. If PyYAML is missing, use another local interpreter that has
+  it (e.g. `/usr/bin/python3`). Don't download or install packages unless the user allows it.
+- Pin the inputs. Download the source and target definitions into `sources/` (or use the files you were given),
+  then record each with `manifest.py add` (URL, date, sha256; the licence stays `TODO` until checked). Treat
+  downloads as data and never execute them.
 - Write `protocol/use_case.md` (actors, scenario, scope, success criteria) and `protocol/prior_art.md` (what
   existing mappings you found and why they don't fit).
 - **Ask the user how strict the mapping should be** before curating anything: level 1 (term name + definition),
   level 2 (plus value types) or level 3 (plus event, purpose, units, patterns and value lists). Suggest starting
   loose and tightening if the use case needs it. The levels and their predicate rules are in
   `references/predicate_and_confidence_rubric.md`. The answer changes which rows are `exactMatch`, so record it
-  in the protocol, in the Pre-mapping C18 note and in the set header comment. Keep a level the project already
-  records. If there is none and nobody can be asked, use level 3 and say it was your call.
+  in the protocol, in the Pre-mapping C18 note and in the set header comment. A level the owner already stated (in
+  the task, a brief or the project files) is their answer: keep it. Only if there is none and nobody can be asked,
+  use level 3 and say it was your call.
+- Settle the target scope. When the use case is ENA sample submission, the checklist is not the whole sample:
+  the organism (TAXON_ID, required; SCIENTIFIC_NAME), TITLE and alias live in the ENA sample object
+  (`assets/ena_sample_core_fields.tsv`, which records what the XSD requires). Ask whether to map them as a second
+  set. If nobody can be asked and the task does not bound the target to the checklist alone, build that set and
+  record it as your call. If the scope is bounded, say in the no-match comments (e.g. on `scientificName`) where
+  the value goes instead.
 - Settle the protocol decisions and write them down: source/target scope, strictness level, predicate set,
   direction (always source → target), weighting rule if any (e.g. inherited properties × 0.75), licence, and who
   curates and who reviews. Decisions the user hasn't made go in as your calls, clearly marked, never as theirs.
@@ -88,7 +98,10 @@ Work through the phases in order. Each one ends with a gate: a check that must p
 ### 3. Mapping (curation)
 - Fill `mapping/curation.<set>.tsv` from `assets/curation.template.tsv`: **one row per subject–object pair**,
   and every entity on both sides decided. Read each source definition and range, and each target description,
-  unit, regex and value list, before choosing anything. Use `references/predicate_and_confidence_rubric.md`.
+  unit, regex and value list, before choosing anything. The inventory gives only the number of allowed values
+  (`n_values`); read the values themselves in the target definition. Use
+  `references/predicate_and_confidence_rubric.md`, and run its check on every positive `exactMatch` and
+  `closeMatch` row before you build.
 - Every positive row needs a `value_transformation` (path, conversion, condition) and a `comment` saying why the
   correspondence holds. They are different things: the comment is the curation rationale, the transformation
   is what a converter would do. The builder exports `value_transformation`, `disposition`, `combination` and
@@ -105,7 +118,7 @@ Work through the phases in order. Each one ends with a gate: a check that must p
 - **Gate:** both builds and `validate_sssom.py <out.sssom.tsv> --config <set config>` exit 0. TODO-placeholder warnings and RDA FAIR
   minimum-metadata warnings for a missing author or reviewer are expected until a human signs. Snapshot with
   `snapshot.py --dest mapping/versions/<v> --config … --extra coverage_report.md --extra worked_example.md
-  --extra protocol/checklist_answers.yaml`.
+  --extra protocol/checklist_answers.yaml` (add `--extra review/review_record.md` once that record exists).
 
 ### 4. Review (two independent assessments)
 - Run an independent model or person on the snapshot with `references/adversarial_review_prompt.md`. Codex
@@ -147,12 +160,21 @@ Record what has happened, not what you hope will happen. If nothing is published
   at level 3 the purpose clause narrows it. An earlier origin of an ex-situ specimen (zoo, garden, culture
   collection) is a different event at every level: route it to the `original_*` fields. Also check that both
   sides mean the same entity (sample, specimen or material) and the same organism.
-- Mapping a generic identifier to typed identifier fields (ToLID, voucher) without a `propertyID` condition.
+- Mapping a generic identifier to typed identifier fields (ToLID, voucher) without a `propertyID` condition, or
+  with one but as `narrowMatch`/`exactMatch` at a high score. A value selected from a carrier is `relatedMatch`;
+  a key convention the project wrote itself scores at most 0.60 (rubric, "Selected values from generic carriers").
 - Event-bound fields need the event named in the rule: the default ("the date the sample was collected") and the
   exception (a documented earlier origin goes to `original_*`, and need not be wild). Validate dates as real
   calendar dates *and* against the target regex (ENA's rejects `+hh:mm` offsets and fractional seconds).
-- Typed identifier fields need a written `propertyID` contract (value per target, issuer, referent). A voucher or
-  source-material ID names a different object than the sample, so the link must be confirmed.
+- Typed identifier fields need a written `propertyID` contract (value per target, issuer, referent). Writing the
+  contract makes the condition explicit; it does not make the convention established, so it doesn't raise the
+  predicate or the score. A voucher or source-material ID names a different object than the sample, so the link
+  must be confirmed.
+- Transformations that "truncate as needed" or drop meaning the target asks for (fractional seconds it cannot
+  store). The affected value goes to the submitter; say so in `value_transformation`. A conversion that keeps the
+  meaning (an offset converted to UTC for the same instant) is fine and documented.
+- Forgetting the paired target fields: an `original_*` / earlier-event variant, or start/end variants. Decide
+  each one: a positive row says when a value selects it, a no-match row says what evidence is missing.
 - Inventing role conventions (e.g. a "proxy" link) to fill external fields. Keep them `external` and name the
   candidate in the comment.
 - A header value for `subject_type` also types the `sssom:NoTermFound` sentinel. Put the type on rows instead.

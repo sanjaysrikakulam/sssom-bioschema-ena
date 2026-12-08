@@ -18,7 +18,7 @@ by inline-string cells (style attribute kept); the root element, namespace decla
 every other zip member stay byte-identical.
 
 CLI: fill_checklist.py --template T.xlsx --answers A.yaml --cells C.yaml --xlsx-out OUT.xlsx --md-out OUT.md
-     fill_checklist.py --template T.xlsx --dump        (print cells + dropdowns)
+     fill_checklist.py --template T.xlsx --dump        (print text cells + inline-list dropdowns)
 """
 import argparse, os, re, sys, tempfile, zipfile
 from html import escape, unescape
@@ -91,7 +91,7 @@ def read_xlsx(path):
             elif t == "inlineStr":
                 d[c.get("r")] = "".join(x.text or "" for x in c.iter(M + "t"))
             elif v is not None:
-                d[c.get("r")] = v.text
+                d[c.get("r")] = v.text or ""
         cells[name] = d
         dv = {}
         for v in root.iter(M + "dataValidation"):
@@ -232,9 +232,10 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     tcells, vals = read_xlsx(a.template)
     if a.dump:
-        for s, d in tcells.items():
-            for ref, t in d.items():
-                print(f"{s}!{ref}\t{' '.join(t.split())[:100]}\t{vals[s].get(ref, '')}")
+        for s, d in tcells.items():   # text cells and (usually empty) dropdown cells, in row/column order
+            for ref in sorted(set(d) | set(vals[s]), key=lambda r: (_split(r)[1], _col_num(_split(r)[0]))):
+                opts = vals[s].get(ref)
+                print(f"{s}!{ref}\t{' '.join(d.get(ref, '').split())[:100]}\t{' | '.join(opts) if opts else ''}")
         return 0
     with open(a.answers, encoding="utf-8") as fh:
         answers = yaml.safe_load(fh)

@@ -202,6 +202,33 @@ class ChecklistTest(_TmpDir):
         with open(self.ANSWERS, encoding="utf-8") as fh:
             return yaml.safe_load(fh)
 
+    @unittest.skipUnless(os.path.exists(os.path.join(PROJECT, "GBH2026-mapping-checklist.xlsx")), "no template")
+    def test_dump_lists_empty_dropdown_cells(self):
+        # every dropdown answer cell in the template is empty; --dump must still show it with its options
+        import contextlib, io
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            self.assertEqual(F.main(["--template", self.TEMPLATE, "--dump"]), 0)
+        line = [l for l in buf.getvalue().splitlines() if l.startswith("Pre-mapping!C11\t")]
+        self.assertEqual(len(line), 1, buf.getvalue()[:300])
+        self.assertEqual(line[0].split("\t")[2], "publication | on website | on github | google doc | "
+                                                 "in a specific resource | not applicable")
+
+    def test_empty_value_element_reads_as_empty_text(self):
+        # <c r="A1"><v/></c> has v.text None; read_xlsx must return "" so --dump does not crash
+        import zipfile
+        p = os.path.join(self.tmp, "t.xlsx")
+        ns = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
+        rns = 'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"'
+        with zipfile.ZipFile(p, "w") as z:
+            z.writestr("xl/workbook.xml", f'<workbook {ns} {rns}><sheets><sheet name="S" sheetId="1" r:id="rId1"/></sheets></workbook>')
+            z.writestr("xl/_rels/workbook.xml.rels", '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+                       '<Relationship Id="rId1" Target="worksheets/sheet1.xml" Type="x"/></Relationships>')
+            z.writestr("xl/worksheets/sheet1.xml", f'<worksheet {ns}><sheetData><row r="1"><c r="A1"><v/></c></row></sheetData></worksheet>')
+        cells, _ = F.read_xlsx(p)
+        self.assertEqual(cells["S"].get("A1"), "")
+        self.assertEqual(F.main(["--template", p, "--dump"]), 0)
+
     def test_control_characters_rejected(self):
         with open(self.CELLS, encoding="utf-8") as fh:
             expected = yaml.safe_load(fh)

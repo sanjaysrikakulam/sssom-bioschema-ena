@@ -7,9 +7,9 @@ fields, so tell consumers not to draw OWL entailments from the result.
 
 How strict the predicates are is the use-case owner's choice, not yours. Ask them before the first row. Suggest
 starting loose and tightening if the use case needs it. Record the answer in the protocol (e.g. a "strictness
-level" convention), in the Pre-mapping C18 note and in the set header `comment`. If the project already records a
-level, keep it. If there is none and nobody can be asked (a non-interactive run), use level 3 and record it as your
-call. It is the level least likely to overclaim equivalence, though a wrong referent or a wrong hierarchy
+level" convention), in the Pre-mapping C18 note and in the set header `comment`. A level the owner already stated
+(in the task, a brief, or the project files) is their answer: keep it. Only if there is none and nobody can be
+asked (a non-interactive run), use level 3 and record it as your call. It is the level least likely to overclaim equivalence, though a wrong referent or a wrong hierarchy
 predicate is still possible.
 
 | Level | A row is judged on | `exactMatch` when | Otherwise |
@@ -39,12 +39,54 @@ Rules at every level:
 | `skos:closeMatch` | Same concept, but the values need a conversion that can lose meaning (level 2: free text → a controlled list; level 3: also a unit or object → name conversion; a purely syntactic change, such as date notation or whitespace, stays exact) | `developmentalStage` → `lifestage` (23 allowed values) |
 | `skos:broadMatch` | The **target** is a broader concept that includes the source | `anatomicalStructure` → `organism part` (which also covers substances) |
 | `skos:narrowMatch` | The **target** is a narrower concept (at level 3, also a purpose or event qualifier) | a generic "date" → "collection date"; `dateCollected` → `collection date` at level 3 |
-| `skos:relatedMatch` | The target value is **derived from part of** the source value (component extraction), or refers to a different event, or the two describe related but different things | `locationOfOrigin` → `latitude` (only from GeoCoordinates) |
+| `skos:relatedMatch` | The target value is **derived from part of** the source value (component extraction), or **selected** from a generic carrier by a key or type, or refers to a different event or referent, or the two describe related but different things | `locationOfOrigin` → `latitude` (only from GeoCoordinates); `locationOfOrigin` → `country`; `identifier` → `tolid` (only a value typed as a ToLID) |
 
 Hierarchy predicates (broad/narrow) mean semantic subsumption only. Pulling one component out of a structured
 value is `relatedMatch`, with the extraction path written in `value_transformation`. A part–whole reading would
 point both ways: the part is narrower as information but the named area is broader as space. That ambiguity is why
 components stay `relatedMatch`.
+
+**Selected values from generic carriers are `relatedMatch` too.** A carrier property can hold many kinds of value:
+`identifier`, `alternateIdentifier`, `sameAs`, `additionalProperty`, `isRelatedTo`/`hasPart`/`isPartOf`. When a target
+field takes only one kind (a ToLID, an INSDC accession, a parent sample), the narrower meaning comes from the key,
+type or role that selects the value, not from the property. When such a mapping is in scope, supported by a
+documented selector and the right referent, assert it as `relatedMatch` (not `narrowMatch` or `exactMatch`, even
+though the target reads as "a narrower kind of identifier"), `conditional` (or `lookup` when an external service
+resolves the value), with the selector in `value_transformation`. A selector is a key, type or role the source
+schema declares, a published accession namespace (e.g. INSDC sample accessions), or a written project convention.
+The base score follows the evidence for the selector:
+- declared by the source schema, or a published namespace: score as usual;
+- a key or role convention written by this project (e.g. a `propertyID` contract that no one else publishes): base
+  at most 0.60, because nothing outside the project guarantees that data providers use it;
+- no selector at all (untyped values): don't assert the row. Make the target `external` and name the candidate.
+Opt-in transport through a generic key/value carrier (e.g. an `additionalProperty` name agreed with a provider), and
+targets that would need an invented role or link, stay `external`: the convention is documented in the no-match
+row, not asserted as a mapping.
+
+## Check every positive exactMatch and closeMatch row before you finish
+Answer these three questions for each such row (not the `sssom:NoTermFound` rows), and write the answers into the
+`comment` and `value_transformation`:
+1. **Same thing, same referent?** Both fields record the same property of the same entity (sample, specimen,
+   organism) and the same event or project. A sample's own project is not necessarily the sequencing project ENA
+   asks for; a sample's name is not a GAL or specimen identifier, nor an ENA `alias` (the submitter's unique local
+   name) unless the record designates it as such. If not, the row is `relatedMatch` or no row.
+2. **Whole value?** The target takes the whole source value, possibly re-encoded. Writing an object as its own name
+   or label (a Person → the person's name) re-encodes the whole value. Taking another part of it (the person's
+   affiliation, a place's country) or a value selected by a key is `relatedMatch` (above).
+3. **Meaning preserved?** Check that the conversion keeps the meaning the target asks for, at the chosen level.
+   Representation changes are fine and are documented (an object written as its label, a date re-encoded, an
+   offset converted to UTC for the same instant). A value that would lose target-relevant meaning (fractional
+   seconds the target cannot store, free text that fits no allowed value, a name that matches only after dropping
+   a qualifier) goes to the submitter or to review, and `value_transformation` says so. Never "truncate as needed".
+A condition that a record or the submitter can confirm per value (the stage refers to the source organism at
+collection; the identifier is typed as a ToLID) is a condition, not a different referent. At levels 1–2 it keeps
+the predicate (`conditional` disposition); state what happens to values that fail it or fit no allowed value.
+A target whose only candidate is conditional gets that conditional row, not `external`: the builder accepts one
+decision per target, and the coverage report shows the field as `conditional`, so the submitter still sees it.
+Also decide paired target fields explicitly: when the target has an ordinary and an "original" or earlier-event
+variant (e.g. `collection date` and `original collection date`), or start and end variants, decide each in-scope
+variant separately. For a positive row, state when a source value selects that variant; for a no-match row,
+explain in `comment` what evidence is missing.
 
 ## base_confidence = evidence that the asserted predicate is right
 Score the evidence for the chosen predicate, not the strength of the predicate. A well-supported `relatedMatch`
@@ -53,6 +95,9 @@ can score 0.9.
 - 0.70–0.89: agree, with a documented caveat (format, coverage, an assumption).
 - 0.50–0.69: plausible, but interpretation or a condition is needed.
 - below 0.50: don't assert it. Make it a no-match, or mention the candidate in the no-match comment.
+A row whose comment names a difference (a "Level N exactMatch:" type note, a lossy conversion, a referent that must
+be confirmed) has a documented caveat, so it scores at most 0.89. Scores of 0.90 and above are for rows with no
+caveat at all; between two independent schemas they are rare.
 These bands, including the 0.50 floor, apply to `base_confidence` (the evidence). A weighting rule (e.g. inherited
 properties × 0.75) is applied afterwards by the builder to produce `confidence`; a weighted `confidence` below 0.50
 is expected and is not a reason to drop the row or the rule. Never type a weighted number by hand. Use a weighting
@@ -63,6 +108,9 @@ only when the use-case owner asked for one (`inherited_weight: 1` means none).
   an external service, e.g. a taxonomy id from a name).
 - No-match rows: `no-match` (source property without a target) · `external` (target field the submitter must
   supply from outside the source) · `gap` (target field with no known origin, unresolved).
+- Disposition and predicate are independent: the predicate says how the meanings relate, the disposition what a
+  converter must do. A `closeMatch` can need a `lookup` (free text → a controlled list); an `exactMatch` can be
+  `conditional` (an event check).
 
 ## combination (positive rows)
 - `alone`: the only row that feeds its target.
@@ -84,7 +132,10 @@ rows count at their weakest.
 - `comment`: the curation rationale, i.e. why this predicate and score, quoting the decisive words of both definitions.
 - Event, entity and organism: check that both sides are about the same collection event, the same entity
   (sample, specimen or material) and the same organism. A genuinely different event, such as an earlier origin of an
-  ex-situ specimen, gets its own `relatedMatch` row to the `original_*` field. A purpose clause ("with the intention
+  ex-situ specimen, gets its own `relatedMatch` row to the `original_*` field. Its condition: the record documents
+  an earlier collection of *this same specimen or its source material* (a zoo, botanic-garden or culture-collection
+  history), or the submitter confirms it; a founder's, parent's or population's origin does not count. Without
+  that, the value goes to the ordinary field (or, when the record is unclear, to the submitter first). A purpose clause ("with the intention
   of sequencing") narrows the concept only at level 3. At levels 1–2 it changes nothing, and a condition is needed
   only where the event can really differ.
 - No-match `comment`: why there's no target, and where the information lives instead (another set, a convention).

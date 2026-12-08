@@ -80,8 +80,9 @@ It works in a temporary folder and changes nothing in the project. It checks tha
 7. That snapshot rebuilds byte for byte from its own copied inputs.
 8. Both mapping files pass the validator with 0 errors.
 9. The checklist answers are valid for the workbook.
-10. The skill's 74 unit tests pass.
+10. The skill's 83 unit tests pass.
 11. The version comparisons in `mapping/comparison/` match their snapshots and regenerate identically.
+12. No shared file contains an absolute local path (`/home/...`, `/Users/...`).
 
 Expected last line: `All checks passed.`
 
@@ -107,7 +108,7 @@ expected until a person signs off.
 | `review/` | Every mapping review report from Codex (rounds 01–05), the triage of each one (what was accepted or rejected and why), and `review_record.md`. |
 | `docs/` | `approach.md` (what was done and why), `new-mapping.md` (how to do a new one), `learnings.md` (questions, cases and conclusions; maintained), `glossary.md` (every column and header key, and whether it is SSSOM or a project addition). |
 | `.claude/skills/sssom-crosswalk-mapping/` | The skill: `SKILL.md`, `scripts/`, `references/`, `assets/`, `tests/`. |
-| `skill-eval/` | A small test of the skill (below). |
+| `skill-eval/` | Tests of the skill: a small with/without test and a four-agent blind test (below). |
 | `AGENTS.md`, `CLAUDE.md` | Rules, guidelines and skills for coding agents working in this repository |
 | `reproduce.sh` | Re-runs all checks without changing anything |
 
@@ -146,11 +147,23 @@ provisional review record and valid workbook answers.
 
 This is one task and one run each, with checks written by the same author as the skill. Treat it as a smoke test,
 not a benchmark. The skill was changed after this run: fixes from the run's feedback and from a code review, then the strictness
-levels (protocol 1.4). The changed version has not been re-tested. The "no overclaimed `exactMatch`" check
+levels (protocol 1.4). This small test was not repeated on the changed version (the blind test below was). The "no overclaimed `exactMatch`" check
 encodes the strict level (3). That is the skill's default when nobody can be asked, as in this test, but it
 would not hold at level 2.
 The outputs and grades can be browsed in `skill-eval/sssom-crosswalk-mapping-workspace/iteration-1/review.html`
 (a static page; open it in a browser).
+
+**Blind test on the full task** (`skill-eval/blind-test/adjudication.md`): four agents built the whole
+ERC000053 crosswalk from the skill, the raw sources and a brief that gave only the owner's decisions (scope,
+weighting, level 2, format), each in its own folder without our outputs: pi with DeepSeek v4.1 and with Qwen 3.8,
+Codex with gpt-6.2-sol, and Claude Code with Sonnet. All four finished every phase with 0 validator errors and
+honest provenance. Their failures (values picked from generic identifiers as `narrowMatch` at high scores, wrong
+referents as `exactMatch`, missed `original_*` fields, silent date truncation, a package download) led to skill
+changes, which a Codex review checked. A second round on the changed skill raised predicate agreement with 1.4.2
+on shared checklist pairs from 74 % to 98 %, with no download and no new checklist pair. Caveats: one attempt per
+agent; the adjudicator built the reference; the skill's rubric uses some 1.4.2 rows as examples. The runs are
+more conservative than 1.4.2 on weak conditional rows, and three of four skipped the ENA core-field set because
+the brief named only the checklist.
 
 ## Use the skill with a coding agent
 

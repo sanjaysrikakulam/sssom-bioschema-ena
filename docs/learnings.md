@@ -447,3 +447,28 @@ One entry per question, case or lesson. Newest last. Each entry has the same fie
   Comparisons: `mapping/comparison/1.4.0_vs_1.4.1/` and `1.4.1_vs_1.4.2/`.
 - **Sources:** `review/mapping-review-0{4,5}-codex.md` and `-triage.md`; `protocol/conventions.md` P5, P9.
 
+## L19. Is a value picked out of `identifier` a `narrowMatch` of a typed identifier field? (blind test)
+
+- **Question:** ENA's `tolid` field takes only a ToLID. BioSchemas `identifier` takes any identifier. Isn't the
+  target then narrower, so `identifier → tolid` is `narrowMatch`, and with a written `propertyID` rule a confident
+  one?
+- **Example:** In the blind test, Codex mapped `identifier`/`alternateIdentifier → tolid / specimen id / gal sample
+  id` as `narrowMatch` at 0.83–0.9, after defining its own `propertyID` keys. Sonnet chose `narrowMatch` for
+  `sameAs → sample same as`. 1.4.2 has these as `relatedMatch` at 0.50–0.60.
+- **Reasoning:**
+  - `identifier` is a carrier: what a value means depends on the key or type that comes with it, not on the
+    property. The narrower meaning belongs to the selector, so the property-level relation is "related".
+  - The same reasoning makes components (`locationOfOrigin → country`) `relatedMatch` (L15).
+  - A key convention written by the project itself is not used by anyone yet. It makes the condition explicit, but
+    it is weak evidence that real records will carry it, hence a low base score.
+  - A row whose comment names a difference has a documented caveat, which the rubric's bands put below 0.90.
+- **Conclusion:** values selected from a generic carrier by a key, type or role are `relatedMatch`, `conditional`,
+  with the selector in `value_transformation`. A project-written convention caps the base at 0.60; a published
+  namespace (INSDC accessions) is scored as usual; no selector means no row. Rows with a documented caveat score
+  at most 0.89.
+- **Status:** in the skill's rubric since the blind test (no change to 1.4.2, which already follows it). In the
+  second blind round no run used `narrowMatch` or `exactMatch` on a carrier row, and no row scored above 0.89 except
+  two of Qwen's.
+- **Sources:** `skill-eval/blind-test/adjudication.md` (F1, F6); `references/predicate_and_confidence_rubric.md`;
+  `protocol/conventions.md` P6; SKOS Reference §10 (mapping properties).
+
