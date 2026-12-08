@@ -32,7 +32,7 @@ The work follows the GBH2026 mapping framework: `narrative_guide.txt` and the ch
 | Source | 60 properties on the BioSample 0.2-DRAFT type page: 7 BioSample, 5 BioChemEntity, 37 Sample 0.3-DRAFT, 11 Thing |
 | Target | 42 ERC000053 fields: 10 mandatory, 3 recommended, 29 optional |
 | Main mapping file | `mapping/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv`, 92 rows |
-| Matches in it | 35 rows: 29 `relatedMatch`, 3 `closeMatch`, 2 `narrowMatch`, 1 `broadMatch`. No `exactMatch` between real terms (the no-match rows use `skos:exactMatch` with `sssom:NoTermFound`, as SSSOM requires) |
+| Matches in it | 35 rows: 29 `relatedMatch`, 3 `closeMatch`, 2 `narrowMatch`, 1 `broadMatch`. No `exactMatch` between real terms (the no-match rows use `skos:exactMatch` with `sssom:NoTermFound`, following the SSSOM example file; see `docs/learnings.md` L3) |
 | No match | 40 source properties have no ERC000053 field; 17 ERC000053 fields have no source and must come from the submitter (`external`) |
 | Mandatory fields | All 10 have a source, but only **under stated conditions** (status `conditional`), e.g. the date counts only if it is the date the sequenced material was collected |
 | Extra file | `mapping/bioschemas-biosample-0.2-draft_to_ena-sample-core.sssom.tsv`, 10 rows, for ENA sample fields outside the checklist (TAXON_ID, SCIENTIFIC_NAME, COMMON_NAME, TITLE, DESCRIPTION, alias) |
@@ -101,7 +101,7 @@ expected until a person signs off.
 | `mapping/` | `curation.*.tsv` (the decisions, one row per pair, written by the curator; here the AI agent) → `set_config.*.yaml` → the built `.sssom.tsv` files. Also `coverage_report.md`, `worked_example.md`, and `versions/` with one frozen copy per version (1.0.0 to 1.3.0). 1.1.0 onwards rebuild on their own; 1.0.0 does not (see its README). |
 | `protocol/` | Use case, prior art, conventions, the checklist answers (`checklist_answers.yaml`), the filled workbook and `protocol.md` generated from those answers. |
 | `review/` | Every mapping review report from Codex (rounds 01–03), the triage of each one (what was accepted or rejected and why), and `review_record.md`. |
-| `docs/` | `approach.md` (what was done and why), `new-mapping.md` (how to do a new one). |
+| `docs/` | `approach.md` (what was done and why), `new-mapping.md` (how to do a new one), `learnings.md` (questions, cases and conclusions; maintained). |
 | `.claude/skills/sssom-crosswalk-mapping/` | The skill: `SKILL.md`, `scripts/`, `references/`, `assets/`, `tests/`. |
 | `skill-eval/` | A small test of the skill (below). |
 | `AGENTS.md`, `CLAUDE.md` | Rules, guidelines and skills for coding agents working in this repository |

@@ -88,6 +88,11 @@ phase. In short:
   `codex exec -s read-only --skip-git-repo-check -C . -o review/mapping-review-NN-codex.md "$(cat prompt)" < /dev/null`.
 - Write a triage file for every review round. After a fix round, re-review the diff between snapshots.
 
+**Learnings**
+- When a question or review changes how we understand a mapping choice, add an entry to `docs/learnings.md`. Each
+  entry has a question, an example, the reasoning, a conclusion, a status and its sources. Verify claims against
+  primary sources before writing them.
+
 **Documentation**
 - Keep `README.md` and `docs/` in step with the files: counts, versions, statuses.
 - Every command in the docs must run as written. Run it, or run it in a copy, before documenting it.

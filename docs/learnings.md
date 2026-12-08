@@ -1,0 +1,133 @@
+# Learnings
+
+One entry per question, case or lesson. Newest last. Each entry has the same fields:
+
+- **Question**: what was asked or observed.
+- **Example**: the rows or files concerned.
+- **Reasoning**: the evidence and the argument.
+- **Conclusion**: what we decided or believe now.
+- **Status**: `adopted`, `proposed`, `open` or `superseded`, plus what changed in the repo.
+- **Sources**: where the evidence is.
+
+---
+
+## L1. Why is `sex` a `closeMatch` with confidence 0.85?
+
+- **Question:** Why not `exactMatch`, and where does 0.85 come from?
+- **Example:** `bioschemastypesdrafts:sex  skos:closeMatch  ERC000053:sex`, base 0.85, confidence 0.85.
+- **Reasoning:**
+  - The two definitions agree: BioSchemas has "The biological sex of the individual from which the sample was
+    obtained", and ENA has "sex of the organism from which the sample was obtained".
+  - The values differ. BioSchemas allows Text, URL or DefinedTerm; ENA takes a single text value.
+  - The rubric gives `exactMatch` only when values transfer unchanged, so the row became `closeMatch`. Codex
+    review 01 proposed `closeMatch` at 0.85 and the triage accepted it. 0.85 falls in the band "definitions
+    agree, documented caveat" (0.70–0.89).
+  - `sex` is BioSample's own property, so the ×0.75 weighting doesn't apply.
+- **Conclusion:** The predicate follows the current rubric. The score is a judgement (the reviewer's value,
+  accepted), not a measurement.
+- **Status:** adopted in 1.1.0. Could change under L2.
+- **Sources:** `mapping/curation.main.tsv`; `review/mapping-review-01-codex.md` finding 6;
+  `review/mapping-review-01-triage.md` row 6; skill `references/predicate_and_confidence_rubric.md`.
+
+## L2. Can a different range still be an `exactMatch`?
+
+- **Question:** If the concept is the same and only the range differs, for a stated reason, can the row be
+  `exactMatch` with a note in the comment?
+- **Example:**
+  - `sex` (Text/URL/DefinedTerm → text): would qualify.
+  - `developmentalStage → lifestage`: would not. It describes a different referent and event.
+  - `locationOfOrigin → latitude`: would not. It extracts one component.
+- **Reasoning:**
+  - SKOS mapping predicates relate concepts, not value forms.
+  - The project already keeps "why" (`comment`) apart from "how" (`value_transformation`). The rubric mixed them
+    by downgrading every row that needs conversion.
+  - Risks: `exactMatch` chains, so other `exactMatch` links pass through these rows, and tools that ignore
+    extension slots may copy values unconverted.
+- **Conclusion (proposed rule P9):** `exactMatch` is allowed when all of these hold:
+  1. same referent, event and scope;
+  2. the difference is only in representation, and converting loses no meaning (term or URL → label, date format,
+     fixed-factor unit);
+  3. `value_transformation` gives the conversion, and the comment says "conceptually the same; value form differs:
+     … because …".
+
+  Affected rows: `sex`, probably `description`. `collector` and `scientificName` are undecided.
+- **Status:** proposed, waiting for the owner's decision. It would mean protocol 1.4, mapping set 1.4.0, a rubric
+  update and an eval grader update.
+- **Sources:** [SKOS Reference §10](https://www.w3.org/TR/skos-reference/#mapping); `protocol/conventions.md`.
+
+## L3. Why do no-match rows use `skos:exactMatch`, not "notApplicable"?
+
+- **Question:** Why `exactMatch` with `sssom:NoTermFound`? Is that what SSSOM 1.0 says?
+- **Example:** `sssom:NoTermFound  skos:exactMatch  ERC000053:latitude_start` (disposition `external`).
+- **Reasoning:**
+  - The SSSOM 1.0.0 spec says `NoTermFound` in `object_id` (or `subject_id`) states that the entity "cannot be
+    mapped to any entity" in the other side's source.
+  - The spec says nothing about which predicate to use. `exactMatch` comes only from SSSOM's example file, which
+    calls itself "for illustration only". Our test fixture is that file, byte-identical.
+  - Because the meaning comes from `NoTermFound`, the predicate doesn't narrow it to "no exact match".
+  - SSSOM defines no "notApplicable" predicate, so an invented one would not interoperate. "Not applicable" also
+    means something else ("the question doesn't apply", not "no counterpart"). Our `disposition` (`no-match`,
+    `external`, `gap`) and `comment` carry the finer reason.
+  - The `Not` modifier with `NoTermFound` is unspecified by the spec.
+- **Conclusion:** Keep `exactMatch`, as in the example file. It is a convention, not a requirement.
+- **Status:** adopted. The README wording "as SSSOM requires" was corrected to "following the SSSOM example file".
+- **Sources:** [spec-model v1.0.0, "Representing unmapped entities"](https://github.com/mapping-commons/sssom/blob/v1.0.0/src/docs/spec-model.md#representing-unmapped-entities);
+  [examples/schema/no_term_found.sssom.tsv](https://github.com/mapping-commons/sssom/blob/v1.0.0/examples/schema/no_term_found.sssom.tsv);
+  [issue #28](https://github.com/mapping-commons/sssom/issues/28) (not read in full).
+
+## L4. What cardinality do no-match rows get?
+
+- **Question:** What should `mapping_cardinality` be for `NoTermFound` rows?
+- **Example:** Unmapped source rows carry `1:0`; unmapped target rows carry `0:1`.
+- **Reasoning:**
+  - The v1.0.0 text says only that these rows MUST be ignored when computing *other* rows' cardinality.
+  - The current master text says they MUST be `1:0` / `0:1`. Both values are in the 1.0 enum.
+- **Conclusion:** Keep `1:0` / `0:1`. This matches the newer text and is allowed by 1.0.0.
+- **Status:** adopted, no change.
+- **Sources:** spec-model.md at [v1.0.0](https://github.com/mapping-commons/sssom/blob/v1.0.0/src/docs/spec-model.md)
+  and [master](https://github.com/mapping-commons/sssom/blob/master/src/docs/spec-model.md).
+
+## L5. Does a field mean the same *event*?
+
+- **Question:** Can `dateCollected` and `locationOfOrigin` fill ENA's collection fields directly?
+- **Example:** `dateCollected → collection date`. ENA means "collected *with the intention of sequencing*", while
+  BioSchemas may describe a wild origin of a zoo specimen.
+- **Reasoning:** Matching words don't guarantee the same event or entity, and the reviews found this three times
+  (rounds 01–03).
+- **Conclusion:** A row is used only when the record or submitter states the event (protocol P5). An earlier
+  origin goes to the `original_*` fields. The date row is `narrowMatch`.
+- **Status:** adopted in protocol 1.1–1.3.
+- **Sources:** `protocol/conventions.md` P5; `review/mapping-review-0{1,2,3}-triage.md`.
+
+## L6. Can the sample's own identifier carry a voucher ID?
+
+- **Question:** Can `identifier` or `alternateIdentifier` with `propertyID: specimen_voucher` fill
+  `specimen_voucher`?
+- **Example:** The former rows `identifier → specimen_voucher` and `alternateIdentifier → bio_material`.
+- **Reasoning:** These properties identify the sample itself. A voucher or source material is a different
+  physical object (review 03).
+- **Conclusion:** No. Both fields are `external`. The opt-in `additionalProperty` carrier or the submitter
+  supplies them.
+- **Status:** adopted in 1.3.0.
+- **Sources:** `review/mapping-review-03-codex.md` finding 1; `review/mapping-review-03-triage.md`.
+
+## L7. Does the 0.5 floor apply before or after weighting?
+
+- **Question:** An inherited row at base 0.6 becomes 0.45 after ×0.75. Should it be dropped?
+- **Example:** In the skill test, an agent removed the weighting because a mandatory row fell below 0.5.
+- **Reasoning:** The floor is about evidence. The weighting expresses the owner's preference for a property's
+  own fields over inherited ones.
+- **Conclusion:** The 0.5 floor applies to `base_confidence` only. Use a weighting only when the owner asks
+  (`inherited_weight: 1` = none).
+- **Status:** adopted in the skill rubric and template.
+- **Sources:** skill `references/predicate_and_confidence_rubric.md`; `skill-eval/…/with_skill/run-1/outputs/NOTES.md`.
+
+## L8. Background `codex exec` hangs
+
+- **Question:** Why did a background Codex review never start?
+- **Example:** `codex exec … "$(cat prompt)" &` showed "Reading additional input from stdin…" and no session.
+- **Reasoning:** When stdin is not a terminal, `codex exec` reads extra input from it, and a background job's
+  stdin never closes.
+- **Conclusion:** Always add `< /dev/null`.
+- **Status:** adopted in the skill, `AGENTS.md` and the README.
+- **Sources:** Codex CLI 0.170.0, observed 2026-12-08.
