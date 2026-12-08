@@ -87,6 +87,15 @@ for d in mapping/comparison/*_vs_*/; do
 done
 if [ "$cmpok" = 1 ]; then ok; else bad "a file in mapping/comparison/ differs from its snapshot or report"; fi
 
+step "12. No absolute local paths (/home/, /Users/) in shared files"
+LP="(^|[[:space:](\`'\"=])/(home|Users)/[A-Za-z]"   # tracked files in git; else all but ignored dirs
+if { if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then git ls-files -z | xargs -0 grep -sIlE "$LP"
+     else grep -rIlE "$LP" --exclude-dir=.git --exclude-dir=.superpowers --exclude-dir=superpowers \
+          --exclude='CHECKPOINT*' --exclude='design-review-*' --exclude='plan-review-*' .; fi; } >"$T/log"
+   [ -s "$T/log" ]; then
+  bad "local path in: $(head -3 "$T/log" | tr '\n' ' ')"
+else ok; fi
+
 echo
 if [ "$fails" = 0 ]; then echo "All checks passed."; else echo "$fails check(s) failed."; fi
 exit "$fails"

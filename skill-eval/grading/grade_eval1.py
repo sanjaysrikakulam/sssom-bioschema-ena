@@ -3,7 +3,8 @@
 usage: grade_eval1.py RUN_DIR   (RUN_DIR contains outputs/)"""
 import csv, glob, io, json, os, re, subprocess, sys
 RUN = sys.argv[1]; OUT = os.path.join(RUN, "outputs")
-SK = "/home/ubuntu/projects/denbi_biohackathon/.claude/skills/sssom-crosswalk-mapping"
+SK = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".claude", "skills",
+                                  "sssom-crosswalk-mapping"))   # repo-relative, no local path
 PROPS = ["scientificName", "sex", "developmentalStage", "anatomicalStructure", "dateCollected", "collector",
          "locationOfOrigin", "environmentalSystem", "identifier", "name"]
 MAND = ["collection_date", "geographic_location_country_andor_sea"]

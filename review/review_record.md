@@ -16,6 +16,9 @@ So far one AI reviewer has reviewed the set in five rounds (01–05). No human h
 | 04 | 2026-12-08 | mapping set 1.4.0, protocol 1.4 (owner's level-2 decision) | `mapping-review-04-codex.md` | major (no critical) | `mapping-review-04-triage.md` | protocol 1.4.1, set 1.4.1 (minor route, curator's call) |
 | 05 | 2026-12-08 | mapping set 1.4.1, protocol 1.4.1 (re-review of round-04 fixes) | `mapping-review-05-codex.md` | major (no critical) | `mapping-review-05-triage.md` | protocol 1.4.2, set 1.4.2 (minor route, curator's call; conservative options for the owner to confirm) |
 
+The Codex reports linked to files by absolute local paths. After the reviews, those links were rewritten to
+repo-relative links (`../sources/...`). No other text in the reports was changed.
+
 Version 1.3.0 has not been reviewed after its fixes. 1.3.1 differs from 1.3.0 only by a header note on no-match rows (docs/learnings.md L9). The changes from 1.2.0 are listed in
 `mapping-review-03-triage.md`.
 

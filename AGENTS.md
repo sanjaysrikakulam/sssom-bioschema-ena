@@ -44,6 +44,9 @@ phase. In short:
 - Don't use `sudo`, and don't mount host folders into containers.
 - Never commit secrets, local settings, or working documents: `.superpowers/`, `docs/superpowers/`, checkpoint
   files (see `.gitignore`).
+- Use repo-relative paths in committed files, never absolute local paths (`/home/...`, `/Users/...`). A review
+  report that links to local paths is rewritten to relative links before committing. `reproduce.sh` check 12
+  enforces this.
 
 **Mapping content**
 - Decisions live in `mapping/curation.*.tsv`. Never hand-edit a built `.sssom.tsv`, and never type a weighted

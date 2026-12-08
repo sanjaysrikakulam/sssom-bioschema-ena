@@ -1,6 +1,6 @@
 **Verdict for 1.1.0: major changes → back to pre-mapping.** Both TSVs pass the pinned SSSOM 1.0.0 validator and rebuild byte-for-byte from their archived configs. The remaining major issues concern which collection event and physical entity a value describes, and how consumers should combine competing rows. I reviewed all 103 exported rows against the version diff, including 12 added and five removed mappings. Source checksums passed. I made no file changes and did not submit the example to ENA.
 
-`B:` denotes BioSample-own draft properties, `S:` inherited Sample draft properties, `E:` ERC000053 fields, and `X:` ENA sample-object paths. Row evidence below uses the [main curation table](/home/ubuntu/projects/denbi_biohackathon/mapping/versions/1.1.0/curation.main.tsv), [core curation table](/home/ubuntu/projects/denbi_biohackathon/mapping/versions/1.1.0/curation.core.tsv), [pinned ERC000053 XML](/home/ubuntu/projects/denbi_biohackathon/sources/ENA_ERC000053.xml), and [sample XSD](/home/ubuntu/projects/denbi_biohackathon/sources/ena_SRA.sample.xsd).
+`B:` denotes BioSample-own draft properties, `S:` inherited Sample draft properties, `E:` ERC000053 fields, and `X:` ENA sample-object paths. Row evidence below uses the [main curation table](../mapping/versions/1.1.0/curation.main.tsv), [core curation table](../mapping/versions/1.1.0/curation.core.tsv), [pinned ERC000053 XML](../sources/ENA_ERC000053.xml), and [sample XSD](../sources/ena_SRA.sample.xsd).
 
 ## Round-1 disposition
 
