@@ -1,25 +1,28 @@
-# Retrieved sources (data only — never executed)
+# sources/
 
-Retrieved 2026-12-08. `manifest.tsv` lists URL, sha256 and licence for each file; check with
-`python3 -I .claude/skills/sssom-crosswalk-mapping/scripts/manifest.py check sources/manifest.tsv`.
+## What this folder is
+The input files the mapping was built from, kept exactly as downloaded on **2026-12-08**. They are **untrusted
+data**: read them as text, never run them. `manifest.tsv` records where each file came from.
 
-| File | Role |
-|---|---|
-| `bioschemas_BioSample_type_v0.2-DRAFT.html` | The source named by the user (https://bioschemas.org/types/BioSample/0.2-DRAFT). **Roster**: which properties are in scope and which group (BioSample / BioChemEntity / Sample / Thing) they come from. |
-| `bioschemas_BioSample_type_v0.2-DRAFT.jsonld` | Declared IRIs and ranges of the 7 BioSample-own properties. |
-| `bioschemas_Sample_type_v0.3-DRAFT.jsonld` | Declared IRIs and ranges of the 37 inherited Sample properties. |
-| `ENA_ERC000053.xml` | Target: ENA "Tree of Life Checklist" (42 fields). No version in the XML; retrieval date + sha256 identify the snapshot. |
-| `ena_SRA.sample.xsd`, `ena_SRA.common.xsd` | ENA sample XML schema at webin-xml commit `cb0226957b8522be5e6ca3a4d60817c18454de9b`; used only for the supplementary ENA core-field set. |
-| `sssom_schema_v1.0.0.yaml` | SSSOM 1.0.0 LinkML schema, the validator's reference. |
+## What's inside
+| File | What it is | How to read it / what to expect |
+|---|---|---|
+| `manifest.tsv` | One row per source file: `url`, `retrieved` (date), `sha256` (a fingerprint that proves the file is unchanged), `licence` and a note. | Open in a spreadsheet. Check it with `python3 -I .claude/skills/sssom-crosswalk-mapping/scripts/manifest.py check sources/manifest.tsv`. Licences: BioSchemas files CC-BY-SA 4.0; ENA checklist under EMBL-EBI terms of use; ENA XSDs Apache-2.0; SSSOM schema CC-BY 4.0. |
+| `bioschemas_BioSample_type_v0.2-DRAFT.html` | The BioSchemas BioSample 0.2-DRAFT type page (https://bioschemas.org/types/BioSample/0.2-DRAFT). It sets which properties are in scope and which type each comes from. | Open in a browser, or read as text. |
+| `bioschemas_BioSample_type_v0.2-DRAFT.jsonld` | Machine-readable definitions (JSON-LD) of the 7 properties BioSample declares itself: identifiers and allowed value types. | Text file; look for the property names. |
+| `bioschemas_Sample_type_v0.3-DRAFT.jsonld` | The same for the 37 properties inherited from the Sample type. | Text file. |
+| `ENA_ERC000053.xml` | The target: ENA's Tree of Life sample checklist (42 fields). The XML has no version number, so date plus sha256 identify it. | Text file; each field has a name, description and requirement level. |
+| `ena_SRA.sample.xsd`, `ena_SRA.common.xsd` | ENA's sample XML schema (XSD), pinned to one commit of the webin-xml repository. Used only for the extra "core" fields. | Text files, long. Mostly for the scripts. |
+| `sssom_schema_v1.0.0.yaml` | The SSSOM 1.0.0 schema (in LinkML, a schema language). The validator uses it as its reference. | Text file, long. |
 
 ## Known source quirks (recorded, not corrected)
+- **Two namespaces.** The BioSample JSON-LD uses `https://discovery.biothings.io/ns/bioschemastypesdrafts/`, the Sample one `http://...`. The mapping keeps each IRI (web identifier) as declared, using two prefixes (`bioschemastypesdrafts`, `bioschemastypesdraftshttp`).
+- **HTML and JSON-LD disagree in places.** The page links some Sample properties (such as `additionalProperty`, `keywords`) to schema.org, while the JSON-LD declares them in the draft namespace. Ranges (allowed value types) also differ for some, for example `scientificName`. Both are recorded per property in `../inventory/source_properties.tsv`.
+- **Real-world markup** normally uses `"@context": "https://schema.org"`, so each property name expands to `http://schema.org/<name>`. The inventory column `markup_iri` records that form.
 
-- **Namespace scheme differs**: the BioSample JSON-LD declares `bioschemastypesdrafts` as
-  `https://discovery.biothings.io/ns/bioschemastypesdrafts/`, the Sample JSON-LD as `http://…`. The mapping keeps
-  each property's IRI as declared, using two prefixes (`bioschemastypesdrafts`, `bioschemastypesdraftshttp`).
-- **HTML vs JSON-LD**: the type page links some Sample properties (e.g. `additionalProperty`, `keywords`) to
-  schema.org, while the Sample JSON-LD declares them in the draft namespace; ranges also differ in places
-  (`scientificName`: the page lists `TaxonName`, the JSON-LD does not). Both are recorded per property in
-  `inventory/source_properties.tsv`.
-- **Real-world markup** normally uses `"@context": "https://schema.org"`, under which every property name expands
-  to `http://schema.org/<name>`; the inventory's `markup_iri` column records that form.
+## Start here
+1. Read `manifest.tsv` to see what each file is.
+2. Open the ENA XML and the BioSchemas HTML page to see the two sides of the mapping.
+
+## See also
+[inventory/](../inventory/README.md), [project README](../README.md)
