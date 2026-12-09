@@ -41,6 +41,8 @@ The work follows the GBH2026 mapping framework: `narrative_guide.txt` and the ch
 Per the user's decision, rows whose source property is inherited (from Sample, BioChemEntity or Thing) get
 `confidence = base confidence × 0.75`. The unweighted evidence score is kept in the extra column `base_confidence`.
 
+Each main folder has its own short `README.md` explaining what is in it.
+
 Read these first:
 - `mapping/coverage_report.md`: the status of every target field and what the submitter must still supply.
 - `mapping/worked_example.md`: one invented record run through the mapping, plus one that fails.
