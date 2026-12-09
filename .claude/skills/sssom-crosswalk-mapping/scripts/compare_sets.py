@@ -21,7 +21,7 @@ TEXT_FIELDS = ("comment", "value_transformation")
 
 def read_set(path: str):
     """Return (metadata dict, column list, list of row dicts). Raises ValueError on a malformed file."""
-    with open(path, encoding="utf-8", newline="") as f:
+    with open(path, encoding="utf-8-sig", newline="") as f:  # a leading BOM is dropped
         lines = f.read().split("\n")
     i = 0
     while i < len(lines) and lines[i].startswith("#"):

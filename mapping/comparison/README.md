@@ -19,3 +19,6 @@ identically.
 
 To make a new one (`S=.claude/skills/sssom-crosswalk-mapping/scripts`, run from the new folder):
 `python3 -I ../../../$S/compare_sets.py <set>.v<old>.sssom.tsv <set>.v<new>.sssom.tsv --out <set>.diff.md`.
+
+For a table with one line per difference (header key, column, row or value, with old and new value), use
+`diff_sssom.py` with the same two files; it writes TSV or CSV. See `docs/diff-tool.md`.

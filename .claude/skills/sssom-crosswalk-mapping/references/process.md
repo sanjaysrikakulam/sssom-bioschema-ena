@@ -51,7 +51,8 @@ See `inventory_format.md`. Print the counts and compare them with the source doc
 3. Minor route: bump versions in the configs and answers first, then edit the curation, rebuild, validate,
    regenerate the report, snapshot, and run a short re-review on the diff. Keep both versions for comparison:
    `python3 -I $S/compare_sets.py mapping/versions/<old>/<set>.sssom.tsv mapping/versions/<new>/<set>.sssom.tsv
-   --out mapping/comparison/<old>_vs_<new>/<set>.diff.md`.
+   --out mapping/comparison/<old>_vs_<new>/<set>.diff.md`. For a table with one line per difference (to filter
+   or process), add `python3 -I $S/diff_sssom.py OLD NEW --out <set>.diff.csv`.
 4. Write `review/review_record.md`: reviewers (person or model), date, file and protocol versions, answers to
    Review C5–C8, route, and whether the decision is provisional.
 5. Fill the Review sheet. Hosting/Maintenance: actual events, or `deferred` + note.
@@ -61,7 +62,9 @@ See `inventory_format.md`. Print the counts and compare them with the source doc
 --md-out protocol/protocol.md`. Rebuild from the latest snapshot inputs and `cmp` against the snapshot outputs.
 
 ## Optional extra checks before publishing
-- `pip install sssom && sssom validate <file>` (reference implementation) where pip is available.
+- `bash $S/setup_sssom_py.sh` (pinned sssom-py in `.venv`), then `.venv/bin/sssom validate <file>` (reference
+  implementation; exit 1 and an `Error:` line on invalid files). It fills a missing `mapping_set_id` or `license`
+  with a default before validating, so it does not report them; `validate_sssom.py` does.
 - Executable conversion: express the `value_transformation` paths as a LinkML-Map TransformationSpecification
   (https://linkml.io/linkml-map/). SSSOM records the correspondences; LinkML-Map runs the conversion.
 - Register the `mapping_set_id` (w3id) and publish in a mapping repository (RDA FAIR Mappings G-Rec 3/4).

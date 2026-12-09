@@ -1,0 +1,2 @@
+# sssom-py, the reference SSSOM toolkit (brings LinkML and their dependencies). Install: scripts/setup_sssom_py.sh
+sssom==0.4.23

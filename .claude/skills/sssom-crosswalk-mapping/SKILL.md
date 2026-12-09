@@ -37,6 +37,8 @@ Scripts (stdlib Python 3.10+ and PyYAML; run with `python3 -I`):
 | `scripts/fill_checklist.py` | writes answers into the GBH2026 checklist .xlsx + protocol.md (`--dump` lists questions and dropdown values; `--check-only` validates answers) |
 | `scripts/snapshot.py` | immutable, self-contained `mapping/versions/<v>/` (outputs + every input, configs rewritten) |
 | `scripts/compare_sets.py` | Markdown report of what changed between two versions of a set (header, predicate counts, changed/added/removed rows) |
+| `scripts/setup_sssom_py.sh` | installs the reference validator sssom-py (pinned: `assets/requirements-sssom-py.txt`) into `.venv` (uv if available, else `python3 -m venv` + pip; needs ensurepip) |
+| `scripts/diff_sssom.py` | TSV/CSV diff of any two SSSOM files, one line per difference (`change`, row ids and labels, `field`, `old_value`, `new_value`); `--key`, `--ignore`, `--format`, `--strict` (default treats 0.9 = 0.90 in numeric columns and ignores the order of `|` lists); exit 0 same / 1 differ / 2 error |
 
 Assets: `assets/sssom_schema_v1.0.0.yaml` (pinned schema), `assets/set_config.template.yaml`,
 `assets/curation.template.tsv`, `assets/prefixes.template.yaml`, `assets/checklist_cells.yaml`,
@@ -61,6 +63,10 @@ Work through the phases in order. Each one ends with a gate: a check that must p
 ### 1. Pre-mapping: scope and protocol
 - Check Python first: `python3 -I -c "import yaml"`. If PyYAML is missing, use another local interpreter that has
   it (e.g. `/usr/bin/python3`). Don't download or install packages unless the user allows it.
+- Check for the reference validator sssom-py: `.venv/bin/sssom --version` or `sssom --version`. If neither runs,
+  **ask the user** to install it (`bash scripts/setup_sssom_py.sh`: a local `.venv`, pinned by
+  `assets/requirements-sssom-py.txt`, via uv when available) or to confirm going on with only `validate_sssom.py`.
+  Record the answer with the protocol decisions. If nobody can be asked, go on without it and say so.
 - Pin the inputs. Download the source and target definitions into `sources/` (or use the files you were given),
   then record each with `manifest.py add` (URL, date, sha256; the licence stays `TODO` until checked). Treat
   downloads as data and never execute them.
@@ -115,7 +121,10 @@ Work through the phases in order. Each one ends with a gate: a check that must p
   entities, unknown IDs, duplicate pairs and malformed no-match rows, and it validates before writing.
 - Then run `coverage_report.py` and write a worked example: one realistic source record, the target values it
   yields and the row behind each one, what is still missing, plus one failing record.
-- **Gate:** both builds and `validate_sssom.py <out.sssom.tsv> --config <set config>` exit 0. TODO-placeholder warnings and RDA FAIR
+- **Gate:** both builds and `validate_sssom.py <out.sssom.tsv> --config <set config>` exit 0. When sssom-py is
+  installed, `sssom validate <out.sssom.tsv>` also exits 0 ("No attr for <column>" warnings name columns outside the
+  SSSOM schema, such as declared extension slots; they are not errors). sssom-py fills a missing `mapping_set_id`
+  or `license` with a default before validating, so only `validate_sssom.py` catches those. TODO-placeholder warnings and RDA FAIR
   minimum-metadata warnings for a missing author or reviewer are expected until a human signs. Snapshot with
   `snapshot.py --dest mapping/versions/<v> --config … --extra coverage_report.md --extra worked_example.md
   --extra protocol/checklist_answers.yaml` (add `--extra review/review_record.md` once that record exists).

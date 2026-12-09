@@ -58,9 +58,39 @@ Read these first:
   - the GBH2026 checklist workbook;
   - a coding agent that can load skills;
   - ideally a second, independent reviewer (another model or a person).
-- Not used here: [sssom-py](https://github.com/mapping-commons/sssom-py), the reference SSSOM toolkit. It could
-  not be installed in this environment. The project's own validator checks the files against the pinned SSSOM
-  1.0.0 schema instead. Running `sssom validate` on the files is a sensible extra check where pip is available.
+
+**Validators.** Files are validated twice:
+
+| Validator | What it checks | Needs |
+|---|---|---|
+| `validate_sssom.py` (this project's own, in the skill) | SSSOM 1.0.0 from the pinned schema (`assets/sssom_schema_v1.0.0.yaml`), plus the project rules. This is the gate. | PyYAML only |
+| [sssom-py](https://github.com/mapping-commons/sssom-py) `sssom validate` 0.4.23 (the reference SSSOM toolkit, MIT) | The SSSOM schema through [LinkML](https://linkml.io/), the schema language SSSOM is written in. sssom-py 0.4.23 uses `sssom-schema` 1.1.0a6. Optional second check, run by `reproduce.sh` check 13 when installed. | sssom-py 0.4.23 (`pip install sssom==0.4.23`), which brings LinkML |
+
+Install sssom-py into a local `.venv` (git-ignored) with
+`bash .claude/skills/sssom-crosswalk-mapping/scripts/setup_sssom_py.sh`. It uses uv if installed, else
+`python3 -m venv` + pip, and installs the version pinned in
+`.claude/skills/sssom-crosswalk-mapping/assets/requirements-sssom-py.txt` (`sssom==0.4.23`).
+
+- Both mapping files pass `sssom validate` (exit 0). Its only warnings are about the four extension columns that
+  are not in the SSSOM schema (`No attr for value_transformation`, …).
+- It does not report a missing `mapping_set_id` or `license`, because its parser fills in defaults first.
+  `validate_sssom.py` reports both. See `docs/learnings.md` L21.
+- What was used here: this machine's Python (3.12, Ubuntu) has no `ensurepip`, so `python3 -m venv .venv` fails
+  and uv is not installed. The venv was made without pip, and pip was installed from its PyPI wheel after a
+  sha256 check. These commands, run from the project root, reproduce it (checked in a fresh copy of the project,
+  followed by `bash reproduce.sh` with check 13 passing):
+
+  ```bash
+  python3 -m venv --without-pip .venv
+  curl -fsSLO https://files.pythonhosted.org/packages/07/25/ee8c38ae72d66b844ce8eb9711ba905dba21ca1a8a0c960057c41cd23337/pip-26.3-py3-none-any.whl
+  echo "f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13  pip-26.3-py3-none-any.whl" | sha256sum -c
+  .venv/bin/python pip-26.3-py3-none-any.whl/pip install --no-index pip-26.3-py3-none-any.whl
+  rm pip-26.3-py3-none-any.whl
+  .venv/bin/pip install -r .claude/skills/sssom-crosswalk-mapping/assets/requirements-sssom-py.txt
+  .venv/bin/sssom --version
+  ```
+
+  Not run here: `setup_sssom_py.sh` on a machine with uv, or with a Python that has `ensurepip`.
 
 ## Check that everything reproduces
 
@@ -80,9 +110,10 @@ It works in a temporary folder and changes nothing in the project. It checks tha
 7. That snapshot rebuilds byte for byte from its own copied inputs.
 8. Both mapping files pass the validator with 0 errors.
 9. The checklist answers are valid for the workbook.
-10. The skill's 83 unit tests pass.
+10. The skill's 112 unit tests pass.
 11. The version comparisons in `mapping/comparison/` match their snapshots and regenerate identically.
 12. No shared file contains an absolute local path (`/home/...`, `/Users/...`).
+13. Optional: both mapping files pass sssom-py's `sssom validate` (SKIP when sssom-py is not installed).
 
 Expected last line: `All checks passed.`
 
@@ -106,7 +137,7 @@ expected until a person signs off.
 | `mapping/` | `curation.*.tsv` (the decisions, one row per pair, written by the curator; here the AI agent) → `set_config.*.yaml` → the built `.sssom.tsv` files. Also `coverage_report.md`, `worked_example.md`, `versions/` with one frozen copy per version (1.0.0 to 1.4.2), and `comparison/` with old and new versions side by side. 1.1.0 onwards rebuild on their own; 1.0.0 does not (see its README). |
 | `protocol/` | Use case, prior art, conventions, the checklist answers (`checklist_answers.yaml`), the filled workbook and `protocol.md` generated from those answers. |
 | `review/` | Every mapping review report from Codex (rounds 01–05), the triage of each one (what was accepted or rejected and why), and `review_record.md`. |
-| `docs/` | `approach.md` (what was done and why), `new-mapping.md` (how to do a new one), `learnings.md` (questions, cases and conclusions; maintained), `glossary.md` (every column and header key, and whether it is SSSOM or a project addition). |
+| `docs/` | `approach.md` (what was done and why), `new-mapping.md` (how to do a new one), `learnings.md` (questions, cases and conclusions; maintained), `glossary.md` (every column and header key, and whether it is SSSOM or a project addition), `diff-tool.md` (how to run `diff_sssom.py` and read its output). |
 | `.claude/skills/sssom-crosswalk-mapping/` | The skill: `SKILL.md`, `scripts/`, `references/`, `assets/`, `tests/`. |
 | `skill-eval/` | Tests of the skill: a small with/without test and a four-agent blind test in three rounds, with a benchmark (below). |
 | `AGENTS.md`, `CLAUDE.md` | Rules, guidelines and skills for coding agents working in this repository |
@@ -129,6 +160,7 @@ expected until a person signs off.
 | `fill_checklist.py` | Writes the answers into the GBH2026 workbook and `protocol.md` |
 | `snapshot.py` | Freezes a version with every input it needs to rebuild |
 | `compare_sets.py` | Reports what changed between two versions of a mapping file |
+| `diff_sssom.py` | Diffs any two SSSOM files: one line per changed header key, column, row or value, as TSV or CSV (`docs/diff-tool.md`) |
 
 The judgement calls are not scripted: which predicate fits, under which condition, and how confident to be.
 The agent (or a person) makes them and writes them into the curation table. The skill gives rules for them in

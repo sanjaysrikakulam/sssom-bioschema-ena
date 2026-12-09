@@ -500,3 +500,32 @@ One entry per question, case or lesson. Newest last. Each entry has the same fie
 - **Sources:** `skill-eval/blind-test/BENCHMARK.md`; `skill-eval/blind-test/adjudication.md` (iteration 3);
   `sources/ENA_ERC000053.xml` (`organism part`, `project name`); `sources/bioschemas_BioSample_type_v0.2-DRAFT.jsonld`
   (`anatomicalStructure`); `sources/bioschemas_Sample_type_v0.3-DRAFT.jsonld` (`project`).
+
+## L21. What does sssom-py's `sssom validate` check, and what does it not? (reference validator added)
+
+- **Question:** We added sssom-py 0.4.23 (the reference SSSOM toolkit) as a second validator. Does it catch the
+  same problems as `validate_sssom.py`, and how does it signal a failure?
+- **Example:** Both mapping files; copies with a broken `mapping_justification` (`semapv:NotAJustification`), with
+  the `#mapping_set_id` line removed, and with the `#license` line removed.
+- **Reasoning:**
+  - Broken justification: `sssom validate` prints `Error: Your mapping set has 10 validation errors` and exits 1.
+    The command raises `click.ClickException` on failing results (`sssom/cli.py`, `validate`). An earlier claim in
+    this session that it exits 0 on errors was a measurement mistake: the shell's `$?` was read after a
+    `$(basename …)` substitution had reset it. It was corrected before any commit.
+  - Missing `mapping_set_id` or `license`: `sssom validate` exits 0. Its parser merges `get_default_metadata()`
+    (`sssom/constants.py`) into the metadata before validating: a random `https://w3id.org/sssom/mappings/<uuid>`
+    id and the licence `https://w3id.org/sssom/license/unspecified` (checked with `parse_sssom_table`). This is by
+    design, not a bug. `validate_sssom.py` rejects the same file (exit 2).
+  - Our files: both pass (exit 0). sssom-py logs `No attr for <column> [n instances]` for the four extension
+    columns (`value_transformation`, `disposition`, `combination`, `base_confidence`), a warning for columns that
+    are not mapping slots of its schema (`sssom/parsers.py`), not an error.
+  - sssom-py 0.4.23 pins `sssom-schema==1.1.0a6` (an SSSOM 1.1 pre-release); the files and `validate_sssom.py`
+    follow SSSOM 1.0.0.
+- **Conclusion:** Use both. `validate_sssom.py` stays the gate (required header slots, project rules, SSSOM 1.0);
+  `sssom validate` is a second, independent check whose exit code can be trusted.
+- **Status:** adopted. `reproduce.sh` check 13 runs `sssom validate` when it is installed (SKIP otherwise); the
+  skill asks the user to install it or to go on without it; `scripts/setup_sssom_py.sh` and
+  `assets/requirements-sssom-py.txt` install it.
+- **Sources:** sssom-py 0.4.23 source in the venv (`sssom/cli.py`, `sssom/constants.py`, `sssom/parsers.py`);
+  PyPI provenance for `sssom-0.4.23-py3-none-any.whl` (publisher: GitHub `mapping-commons/sssom-py`,
+  `pypi-publish.yml`); runs recorded in this entry.

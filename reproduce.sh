@@ -90,11 +90,21 @@ if [ "$cmpok" = 1 ]; then ok; else bad "a file in mapping/comparison/ differs fr
 step "12. No absolute local paths (/home/, /Users/) in shared files"
 LP="(^|[[:space:](\`'\"=])/(home|Users)/[A-Za-z]"   # tracked files in git; else all but ignored dirs
 if { if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then git ls-files -z | xargs -0 grep -sIlE "$LP"
-     else grep -rIlE "$LP" --exclude-dir=.git --exclude-dir=.superpowers --exclude-dir=superpowers \
+     else grep -rIlE "$LP" --exclude-dir=.git --exclude-dir=.venv --exclude-dir=.superpowers --exclude-dir=superpowers \
           --exclude='CHECKPOINT*' --exclude='design-review-*' --exclude='plan-review-*' .; fi; } >"$T/log"
    [ -s "$T/log" ]; then
   bad "local path in: $(head -3 "$T/log" | tr '\n' ' ')"
 else ok; fi
+
+step "13. Reference validator sssom-py (optional)"
+SSSOM="$(command -v sssom || true)"; [ -x .venv/bin/sssom ] && SSSOM=.venv/bin/sssom
+if [ -z "$SSSOM" ]; then
+  echo "SKIP  (not installed; bash .claude/skills/sssom-crosswalk-mapping/scripts/setup_sssom_py.sh)"
+else
+  refok=1
+  for f in mapping/*.sssom.tsv; do "$SSSOM" validate "$f" >"$T/log" 2>&1 || { refok=0; break; }; done
+  if [ "$refok" = 1 ]; then ok; else bad "$f: $(grep -m1 "^Error:" "$T/log")"; fi
+fi
 
 echo
 if [ "$fails" = 0 ]; then echo "All checks passed."; else echo "$fails check(s) failed."; fi

@@ -16,3 +16,6 @@ __pycache__/
 # Temporary files
 *.tmp
 *.xlsx.tmp
+
+# Local virtual environment for sssom-py (scripts/setup_sssom_py.sh)
+.venv/
