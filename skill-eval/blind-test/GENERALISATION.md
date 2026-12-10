@@ -8,6 +8,10 @@ checklist, run on 2026-12-10.
 these targets. The numbers below count what each run asserted and where the runs differ. They do not say which run
 is right.
 
+**Short answer.** Yes, as far as running goes: with no change to the skill or the brief, every agent produced a
+complete, valid mapping file for both checklists. Whether the mappings are correct is not known until a reference
+exists (see [Open follow-ups](#open-follow-ups)).
+
 This page is the only home of these results. They are separate from the ERC000053 benchmark (iterations 1–7 in
 [BENCHMARK.md](BENCHMARK.md)): different targets, no reference, no pass bar, and no figure here is comparable to a
 precision or recall figure there.
@@ -111,6 +115,13 @@ The runs assert 58 distinct pairs in all.
 - **Different predicate.** Two pairs: `developmentalStage → dev_stage` (exactMatch from Sonnet, DeepSeek and Opus,
   narrowMatch from both Codex models) and `locationOfOrigin → isolation_source` (closeMatch from Codex, broadMatch
   from Astra).
+- **Fields with no positive row:**
+  - Codex and Codex Astra: `germline` (1).
+  - Opus: `germline`, `ecotype`, `sub_strain` (3).
+  - Sonnet: those three, plus `tissue_lib`, `environmental_sample`, `mating_type`, `lab_host`,
+    `host_scientific_name`, `isolate`, `serotype`, `serovar` and `strain` (12).
+  - DeepSeek: Sonnet's twelve, plus `bio_material`, `culture_collection`, `specimen_voucher`, `cultivar`,
+    `sub_species` and `variety` (18).
 
 ### ERC000056 (273 fields)
 
@@ -156,6 +167,21 @@ The runs assert 127 distinct pairs in all.
 
   The fields that describe the sample itself (last row) are the ones most runs map; the measurement and process
   groups stay almost entirely unmapped in every run.
+
+  How the checklist's 31 `FIELD_GROUP`s (field count in brackets) were put into the five rows; a field counts as
+  unmapped when the run's `.sssom.tsv` has no row with that field as `object_id` and a real `subject_id`:
+  - Environment and measurements: Organism characteristics: ecosystem (5); local environment conditions: soil (8);
+    internal environment (11); local environment conditions (12); concentration measurement (12); local environment
+    history (9); growth medium (10); Environmental information (3); local environment conditions imposed (4).
+  - Food and agriculture: food and agriculture (52); food and agriculture: farm (18).
+  - Treatment and sample processing: treatment (20); sample processing (21).
+  - Non-sample terms: non-sample terms (18); non-sample terms: study or project (2); investigation and results (3);
+    investigation experiment design (3); experimental factor and block (3).
+  - Collection, host, organism, material, references: Collection event information (12); sample collection (3);
+    sample collection: methods, storage and transport (10); sample collection: site related (2); sample collection:
+    core sample properties (2); Organism characteristics (4); Organism characteristics: genetic (5); host
+    description (8); host details (5); host disorder (1); Serology detection (1); Pointer to physical material (3);
+    Reference (3).
 - **`external` or `gap`.** The runs classify their unmapped fields very differently: Opus 41 `external` and 187
   `gap`; Sonnet 232 and 1; DeepSeek 238 and 8; Codex 174 and 4; Codex Astra 211 and 0 (`disposition` column of each
   `curation.main.tsv`).
