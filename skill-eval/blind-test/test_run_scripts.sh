@@ -160,6 +160,29 @@ check skill_copy_without_pycache test "$RC" = 0 -a -f "$d/.claude/skills/sssom-c
   -a -z "$(find "$d/.claude/skills/sssom-crosswalk-mapping" -name __pycache__ 2>/dev/null)"
 rm -rf "$SK/__pycache__" "$SK/scripts/__pycache__"
 
+# target_override: BLIND_TARGET swaps ENA_ERC000053.xml for another pinned checklist in sources/ and SOURCES.tsv; recorded in .meta
+echo "data ENA_ERC000011.xml" > "$R/sources/ENA_ERC000011.xml"
+printf 'ENA_ERC000011.xml\thttps://example.org/ENA_ERC000011.xml\t2026-12-10\tx\tL\tN\n' >> "$R/sources/manifest.tsv"
+unset_fake; L="$(newlog)"; BLIND_TARGET=ENA_ERC000011.xml run_agent sonnet "$L"; d="$(meta "$L" dir sonnet)"
+want="$(printf '%s\n' ${ALLOWED/ENA_ERC000053.xml/ENA_ERC000011.xml} SOURCES.tsv | LC_ALL=C sort)"; got="$(ls -A "$d/sources" 2>/dev/null | LC_ALL=C sort)"
+check target_override test "$RC" = 0 -a "$got" = "$want" -a "$(meta "$L" target sonnet)" = ENA_ERC000011.xml
+check target_override_sources_tsv test -n "$(grep -x 'ENA_ERC000011.xml.*' "$d/sources/SOURCES.tsv")" -a -z "$(grep ERC000053 "$d/sources/SOURCES.tsv")"
+# target_default: without BLIND_TARGET the target is ENA_ERC000053.xml, recorded in .meta
+unset_fake; L="$(newlog)"; run_agent sonnet "$L"
+check target_default test "$(meta "$L" target sonnet)" = ENA_ERC000053.xml
+# target_missing_exit2 / target_bad_name_exit2: stop before any run folder or agent call
+unset_fake; L="$(newlog)"; BLIND_TARGET=ENA_ERC009999.xml run_agent sonnet "$L"
+check target_missing_exit2 test "$RC" = 2 -a ! -e "$L/calls" -a ! -e "$L/sonnet.meta"
+unset_fake; L="$(newlog)"; BLIND_TARGET=../manifest.tsv run_agent sonnet "$L"
+check target_bad_name_exit2 test "$RC" = 2 -a ! -e "$L/calls"
+# brief_override: BLIND_BRIEF replaces BRIEF.md in the run folder; its sha256 is recorded in .meta
+echo "other brief" > "$T/brief2.md"
+unset_fake; L="$(newlog)"; BLIND_BRIEF="$T/brief2.md" run_agent sonnet "$L"; d="$(meta "$L" dir sonnet)"
+check brief_override test "$(cat "$d/BRIEF.md" 2>/dev/null)" = "other brief" \
+  -a "$(meta "$L" brief_sha256 sonnet)" = "$(sha256sum "$T/brief2.md" | cut -d' ' -f1)"
+unset_fake; L="$(newlog)"; BLIND_BRIEF="$T/no-brief.md" run_agent sonnet "$L"
+check brief_missing_exit2 test "$RC" = 2 -a ! -e "$L/calls"
+
 [ ! -f "$T/REAL_AGENT_CALLED" ] || { bad no_real_agent "$(cat "$T/REAL_AGENT_CALLED")"; }
 echo "passed $pass, failed $fail"
 [ "$fail" = 0 ]

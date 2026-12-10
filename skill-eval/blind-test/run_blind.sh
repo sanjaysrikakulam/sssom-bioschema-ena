@@ -8,13 +8,19 @@
 # those files (no manifest, no README), the GBH2026 workbook and BRIEF.md. Nothing from mapping/, review/, docs/ or earlier runs is copied.
 # The log goes to <logdir>/<agent>.jsonl and timings to <logdir>/<agent>.meta (outside the run folder).
 # BLIND_SKILL_DIR=<folder with SKILL.md> runs another version of the skill (default: the repository's); recorded in .meta.
+# BLIND_TARGET=<file name in sources/> replaces the target checklist ENA_ERC000053.xml (generalisation test), and
+# BLIND_BRIEF=<path> replaces BRIEF.md; both recorded in .meta (target=, brief_sha256=).
 set -euo pipefail
 agent="$1"; logdir="$2"
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 SKILL_SRC="${BLIND_SKILL_DIR:-$ROOT/.claude/skills/sssom-crosswalk-mapping}"
 [ -f "$SKILL_SRC/SKILL.md" ] || { echo "run_blind.sh: no SKILL.md in $SKILL_SRC" >&2; exit 2; }
 SKILL_SRC="$(cd "$SKILL_SRC" && pwd)"
-SOURCES_ALLOW=(ENA_ERC000053.xml bioschemas_BioSample_type_v0.2-DRAFT.html bioschemas_BioSample_type_v0.2-DRAFT.jsonld
+TARGET="${BLIND_TARGET:-ENA_ERC000053.xml}"
+case $TARGET in ENA_ERC[0-9][0-9][0-9][0-9][0-9][0-9].xml) ;; *) echo "run_blind.sh: BLIND_TARGET must be ENA_ERCnnnnnn.xml: $TARGET" >&2; exit 2;; esac
+BRIEF="${BLIND_BRIEF:-$ROOT/skill-eval/blind-test/BRIEF.md}"
+[ -f "$BRIEF" ] || { echo "run_blind.sh: no brief $BRIEF" >&2; exit 2; }
+SOURCES_ALLOW=("$TARGET" bioschemas_BioSample_type_v0.2-DRAFT.html bioschemas_BioSample_type_v0.2-DRAFT.jsonld
   bioschemas_Sample_type_v0.3-DRAFT.jsonld ena_SRA.common.xsd ena_SRA.sample.xsd sssom_schema_v1.0.0.yaml
   schemaorg_Place.html schemaorg_GeoCoordinates.html schemaorg_GeoShape.html schemaorg_PostalAddress.html
   schemaorg_Person.html schemaorg_Organization.html schemaorg_PropertyValue.html schemaorg_DefinedTerm.html
@@ -37,7 +43,7 @@ done
 awk -F'\t' -v OFS='\t' -v list="${SOURCES_ALLOW[*]}" 'BEGIN { n = split(list, a, " "); for (i = 1; i <= n; i++) want[a[i]] = 1 }
   NR == 1 || ($1 in want) { print $1, $2, $3 }' "$ROOT/sources/manifest.tsv" > "$D/sources/SOURCES.tsv"
 cp "$ROOT/GBH2026-mapping-checklist.xlsx" "$D/"
-cp "$ROOT/skill-eval/blind-test/BRIEF.md" "$D/BRIEF.md"
+cp "$BRIEF" "$D/BRIEF.md"
 
 SANDBOX="${BLIND_SANDBOX:-$(cd "$(dirname "$0")" && pwd)/sandbox.sh}"   # the env override exists only for tests
 task="Read BRIEF.md in this folder and carry out the task it describes, end to end."
@@ -49,7 +55,7 @@ inputs_sha=$(find .claude/skills BRIEF.md sources GBH2026-mapping-checklist.xlsx
 sandbox_sha=$(sha256sum "$SANDBOX" | cut -d' ' -f1)
 start=$(date +%s)
 echo "dir=$D" > "$meta"; echo "start=$start" >> "$meta"
-echo "skill_src=$SKILL_SRC" >> "$meta"; echo "inputs_sha256=$inputs_sha" >> "$meta"; echo "sandbox_sha256=$sandbox_sha" >> "$meta"
+echo "skill_src=$SKILL_SRC" >> "$meta"; echo "target=$TARGET" >> "$meta"; echo "brief_sha256=$(sha256sum BRIEF.md | cut -d' ' -f1)" >> "$meta"; echo "inputs_sha256=$inputs_sha" >> "$meta"; echo "sandbox_sha256=$sandbox_sha" >> "$meta"
 # Every agent runs inside sandbox.sh (it sees only the run folder). timeout stays outside; redirects stay on the host side.
 # Codex writes its final message inside the run folder (the log folder is invisible in the sandbox); copied out afterwards.
 set +e
