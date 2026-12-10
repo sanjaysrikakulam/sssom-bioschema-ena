@@ -1,0 +1,5 @@
+# Model evidence for the three codex-astra attempts of iteration 7 (added 2026-12-10, after the other 12 runs). Codex's --json log has no model field; the model was read from the turn_context entry of Codex's session file, copied out of the sandbox's scratch config folder while the run was live (that folder is deleted when the sandbox exits), as for the generalisation runs (../generalisation/model-evidence.tsv). Reasoning effort was not set on the command line (turn_context effort: null, the model default), as for the codex agent. The session files stay outside the repository.
+run	session	source	field	value
+codex-astra attempt 1	01a26201-dfd5-7031-9ffb-268406d6be9f	session file turn_context	model; effort	gpt-6.2-astra; null
+codex-astra attempt 2	01a26205-bda1-7231-ac6d-2b23247fadc4	session file turn_context	model; effort	gpt-6.2-astra; null
+codex-astra attempt 3	01a26209-48d2-75e3-948d-aaeb82bf68c3	session file turn_context	model; effort	gpt-6.2-astra; null

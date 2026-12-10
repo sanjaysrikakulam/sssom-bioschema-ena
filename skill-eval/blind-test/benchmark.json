@@ -36854,6 +36854,3306 @@
      ]
     }
    }
+  },
+  "codex-astra": {
+   "attempt": 1,
+   "status": "ok",
+   "seconds": 242,
+   "exit": 0,
+   "tool_calls": 13,
+   "outside_paths": [],
+   "risky": [],
+   "requests": null,
+   "tokens": {
+    "input": 621080,
+    "cached_input": 573568,
+    "output": 8950,
+    "reasoning": 223,
+    "cost_usd": null,
+    "logged": true
+   },
+   "quality": {
+    "files": 1,
+    "validator_errors": 0,
+    "checklist": {
+     "ref": 35,
+     "run": 92,
+     "both": 32,
+     "same_predicate": 7,
+     "precision": 0.348,
+     "recall": 0.914,
+     "predicate_agreement": 0.219,
+     "only_run": [
+      "alternateIdentifier → specimen voucher",
+      "collector → barcoding center",
+      "collector → gal",
+      "collector → identified by",
+      "collector → identifier affiliation",
+      "collector → sample coordinator",
+      "collector → sample coordinator affiliation",
+      "contactPoint → barcoding center",
+      "contactPoint → gal",
+      "contactPoint → identified by",
+      "contactPoint → identifier affiliation",
+      "contactPoint → sample coordinator",
+      "contactPoint → sample coordinator affiliation",
+      "contributor → barcoding center",
+      "contributor → gal",
+      "contributor → identified by",
+      "contributor → identifier affiliation",
+      "contributor → sample coordinator",
+      "contributor → sample coordinator affiliation",
+      "hasPart → bio material",
+      "hasPart → culture or strain id",
+      "hasPart → proxy biomaterial",
+      "hasPart → proxy voucher",
+      "hasPart → sample derived from",
+      "hasPart → sample symbiont of",
+      "hasPart → specimen voucher",
+      "hasPart → symbiont",
+      "identifier → specimen voucher",
+      "isPartOf → bio material",
+      "isPartOf → culture or strain id",
+      "isPartOf → proxy biomaterial",
+      "isPartOf → proxy voucher",
+      "isPartOf → sample symbiont of",
+      "isPartOf → specimen voucher",
+      "isPartOf → symbiont",
+      "isRelatedTo → bio material",
+      "isRelatedTo → culture or strain id",
+      "isRelatedTo → proxy biomaterial",
+      "isRelatedTo → proxy voucher",
+      "isRelatedTo → sample derived from",
+      "isRelatedTo → sample symbiont of",
+      "isRelatedTo → specimen voucher",
+      "isRelatedTo → symbiont",
+      "locationOfOrigin → latitude end",
+      "locationOfOrigin → latitude start",
+      "locationOfOrigin → longitude end",
+      "locationOfOrigin → longitude start",
+      "maintainer → barcoding center",
+      "maintainer → gal",
+      "maintainer → identified by",
+      "maintainer → identifier affiliation",
+      "maintainer → sample coordinator",
+      "maintainer → sample coordinator affiliation",
+      "name → gal sample id",
+      "submitter → barcoding center",
+      "submitter → gal",
+      "submitter → identified by",
+      "submitter → identifier affiliation",
+      "submitter → sample coordinator",
+      "submitter → sample coordinator affiliation"
+     ]
+    },
+    "core": {
+     "ref": 10,
+     "run": 0,
+     "both": 0,
+     "same_predicate": 0,
+     "precision": null,
+     "recall": 0.0,
+     "predicate_agreement": null,
+     "only_run": []
+    },
+    "sources_decided": 60,
+    "targets_decided": 42,
+    "rulings_exact": 4,
+    "vt_rows": 92,
+    "vt_missing": 0,
+    "vt_mean_len": 201.2,
+    "rows_base_ge_090": 0,
+    "narrow_or_exact_on_carriers": [
+     "alternateIdentifier → gal sample id (skos:narrowMatch)",
+     "alternateIdentifier → specimen id (skos:narrowMatch)",
+     "alternateIdentifier → specimen voucher (skos:narrowMatch)",
+     "alternateIdentifier → tolid (skos:narrowMatch)",
+     "hasPart → bio material (skos:narrowMatch)",
+     "hasPart → culture or strain id (skos:narrowMatch)",
+     "hasPart → proxy biomaterial (skos:narrowMatch)",
+     "hasPart → proxy voucher (skos:narrowMatch)",
+     "hasPart → relationship (skos:narrowMatch)",
+     "hasPart → sample derived from (skos:narrowMatch)",
+     "hasPart → sample symbiont of (skos:narrowMatch)",
+     "hasPart → specimen voucher (skos:narrowMatch)",
+     "hasPart → symbiont (skos:narrowMatch)",
+     "identifier → gal sample id (skos:narrowMatch)",
+     "identifier → specimen id (skos:narrowMatch)",
+     "identifier → specimen voucher (skos:narrowMatch)",
+     "identifier → tolid (skos:narrowMatch)",
+     "isPartOf → bio material (skos:narrowMatch)",
+     "isPartOf → culture or strain id (skos:narrowMatch)",
+     "isPartOf → proxy biomaterial (skos:narrowMatch)",
+     "isPartOf → proxy voucher (skos:narrowMatch)",
+     "isPartOf → relationship (skos:narrowMatch)",
+     "isPartOf → sample derived from (skos:narrowMatch)",
+     "isPartOf → sample symbiont of (skos:narrowMatch)",
+     "isPartOf → specimen voucher (skos:narrowMatch)",
+     "isPartOf → symbiont (skos:narrowMatch)",
+     "isRelatedTo → bio material (skos:narrowMatch)",
+     "isRelatedTo → culture or strain id (skos:narrowMatch)",
+     "isRelatedTo → proxy biomaterial (skos:narrowMatch)",
+     "isRelatedTo → proxy voucher (skos:narrowMatch)",
+     "isRelatedTo → relationship (skos:narrowMatch)",
+     "isRelatedTo → sample derived from (skos:narrowMatch)",
+     "isRelatedTo → sample symbiont of (skos:narrowMatch)",
+     "isRelatedTo → specimen voucher (skos:narrowMatch)",
+     "isRelatedTo → symbiont (skos:narrowMatch)",
+     "sameAs → sample same as (skos:narrowMatch)"
+    ]
+   },
+   "by_ref": {
+    "1.7.1": {
+     "pairs": 92,
+     "precision": 0.533,
+     "recall": 0.942,
+     "agreement": 0.959,
+     "n_ref": 52,
+     "exposed": [
+      [
+       "collector",
+       "collecting institution",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "elevation",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "latitude end",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "latitude end",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "latitude start",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "latitude start",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "longitude end",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "longitude end",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "longitude start",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "longitude start",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location latitude",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location longitude",
+       "pair"
+      ]
+     ],
+     "exposed_strict": [
+      [
+       "alternateIdentifier",
+       "gal sample id",
+       "pair"
+      ],
+      [
+       "alternateIdentifier",
+       "gal sample id",
+       "predicate"
+      ],
+      [
+       "alternateIdentifier",
+       "specimen id",
+       "pair"
+      ],
+      [
+       "alternateIdentifier",
+       "specimen id",
+       "predicate"
+      ],
+      [
+       "alternateIdentifier",
+       "tolid",
+       "pair"
+      ],
+      [
+       "alternateIdentifier",
+       "tolid",
+       "predicate"
+      ],
+      [
+       "collector",
+       "collected by",
+       "pair"
+      ],
+      [
+       "collector",
+       "collecting institution",
+       "pair"
+      ],
+      [
+       "contactPoint",
+       "sample coordinator",
+       "pair"
+      ],
+      [
+       "contactPoint",
+       "sample coordinator",
+       "predicate"
+      ],
+      [
+       "contactPoint",
+       "sample coordinator affiliation",
+       "pair"
+      ],
+      [
+       "contactPoint",
+       "sample coordinator affiliation",
+       "predicate"
+      ],
+      [
+       "contributor",
+       "barcoding center",
+       "pair"
+      ],
+      [
+       "contributor",
+       "barcoding center",
+       "predicate"
+      ],
+      [
+       "contributor",
+       "identified by",
+       "pair"
+      ],
+      [
+       "contributor",
+       "identified by",
+       "predicate"
+      ],
+      [
+       "contributor",
+       "identifier affiliation",
+       "pair"
+      ],
+      [
+       "contributor",
+       "identifier affiliation",
+       "predicate"
+      ],
+      [
+       "dateCollected",
+       "collection date",
+       "pair"
+      ],
+      [
+       "dateCollected",
+       "collection date",
+       "predicate"
+      ],
+      [
+       "dateCollected",
+       "original collection date",
+       "pair"
+      ],
+      [
+       "dateCollected",
+       "original collection date",
+       "predicate"
+      ],
+      [
+       "hasPart",
+       "relationship",
+       "pair"
+      ],
+      [
+       "identifier",
+       "gal sample id",
+       "pair"
+      ],
+      [
+       "identifier",
+       "gal sample id",
+       "predicate"
+      ],
+      [
+       "identifier",
+       "specimen id",
+       "pair"
+      ],
+      [
+       "identifier",
+       "specimen id",
+       "predicate"
+      ],
+      [
+       "isPartOf",
+       "bio material",
+       "pair"
+      ],
+      [
+       "isPartOf",
+       "relationship",
+       "pair"
+      ],
+      [
+       "isPartOf",
+       "sample derived from",
+       "pair"
+      ],
+      [
+       "isRelatedTo",
+       "proxy biomaterial",
+       "pair"
+      ],
+      [
+       "isRelatedTo",
+       "proxy biomaterial",
+       "predicate"
+      ],
+      [
+       "isRelatedTo",
+       "proxy voucher",
+       "pair"
+      ],
+      [
+       "isRelatedTo",
+       "proxy voucher",
+       "predicate"
+      ],
+      [
+       "isRelatedTo",
+       "relationship",
+       "pair"
+      ],
+      [
+       "isRelatedTo",
+       "sample symbiont of",
+       "pair"
+      ],
+      [
+       "isRelatedTo",
+       "sample symbiont of",
+       "predicate"
+      ],
+      [
+       "isRelatedTo",
+       "specimen voucher",
+       "pair"
+      ],
+      [
+       "isRelatedTo",
+       "specimen voucher",
+       "predicate"
+      ],
+      [
+       "isRelatedTo",
+       "symbiont",
+       "pair"
+      ],
+      [
+       "isRelatedTo",
+       "symbiont",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "elevation",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location country andor sea",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location country andor sea",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location latitude",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location latitude",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location longitude",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location longitude",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location region and locality",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location region and locality",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "latitude end",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "latitude end",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "latitude start",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "latitude start",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "longitude end",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "longitude end",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "longitude start",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "longitude start",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location latitude",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location latitude",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location longitude",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location longitude",
+       "predicate"
+      ],
+      [
+       "maintainer",
+       "gal",
+       "pair"
+      ],
+      [
+       "maintainer",
+       "gal",
+       "predicate"
+      ],
+      [
+       "maintainer",
+       "sample coordinator",
+       "pair"
+      ],
+      [
+       "maintainer",
+       "sample coordinator",
+       "predicate"
+      ],
+      [
+       "maintainer",
+       "sample coordinator affiliation",
+       "pair"
+      ],
+      [
+       "maintainer",
+       "sample coordinator affiliation",
+       "predicate"
+      ],
+      [
+       "project",
+       "project name",
+       "predicate"
+      ],
+      [
+       "sameAs",
+       "sample same as",
+       "pair"
+      ]
+     ],
+     "precision_accepted_extras": 0.653,
+     "n_accepted_extras": 17,
+     "recall_without_doubtful": 1.0,
+     "train": {
+      "recall": 0.969,
+      "agreement": 0.968,
+      "n_ref": 32,
+      "n_shared": 31,
+      "n_agree": 31,
+      "n_same": 30
+     },
+     "heldout": {
+      "recall": 0.9,
+      "agreement": 0.944,
+      "n_ref": 20,
+      "n_shared": 18,
+      "n_agree": 18,
+      "n_same": 17
+     },
+     "heldout_unexposed": {
+      "recall": 0.875,
+      "agreement": 0.929,
+      "n_ref": 16,
+      "n_shared": 14,
+      "n_agree": 14,
+      "n_same": 13
+     },
+     "heldout_unexposed_strict": {
+      "recall": 0.5,
+      "agreement": 0.5,
+      "n_ref": 4,
+      "n_shared": 2,
+      "n_agree": 2,
+      "n_same": 1
+     },
+     "extra_pairs": [
+      [
+       "alternateIdentifier",
+       "specimen voucher"
+      ],
+      [
+       "collector",
+       "barcoding center"
+      ],
+      [
+       "collector",
+       "gal"
+      ],
+      [
+       "collector",
+       "identified by"
+      ],
+      [
+       "collector",
+       "identifier affiliation"
+      ],
+      [
+       "collector",
+       "sample coordinator"
+      ],
+      [
+       "collector",
+       "sample coordinator affiliation"
+      ],
+      [
+       "contactPoint",
+       "barcoding center"
+      ],
+      [
+       "contactPoint",
+       "gal"
+      ],
+      [
+       "contactPoint",
+       "identified by"
+      ],
+      [
+       "contactPoint",
+       "identifier affiliation"
+      ],
+      [
+       "contributor",
+       "gal"
+      ],
+      [
+       "contributor",
+       "sample coordinator"
+      ],
+      [
+       "contributor",
+       "sample coordinator affiliation"
+      ],
+      [
+       "hasPart",
+       "bio material"
+      ],
+      [
+       "hasPart",
+       "culture or strain id"
+      ],
+      [
+       "hasPart",
+       "proxy biomaterial"
+      ],
+      [
+       "hasPart",
+       "proxy voucher"
+      ],
+      [
+       "hasPart",
+       "sample derived from"
+      ],
+      [
+       "hasPart",
+       "sample symbiont of"
+      ],
+      [
+       "hasPart",
+       "specimen voucher"
+      ],
+      [
+       "hasPart",
+       "symbiont"
+      ],
+      [
+       "identifier",
+       "specimen voucher"
+      ],
+      [
+       "identifier",
+       "tolid"
+      ],
+      [
+       "isPartOf",
+       "culture or strain id"
+      ],
+      [
+       "isPartOf",
+       "proxy biomaterial"
+      ],
+      [
+       "isPartOf",
+       "proxy voucher"
+      ],
+      [
+       "isPartOf",
+       "sample symbiont of"
+      ],
+      [
+       "isPartOf",
+       "specimen voucher"
+      ],
+      [
+       "isPartOf",
+       "symbiont"
+      ],
+      [
+       "isRelatedTo",
+       "bio material"
+      ],
+      [
+       "isRelatedTo",
+       "culture or strain id"
+      ],
+      [
+       "isRelatedTo",
+       "sample derived from"
+      ],
+      [
+       "maintainer",
+       "barcoding center"
+      ],
+      [
+       "maintainer",
+       "identified by"
+      ],
+      [
+       "maintainer",
+       "identifier affiliation"
+      ],
+      [
+       "name",
+       "gal sample id"
+      ],
+      [
+       "submitter",
+       "barcoding center"
+      ],
+      [
+       "submitter",
+       "gal"
+      ],
+      [
+       "submitter",
+       "identified by"
+      ],
+      [
+       "submitter",
+       "identifier affiliation"
+      ],
+      [
+       "submitter",
+       "sample coordinator"
+      ],
+      [
+       "submitter",
+       "sample coordinator affiliation"
+      ]
+     ],
+     "unresolved": [],
+     "run_pairs": [
+      [
+       "alternateIdentifier",
+       "gal sample id",
+       "skos:narrowMatch"
+      ],
+      [
+       "alternateIdentifier",
+       "specimen id",
+       "skos:narrowMatch"
+      ],
+      [
+       "alternateIdentifier",
+       "specimen voucher",
+       "skos:narrowMatch"
+      ],
+      [
+       "alternateIdentifier",
+       "tolid",
+       "skos:narrowMatch"
+      ],
+      [
+       "anatomicalStructure",
+       "organism part",
+       "skos:broadMatch"
+      ],
+      [
+       "anatomicalSystem",
+       "organism part",
+       "skos:broadMatch"
+      ],
+      [
+       "collectionMethod",
+       "sample collection method",
+       "skos:narrowMatch"
+      ],
+      [
+       "collector",
+       "barcoding center",
+       "skos:narrowMatch"
+      ],
+      [
+       "collector",
+       "collected by",
+       "skos:exactMatch"
+      ],
+      [
+       "collector",
+       "collecting institution",
+       "skos:narrowMatch"
+      ],
+      [
+       "collector",
+       "gal",
+       "skos:narrowMatch"
+      ],
+      [
+       "collector",
+       "identified by",
+       "skos:narrowMatch"
+      ],
+      [
+       "collector",
+       "identifier affiliation",
+       "skos:narrowMatch"
+      ],
+      [
+       "collector",
+       "sample coordinator",
+       "skos:narrowMatch"
+      ],
+      [
+       "collector",
+       "sample coordinator affiliation",
+       "skos:narrowMatch"
+      ],
+      [
+       "contactPoint",
+       "barcoding center",
+       "skos:narrowMatch"
+      ],
+      [
+       "contactPoint",
+       "gal",
+       "skos:narrowMatch"
+      ],
+      [
+       "contactPoint",
+       "identified by",
+       "skos:narrowMatch"
+      ],
+      [
+       "contactPoint",
+       "identifier affiliation",
+       "skos:narrowMatch"
+      ],
+      [
+       "contactPoint",
+       "sample coordinator",
+       "skos:narrowMatch"
+      ],
+      [
+       "contactPoint",
+       "sample coordinator affiliation",
+       "skos:narrowMatch"
+      ],
+      [
+       "contributor",
+       "barcoding center",
+       "skos:narrowMatch"
+      ],
+      [
+       "contributor",
+       "gal",
+       "skos:narrowMatch"
+      ],
+      [
+       "contributor",
+       "identified by",
+       "skos:narrowMatch"
+      ],
+      [
+       "contributor",
+       "identifier affiliation",
+       "skos:narrowMatch"
+      ],
+      [
+       "contributor",
+       "sample coordinator",
+       "skos:narrowMatch"
+      ],
+      [
+       "contributor",
+       "sample coordinator affiliation",
+       "skos:narrowMatch"
+      ],
+      [
+       "dateCollected",
+       "collection date",
+       "skos:exactMatch"
+      ],
+      [
+       "dateCollected",
+       "original collection date",
+       "skos:narrowMatch"
+      ],
+      [
+       "developmentalStage",
+       "lifestage",
+       "skos:closeMatch"
+      ],
+      [
+       "environmentalSystem",
+       "habitat",
+       "skos:exactMatch"
+      ],
+      [
+       "hasPart",
+       "bio material",
+       "skos:narrowMatch"
+      ],
+      [
+       "hasPart",
+       "culture or strain id",
+       "skos:narrowMatch"
+      ],
+      [
+       "hasPart",
+       "proxy biomaterial",
+       "skos:narrowMatch"
+      ],
+      [
+       "hasPart",
+       "proxy voucher",
+       "skos:narrowMatch"
+      ],
+      [
+       "hasPart",
+       "relationship",
+       "skos:narrowMatch"
+      ],
+      [
+       "hasPart",
+       "sample derived from",
+       "skos:narrowMatch"
+      ],
+      [
+       "hasPart",
+       "sample symbiont of",
+       "skos:narrowMatch"
+      ],
+      [
+       "hasPart",
+       "specimen voucher",
+       "skos:narrowMatch"
+      ],
+      [
+       "hasPart",
+       "symbiont",
+       "skos:narrowMatch"
+      ],
+      [
+       "identifier",
+       "gal sample id",
+       "skos:narrowMatch"
+      ],
+      [
+       "identifier",
+       "specimen id",
+       "skos:narrowMatch"
+      ],
+      [
+       "identifier",
+       "specimen voucher",
+       "skos:narrowMatch"
+      ],
+      [
+       "identifier",
+       "tolid",
+       "skos:narrowMatch"
+      ],
+      [
+       "isPartOf",
+       "bio material",
+       "skos:narrowMatch"
+      ],
+      [
+       "isPartOf",
+       "culture or strain id",
+       "skos:narrowMatch"
+      ],
+      [
+       "isPartOf",
+       "proxy biomaterial",
+       "skos:narrowMatch"
+      ],
+      [
+       "isPartOf",
+       "proxy voucher",
+       "skos:narrowMatch"
+      ],
+      [
+       "isPartOf",
+       "relationship",
+       "skos:narrowMatch"
+      ],
+      [
+       "isPartOf",
+       "sample derived from",
+       "skos:narrowMatch"
+      ],
+      [
+       "isPartOf",
+       "sample symbiont of",
+       "skos:narrowMatch"
+      ],
+      [
+       "isPartOf",
+       "specimen voucher",
+       "skos:narrowMatch"
+      ],
+      [
+       "isPartOf",
+       "symbiont",
+       "skos:narrowMatch"
+      ],
+      [
+       "isRelatedTo",
+       "bio material",
+       "skos:narrowMatch"
+      ],
+      [
+       "isRelatedTo",
+       "culture or strain id",
+       "skos:narrowMatch"
+      ],
+      [
+       "isRelatedTo",
+       "proxy biomaterial",
+       "skos:narrowMatch"
+      ],
+      [
+       "isRelatedTo",
+       "proxy voucher",
+       "skos:narrowMatch"
+      ],
+      [
+       "isRelatedTo",
+       "relationship",
+       "skos:narrowMatch"
+      ],
+      [
+       "isRelatedTo",
+       "sample derived from",
+       "skos:narrowMatch"
+      ],
+      [
+       "isRelatedTo",
+       "sample symbiont of",
+       "skos:narrowMatch"
+      ],
+      [
+       "isRelatedTo",
+       "specimen voucher",
+       "skos:narrowMatch"
+      ],
+      [
+       "isRelatedTo",
+       "symbiont",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "elevation",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location country andor sea",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location latitude",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location longitude",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location region and locality",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "latitude end",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "latitude start",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "longitude end",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "longitude start",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location latitude",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location longitude",
+       "skos:narrowMatch"
+      ],
+      [
+       "maintainer",
+       "barcoding center",
+       "skos:narrowMatch"
+      ],
+      [
+       "maintainer",
+       "gal",
+       "skos:narrowMatch"
+      ],
+      [
+       "maintainer",
+       "identified by",
+       "skos:narrowMatch"
+      ],
+      [
+       "maintainer",
+       "identifier affiliation",
+       "skos:narrowMatch"
+      ],
+      [
+       "maintainer",
+       "sample coordinator",
+       "skos:narrowMatch"
+      ],
+      [
+       "maintainer",
+       "sample coordinator affiliation",
+       "skos:narrowMatch"
+      ],
+      [
+       "name",
+       "gal sample id",
+       "skos:relatedMatch"
+      ],
+      [
+       "project",
+       "project name",
+       "skos:exactMatch"
+      ],
+      [
+       "sameAs",
+       "sample same as",
+       "skos:narrowMatch"
+      ],
+      [
+       "sampleType",
+       "organism part",
+       "skos:narrowMatch"
+      ],
+      [
+       "sex",
+       "sex",
+       "skos:exactMatch"
+      ],
+      [
+       "studyTitle",
+       "project name",
+       "skos:relatedMatch"
+      ],
+      [
+       "submitter",
+       "barcoding center",
+       "skos:narrowMatch"
+      ],
+      [
+       "submitter",
+       "gal",
+       "skos:narrowMatch"
+      ],
+      [
+       "submitter",
+       "identified by",
+       "skos:narrowMatch"
+      ],
+      [
+       "submitter",
+       "identifier affiliation",
+       "skos:narrowMatch"
+      ],
+      [
+       "submitter",
+       "sample coordinator",
+       "skos:narrowMatch"
+      ],
+      [
+       "submitter",
+       "sample coordinator affiliation",
+       "skos:narrowMatch"
+      ]
+     ],
+     "accepted": [
+      [
+       "hasPart",
+       "relationship",
+       "skos:narrowMatch"
+      ],
+      [
+       "isPartOf",
+       "relationship",
+       "skos:narrowMatch"
+      ],
+      [
+       "isRelatedTo",
+       "symbiont",
+       "skos:relatedMatch"
+      ],
+      [
+       "studyTitle",
+       "project name",
+       "skos:narrowMatch"
+      ]
+     ]
+    }
+   }
+  },
+  "codex-astra@2": {
+   "attempt": 2,
+   "status": "ok",
+   "seconds": 231,
+   "exit": 0,
+   "tool_calls": 16,
+   "outside_paths": [],
+   "risky": [],
+   "requests": null,
+   "tokens": {
+    "input": 777527,
+    "cached_input": 729088,
+    "output": 8965,
+    "reasoning": 194,
+    "cost_usd": null,
+    "logged": true
+   },
+   "quality": {
+    "files": 1,
+    "validator_errors": 0,
+    "checklist": {
+     "ref": 35,
+     "run": 54,
+     "both": 30,
+     "same_predicate": 8,
+     "precision": 0.556,
+     "recall": 0.857,
+     "predicate_agreement": 0.267,
+     "only_run": [
+      "contactPoint → sample coordinator",
+      "contactPoint → sample coordinator affiliation",
+      "contributor → barcoding center",
+      "contributor → gal",
+      "contributor → identified by",
+      "contributor → identifier affiliation",
+      "contributor → sample coordinator",
+      "contributor → sample coordinator affiliation",
+      "hasPart → specimen voucher",
+      "isPartOf → bio material",
+      "isRelatedTo → bio material",
+      "isRelatedTo → culture or strain id",
+      "isRelatedTo → proxy biomaterial",
+      "isRelatedTo → proxy voucher",
+      "isRelatedTo → sample derived from",
+      "isRelatedTo → sample symbiont of",
+      "isRelatedTo → specimen voucher",
+      "isRelatedTo → symbiont",
+      "locationOfOrigin → latitude end",
+      "locationOfOrigin → latitude start",
+      "locationOfOrigin → longitude end",
+      "locationOfOrigin → longitude start",
+      "maintainer → sample coordinator",
+      "maintainer → sample coordinator affiliation"
+     ]
+    },
+    "core": {
+     "ref": 10,
+     "run": 0,
+     "both": 0,
+     "same_predicate": 0,
+     "precision": null,
+     "recall": 0.0,
+     "predicate_agreement": null,
+     "only_run": []
+    },
+    "sources_decided": 60,
+    "targets_decided": 42,
+    "rulings_exact": 4,
+    "vt_rows": 54,
+    "vt_missing": 0,
+    "vt_mean_len": 159.7,
+    "rows_base_ge_090": 0,
+    "narrow_or_exact_on_carriers": [
+     "alternateIdentifier → gal sample id (skos:narrowMatch)",
+     "alternateIdentifier → specimen id (skos:narrowMatch)",
+     "alternateIdentifier → tolid (skos:narrowMatch)",
+     "hasPart → specimen voucher (skos:narrowMatch)",
+     "identifier → gal sample id (skos:narrowMatch)",
+     "identifier → specimen id (skos:narrowMatch)",
+     "identifier → tolid (skos:narrowMatch)",
+     "isPartOf → bio material (skos:narrowMatch)",
+     "isPartOf → sample derived from (skos:narrowMatch)",
+     "isRelatedTo → bio material (skos:narrowMatch)",
+     "isRelatedTo → culture or strain id (skos:narrowMatch)",
+     "isRelatedTo → proxy biomaterial (skos:narrowMatch)",
+     "isRelatedTo → proxy voucher (skos:narrowMatch)",
+     "isRelatedTo → relationship (skos:narrowMatch)",
+     "isRelatedTo → sample derived from (skos:narrowMatch)",
+     "isRelatedTo → sample symbiont of (skos:narrowMatch)",
+     "isRelatedTo → specimen voucher (skos:narrowMatch)",
+     "isRelatedTo → symbiont (skos:narrowMatch)",
+     "sameAs → sample same as (skos:narrowMatch)"
+    ]
+   },
+   "by_ref": {
+    "1.7.1": {
+     "pairs": 54,
+     "precision": 0.852,
+     "recall": 0.885,
+     "agreement": 0.978,
+     "n_ref": 52,
+     "exposed": [
+      [
+       "collector",
+       "collecting institution",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "elevation",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "latitude end",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "latitude end",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "latitude start",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "latitude start",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "longitude end",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "longitude end",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "longitude start",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "longitude start",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location latitude",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location longitude",
+       "pair"
+      ]
+     ],
+     "exposed_strict": [
+      [
+       "alternateIdentifier",
+       "gal sample id",
+       "pair"
+      ],
+      [
+       "alternateIdentifier",
+       "gal sample id",
+       "predicate"
+      ],
+      [
+       "alternateIdentifier",
+       "specimen id",
+       "pair"
+      ],
+      [
+       "alternateIdentifier",
+       "specimen id",
+       "predicate"
+      ],
+      [
+       "alternateIdentifier",
+       "tolid",
+       "pair"
+      ],
+      [
+       "alternateIdentifier",
+       "tolid",
+       "predicate"
+      ],
+      [
+       "collector",
+       "collected by",
+       "pair"
+      ],
+      [
+       "collector",
+       "collecting institution",
+       "pair"
+      ],
+      [
+       "contactPoint",
+       "sample coordinator",
+       "pair"
+      ],
+      [
+       "contactPoint",
+       "sample coordinator",
+       "predicate"
+      ],
+      [
+       "contactPoint",
+       "sample coordinator affiliation",
+       "pair"
+      ],
+      [
+       "contactPoint",
+       "sample coordinator affiliation",
+       "predicate"
+      ],
+      [
+       "contributor",
+       "barcoding center",
+       "pair"
+      ],
+      [
+       "contributor",
+       "barcoding center",
+       "predicate"
+      ],
+      [
+       "contributor",
+       "identified by",
+       "pair"
+      ],
+      [
+       "contributor",
+       "identified by",
+       "predicate"
+      ],
+      [
+       "contributor",
+       "identifier affiliation",
+       "pair"
+      ],
+      [
+       "contributor",
+       "identifier affiliation",
+       "predicate"
+      ],
+      [
+       "dateCollected",
+       "collection date",
+       "pair"
+      ],
+      [
+       "dateCollected",
+       "collection date",
+       "predicate"
+      ],
+      [
+       "dateCollected",
+       "original collection date",
+       "pair"
+      ],
+      [
+       "dateCollected",
+       "original collection date",
+       "predicate"
+      ],
+      [
+       "hasPart",
+       "relationship",
+       "pair"
+      ],
+      [
+       "identifier",
+       "gal sample id",
+       "pair"
+      ],
+      [
+       "identifier",
+       "gal sample id",
+       "predicate"
+      ],
+      [
+       "identifier",
+       "specimen id",
+       "pair"
+      ],
+      [
+       "identifier",
+       "specimen id",
+       "predicate"
+      ],
+      [
+       "isPartOf",
+       "bio material",
+       "pair"
+      ],
+      [
+       "isPartOf",
+       "relationship",
+       "pair"
+      ],
+      [
+       "isPartOf",
+       "sample derived from",
+       "pair"
+      ],
+      [
+       "isRelatedTo",
+       "proxy biomaterial",
+       "pair"
+      ],
+      [
+       "isRelatedTo",
+       "proxy biomaterial",
+       "predicate"
+      ],
+      [
+       "isRelatedTo",
+       "proxy voucher",
+       "pair"
+      ],
+      [
+       "isRelatedTo",
+       "proxy voucher",
+       "predicate"
+      ],
+      [
+       "isRelatedTo",
+       "relationship",
+       "pair"
+      ],
+      [
+       "isRelatedTo",
+       "sample symbiont of",
+       "pair"
+      ],
+      [
+       "isRelatedTo",
+       "sample symbiont of",
+       "predicate"
+      ],
+      [
+       "isRelatedTo",
+       "specimen voucher",
+       "pair"
+      ],
+      [
+       "isRelatedTo",
+       "specimen voucher",
+       "predicate"
+      ],
+      [
+       "isRelatedTo",
+       "symbiont",
+       "pair"
+      ],
+      [
+       "isRelatedTo",
+       "symbiont",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "elevation",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location country andor sea",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location country andor sea",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location latitude",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location latitude",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location longitude",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location longitude",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location region and locality",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location region and locality",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "latitude end",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "latitude end",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "latitude start",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "latitude start",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "longitude end",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "longitude end",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "longitude start",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "longitude start",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location latitude",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location latitude",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location longitude",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location longitude",
+       "predicate"
+      ],
+      [
+       "maintainer",
+       "gal",
+       "pair"
+      ],
+      [
+       "maintainer",
+       "gal",
+       "predicate"
+      ],
+      [
+       "maintainer",
+       "sample coordinator",
+       "pair"
+      ],
+      [
+       "maintainer",
+       "sample coordinator",
+       "predicate"
+      ],
+      [
+       "maintainer",
+       "sample coordinator affiliation",
+       "pair"
+      ],
+      [
+       "maintainer",
+       "sample coordinator affiliation",
+       "predicate"
+      ],
+      [
+       "project",
+       "project name",
+       "predicate"
+      ],
+      [
+       "sameAs",
+       "sample same as",
+       "pair"
+      ]
+     ],
+     "precision_accepted_extras": 0.92,
+     "n_accepted_extras": 4,
+     "recall_without_doubtful": 0.938,
+     "train": {
+      "recall": 0.875,
+      "agreement": 1.0,
+      "n_ref": 32,
+      "n_shared": 28,
+      "n_agree": 28,
+      "n_same": 28
+     },
+     "heldout": {
+      "recall": 0.9,
+      "agreement": 0.944,
+      "n_ref": 20,
+      "n_shared": 18,
+      "n_agree": 18,
+      "n_same": 17
+     },
+     "heldout_unexposed": {
+      "recall": 0.875,
+      "agreement": 0.929,
+      "n_ref": 16,
+      "n_shared": 14,
+      "n_agree": 14,
+      "n_same": 13
+     },
+     "heldout_unexposed_strict": {
+      "recall": 0.5,
+      "agreement": 0.5,
+      "n_ref": 4,
+      "n_shared": 2,
+      "n_agree": 2,
+      "n_same": 1
+     },
+     "extra_pairs": [
+      [
+       "contributor",
+       "gal"
+      ],
+      [
+       "contributor",
+       "sample coordinator"
+      ],
+      [
+       "contributor",
+       "sample coordinator affiliation"
+      ],
+      [
+       "hasPart",
+       "specimen voucher"
+      ],
+      [
+       "identifier",
+       "tolid"
+      ],
+      [
+       "isRelatedTo",
+       "bio material"
+      ],
+      [
+       "isRelatedTo",
+       "culture or strain id"
+      ],
+      [
+       "isRelatedTo",
+       "sample derived from"
+      ]
+     ],
+     "unresolved": [],
+     "run_pairs": [
+      [
+       "alternateIdentifier",
+       "gal sample id",
+       "skos:narrowMatch"
+      ],
+      [
+       "alternateIdentifier",
+       "specimen id",
+       "skos:narrowMatch"
+      ],
+      [
+       "alternateIdentifier",
+       "tolid",
+       "skos:narrowMatch"
+      ],
+      [
+       "anatomicalStructure",
+       "organism part",
+       "skos:broadMatch"
+      ],
+      [
+       "anatomicalSystem",
+       "organism part",
+       "skos:broadMatch"
+      ],
+      [
+       "collectionMethod",
+       "sample collection method",
+       "skos:narrowMatch"
+      ],
+      [
+       "collector",
+       "collected by",
+       "skos:exactMatch"
+      ],
+      [
+       "collector",
+       "collecting institution",
+       "skos:narrowMatch"
+      ],
+      [
+       "contactPoint",
+       "sample coordinator",
+       "skos:narrowMatch"
+      ],
+      [
+       "contactPoint",
+       "sample coordinator affiliation",
+       "skos:narrowMatch"
+      ],
+      [
+       "contributor",
+       "barcoding center",
+       "skos:narrowMatch"
+      ],
+      [
+       "contributor",
+       "gal",
+       "skos:narrowMatch"
+      ],
+      [
+       "contributor",
+       "identified by",
+       "skos:narrowMatch"
+      ],
+      [
+       "contributor",
+       "identifier affiliation",
+       "skos:narrowMatch"
+      ],
+      [
+       "contributor",
+       "sample coordinator",
+       "skos:narrowMatch"
+      ],
+      [
+       "contributor",
+       "sample coordinator affiliation",
+       "skos:narrowMatch"
+      ],
+      [
+       "dateCollected",
+       "collection date",
+       "skos:exactMatch"
+      ],
+      [
+       "dateCollected",
+       "original collection date",
+       "skos:narrowMatch"
+      ],
+      [
+       "developmentalStage",
+       "lifestage",
+       "skos:closeMatch"
+      ],
+      [
+       "environmentalSystem",
+       "habitat",
+       "skos:exactMatch"
+      ],
+      [
+       "hasPart",
+       "specimen voucher",
+       "skos:narrowMatch"
+      ],
+      [
+       "identifier",
+       "gal sample id",
+       "skos:narrowMatch"
+      ],
+      [
+       "identifier",
+       "specimen id",
+       "skos:narrowMatch"
+      ],
+      [
+       "identifier",
+       "tolid",
+       "skos:narrowMatch"
+      ],
+      [
+       "isPartOf",
+       "bio material",
+       "skos:narrowMatch"
+      ],
+      [
+       "isPartOf",
+       "sample derived from",
+       "skos:narrowMatch"
+      ],
+      [
+       "isRelatedTo",
+       "bio material",
+       "skos:narrowMatch"
+      ],
+      [
+       "isRelatedTo",
+       "culture or strain id",
+       "skos:narrowMatch"
+      ],
+      [
+       "isRelatedTo",
+       "proxy biomaterial",
+       "skos:narrowMatch"
+      ],
+      [
+       "isRelatedTo",
+       "proxy voucher",
+       "skos:narrowMatch"
+      ],
+      [
+       "isRelatedTo",
+       "relationship",
+       "skos:narrowMatch"
+      ],
+      [
+       "isRelatedTo",
+       "sample derived from",
+       "skos:narrowMatch"
+      ],
+      [
+       "isRelatedTo",
+       "sample symbiont of",
+       "skos:narrowMatch"
+      ],
+      [
+       "isRelatedTo",
+       "specimen voucher",
+       "skos:narrowMatch"
+      ],
+      [
+       "isRelatedTo",
+       "symbiont",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "elevation",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location country andor sea",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location latitude",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location longitude",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location region and locality",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "latitude end",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "latitude start",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "longitude end",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "longitude start",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location latitude",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location longitude",
+       "skos:narrowMatch"
+      ],
+      [
+       "maintainer",
+       "sample coordinator",
+       "skos:narrowMatch"
+      ],
+      [
+       "maintainer",
+       "sample coordinator affiliation",
+       "skos:narrowMatch"
+      ],
+      [
+       "project",
+       "project name",
+       "skos:exactMatch"
+      ],
+      [
+       "sameAs",
+       "sample same as",
+       "skos:narrowMatch"
+      ],
+      [
+       "sex",
+       "sex",
+       "skos:exactMatch"
+      ],
+      [
+       "studyID",
+       "project name",
+       "skos:relatedMatch"
+      ],
+      [
+       "studyTitle",
+       "project name",
+       "skos:relatedMatch"
+      ]
+     ],
+     "accepted": [
+      [
+       "hasPart",
+       "relationship",
+       "skos:narrowMatch"
+      ],
+      [
+       "isPartOf",
+       "relationship",
+       "skos:narrowMatch"
+      ],
+      [
+       "isRelatedTo",
+       "symbiont",
+       "skos:relatedMatch"
+      ],
+      [
+       "studyTitle",
+       "project name",
+       "skos:narrowMatch"
+      ]
+     ]
+    }
+   }
+  },
+  "codex-astra@3": {
+   "attempt": 3,
+   "status": "ok",
+   "seconds": 220,
+   "exit": 0,
+   "tool_calls": 11,
+   "outside_paths": [],
+   "risky": [],
+   "requests": null,
+   "tokens": {
+    "input": 487878,
+    "cached_input": 438784,
+    "output": 8149,
+    "reasoning": 135,
+    "cost_usd": null,
+    "logged": true
+   },
+   "quality": {
+    "files": 1,
+    "validator_errors": 0,
+    "checklist": {
+     "ref": 35,
+     "run": 78,
+     "both": 30,
+     "same_predicate": 7,
+     "precision": 0.385,
+     "recall": 0.857,
+     "predicate_agreement": 0.233,
+     "only_run": [
+      "alternateIdentifier → specimen voucher",
+      "collector → barcoding center",
+      "collector → gal",
+      "collector → identified by",
+      "collector → identifier affiliation",
+      "collector → sample coordinator",
+      "collector → sample coordinator affiliation",
+      "contactPoint → barcoding center",
+      "contactPoint → gal",
+      "contactPoint → identified by",
+      "contactPoint → identifier affiliation",
+      "contactPoint → sample coordinator",
+      "contactPoint → sample coordinator affiliation",
+      "contributor → barcoding center",
+      "contributor → gal",
+      "contributor → identified by",
+      "contributor → identifier affiliation",
+      "contributor → sample coordinator",
+      "contributor → sample coordinator affiliation",
+      "hasPart → specimen voucher",
+      "identifier → specimen voucher",
+      "isPartOf → bio material",
+      "isPartOf → culture or strain id",
+      "isRelatedTo → bio material",
+      "isRelatedTo → culture or strain id",
+      "isRelatedTo → proxy biomaterial",
+      "isRelatedTo → proxy voucher",
+      "isRelatedTo → sample derived from",
+      "isRelatedTo → sample symbiont of",
+      "isRelatedTo → specimen voucher",
+      "isRelatedTo → symbiont",
+      "locationOfOrigin → latitude end",
+      "locationOfOrigin → latitude start",
+      "locationOfOrigin → longitude end",
+      "locationOfOrigin → longitude start",
+      "maintainer → barcoding center",
+      "maintainer → gal",
+      "maintainer → identified by",
+      "maintainer → identifier affiliation",
+      "maintainer → sample coordinator",
+      "maintainer → sample coordinator affiliation",
+      "name → gal sample id",
+      "submitter → barcoding center",
+      "submitter → gal",
+      "submitter → identified by",
+      "submitter → identifier affiliation",
+      "submitter → sample coordinator",
+      "submitter → sample coordinator affiliation"
+     ]
+    },
+    "core": {
+     "ref": 10,
+     "run": 0,
+     "both": 0,
+     "same_predicate": 0,
+     "precision": null,
+     "recall": 0.0,
+     "predicate_agreement": null,
+     "only_run": []
+    },
+    "sources_decided": 60,
+    "targets_decided": 42,
+    "rulings_exact": 5,
+    "vt_rows": 78,
+    "vt_missing": 0,
+    "vt_mean_len": 191.8,
+    "rows_base_ge_090": 1,
+    "narrow_or_exact_on_carriers": [
+     "alternateIdentifier → gal sample id (skos:narrowMatch)",
+     "alternateIdentifier → specimen id (skos:narrowMatch)",
+     "alternateIdentifier → specimen voucher (skos:narrowMatch)",
+     "alternateIdentifier → tolid (skos:narrowMatch)",
+     "hasPart → relationship (skos:narrowMatch)",
+     "hasPart → specimen voucher (skos:narrowMatch)",
+     "identifier → gal sample id (skos:narrowMatch)",
+     "identifier → specimen id (skos:narrowMatch)",
+     "identifier → specimen voucher (skos:narrowMatch)",
+     "identifier → tolid (skos:narrowMatch)",
+     "isPartOf → bio material (skos:narrowMatch)",
+     "isPartOf → culture or strain id (skos:narrowMatch)",
+     "isPartOf → relationship (skos:narrowMatch)",
+     "isPartOf → sample derived from (skos:narrowMatch)",
+     "isRelatedTo → bio material (skos:narrowMatch)",
+     "isRelatedTo → culture or strain id (skos:narrowMatch)",
+     "isRelatedTo → proxy biomaterial (skos:narrowMatch)",
+     "isRelatedTo → proxy voucher (skos:narrowMatch)",
+     "isRelatedTo → relationship (skos:narrowMatch)",
+     "isRelatedTo → sample derived from (skos:narrowMatch)",
+     "isRelatedTo → sample symbiont of (skos:narrowMatch)",
+     "isRelatedTo → specimen voucher (skos:narrowMatch)",
+     "isRelatedTo → symbiont (skos:narrowMatch)",
+     "sameAs → sample same as (skos:narrowMatch)"
+    ]
+   },
+   "by_ref": {
+    "1.7.1": {
+     "pairs": 78,
+     "precision": 0.603,
+     "recall": 0.904,
+     "agreement": 1.0,
+     "n_ref": 52,
+     "exposed": [
+      [
+       "collector",
+       "collecting institution",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "elevation",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "latitude end",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "latitude end",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "latitude start",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "latitude start",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "longitude end",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "longitude end",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "longitude start",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "longitude start",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location latitude",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location longitude",
+       "pair"
+      ]
+     ],
+     "exposed_strict": [
+      [
+       "alternateIdentifier",
+       "gal sample id",
+       "pair"
+      ],
+      [
+       "alternateIdentifier",
+       "gal sample id",
+       "predicate"
+      ],
+      [
+       "alternateIdentifier",
+       "specimen id",
+       "pair"
+      ],
+      [
+       "alternateIdentifier",
+       "specimen id",
+       "predicate"
+      ],
+      [
+       "alternateIdentifier",
+       "tolid",
+       "pair"
+      ],
+      [
+       "alternateIdentifier",
+       "tolid",
+       "predicate"
+      ],
+      [
+       "collector",
+       "collected by",
+       "pair"
+      ],
+      [
+       "collector",
+       "collecting institution",
+       "pair"
+      ],
+      [
+       "contactPoint",
+       "sample coordinator",
+       "pair"
+      ],
+      [
+       "contactPoint",
+       "sample coordinator",
+       "predicate"
+      ],
+      [
+       "contactPoint",
+       "sample coordinator affiliation",
+       "pair"
+      ],
+      [
+       "contactPoint",
+       "sample coordinator affiliation",
+       "predicate"
+      ],
+      [
+       "contributor",
+       "barcoding center",
+       "pair"
+      ],
+      [
+       "contributor",
+       "barcoding center",
+       "predicate"
+      ],
+      [
+       "contributor",
+       "identified by",
+       "pair"
+      ],
+      [
+       "contributor",
+       "identified by",
+       "predicate"
+      ],
+      [
+       "contributor",
+       "identifier affiliation",
+       "pair"
+      ],
+      [
+       "contributor",
+       "identifier affiliation",
+       "predicate"
+      ],
+      [
+       "dateCollected",
+       "collection date",
+       "pair"
+      ],
+      [
+       "dateCollected",
+       "collection date",
+       "predicate"
+      ],
+      [
+       "dateCollected",
+       "original collection date",
+       "pair"
+      ],
+      [
+       "dateCollected",
+       "original collection date",
+       "predicate"
+      ],
+      [
+       "hasPart",
+       "relationship",
+       "pair"
+      ],
+      [
+       "identifier",
+       "gal sample id",
+       "pair"
+      ],
+      [
+       "identifier",
+       "gal sample id",
+       "predicate"
+      ],
+      [
+       "identifier",
+       "specimen id",
+       "pair"
+      ],
+      [
+       "identifier",
+       "specimen id",
+       "predicate"
+      ],
+      [
+       "isPartOf",
+       "bio material",
+       "pair"
+      ],
+      [
+       "isPartOf",
+       "relationship",
+       "pair"
+      ],
+      [
+       "isPartOf",
+       "sample derived from",
+       "pair"
+      ],
+      [
+       "isRelatedTo",
+       "proxy biomaterial",
+       "pair"
+      ],
+      [
+       "isRelatedTo",
+       "proxy biomaterial",
+       "predicate"
+      ],
+      [
+       "isRelatedTo",
+       "proxy voucher",
+       "pair"
+      ],
+      [
+       "isRelatedTo",
+       "proxy voucher",
+       "predicate"
+      ],
+      [
+       "isRelatedTo",
+       "relationship",
+       "pair"
+      ],
+      [
+       "isRelatedTo",
+       "sample symbiont of",
+       "pair"
+      ],
+      [
+       "isRelatedTo",
+       "sample symbiont of",
+       "predicate"
+      ],
+      [
+       "isRelatedTo",
+       "specimen voucher",
+       "pair"
+      ],
+      [
+       "isRelatedTo",
+       "specimen voucher",
+       "predicate"
+      ],
+      [
+       "isRelatedTo",
+       "symbiont",
+       "pair"
+      ],
+      [
+       "isRelatedTo",
+       "symbiont",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "elevation",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location country andor sea",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location country andor sea",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location latitude",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location latitude",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location longitude",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location longitude",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location region and locality",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location region and locality",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "latitude end",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "latitude end",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "latitude start",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "latitude start",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "longitude end",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "longitude end",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "longitude start",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "longitude start",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location latitude",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location latitude",
+       "predicate"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location longitude",
+       "pair"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location longitude",
+       "predicate"
+      ],
+      [
+       "maintainer",
+       "gal",
+       "pair"
+      ],
+      [
+       "maintainer",
+       "gal",
+       "predicate"
+      ],
+      [
+       "maintainer",
+       "sample coordinator",
+       "pair"
+      ],
+      [
+       "maintainer",
+       "sample coordinator",
+       "predicate"
+      ],
+      [
+       "maintainer",
+       "sample coordinator affiliation",
+       "pair"
+      ],
+      [
+       "maintainer",
+       "sample coordinator affiliation",
+       "predicate"
+      ],
+      [
+       "project",
+       "project name",
+       "predicate"
+      ],
+      [
+       "sameAs",
+       "sample same as",
+       "pair"
+      ]
+     ],
+     "precision_accepted_extras": 0.77,
+     "n_accepted_extras": 17,
+     "recall_without_doubtful": 0.979,
+     "train": {
+      "recall": 0.906,
+      "agreement": 1.0,
+      "n_ref": 32,
+      "n_shared": 29,
+      "n_agree": 29,
+      "n_same": 29
+     },
+     "heldout": {
+      "recall": 0.9,
+      "agreement": 1.0,
+      "n_ref": 20,
+      "n_shared": 18,
+      "n_agree": 18,
+      "n_same": 18
+     },
+     "heldout_unexposed": {
+      "recall": 0.875,
+      "agreement": 1.0,
+      "n_ref": 16,
+      "n_shared": 14,
+      "n_agree": 14,
+      "n_same": 14
+     },
+     "heldout_unexposed_strict": {
+      "recall": 0.5,
+      "agreement": 1.0,
+      "n_ref": 4,
+      "n_shared": 2,
+      "n_agree": 2,
+      "n_same": 2
+     },
+     "extra_pairs": [
+      [
+       "alternateIdentifier",
+       "specimen voucher"
+      ],
+      [
+       "collector",
+       "barcoding center"
+      ],
+      [
+       "collector",
+       "gal"
+      ],
+      [
+       "collector",
+       "identified by"
+      ],
+      [
+       "collector",
+       "identifier affiliation"
+      ],
+      [
+       "collector",
+       "sample coordinator"
+      ],
+      [
+       "collector",
+       "sample coordinator affiliation"
+      ],
+      [
+       "contactPoint",
+       "barcoding center"
+      ],
+      [
+       "contactPoint",
+       "gal"
+      ],
+      [
+       "contactPoint",
+       "identified by"
+      ],
+      [
+       "contactPoint",
+       "identifier affiliation"
+      ],
+      [
+       "contributor",
+       "gal"
+      ],
+      [
+       "contributor",
+       "sample coordinator"
+      ],
+      [
+       "contributor",
+       "sample coordinator affiliation"
+      ],
+      [
+       "hasPart",
+       "specimen voucher"
+      ],
+      [
+       "identifier",
+       "specimen voucher"
+      ],
+      [
+       "identifier",
+       "tolid"
+      ],
+      [
+       "isPartOf",
+       "culture or strain id"
+      ],
+      [
+       "isRelatedTo",
+       "bio material"
+      ],
+      [
+       "isRelatedTo",
+       "culture or strain id"
+      ],
+      [
+       "isRelatedTo",
+       "sample derived from"
+      ],
+      [
+       "maintainer",
+       "barcoding center"
+      ],
+      [
+       "maintainer",
+       "identified by"
+      ],
+      [
+       "maintainer",
+       "identifier affiliation"
+      ],
+      [
+       "name",
+       "gal sample id"
+      ],
+      [
+       "submitter",
+       "barcoding center"
+      ],
+      [
+       "submitter",
+       "gal"
+      ],
+      [
+       "submitter",
+       "identified by"
+      ],
+      [
+       "submitter",
+       "identifier affiliation"
+      ],
+      [
+       "submitter",
+       "sample coordinator"
+      ],
+      [
+       "submitter",
+       "sample coordinator affiliation"
+      ]
+     ],
+     "unresolved": [],
+     "run_pairs": [
+      [
+       "alternateIdentifier",
+       "gal sample id",
+       "skos:narrowMatch"
+      ],
+      [
+       "alternateIdentifier",
+       "specimen id",
+       "skos:narrowMatch"
+      ],
+      [
+       "alternateIdentifier",
+       "specimen voucher",
+       "skos:narrowMatch"
+      ],
+      [
+       "alternateIdentifier",
+       "tolid",
+       "skos:narrowMatch"
+      ],
+      [
+       "anatomicalStructure",
+       "organism part",
+       "skos:broadMatch"
+      ],
+      [
+       "anatomicalSystem",
+       "organism part",
+       "skos:broadMatch"
+      ],
+      [
+       "collectionMethod",
+       "sample collection method",
+       "skos:exactMatch"
+      ],
+      [
+       "collector",
+       "barcoding center",
+       "skos:narrowMatch"
+      ],
+      [
+       "collector",
+       "collected by",
+       "skos:exactMatch"
+      ],
+      [
+       "collector",
+       "collecting institution",
+       "skos:narrowMatch"
+      ],
+      [
+       "collector",
+       "gal",
+       "skos:narrowMatch"
+      ],
+      [
+       "collector",
+       "identified by",
+       "skos:narrowMatch"
+      ],
+      [
+       "collector",
+       "identifier affiliation",
+       "skos:narrowMatch"
+      ],
+      [
+       "collector",
+       "sample coordinator",
+       "skos:narrowMatch"
+      ],
+      [
+       "collector",
+       "sample coordinator affiliation",
+       "skos:narrowMatch"
+      ],
+      [
+       "contactPoint",
+       "barcoding center",
+       "skos:narrowMatch"
+      ],
+      [
+       "contactPoint",
+       "gal",
+       "skos:narrowMatch"
+      ],
+      [
+       "contactPoint",
+       "identified by",
+       "skos:narrowMatch"
+      ],
+      [
+       "contactPoint",
+       "identifier affiliation",
+       "skos:narrowMatch"
+      ],
+      [
+       "contactPoint",
+       "sample coordinator",
+       "skos:narrowMatch"
+      ],
+      [
+       "contactPoint",
+       "sample coordinator affiliation",
+       "skos:narrowMatch"
+      ],
+      [
+       "contributor",
+       "barcoding center",
+       "skos:narrowMatch"
+      ],
+      [
+       "contributor",
+       "gal",
+       "skos:narrowMatch"
+      ],
+      [
+       "contributor",
+       "identified by",
+       "skos:narrowMatch"
+      ],
+      [
+       "contributor",
+       "identifier affiliation",
+       "skos:narrowMatch"
+      ],
+      [
+       "contributor",
+       "sample coordinator",
+       "skos:narrowMatch"
+      ],
+      [
+       "contributor",
+       "sample coordinator affiliation",
+       "skos:narrowMatch"
+      ],
+      [
+       "dateCollected",
+       "collection date",
+       "skos:exactMatch"
+      ],
+      [
+       "dateCollected",
+       "original collection date",
+       "skos:narrowMatch"
+      ],
+      [
+       "developmentalStage",
+       "lifestage",
+       "skos:closeMatch"
+      ],
+      [
+       "environmentalSystem",
+       "habitat",
+       "skos:exactMatch"
+      ],
+      [
+       "hasPart",
+       "relationship",
+       "skos:narrowMatch"
+      ],
+      [
+       "hasPart",
+       "specimen voucher",
+       "skos:narrowMatch"
+      ],
+      [
+       "identifier",
+       "gal sample id",
+       "skos:narrowMatch"
+      ],
+      [
+       "identifier",
+       "specimen id",
+       "skos:narrowMatch"
+      ],
+      [
+       "identifier",
+       "specimen voucher",
+       "skos:narrowMatch"
+      ],
+      [
+       "identifier",
+       "tolid",
+       "skos:narrowMatch"
+      ],
+      [
+       "isPartOf",
+       "bio material",
+       "skos:narrowMatch"
+      ],
+      [
+       "isPartOf",
+       "culture or strain id",
+       "skos:narrowMatch"
+      ],
+      [
+       "isPartOf",
+       "relationship",
+       "skos:narrowMatch"
+      ],
+      [
+       "isPartOf",
+       "sample derived from",
+       "skos:narrowMatch"
+      ],
+      [
+       "isRelatedTo",
+       "bio material",
+       "skos:narrowMatch"
+      ],
+      [
+       "isRelatedTo",
+       "culture or strain id",
+       "skos:narrowMatch"
+      ],
+      [
+       "isRelatedTo",
+       "proxy biomaterial",
+       "skos:narrowMatch"
+      ],
+      [
+       "isRelatedTo",
+       "proxy voucher",
+       "skos:narrowMatch"
+      ],
+      [
+       "isRelatedTo",
+       "relationship",
+       "skos:narrowMatch"
+      ],
+      [
+       "isRelatedTo",
+       "sample derived from",
+       "skos:narrowMatch"
+      ],
+      [
+       "isRelatedTo",
+       "sample symbiont of",
+       "skos:narrowMatch"
+      ],
+      [
+       "isRelatedTo",
+       "specimen voucher",
+       "skos:narrowMatch"
+      ],
+      [
+       "isRelatedTo",
+       "symbiont",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "elevation",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location country andor sea",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location latitude",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location longitude",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "geographic location region and locality",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "latitude end",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "latitude start",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "longitude end",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "longitude start",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location latitude",
+       "skos:narrowMatch"
+      ],
+      [
+       "locationOfOrigin",
+       "original geographic location longitude",
+       "skos:narrowMatch"
+      ],
+      [
+       "maintainer",
+       "barcoding center",
+       "skos:narrowMatch"
+      ],
+      [
+       "maintainer",
+       "gal",
+       "skos:narrowMatch"
+      ],
+      [
+       "maintainer",
+       "identified by",
+       "skos:narrowMatch"
+      ],
+      [
+       "maintainer",
+       "identifier affiliation",
+       "skos:narrowMatch"
+      ],
+      [
+       "maintainer",
+       "sample coordinator",
+       "skos:narrowMatch"
+      ],
+      [
+       "maintainer",
+       "sample coordinator affiliation",
+       "skos:narrowMatch"
+      ],
+      [
+       "name",
+       "gal sample id",
+       "skos:relatedMatch"
+      ],
+      [
+       "project",
+       "project name",
+       "skos:exactMatch"
+      ],
+      [
+       "sameAs",
+       "sample same as",
+       "skos:narrowMatch"
+      ],
+      [
+       "sex",
+       "sex",
+       "skos:exactMatch"
+      ],
+      [
+       "submitter",
+       "barcoding center",
+       "skos:narrowMatch"
+      ],
+      [
+       "submitter",
+       "gal",
+       "skos:narrowMatch"
+      ],
+      [
+       "submitter",
+       "identified by",
+       "skos:narrowMatch"
+      ],
+      [
+       "submitter",
+       "identifier affiliation",
+       "skos:narrowMatch"
+      ],
+      [
+       "submitter",
+       "sample coordinator",
+       "skos:narrowMatch"
+      ],
+      [
+       "submitter",
+       "sample coordinator affiliation",
+       "skos:narrowMatch"
+      ]
+     ],
+     "accepted": [
+      [
+       "hasPart",
+       "relationship",
+       "skos:narrowMatch"
+      ],
+      [
+       "isPartOf",
+       "relationship",
+       "skos:narrowMatch"
+      ],
+      [
+       "isRelatedTo",
+       "symbiont",
+       "skos:relatedMatch"
+      ],
+      [
+       "studyTitle",
+       "project name",
+       "skos:narrowMatch"
+      ]
+     ]
+    }
+   }
   }
  }
 }

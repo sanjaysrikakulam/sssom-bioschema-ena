@@ -273,6 +273,19 @@ One line per attempt; the last line is mean ± sd (min–max) over the ok attemp
 
 Non-ok attempts: 0 of 3. The mean line leaves them out.
 
+### Codex + gpt-6.2-astra (added after iteration 7, same inputs), iteration 7, attempts
+
+One line per attempt; the last line is mean ± sd (min–max) over the ok attempts. Precision is strict; agreement counts accepted predicates from iteration 7 on. Pooled figures and accepted-extras precision: "Like-for-like (1.7.1): overall precision and recall".
+
+| Attempt | Status | Time | Tool calls | Tokens in (cached) / out | Cost | Mean value_transformation length (chars) | Pairs (1.7.1) | Precision (1.7.1) | Recall (1.7.1) | Agreement (1.7.1) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | ok | 4 min 02 s | 13 | 0.62M (0.57M) / 8.9k | n/a | 201.2 | 92 | 53 % | 94 % | 96 % |
+| 2 | ok | 3 min 51 s | 16 | 0.78M (0.73M) / 9.0k | n/a | 159.7 | 54 | 85 % | 88 % | 98 % |
+| 3 | ok | 3 min 40 s | 11 | 0.49M (0.44M) / 8.1k | n/a | 191.8 | 78 | 60 % | 90 % | 100 % |
+| mean ± sd (min–max), ok attempts | 3 ok | 3.9 ± 0.2 (3.7–4.0) min | 13 ± 3 (11–16) | in 0.63 ± 0.14 (0.49–0.78)M / out 8.7 ± 0.5 (8.1–9.0)k | – | 184.2 ± 21.8 (159.7–201.2) | 74.7 ± 19.2 (54.0–92.0) | 66 % ± 17 (53–85 %) | 91 % ± 3 (88–94 %) | 98 % ± 2 (96–100 %) |
+
+Non-ok attempts: 0 of 3. The mean line leaves them out.
+
 ### pi + Qwen 3.8 27B, iteration 7, attempts
 
 Not run in iteration 7 (owner decision).
@@ -456,6 +469,9 @@ Recall = shared pairs / reference pairs of that half; agreement = same predicate
 | Codex + gpt-6.2-sol | 1 | 1.7.1 | 97 % (31/32) | 90 % (28/31) | 90 % (18/20) | 89 % (16/18) | 88 % (14/16) | 86 % (12/14) | 50 % (2/4) | 50 % (1/2) |
 | Codex + gpt-6.2-sol | 2 | 1.7.1 | 94 % (30/32) | 90 % (27/30) | 90 % (18/20) | 94 % (17/18) | 88 % (14/16) | 93 % (13/14) | 50 % (2/4) | 50 % (1/2) |
 | Codex + gpt-6.2-sol | 3 | 1.7.1 | 88 % (28/32) | 93 % (26/28) | 90 % (18/20) | 94 % (17/18) | 88 % (14/16) | 93 % (13/14) | 50 % (2/4) | 50 % (1/2) |
+| Codex + gpt-6.2-astra (added after iteration 7, same inputs) | 1 | 1.7.1 | 97 % (31/32) | 97 % (30/31) | 90 % (18/20) | 94 % (17/18) | 88 % (14/16) | 93 % (13/14) | 50 % (2/4) | 50 % (1/2) |
+| Codex + gpt-6.2-astra (added after iteration 7, same inputs) | 2 | 1.7.1 | 88 % (28/32) | 100 % (28/28) | 90 % (18/20) | 94 % (17/18) | 88 % (14/16) | 93 % (13/14) | 50 % (2/4) | 50 % (1/2) |
+| Codex + gpt-6.2-astra (added after iteration 7, same inputs) | 3 | 1.7.1 | 91 % (29/32) | 100 % (29/29) | 90 % (18/20) | 100 % (18/18) | 88 % (14/16) | 100 % (14/14) | 50 % (2/4) | 100 % (2/2) |
 | pi + DeepSeek v4.1 flash | 1 | 1.7.1 | 31 % (10/32) | 90 % (9/10) | 45 % (9/20) | 100 % (9/9) | 50 % (8/16) | 100 % (8/8) | 50 % (2/4) | 100 % (2/2) |
 | pi + DeepSeek v4.1 flash | 2 | 1.7.1 | 50 % (16/32) | 94 % (15/16) | 65 % (13/20) | 85 % (11/13) | 69 % (11/16) | 82 % (9/11) | 50 % (2/4) | 0 % (0/2) |
 | pi + DeepSeek v4.1 flash | 3 | 1.7.1 | 38 % (12/32) | 75 % (9/12) | 45 % (9/20) | 89 % (8/9) | 44 % (7/16) | 86 % (6/7) | 50 % (2/4) | 50 % (1/2) |
@@ -577,6 +593,10 @@ Recall on the 15 held-out pairs of `fixed-heldout-1.7.1.tsv` (neither list of re
 | Codex + gpt-6.2-sol | 2 | 13/15 | 13/15 | 13/15 |
 | Codex + gpt-6.2-sol | 3 | 13/15 | 11/15 | 13/15 |
 | Codex + gpt-6.2-sol | all ok attempts | 87 % (39/45) | 82 % (37/45) | 87 % (39/45) |
+| Codex + gpt-6.2-astra (added after iteration 7, same inputs) | 1 | – | – | 13/15 |
+| Codex + gpt-6.2-astra (added after iteration 7, same inputs) | 2 | – | – | 13/15 |
+| Codex + gpt-6.2-astra (added after iteration 7, same inputs) | 3 | – | – | 13/15 |
+| Codex + gpt-6.2-astra (added after iteration 7, same inputs) | all ok attempts | – | – | 87 % (39/45) |
 | pi + Qwen 3.8 27B | 1 | 8/15 | 5/15 | not run in iteration 7 (owner decision) |
 | pi + Qwen 3.8 27B | 2 | 9/15 | 7/15 | not run in iteration 7 (owner decision) |
 | pi + Qwen 3.8 27B | 3 | 8/15 | 7/15 | not run in iteration 7 (owner decision) |
@@ -604,6 +624,10 @@ Recall on the 4 held-out pairs of `fixed-heldout-1.7.1-strict.tsv`: the set abov
 | Codex + gpt-6.2-sol | 2 | 2/4 | 2/4 | 2/4 |
 | Codex + gpt-6.2-sol | 3 | 2/4 | 2/4 | 2/4 |
 | Codex + gpt-6.2-sol | all ok attempts | 50 % (6/12) | 50 % (6/12) | 50 % (6/12) |
+| Codex + gpt-6.2-astra (added after iteration 7, same inputs) | 1 | – | – | 2/4 |
+| Codex + gpt-6.2-astra (added after iteration 7, same inputs) | 2 | – | – | 2/4 |
+| Codex + gpt-6.2-astra (added after iteration 7, same inputs) | 3 | – | – | 2/4 |
+| Codex + gpt-6.2-astra (added after iteration 7, same inputs) | all ok attempts | – | – | 50 % (6/12) |
 | pi + Qwen 3.8 27B | 1 | 2/4 | 2/4 | not run in iteration 7 (owner decision) |
 | pi + Qwen 3.8 27B | 2 | 2/4 | 2/4 | not run in iteration 7 (owner decision) |
 | pi + Qwen 3.8 27B | 3 | 2/4 | 2/4 | not run in iteration 7 (owner decision) |
@@ -629,6 +653,7 @@ How to read this table: each figure is pooled over the ok attempts (counts summe
 | Codex + gpt-6.2-sol | 5 | 3 | 81 % (131/161) | 92 % (131/142) | 84 % (131/156) | 91 % (131/144) | 87 % (39/45) | 50 % (6/12) |
 | Codex + gpt-6.2-sol | 6 | 3 | 84 % (129/154) | 91 % (129/141) | 83 % (129/156) | 90 % (129/144) | 82 % (37/45) | 50 % (6/12) |
 | Codex + gpt-6.2-sol | 7 | 3 | 72 % (143/199) | 79 % (143/180) | 92 % (143/156) | 99 % (142/144) | 87 % (39/45) | 50 % (6/12) |
+| Codex + gpt-6.2-astra (added after iteration 7, same inputs) | 7 | 3 | 63 % (142/224) | 76 % (142/186) | 91 % (142/156) | 97 % (140/144) | 87 % (39/45) | 50 % (6/12) |
 | pi + Qwen 3.8 27B | 5 | 3 | 75 % (79/106) | 81 % (79/97) | 51 % (79/156) | 54 % (78/144) | 56 % (25/45) | 50 % (6/12) |
 | pi + Qwen 3.8 27B | 6 | 3 | 83 % (54/65) | 86 % (54/63) | 35 % (54/156) | 37 % (53/144) | 42 % (19/45) | 50 % (6/12) |
 | pi + Qwen 3.8 27B | 7 | not run in iteration 7 (owner decision) | – | – | – | – | – | – |
