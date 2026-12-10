@@ -74,7 +74,7 @@ def _short(v, n=80) -> str:
 
 
 def _name(r):
-    """Label pair plus the ids, e.g. 'sex → sex (s:sex → o:sex)'; ids only when there are no labels."""
+    """Label pair plus the ids, e.g. 'gamma → gamma field (s:gamma → o:gamma)'; ids only when there are no labels."""
     sid, oid = r.get("subject_id", ""), r.get("object_id", "")
     s, o = r.get("subject_label") or sid, r.get("object_label") or oid
     ids = f"{sid} → {oid}"

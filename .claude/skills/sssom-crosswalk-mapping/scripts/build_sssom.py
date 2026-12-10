@@ -7,7 +7,8 @@ Curation TSV (tab-separated, no quoting; one row per subject-object pair):
                  no-match   (object_id = sssom:NoTermFound: source property has no target)
                  external | gap  (subject_id = sssom:NoTermFound: target must be supplied from outside / unresolved)
   - combination: alone | alternative | joint (positive rows; empty for no-match)
-  - value_transformation: how values move (path, conversion, condition); entries separated by ' || '
+  - value_transformation: source path, conversion, the condition that selects the target field, the joint or
+    precedence partner; entries separated by ' || '
   - comment: why the correspondence holds (the curation rationale); for no-match rows the reason
 Set config (YAML): sssom_schema, metadata (header slots verbatim), subject_inventory, object_inventory, curation,
   out, inherited_weight, require_subject_coverage, require_object_coverage, justification,

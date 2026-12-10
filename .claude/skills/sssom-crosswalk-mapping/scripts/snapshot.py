@@ -3,12 +3,14 @@
 
 For each set config: copies the built SSSOM file, the curation table and both inventories into DEST
 (inventories under DEST/inventory/) and writes a copy of the config whose paths point at the copies (the SSSOM
-schema is copied too, so the snapshot rebuilds on its own). Extra files (report, worked example, checklist answers) are copied as-is.
+schema is copied too, so the snapshot rebuilds on its own). Extra files (report, worked example, checklist answers,
+the conventions file the rows cite) are copied as-is, flat into DEST's top level (their folders are dropped).
 Refuses to overwrite an existing snapshot directory. Files are stored by basename: two different files with the
 same basename (two configs, or a config and an --extra) are an error; identical copies (same sha256) are shared.
 If the snapshot fails midway, the half-written DEST (created by this run) is removed so a retry is possible.
 
-Rebuild check: copy DEST to a temp dir, run build_sssom.py on the copied config, `cmp` with the snapshot TSV.
+This script does not rebuild or compare anything. Check by hand: copy DEST to a temp dir, run build_sssom.py on
+the copied config, `cmp` with the snapshot TSV.
 
 CLI: snapshot.py --dest mapping/versions/1.1.0 --config mapping/set_config.main.yaml [--config ...] [--extra FILE ...]
 """

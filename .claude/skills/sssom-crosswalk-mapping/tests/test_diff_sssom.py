@@ -13,9 +13,9 @@ OUT = ["change", "subject_id", "subject_label", "predicate_id", "object_id", "ob
 TITLE = {"subject_id": "s:title", "subject_label": "title", "predicate_id": "skos:closeMatch",
          "object_id": "o:title", "object_label": "title", "mapping_justification": "semapv:UnspecifiedMatching",
          "confidence": "0.85", "comment": "Same meaning."}
-DATE = {"subject_id": "s:date", "subject_label": "date", "predicate_id": "skos:narrowMatch", "object_id": "o:date",
-        "object_label": "collection date", "mapping_justification": "semapv:UnspecifiedMatching",
-        "confidence": "0.8", "comment": "Dates."}
+DATE = {"subject_id": "s:alpha", "subject_label": "alpha", "predicate_id": "skos:narrowMatch", "object_id": "o:beta",
+        "object_label": "beta field", "mapping_justification": "semapv:UnspecifiedMatching",
+        "confidence": "0.8", "comment": "Alpha values."}
 NAME = {"subject_id": "s:name", "subject_label": "name", "predicate_id": "skos:exactMatch",
         "object_id": "sssom:NoTermFound", "mapping_justification": "semapv:UnspecifiedMatching",
         "comment": "No field."}
@@ -92,7 +92,7 @@ class DiffSssomTest(unittest.TestCase):
             _line("row_removed", NAME, "comment", "No field.", ""),
             _line("row_added", DATE, "mapping_justification", "", "semapv:UnspecifiedMatching"),
             _line("row_added", DATE, "confidence", "", "0.8"),
-            _line("row_added", DATE, "comment", "", "Dates."),
+            _line("row_added", DATE, "comment", "", "Alpha values."),
         ])
 
     def test_added_row_with_only_id_fields_still_gets_one_line(self):

@@ -1,7 +1,7 @@
 # Set config template. Paths are relative to this file. Keep the keys; replace every <...> placeholder.
 # Nothing here is a decision: each value is either a fact about your sources or a choice your use-case owner makes
 # (or, in a run where nobody can be asked, a call you record as yours in the notes and the protocol).
-# "e.g." values come from a BioSchemas -> ENA checklist mapping and are only examples of the form.
+# "e.g." values come from a schema.org Dataset -> DataCite mapping and a library holdings form; they only show the form.
 sssom_schema: ../sources/sssom_schema_v1.0.0.yaml   # pinned SSSOM schema (copy it from the skill's assets/)
 subject_inventory: ../inventory/source_properties.tsv
 object_inventory: ../inventory/target_fields.tsv
@@ -20,6 +20,9 @@ metadata:
   curie_map:                # one prefix per namespace exactly as the sources declare it; add your target prefix
     <source_prefix>: <source namespace IRI>      # e.g. schema: http://schema.org/
     <target_prefix>: <target namespace IRI>      # e.g. datacite: https://schema.datacite.org/meta/kernel-4/#
+    # A target without term IRIs (a form, an XSD): its pinned definition's URL + '#' as the namespace, e.g.
+    # holdings: https://example.org/forms/holdings-v2.xsd# (a field is holdings:shelfmark), plus a prefix for the
+    # document's folder, e.g. forms: https://example.org/forms/ (then object_source: forms:holdings-v2.xsd)
     gbhext: https://w3id.org/gbh2026/sssom-ext/
     xsd: http://www.w3.org/2001/XMLSchema#
     orcid: https://orcid.org/
@@ -28,6 +31,7 @@ metadata:
   mapping_set_title: <Source (version) to Target (version)>
   mapping_set_description: <what is mapped to what, the row direction, and what each extension column means>
   license: <licence IRI chosen by the use-case owner>   # e.g. https://creativecommons.org/licenses/by/4.0/
+  #   none chosen yet: https://w3id.org/sssom/license/unspecified (both validators accept it; say so in comment (7))
   creator_label: 'TODO: participant name (add creator_id with an ORCID)'
   subject_source: <CURIE of the source schema/type>
   subject_source_version: <version and retrieval date of the source files>
@@ -57,10 +61,11 @@ metadata:
     them, and why the justification is what it is>. (3) Identifiers: <how source and target ids were chosen; any ids
     minted by this project>. (4) SKOS predicates are applied to field definitions; do not draw OWL entailments from them.
     (5) Extension slots: base_confidence = evidence score before weighting; disposition = direct | conditional | lookup
-    (positive) or no-match | external | gap; combination = alone | alternative | joint; value_transformation = how values
-    move (path, conversion, condition), separate from the rationale in comment. (6) Scope: <what is in scope and which
+    (positive) or no-match | external | gap; combination = alone | alternative | joint; value_transformation = source
+    path, conversion, the condition that selects the target field, the joint or precedence partner; separate from
+    the rationale in comment. (6) Scope: <what is in scope and which
     document is the authority for it>. (7) Licence and set id: <licence scope; whether mapping_set_id is registered>.
-    (8) Events, if the target has event-bound fields (leave this point out otherwise): <which collection event each
-    field describes, and when a value goes to an "original"/earlier event field instead>. (11) No-match rows: sssom:NoTermFound in subject_id or object_id means no counterpart under any
-    predicate; the reason is in disposition and comment. (12) Strictness level <1|2|3>, chosen by <the owner | the
+    (8) Events, if the target has event-bound fields (leave this point out otherwise): <which event each field
+    describes, and when a value goes to an earlier-event field instead>. (9) No-match rows: sssom:NoTermFound in subject_id or object_id means no counterpart under any
+    predicate; the reason is in disposition and comment. (10) Strictness level <1|2|3>, chosen by <the owner | the
     curator, because nobody could be asked>.'

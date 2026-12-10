@@ -1,0 +1,7 @@
+record_id	pattern	record	confirmed	field	expected	note
+# Optional converter examples (only when the owner wants converter notes; not part of the mapping, not reviewed). One line per (record, target field). pattern: component | typed-id | earlier-event | ordered-path | role | relation | lookup | precedence | exclusion.
+# record: a small source record (JSON, one line); confirmed: what the submitter confirms (JSON, or -); expected: the value, NONE (nothing transferred; say in note: empty, submitter or review) or LOOKUP:<service>:<input>. Lines starting with # are comments; replace the demonstration rows below.
+P1	component	{"offers": {"@type": "Offer", "priceSpecification": {"price": 12.5, "priceCurrency": "EUR"}}}	-	currency	EUR	passing: the component is there
+F1	component	{"offers": "12.50 euro"}	-	currency	NONE	failing: plain text has no component
+P2	typed-id	{"otherNumber": [{"type": "ISBN", "value": "9780000000002"}]}	-	isbn	9780000000002	passing: typed by its label
+F2	typed-id	{"otherNumber": ["9780000000002"]}	-	isbn	NONE	failing: untyped values are never routed

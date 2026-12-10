@@ -46,6 +46,12 @@ def _cell(text):
     return " ".join((text or "").split()).replace("|", "\\|")
 
 
+def no_match_line(n_src: int, n_tgt: int) -> str:
+    """Summary line for the no-match rows, singular for a count of 1."""
+    return (f"No-match rows: {n_src} unmapped source {'property' if n_src == 1 else 'properties'}, "
+            f"{n_tgt} target {'field' if n_tgt == 1 else 'fields'} without a source.")
+
+
 def render(configs: list, example: str | None = None) -> str:
     out = ["# Coverage report", ""]
     for idx, config in enumerate(configs):
@@ -60,10 +66,10 @@ def render(configs: list, example: str | None = None) -> str:
                 f"{len(doc.rows)} rows", ""]
         pos = [r for r in doc.rows if not V.is_no_match(r)]
         pc = Counter(r["predicate_id"] for r in pos)
+        n_src = sum(1 for r in doc.rows if r["object_id"] == V.SENTINEL)
+        n_tgt = sum(1 for r in doc.rows if r["subject_id"] == V.SENTINEL)
         out += ["Positive rows per predicate: " + ", ".join(f"`{k}` {v}" for k, v in sorted(pc.items())), "",
-                f"No-match rows: {sum(1 for r in doc.rows if r['object_id'] == V.SENTINEL)} unmapped source "
-                f"properties, {sum(1 for r in doc.rows if r['subject_id'] == V.SENTINEL)} target fields without "
-                "a source.", ""]
+                no_match_line(n_src, n_tgt), ""]
         status = {o: classify_target(by_obj.get(o, [])) for o in o_inv}
         sc = Counter(status.values())
         out += ["Target status counts: " + ", ".join(f"{k} {v}" for k, v in sorted(sc.items())), ""]
