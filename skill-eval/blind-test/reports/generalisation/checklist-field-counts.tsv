@@ -1,0 +1,52 @@
+# ENA sample checklists returned by https://www.ebi.ac.uk/ena/browser/api/xml/ERC000001-ERC000100 on 2026-12-10 (ERC000101-ERC000999: 404 not found). fields = FIELD elements in all FIELD_GROUPs; mandatory = MANDATORY is 'mandatory'. Sorted by fields.
+accession	type	fields	mandatory	name
+ERC000056	Sample	273	2	GSC MIxS Food and Production
+ERC000031	Sample	214	19	GSC MIxS built environment
+ERC000055	Sample	177	2	GSC MIxS agriculture
+ERC000058	Sample	148	2	GSC MIxS Hydrocarbon
+ERC000024	Sample	134	9	GSC MIxS water
+ERC000027	Sample	134	16	ENA Micro B3
+ERC000020	Sample	125	8	GSC MIxS plant associated
+ERC000021	Sample	119	10	GSC MIxS sediment
+ERC000019	Sample	113	10	GSC MIxS microbial mat biolfilm
+ERC000057	Sample	113	2	GSC MIxS Symbiont
+ERC000022	Sample	109	10	GSC MIxS soil
+ERC000014	Sample	103	8	GSC MIxS human associated
+ERC000013	Sample	99	8	GSC MIxS host associated
+ERC000037	Sample	99	8	ENA Plant Sample Checklist
+ERC000018	Sample	94	8	GSC MIxS human vaginal
+ERC000025	Sample	94	8	GSC MIxS miscellaneous natural or artificial environment
+ERC000023	Sample	91	8	GSC MIxS wastewater sludge
+ERC000015	Sample	86	8	GSC MIxS human gut
+ERC000016	Sample	86	8	GSC MIxS human oral
+ERC000017	Sample	86	8	GSC MIxS human skin
+ERC000012	Sample	77	9	GSC MIxS air
+ERC000060	Sample	74	7	ena_marker_sequence_checklist
+ERC000049	Sample	70	19	GSC MIUVIGS
+ERC000032	Sample	59	13	ENA Influenza virus reporting standard checklist
+ERC000048	Sample	58	14	GSC MISAGS
+ERC000061	Sample	58	2	laboratory_animal
+ERC000047	Sample	57	18	GSC MIMAGS
+ERC000062	Sample	57	7	enapha4ge_wastewater_genomic_surveillance
+ERC000050	Sample	52	14	ENA binned metagenome
+ERC000059	Sample	49	13	ena_ancient_dna
+ERC000029	Sample	46	10	ENA Global Microbial Identifier reporting standard checklist GMI_MDM:1.1
+ERC000053	Sample	42	10	Tree of Life Checklist
+ERC000033	Sample	36	10	ENA virus pathogen reporting standard checklist
+ERC000035	Sample	36	2	ENA Crop Plant sample enhanced annotation checklist
+ERC000052	Sample	34	11	HoloFood Checklist
+ERC000030	Sample	33	16	ENA Tara Oceans
+ERC000011	Sample	30	2	ENA default sample checklist
+ERC000038	Sample	29	19	ENA Shellfish Checklist
+ERC000039	Sample	28	6	ENA parasite sample checklist
+ERC000036	Sample	24	4	ENA sewage checklist
+ERC000041	Sample	23	3	ENA Global Microbial Identifier Proficiency Test (GMI PT) checklist
+ERC000040	Sample	21	11	ENA UniEuk_EukBank Checklist
+ERC000028	Sample	20	6	ENA prokaryotic pathogen minimal sample checklist
+ERC000043	Sample	20	3	ENA Marine Microalgae Checklist
+ERC000044	Sample	17	5	COMPARE-ECDC-EFSA pilot human-associated reporting standard
+ERC000051	Sample	16	13	PDX Checklist
+ERC000034	Sample	13	6	ENA mutagenesis by carcinogen treatment checklist
+ERC000046	Sample	10	9	Pan Prostate sample checklist
+ERC000045	Sample	8	4	COMPARE-ECDC-EFSA pilot food-associated reporting standard
+ERC000026	Sample	7	1	EGA default checklist

@@ -12,6 +12,7 @@ Generated from `../runs/` by `compare_blind.py`; do not edit them.
 | `iteration-6/attempt-1/` to `attempt-3/` | the same four names plus `opus.md` | 1.7.0 (`--ref 1.7.0`) |
 | `iteration-7/attempt-1/` to `attempt-3/` | `sonnet.md`, `codex.md`, `pi-deepseek.md`, `opus.md` (Qwen not run) | 1.7.1 (`--ref 1.7.1`) |
 | `iteration-7-probe/`, `-probe-2/`, `-probe-3/` | `sonnet.md`, `pi-deepseek.md`, `pi-qwen.md`: probes, not iteration results | 1.7.1 (`--ref 1.7.1`) |
+| `generalisation/` | `checklist-field-counts.tsv` (the ENA checklists and their field counts, 2026-12-10), `summary-ERC000011.md`, `summary-ERC000056.md` (made by `generalisation_summary.py`) | none (no reference exists) |
 
 Iteration 4 is also scored against 1.6.1 in `../benchmark_tables.md`; use those numbers to compare it with
 iteration 5.

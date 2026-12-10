@@ -1,0 +1,10 @@
+# Generalisation test, target ENA ERC000011, prepared 2026-12-10. Same method as iteration 7 (runs/iteration-7/FROZEN.tsv), skill 7.0 unchanged; BRIEF.md here = skill-eval/blind-test/BRIEF.md with ERC000053 replaced by ERC000011 (2 lines); run_blind.sh with BLIND_TARGET=ENA_ERC000011.xml and BLIND_BRIEF=this BRIEF.md (the agent command lines are those of iteration 7). No reference set exists for this target. Sandbox: the same sandbox.sh as iteration 7 (hash below); the runs' logs record sandbox_sha256 6728475486c8bc76e7b3ca9b2c2abefbd5860c7f1eac05fc3ede1697f5d04fdb, a local working copy that differed from it only in the local folder the login file was copied from. Run 2026-12-10, all six agents in parallel.
+# skill: (cd .claude/skills/sssom-crosswalk-mapping && find . -type f ! -path "*/__pycache__/*" -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
+item	sha256
+skill-eval/blind-test/run_blind.sh	86ad5e8fb6ddfd7848b092af259d328fbc2499442fef9632ec1ce502c52d4205
+skill-eval/blind-test/sandbox.sh	75ac6e093ba295c90b1ecd5e58b2b745bdd58faf5ca7dd9ca7378eac1eddef92
+skill-eval/blind-test/runs/generalisation-ERC000011/BRIEF.md	6ccf8c5e947af443e3b14aa41eada3bf6d4d59734b3b98c177acfd7e5e7fdb8e
+sources/ENA_ERC000011.xml	d767538c1419989930db02d034f9150f13ff430f04dce9b63e2b0fe15ecd319d
+sources/manifest.tsv	2d6c254882acccb89e779990e7edf951e5f78949c3ab7215bccdedece739f1f9
+GBH2026-mapping-checklist.xlsx	ea2fd1b5687c5b642dfb0e459d6fa6c6c9d64d6726678401fe7301b24307f3ca
+skill (sorted file list + contents, command above)	c7419bf19d2918dcd27495286604da4e1edd2a282d8a444bcd734b2753234ee2

@@ -131,6 +131,9 @@ Details: [skill-eval/blind-test/curated-comparison.md](skill-eval/blind-test/cur
     on recall. No fix to the skill followed.
 - One file per model, picked for human curation (the median-recall attempt):
   [skill-eval/blind-test/final-mappings/](skill-eval/blind-test/final-mappings/README.md).
+- Generalisation: the same skill, run blind with two other ENA checklists (ERC000011, and ERC000056 with 273
+  fields), finished and validated with every agent. These runs are not scored, because no reference exists:
+  [GENERALISATION.md](skill-eval/blind-test/GENERALISATION.md).
 - What each figure means, ranges per attempt, earlier iterations and all caveats:
   [skill-eval/blind-test/BENCHMARK.md](skill-eval/blind-test/BENCHMARK.md).
 

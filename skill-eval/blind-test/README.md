@@ -28,6 +28,7 @@ results: `BENCHMARK.md` and `BENCHMARK-details.md`.
 | File | What it is |
 |---|---|
 | `BENCHMARK.md` | The benchmark on one page: what ran, the iteration-7 results against reference 1.7.1 and the curated sheet, the pass bar, history, limits. **Read first.** |
+| `GENERALISATION.md` | Skill 7.0 run blind with two other ENA checklists (ERC000011, ERC000056): the checklist choice, counts per run and the pairs where runs differ. Not scored (no reference exists). |
 | `curated-comparison.md` | Iteration 7 against the human-curated sheet: per attempt, per half and where the sheet, the reference and the runs disagree. The sheet itself is not in the repository. |
 | `final-mappings/` | One iteration-7 mapping file per model (the median-recall attempt), for curation; its README says how to compare it. |
 | `BENCHMARK-details.md` | Its appendix: agents and setup, every iteration's numbers, probes, pass-bar derivation, analysis, caveats, terms, open items, skill notes, how to reproduce, tests. |
@@ -51,7 +52,7 @@ results: `BENCHMARK.md` and `BENCHMARK-details.md`.
 **Scripts** (each has its usage in the header comment or docstring)
 | File | What it does |
 |---|---|
-| `run_blind.sh` | Starts one blind run of one agent in a fresh `/tmp` folder holding only the skill, the sources and the brief, inside `sandbox.sh`. |
+| `run_blind.sh` | Starts one blind run of one agent in a fresh `/tmp` folder holding only the skill, the sources and the brief, inside `sandbox.sh`. `BLIND_TARGET` and `BLIND_BRIEF` swap the target checklist and the brief (generalisation test). |
 | `sandbox.sh` | Runs one agent command in a bubblewrap sandbox that sees only the run folder. |
 | `archive_run.sh` | Copies the outputs of one run into `runs/`. |
 | `audit_logs.py` | Lists tool calls in a run's log that touch paths outside the run folder, download things or search the whole disk. |
@@ -60,6 +61,7 @@ results: `BENCHMARK.md` and `BENCHMARK-details.md`.
 | `benchmark.py` | Collects cost and quality numbers into `benchmark.json` and renders `benchmark_tables.md` (from iteration 6 also the mean `value_transformation` length). |
 | `pick_final_mappings.py` | Picks one file per model from an iteration (the median-recall attempt) and copies it into `final-mappings/` with `SELECTION.tsv`. |
 | `score_curated.py` | Scores run files against the human-curated sheet (found pairs, same predicate, pairs not in the sheet). The sheet is not in the repository: give its path with `--sheet` or `CURATED_SHEET`. |
+| `generalisation_summary.py` | Counts per run and the pairs where runs differ, for a target with no reference (`GENERALISATION.md`). |
 | `make_split.py` | Makes a seeded train/held-out split of a reference's pairs. |
 | `leak_check.py` | Fails if the skill text names a pair of this crosswalk; `reproduce.sh` check 14 runs it on the skill and on `BRIEF.md`. |
 | `judge_run.sh` | Transfer judge: Codex, read-only, applies one run's rows to the test records in `fixtures/`. |
@@ -70,6 +72,7 @@ results: `BENCHMARK.md` and `BENCHMARK-details.md`.
 |---|---|
 | `test_benchmark.py` | `benchmark.py`: request counts, splits, exposure, accepted alternatives, like-for-like measures, the reading texts of the rendered tables. |
 | `test_score_curated.py` | `score_curated.py`, with an invented three-field sheet (no curated data). |
+| `test_generalisation_summary.py`, `test_generalisation_sources.py` | `generalisation_summary.py` with invented files; the two pinned generalisation checklists extract to one inventory row per field. |
 | `test_compare_ref.py` | The selectable reference version in `compare_blind.py` and `diff_runs.py`. |
 | `test_leak_check.py`, `test_make_split.py`, `test_score_transfer.py` | The script of the same name. |
 | `test_run_scripts.sh` | `run_blind.sh` and `archive_run.sh`, with a fake sandbox. |

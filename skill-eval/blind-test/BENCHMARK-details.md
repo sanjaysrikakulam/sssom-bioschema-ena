@@ -838,8 +838,8 @@ Qwen (`pi-qwen`), as in iterations 1–6.
   | Qwen | 40.1 % (50.6 − 21.2/2) | 52.2 % (55.6 − 6.7/2) | 70.6 % | 75.0 % |
 
   Iteration 5 ran with the 67-line brief, which still carried rulings; iteration 7 uses the cut brief. The
-  generalisation runs (ENA ERC000011 and a bigger checklist) are a separate, later gate; they are not prepared yet
-  and are not part of this bar.
+  generalisation runs (ENA ERC000011 and ERC000056, run 2026-12-10, [GENERALISATION.md](GENERALISATION.md)) are a
+  separate gate and are not part of this bar.
 
 ### Pass-bar result
 
