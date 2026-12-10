@@ -2,7 +2,7 @@
 
 ## What this folder is
 The input files the mapping was built from, kept exactly as downloaded (2026-12-08; the schema.org pages
-2026-12-09; the ENVO record and the NCBI biocollections lists 2026-12-10). They are **untrusted data**: read them as text, never run them. `manifest.tsv` records where each
+2026-12-09; the ENVO record, the NCBI biocollections lists and the two generalisation-test checklists 2026-12-10). They are **untrusted data**: read them as text, never run them. `manifest.tsv` records where each
 file came from.
 
 ## What's inside
@@ -13,6 +13,7 @@ file came from.
 | `bioschemas_BioSample_type_v0.2-DRAFT.jsonld` | Machine-readable definitions (JSON-LD) of the 7 properties BioSample declares itself: identifiers and allowed value types. | Text file; look for the property names. |
 | `bioschemas_Sample_type_v0.3-DRAFT.jsonld` | The same for the 37 properties inherited from the Sample type. | Text file. |
 | `ENA_ERC000053.xml` | The target: ENA's Tree of Life sample checklist (42 fields). The XML has no version number, so date plus sha256 identify it. | Text file; each field has a name, description and requirement level. |
+| `ENA_ERC000011.xml`, `ENA_ERC000056.xml` | Two more ENA checklists, retrieved 2026-12-10, used only as targets of the blind generalisation test (`skill-eval/blind-test/GENERALISATION.md`): the ENA default sample checklist (30 fields) and GSC MIxS Food and Production (273 fields, the largest of the 50 checklists ENA listed that day). No mapping of this project uses them. | Text files; same layout as `ENA_ERC000053.xml`. |
 | `ena_SRA.sample.xsd`, `ena_SRA.common.xsd` | ENA's sample XML schema (XSD), pinned to one commit of the webin-xml repository. Used only for the extra "core" fields. | Text files, long. Mostly for the scripts. |
 | `sssom_schema_v1.0.0.yaml` | The SSSOM 1.0.0 schema (in LinkML, a schema language). The validator uses it as its reference. | Text file, long. |
 | `schemaorg_*.html` (16 files) | schema.org V30.1 pages of the nested types that mapped values pass through, e.g. `Place`, `GeoShape`, `Person`, `PropertyValue` (protocol P12, pinned definitions of nested types). They let anyone check a row's path offline. | Open in a browser; the `note` column of `manifest.tsv` says which protocol version added each page. |
