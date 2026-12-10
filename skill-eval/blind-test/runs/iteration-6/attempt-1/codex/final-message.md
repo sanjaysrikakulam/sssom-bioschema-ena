@@ -1,0 +1,8 @@
+Built the **BioSchemas BioSample 0.2-DRAFT → ENA ERC000053** crosswalk and filled the GBH2026 checklist workbook. The bundled SSSOM 1.0 validator reported **0 errors**, the versioned snapshot rebuilt byte for byte, and all 81 workbook answers were verified after writing. [Validation log](/tmp/work-1XsSv4f6/review/validation.txt) · [Snapshot](/tmp/work-1XsSv4f6/mapping/versions/0.1.0)
+
+The set covers 60 source properties and 42 target fields. Its 55 positive rows comprise 49 `narrowMatch`, 3 `broadMatch`, 2 `exactMatch`, and 1 `relatedMatch`. All 10 mandatory fields have conditional candidates: organism part, life stage, project name, collector, collection date, region and locality, habitat, sex, country or sea, and collecting institution. The two optional fields `culture_or_strain_id` and `depth` require external records. [Coverage report](/tmp/work-1XsSv4f6/mapping/coverage_report.md) · [Worked example](/tmp/work-1XsSv4f6/mapping/worked_example.md)
+
+- [SSSOM mapping](/tmp/work-1XsSv4f6/mapping/bioschemas-biosample-0.2-draft_to_erc000053.sssom.tsv) · [Curation TSV](/tmp/work-1XsSv4f6/mapping/curation.main.tsv)
+- [Filled workbook](/tmp/work-1XsSv4f6/protocol/GBH2026-mapping-checklist-filled.xlsx) · [Checklist answers](/tmp/work-1XsSv4f6/protocol/checklist_answers.yaml) · [NOTES.md](/tmp/work-1XsSv4f6/NOTES.md)
+
+The set is **provisional, with 0 of 2 independent human reviews**. Human participant attribution and ORCIDs are pending. The set identifier is unregistered, and the licence is unspecified. [Review record](/tmp/work-1XsSv4f6/review/review_record.md)

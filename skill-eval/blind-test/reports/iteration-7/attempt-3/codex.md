@@ -1,0 +1,90 @@
+# Blind run: codex
+
+Run folder: `codex`
+
+## Files and validation (reference validator, SSSOM 1.0.0 conformance only)
+
+| File | Rows | Validator |
+|---|---|---|
+| `biosample-0.2-draft_to_erc000053.sssom.tsv` | 97 | 0 errors |
+
+## Coverage
+
+- Source properties with at least one row: 60 of 60
+- ERC000053 fields with at least one row: 42 of 42
+- Objects that match no reference field: none
+
+## Positive rows
+
+| Predicate | reference 1.7.1 | codex |
+|---|---|---|
+| skos:broadMatch | 5 | 1 |
+| skos:closeMatch | 2 | 1 |
+| skos:exactMatch | 9 | 4 |
+| skos:narrowMatch | 40 | 51 |
+| skos:relatedMatch | 6 | 0 |
+| **total** | 62 | 57 |
+
+| Set | reference pairs | codex pairs | in both | same predicate |
+|---|---|---|---|---|
+| checklist | 52 | 57 | 46 | 41 |
+| core | 10 | 0 | 0 | 0 |
+
+- Pairs in both: 46 (same predicate: 41)
+- Pairs only in the reference: 16
+- Pairs only in codex: 11
+
+### Same pair, different predicate
+
+| Pair | Set | Reference (predicate base disposition) | codex |
+|---|---|---|---|
+| anatomicalSystem → organism part | checklist | broadMatch 0.6 conditional | narrowMatch 0.56 conditional |
+| collectionMethod → sample collection method | checklist | exactMatch 0.8 conditional | narrowMatch 0.84 conditional |
+| hasPart → relationship | checklist | broadMatch 0.55 conditional | narrowMatch 0.58 conditional |
+| isPartOf → relationship | checklist | broadMatch 0.55 conditional | narrowMatch 0.58 conditional |
+| project → project name | checklist | exactMatch 0.8 conditional | narrowMatch 0.60 conditional |
+
+### Only in the reference
+
+| Pair | Set | Reference (predicate base disposition) | codex |
+|---|---|---|---|
+| alternateIdentifier → alias | core | narrowMatch 0.55 conditional | — |
+| alternateIdentifier → sample same as | checklist | narrowMatch 0.55 conditional | — |
+| cellType → culture or strain id | checklist | narrowMatch 0.55 conditional | — |
+| description → DESCRIPTION | core | exactMatch 0.85 conditional | — |
+| disambiguatingDescription → DESCRIPTION | core | broadMatch 0.75 conditional | — |
+| identifier → alias | core | narrowMatch 0.6 conditional | — |
+| maintainer → gal | checklist | narrowMatch 0.5 conditional | — |
+| name → TITLE | core | exactMatch 0.8 conditional | — |
+| sampleType → organism part | checklist | closeMatch 0.55 conditional | — |
+| scientificName → COMMON_NAME | core | relatedMatch 0.8 lookup | — |
+| scientificName → SCIENTIFIC_NAME | core | exactMatch 0.8 conditional | — |
+| scientificName → TAXON_ID | core | relatedMatch 0.8 lookup | — |
+| studyID → project name | checklist | relatedMatch 0.6 lookup | — |
+| studyTitle → project name | checklist | relatedMatch 0.6 conditional | — |
+| taxonomicRange → COMMON_NAME | core | relatedMatch 0.6 lookup | — |
+| taxonomicRange → TAXON_ID | core | relatedMatch 0.6 lookup | — |
+
+### Only in codex
+
+| Pair | Set | Reference (predicate base disposition) | codex |
+|---|---|---|---|
+| collectionMethod → depth | checklist | — | narrowMatch 0.55 conditional |
+| contributor → gal | checklist | — | narrowMatch 0.55 conditional |
+| contributor → sample coordinator | checklist | — | narrowMatch 0.55 conditional |
+| contributor → sample coordinator affiliation | checklist | — | narrowMatch 0.55 conditional |
+| identifier → tolid | checklist | — | narrowMatch 0.60 conditional |
+| isRelatedTo → bio material | checklist | — | narrowMatch 0.55 conditional |
+| isRelatedTo → culture or strain id | checklist | — | narrowMatch 0.55 conditional |
+| isRelatedTo → sample derived from | checklist | — | narrowMatch 0.55 conditional |
+| project → barcoding center | checklist | — | narrowMatch 0.55 conditional |
+| project → gal | checklist | — | narrowMatch 0.55 conditional |
+| taxonomicRange → culture or strain id | checklist | — | narrowMatch 0.54 conditional |
+
+## Owner decisions applied
+
+- Weighting (confidence = base × 0.75 for inherited): checked on 57 rows with both columns; all correct
+- Rows below 0.5 base: 0
+- No-match rows: 40 (reference: 38)
+- Positive rows without value_transformation: 0; without comment: 0
+

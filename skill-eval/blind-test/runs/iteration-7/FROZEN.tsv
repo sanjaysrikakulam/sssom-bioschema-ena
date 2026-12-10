@@ -1,0 +1,21 @@
+# Iteration 7, prepared 2026-12-10, no run launched. Same method as iteration 6 (runs/iteration-6/FROZEN.tsv). Changes: BRIEF.md gains one neutral Inputs line naming the nested-type definition files in sources/ (iteration-6 brief kept as runs/iteration-6/BRIEF.md); reference 1.7.1 (owner decision 3b, 2026-12-10: 1.7.0 without identifier -> tolid, 52 checklist pairs), so scoring uses split-1.7.1.tsv and fixed-heldout-1.7.1.tsv (split-1.6.0.tsv and fixed-heldout-1.7.0.tsv minus that pair; benchmark.py REF_FOR refuses other references or splits for iteration 7); scoring adds accepted-predicates-1.7.0.tsv (accepted alternative predicates, valid for 1.7.1 too) and the fixed never-exposed held-out set. exposure-1.7.0.tsv unchanged, used for 1.7.1 (it does not list identifier -> tolid; the new brief line states no ruling, exposure-criteria.md criterion 1). Re-frozen 2026-12-10 after the skill fix round (skill-review-10-diff.patch, incl. the two neutral renames) and the owner-approved additions: strict exposure list exposure-1.7.1.tsv and fixed-heldout-1.7.1-strict.tsv (B4c, reported next to exposure-1.7.0.tsv and fixed-heldout-1.7.1.tsv), accepted-predicates-1.7.1.tsv (B6b: + studyTitle -> project name narrowMatch; the 1.7.0 file unchanged), accepted-extras-1.7.1.tsv (B2a), doubtful-1.7.1.tsv (B8b); attempts 3, 5 for pi-deepseek and pi-qwen; probe first (runs/iteration-7-probe/, same inputs). sources/manifest.tsv re-hashed: it gained the nested-type definition files the brief line names. Re-hashed 2026-12-10 after the independent re-check (owner answers B1b-B5a): the skill (rubric, SKILL.md and review-prompt wording), exposure-1.7.1.tsv (21 entries added), fixed-heldout-1.7.1.tsv (header only) and fixed-heldout-1.7.1-strict.tsv (10 -> 4 pairs). Files hashed with sha256sum, the skill with the command below; each hash recomputed after writing.
+# Re-hashed 2026-12-10: skill edited after probe 1 (Linked items pointer; role permission first); probe 1 ran with skill 37fc7fd6cdd972e50361bfbf37679aea4ae0be68829ba29a2e6fbf8b7d5fa8ef, probe 2 ran with skill 834e4c084eb6a18c7ee97b540006d70ae0ad72009233ee22bd6827697fa604db; after probe 2: linked-item exclusion in external pass; role pitfall permission first.; final: skill version 7.0 (metadata only), Qwen dropped by owner
+# skill: (cd .claude/skills/sssom-crosswalk-mapping && find . -type f ! -path "*/__pycache__/*" -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
+item	sha256
+skill-eval/blind-test/run_blind.sh	3e2cf89989c2c4e993cba81f94ccbe89a9c5e82a15e550cb5815be2c7187fa02
+skill-eval/blind-test/sandbox.sh	75ac6e093ba295c90b1ecd5e58b2b745bdd58faf5ca7dd9ca7378eac1eddef92
+skill-eval/blind-test/BRIEF.md	8dbf873f3d3ce7fcdc2625c6645e88a6b9b3aa8069a56a1b9356ddfa17cb84ee
+skill-eval/blind-test/split-1.7.1.tsv	55c1e59e8a85bdfd19c53893090c24aadcb112b8858f5ae02940d5cb1d9575a6
+GBH2026-mapping-checklist.xlsx	ea2fd1b5687c5b642dfb0e459d6fa6c6c9d64d6726678401fe7301b24307f3ca
+mapping/versions/1.7.1/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv	99fb0f468291fdb302a35a1e346adfb273a92b4d511c1feb01131c325db6f2ee
+mapping/versions/1.7.1/bioschemas-biosample-0.2-draft_to_ena-sample-core.sssom.tsv	b5cfa78f24dbb5d49bb1854b8de453c43af644ddeb4e912d074a985d88df8dd8
+skill (sorted file list + contents, command above)	c7419bf19d2918dcd27495286604da4e1edd2a282d8a444bcd734b2753234ee2
+sources/manifest.tsv	7fc587929114e247b204e1e7925de533c51cfa750adf37d5b02337fad39caa92
+skill-eval/blind-test/exposure-1.7.0.tsv	09e5091dc7042e3633898a538ce6b732250479cb1828d47107fbec5de612ac81
+skill-eval/blind-test/exposure-1.7.1.tsv	d60de6772a359221283e07512492da96908307e4dcdcdcc27553f9a2226e883d
+skill-eval/blind-test/accepted-predicates-1.7.0.tsv	102f2231e29f1d1c271f0be692ee506dd78b9d6a2ac230eb488a363eccbeb165
+skill-eval/blind-test/accepted-predicates-1.7.1.tsv	df156f1f0a613f6b2de0d39a35d6edd2afd05773701993e91467305d5f380759
+skill-eval/blind-test/accepted-extras-1.7.1.tsv	6652d3d93934c094c033a1e0f7d11e872083de1ef8647f7b6d526f9c1a5f70a5
+skill-eval/blind-test/doubtful-1.7.1.tsv	89551cf326af400a0f09074467082237818a3af1689acd957d43f5c331fe3ccc
+skill-eval/blind-test/fixed-heldout-1.7.1.tsv	d87b7b933e79cb406c08f07bfb0ef3d1a24b18b945622927aea98470d1245484
+skill-eval/blind-test/fixed-heldout-1.7.1-strict.tsv	297334a98847f424159644697ae39932dcf4aeefbb39e04e747d650ac5433673

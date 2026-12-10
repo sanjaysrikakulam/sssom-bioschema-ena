@@ -1,0 +1,5 @@
+agent	chosen_attempt	run_path	recall	precision_strict	precision_accepted_extras	recall_all_attempts
+codex	2	skill-eval/blind-test/runs/iteration-7/attempt-2/codex/bioschemas-biosample_to_ena-erc000053.sssom.tsv	0.923	0.727	0.873	0.942/0.923/0.885
+sonnet	1	skill-eval/blind-test/runs/iteration-7/attempt-1/sonnet/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv	0.692	0.923	0.947	0.692/0.712/0.654
+opus	2	skill-eval/blind-test/runs/iteration-7/attempt-2/opus/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv	0.788	0.804	0.854	0.846/0.788/0.750
+pi-deepseek	3	skill-eval/blind-test/runs/iteration-7/attempt-3/pi-deepseek/bioschemas-biosample_to_ena-ERC000053.sssom.tsv	0.404	0.875	0.913	0.365/0.558/0.404

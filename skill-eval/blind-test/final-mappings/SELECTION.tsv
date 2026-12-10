@@ -1,0 +1,6 @@
+# iteration 7, figures against reference 1.7.1 from skill-eval/blind-test/benchmark.json; rule: median recall, then higher strict precision, then lower attempt
+agent	attempt	ok_attempts	recall	precision_strict	precision_accepted_extras	source	file	sha256
+sonnet	1	3	0.692	0.923	0.947	skill-eval/blind-test/runs/iteration-7/attempt-1/sonnet/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv	sonnet.sssom.tsv	82415f5c167a7a0a19e7840488f44ba0b30c6ceb026643927dcfe740f98eaf3f
+codex	2	3	0.923	0.727	0.873	skill-eval/blind-test/runs/iteration-7/attempt-2/codex/bioschemas-biosample_to_ena-erc000053.sssom.tsv	codex.sssom.tsv	b00a755089ffb3358e417af631f2363193bb22b452f1c140495e41a7d6bc1131
+pi-deepseek	3	3	0.404	0.875	0.913	skill-eval/blind-test/runs/iteration-7/attempt-3/pi-deepseek/bioschemas-biosample_to_ena-ERC000053.sssom.tsv	pi-deepseek.sssom.tsv	8f90a00fb75558db2490bf729fc75d7fd291cf4b4ce384027d253e33bf572911
+opus	2	3	0.788	0.804	0.854	skill-eval/blind-test/runs/iteration-7/attempt-2/opus/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv	opus.sssom.tsv	1635421864f077ae4975b1cb9200b6da90c7f68201b272cf7e6bc8472a979cc4

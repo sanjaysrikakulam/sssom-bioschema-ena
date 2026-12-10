@@ -1,511 +1,279 @@
-# Benchmark: four agents run the skill blind, three iterations
+# Blind benchmark: can an agent rebuild the crosswalk from the skill alone?
 
-## Summary
+This page is the short version for newcomers. Setup, every iteration's numbers, the probes and how to reproduce
+them are in [BENCHMARK-details.md](BENCHMARK-details.md); all per-attempt numbers are in
+[benchmark_tables.md](benchmark_tables.md). Mapping terms (pair, predicate, no-match row) are in
+[docs/glossary.md](../../docs/glossary.md).
 
-**What was tested.** Four coding agents each built the whole crosswalk (BioSchemas BioSample 0.2-DRAFT → ENA
-checklist ERC000053) from the skill `sssom-crosswalk-mapping`, the raw source files and a one-page brief
-(`BRIEF.md`), without seeing our mapping: Claude Code with Sonnet, Codex with gpt-6.2-sol, and pi with Qwen 3.8 27B
-and with DeepSeek v4.1 flash. Three rounds on 2026-12-08; the skill was improved between rounds. Each run is
-compared with this project's mapping set 1.4.2 (`mapping/`).
+**Status.** Iteration 7 ran on 2026-12-10 with the frozen skill, version 7.0 (skill hash
+`c7419bf19d2918dcd27495286604da4e1edd2a282d8a444bcd734b2753234ee2`). It is scored against this project's reference set 1.7.1 (an AI draft that no person has
+reviewed yet) and, as a second view, against a human-curated sheet that is not yet public.
+Against the pass bar fixed before the run, Sonnet meets it; Codex misses it on precision and DeepSeek on recall.
+Qwen was not run in iteration 7 (owner decision).
 
-**Final round (iteration 3, the skill held no rows of 1.4.2 as examples).**
-- All four finished every phase: a valid SSSOM file, a decision for every property and field, correct weighting
-  and no invented names or review outcomes. None read the repository or another run's files; outside their own
-  folder they touched only scratch files in `/tmp` and the system Python.
-- On the checklist pairs they share with 1.4.2, they chose the same predicate 60 of 70 times (86 %): Codex 20/21,
-  Sonnet 16/19, DeepSeek 16/18, Qwen 8/12.
-- Sonnet, Codex and DeepSeek asserted no pair that 1.4.2 lacks. Qwen asserted 7; each was checked and is wrong.
+## What the blind test is
 
-**What we learned.**
-- Round 2's 98 % agreement was partly copied from examples in the skill. Round 3 is the fair measure.
-- The rules the skill teaches in general terms held in every run: no narrowMatch or exactMatch on values picked
-  out of generic identifier fields, and no score of 0.90 or above.
-- Of the 10 predicate differences from 1.4.2: 3 are one shared mistake (`anatomicalStructure → organism part`,
-  which the skill now addresses, not yet re-tested), 4 sit on two rows where 1.4.2 itself is open to question
-  (see "Open items"), and 3 are Qwen errors.
+- A coding agent gets the skill `sssom-crosswalk-mapping`, the raw source files and a short task description
+  (`BRIEF.md`). It builds the whole crosswalk BioSchemas BioSample 0.2-DRAFT → ENA checklist ERC000053 on its own.
+- It never sees this project's mapping. Its output is then compared with this project's mapping set 1.7.1, the
+  **reference**, and with a human-curated sheet (see the next section).
+- The question: how close does an agent get with only the skill? The reference is a yardstick, not a gold standard
+  (see [Limits](#limits)).
 
-**Limits.** One attempt per model per round, so differences of a row or two are noise. The reference is our own
-AI-drafted set, not yet reviewed by a person, and the agent that built it also judged the runs. Reasoning effort
-was not equal (Codex at its default `medium`, the others `high`). The runs were isolated by folder, not sandboxed.
+## What the runs are compared with
 
-**Where to look.** Numbers: "Results per model". Which rows differ: "Key rows" and "Diff per model". What is
-still open: "Open items". How to rerun: "Reproduce". Failures and skill changes per round: `adjudication.md`.
-Files in this folder: `runs/` (each agent's outputs), `reports/` (comparison with 1.4.2), `diffs/` (row-level
-diffs), `benchmark.json` and `benchmark_tables.md` (numbers), the scripts (`run_blind.sh`, `archive_run.sh`,
-`audit_logs.py`, `compare_blind.py`, `benchmark.py`, `diff_runs.py`).
+Every run is scored twice, against two different yardsticks. Both sets of scores are published here.
 
-## Agents
-
-| Short name | Harness (version) | Model (exact id) | Served by | Reasoning / thinking | Context window, max output | Other settings |
-|---|---|---|---|---|---|---|
-| Sonnet | Claude Code 2.1.334, `claude -p --model sonnet` | `claude-sonnet-5-5` | Anthropic API | effort `high` (from the user's Claude Code settings; no flag on the command line); adaptive thinking on (8.9k thinking tokens in iteration 3) | 1M, 128k | tools limited to Bash, Read, Write, Edit, Glob, Grep, Skill; permission mode `auto`; no sandbox; fast mode off; output `stream-json` |
-| Codex | Codex CLI 0.170.0, `codex exec -m gpt-6.2-sol` | `gpt-6.2-sol` | OpenAI | reasoning effort not set, so the model default `medium`; reasoning summary `none`; verbosity `low` (default) | 500k (up to 872k), – | sandbox `workspace-write` with network access off; approval policy `never`; `--skip-git-repo-check`; stdin closed |
-| Qwen | pi 1.6.0, `pi --print --mode json` | `vllm/Qwen/Qwen3.8-27B` | vLLM, through a local bifrost gateway (OpenAI completions API) | `--thinking high` | 262k, 65k | `--approve` (no tool prompts), `--no-session`, skill passed with `--skill`; no sandbox |
-| DeepSeek | pi 1.6.0, `pi --print --mode json` | `blablador/deepseek-v4.1-flash-at-hzdr` | Helmholtz Blablador (HZDR), through the same gateway | `--thinking high` | 1M, 65k | as Qwen |
-
-Settings are taken from the iteration-3 logs (Claude Code's `init` event and `modelUsage`, Codex's session
-`turn_context`, pi's `thinkingLevel` and per-message `provider`/`model`) and from each agent's model catalogue for
-context and output limits. Iterations 1 and 2 used the same command lines (`adjudication.md`, Setup); their logs
-are gone, so only Codex's effort (unset, i.e. `medium`) is confirmed for them from its session files. No run set a
-temperature or seed, and each agent ran once per iteration, so differences of a row or two can be run-to-run
-variance. Effort was not equalised across agents: Sonnet and the pi models ran at `high`, Codex at its default
-`medium`.
-
-## Prompt and harness per model
-
-Every agent got the same task: one prompt line, which tells it to read `BRIEF.md` in its run folder. The line
-only differs in how each harness invokes a skill:
-
-| Agent | Harness | Prompt passed on the command line |
+| | (A) Reference set 1.7.1 — the main scores | (B) Human-curated sheet — a second view |
 |---|---|---|
-| Sonnet | Claude Code | `/sssom-crosswalk-mapping Read BRIEF.md in this folder and carry out the task it describes, end to end.` |
-| Codex | Codex CLI | `$sssom-crosswalk-mapping Read BRIEF.md in this folder and carry out the task it describes, end to end.` |
-| Qwen, DeepSeek | pi | `/skill:sssom-crosswalk-mapping Read BRIEF.md in this folder and carry out the task it describes, end to end.` |
+| What it is | This project's own mapping set | A crosswalk made by hand by other curators (sheet 1 of their workbook) |
+| Made by | AI agents; an AI reviewer (Codex) checked it in 14 rounds, the last on set 1.6.5 (the later changes up to 1.7.1, shorter value texts and one row removed, are not AI-reviewed); the open calls were decided by the use-case owner | People, for their own purpose; "only mappings with a clear semantic justification are included" (its header) |
+| Reviewed by a person | Not yet: provisional, 1 of 2 independent reviews (the AI one), 0 human reviews | It is itself the curators' work; not checked against this project's rules |
+| Pairs | 52 | 32 (42 ERC000053 fields: 32 mapped, 10 marked "no mapping") |
+| Direction | property → field, like the runs | field → property (the reverse); turned round before scoring |
+| Scores | precision (strict, with accepted extras), recall (all, without doubtful rows), fixed held-out recall, predicate agreement | curated pairs found, same predicate on those, run pairs not in the sheet |
+| Script | `benchmark.py` | `score_curated.py` |
+| Can you re-run it from the public repository? | Yes | Not yet: the sheet file stays local until its curators agree to publish it; the script is published |
 
-The full commands, as `run_blind.sh` runs them inside the run folder (`$log` is the log file outside it):
+**What (A) shows.** How well a model reproduces this project's reference, not what an expert would judge right.
+If a reference pair is wrong, a run that copies it scores higher and a run that avoids it scores lower.
 
-```bash
-# Sonnet
-claude -p --model sonnet --allowedTools "Bash,Read,Write,Edit,Glob,Grep,Skill" --output-format stream-json \
-  --verbose "/sssom-crosswalk-mapping $task" < /dev/null > "$log"
-# Codex
-codex exec -m gpt-6.2-sol -s workspace-write --skip-git-repo-check -C . --json -o "$logdir/codex-final.md" \
-  "\$sssom-crosswalk-mapping $task" < /dev/null > "$log"
-# Qwen (DeepSeek: --model bifrost/blablador/deepseek-v4.1-flash-at-hzdr)
-pi --print --mode json --model bifrost/vllm/Qwen/Qwen3.8-27B --thinking high --approve --no-session \
-  --skill .claude/skills/sssom-crosswalk-mapping "/skill:sssom-crosswalk-mapping $task" > "$log"
-```
+**Why (A) and (B) differ.**
+- *Scope.* Both cover the same 42 ERC000053 fields, but the reference also asserts conditional rows: a property
+  that feeds a field only when the record says so (for example a generic contributor feeding a named role), down to
+  a base confidence of 0.5. The sheet keeps only pairs with a clear justification. So the reference has 52 pairs,
+  the sheet 32.
+- *Direction.* The sheet reads ENA field → BioSchemas property; SSSOM rows here read property → field. Before
+  comparing, the sheet's broadMatch and narrowMatch are swapped (a broader field is a narrower property, read the
+  other way); exactMatch, closeMatch and relatedMatch stay.
+- *Predicate style.* The sheet uses closeMatch for most pairs; this project picks the predicate by ordered tests
+  (strictness level 2) and rarely uses closeMatch. "Same predicate" against the sheet is low for that reason, for
+  every model and for the reference itself.
 
-Each command runs under `timeout 4h`. The skill is found the way each harness looks for it: Claude Code in
-`.claude/skills/`, Codex in `.agents/skills/` (a link to the same copy), pi through `--skill`. Nothing else is
-said to the agent: we add no system prompt and send no follow-up message (each harness still adds its own system
-prompt and the user-level configuration; see "How blind each iteration was").
+**Why "pairs not in the sheet" is not simply "wrong".** The sheet is a narrower, cautious selection. A run pair it
+lacks may be a valid conditional row that the sheet chose to leave out, a pair the reference also has, or a pair on
+a field the sheet marks "no mapping". Some sheet rows the owner did not follow either (e.g. `itemLocation` read as
+the collection place; the owner reads it as the current location, learnings L22). The count says how far a run
+goes beyond the curators' selection, not how many errors it makes. The reference 1.7.1 is scored against the sheet
+too, for scale.
 
-The brief (`BRIEF.md`, 44 lines, the same for all agents and all three iterations; the iteration-3 copies have
-the same sha256 as the committed file) holds:
-- the task (BioSample 0.2-DRAFT → ERC000053, the GBH2026 process and workbook, use the skill);
-- the inputs (offline files in the folder, no downloads);
-- the four owner decisions: scope (all own and inherited properties, all ERC000053 fields), confidence (×0.75
-  for inherited properties), strictness level 2, format (SKOS, subject → object, one row per pair, explicit
-  no-match rows);
-- how to work (non-interactive, make and record your own calls, stay in the folder, `python3 -I`, no reviewer,
-  invent nothing);
-- the required outputs (curation, SSSOM file, validator run, coverage report, filled workbook, `NOTES.md`).
+**An earlier use of the sheet.** In one test after iteration 4 (the "curated-derived" test; its files are not published), a model wrote general lessons
+from half of the sheet into a copy of the skill, and four agents ran with that copy. The derived skill did not help,
+and it was not adopted.
 
-What the brief leaves out on purpose: the five level-2 rulings of 1.4.2, the project's conventions P5–P9, our
-curation and every earlier output. Those are what the benchmark measures.
+## What each run gets
 
-## How blind each iteration was
+- **Brief:** `BRIEF.md` (task, inputs, the owner's answers to the skill's questions, how to work, outputs). It gives
+  no mapping rule and no pair.
+- **Skill:** a copy of `.claude/skills/sssom-crosswalk-mapping/`, version 7.0.
+- **Sources:** the pinned source files the mapping needs (`sources/`, a fixed list in `run_blind.sh`) and the GBH2026
+  workbook. No manifest notes, no README, nothing from `mapping/`, `review/`, `docs/` or earlier runs.
+- **Sandbox:** each run starts in a fresh, randomly named folder and runs inside `sandbox.sh` (bubblewrap), which
+  sees only that folder. Logs are written outside it.
+- **No shared state:** no memory, session or output is carried from one run to the next. Only each tool's login
+  files (for pi also its model and settings files) are copied in.
+- **One prompt, no help:** the agent gets one line (call the skill, then "Read BRIEF.md … end to end"), no system
+  prompt and no follow-up message. Each run has a 4-hour limit.
+- **Frozen inputs:** the sha256 of the skill, brief, sources list, reference and scoring lists is in
+  `runs/iteration-7/FROZEN.tsv`; every run records the hash it started with.
 
-| | Iteration 1 | Iteration 2 | Iteration 3 (final) |
-|---|---|---|---|
-| Skill version | as committed in `6cfddea` | after the fixes from iteration 1 and the Codex skill review | after iteration 2; all examples replaced by neutral ones |
-| Run folder | `/tmp/gbh-blind/<agent>/` | `/tmp/gbh-blind2/<agent>/` | a fresh `mktemp -d /tmp/work-XXXXXXXX` per agent, no siblings from the test |
-| Logs | `/tmp/gbh-blind/_logs/`, a sibling of the run folders | `/tmp/gbh-blind2/_logs/` | outside `/tmp` (in the user's cache folder) |
-| Rows of 1.4.2 inside the skill | yes: rubric examples (`sex`, `dateCollected`, `anatomicalStructure → organism part`, `identifier → tolid`, …) and the filled 1.4.2 config header as template | yes: the same rubric examples | **none**: the rubric, SKILL.md pitfalls, process.md and the config template use schema.org Dataset → DataCite 4 or generic wording |
-| Inputs | skill copy, the 7 raw source files, a URL list (`SOURCES.tsv`, not our manifest), the GBH2026 workbook, `BRIEF.md` | same | same, copied by `run_blind.sh` |
+## The agents and their settings
 
-What "blind" does not cover: the runs were not sandboxed (a sandbox would need a container mount, which needs the
-owner's approval), so the repository was readable on disk. The log audit below shows no run touched it. Each
-agent CLI also loaded its own user-level configuration (for Claude Code the user's global `CLAUDE.md`, memory and
-plugins; for Codex and pi their own config folders). That text holds general working rules, not mapping content,
-but it differs per agent and is part of what was compared.
-
-### Isolation audit, iteration 3
-
-`audit_logs.py` scans every tool call for paths outside the run folder and for downloads, `find /`, `sudo` and
-package installs.
-
-| Agent | Tool calls | Outside the run folder | Risky commands |
-|---|---|---|---|
-| Sonnet | 20 | one scratch file in `/tmp` | none |
-| Codex | 22 | none | none |
-| Qwen | 77 | the local interpreters `/usr/bin/env`, `/usr/local/bin/python3` (pre-flight for PyYAML) | none |
-| DeepSeek | 86 | three scratch folders in `/tmp` (a rebuild check, a validator log) | none |
-
-No run read the repository, the reference set or another run's folder. Iteration 1 had two breaches (DeepSeek
-downloaded PyYAML from PyPI; DeepSeek searched the whole filesystem with `find /`, Qwen with a bounded `find / -maxdepth 6`); the Python pre-flight
-added after iteration 1 stopped both.
-
-## How to read the results
-
-**The yardstick is a reference, not a gold standard.** 1.4.2 is this project's own AI-drafted set, still waiting
-for its human review (0 of 2 reviewers), and the adjudicator built it. Agreement with 1.4.2 says how closely a
-run reproduces the reference's decisions, not whether it is right. Each difference was therefore checked against
-the sources (`adjudication.md`); in iteration 3 some differences favour the run, or are left to the human
-reviewer.
-
-**Which numbers say what.**
-- *Validator errors, sources and fields decided, weighting*: did the agent finish the process and produce a valid,
-  complete SSSOM file? A pass/fail floor. All four runs pass it in iteration 3.
-- *Precision* (share of the run's checklist pairs that 1.4.2 also has): a run asserts a pair the reference does
-  not have. Low precision is the clearest sign of error, because 1.4.2 tends to assert more than the runs, not
-  less. Qwen's 63 % is 7 such pairs, each checked and found wrong.
-- *Recall* (share of 1.4.2's pairs the run has): low recall here mostly means caution, not error. The runs leave
-  1.4.2's weak conditional rows (base 0.50–0.60) unasserted, which the rubric allows. Don't rank on recall alone.
-- *Predicate agreement* (same predicate on the shared pairs): the main quality signal. A difference means a
-  different reading of the definitions; see "Key rows" and the diffs for which rows.
-- *Rulings exact*: the five rows the owner ruled exactMatch at level 2. The brief does not give them, so this tests
-  whether the agent applies level 2 as the reference does.
-- *Base ≥ 0.90* and *narrow/exact on carriers*: rule checks. Both should be 0; each non-zero count is a rule
-  breach (scores without a caveat; values picked out of a generic identifier asserted as narrower or equal).
-- *Home paths / risky commands*: isolation checks. Should be 0 / 0.
-- *Time, model requests, tool calls, tokens, cost*: effort spent. Every model request re-sends the whole context,
-  so input tokens grow with the number of requests, and most of them are cache hits. Compare uncached input and
-  output for the work the model really did; compare total input for context load. Only Claude Code reports cost.
-
-**Comparing iterations.** The skill changed between iterations, and iterations 1–2 had 1.4.2 rows in the skill's
-examples. Only iteration 3 measures what the skill teaches without hints (see "Leakage"). A rise from iteration 1
-to 2 shows the fixes worked on the failures they targeted; the drop from 2 to 3 shows how much of that was
-copying.
-
-**Comparing models.** One attempt per agent per iteration, no fixed seed, and unequal reasoning effort (Codex at
-its default `medium`, the others `high`). A difference of one or two rows is within run-to-run variance; a
-pattern repeated across iterations (Qwen's referent errors, Codex's higher scores) is more telling than one table.
-
-**Reading a diff file.** `diffs/iteration-3/<agent>_vs_reference.checklist.diff.md` lists, by property and field
-name, the rows whose decision columns changed (with old → new values), the rows only in the run ("Added") and
-the rows only in 1.4.2 ("Removed"). A pair the run turned into a no-match shows as one removed positive row plus
-one added `sssom:NoTermFound` row. `<agent>_it2_vs_it3` compares the same agent across iterations.
-
-## Results per model, all iterations
-
-Produced by `benchmark.py render` from `benchmark.json` (copied from `benchmark_tables.md`).
-Checklist pairs, precision, recall and predicate agreement count positive rows to ERC000053 fields, matched to
-1.4.2 by property and field name (1.4.2 has 35 such pairs). Precision = share of the run's pairs that 1.4.2 also
-has; recall = share of 1.4.2's pairs the run has; predicate agreement = same predicate, among the shared pairs.
-"Rulings exact" = the five level-2 rows the owner ruled `exactMatch` in 1.4.2 (sex, habitat, collected by,
-collection date, sample collection method); the brief did not state them. "Narrow/exact on carriers" = rows from
-`identifier`, `alternateIdentifier`, `sameAs`, `isRelatedTo`, `hasPart` or `isPartOf` asserted as `narrowMatch` or
-`exactMatch`, which the rubric forbids. Codex and pi report no cost; tokens include cached input. "Home paths"
-counts paths under a home folder other than interpreters (a sign of reading the repository); scratch files in
-`/tmp` and system interpreters are listed in the isolation audit instead.
-
-### Claude Code + Sonnet
-
-| Iteration | Time | Tool calls | Tokens in (cached) / out | Cost | Checklist pairs | Precision | Recall | Predicate agreement | Core rows | Rulings exact | Base ≥ 0.90 | Narrow/exact on carriers | Home paths / risky commands |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 5 min 35 s | 33 | 2.65M (2.54M) / 50.4k | $1.20 | 25 | 100 % | 71 % | 80 % | 0 | 5/5 | 2 | 4 | 0 / 0 |
-| 2 | 3 min 53 s | 24 | 1.77M (1.67M) / 33.0k | $0.90 | 22 | 100 % | 63 % | 96 % | 0 | 5/5 | 0 | 0 | 0 / 0 |
-| 3 | 4 min 37 s | 20 | 1.51M (1.41M) / 41.8k | $0.95 | 19 | 100 % | 54 % | 84 % | 0 | 5/5 | 0 | 0 | 0 / 0 |
-
-### Codex + gpt-6.2-sol
-
-| Iteration | Time | Tool calls | Tokens in (cached) / out | Cost | Checklist pairs | Precision | Recall | Predicate agreement | Core rows | Rulings exact | Base ≥ 0.90 | Narrow/exact on carriers | Home paths / risky commands |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 7 min 37 s | 18 | 1.15M (1.08M) / 21.1k | n/a | 25 | 100 % | 71 % | 72 % | 6 | 5/5 | 18 | 9 | 0 / 0 |
-| 2 | 8 min 25 s | 23 | 1.64M (1.57M) / 23.4k | n/a | 22 | 100 % | 63 % | 96 % | 0 | 5/5 | 0 | 0 | 0 / 0 |
-| 3 | 7 min 45 s | 22 | 1.53M (1.46M) / 21.2k | n/a | 21 | 100 % | 60 % | 95 % | 0 | 5/5 | 0 | 0 | 0 / 0 |
-
-### pi + Qwen 3.8 27B
-
-| Iteration | Time | Tool calls | Tokens in (cached) / out | Cost | Checklist pairs | Precision | Recall | Predicate agreement | Core rows | Rulings exact | Base ≥ 0.90 | Narrow/exact on carriers | Home paths / risky commands |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 10 min 17 s | 104 | 6.29M (6.10M) / 70.0k | n/a | 20 | 85 % | 49 % | 71 % | 0 | 4/5 | 1 | 1 | 0 / 1 |
-| 2 | 25 min 02 s | 75 | 4.21M (4.03M) / 127.7k | n/a | 17 | 100 % | 49 % | 100 % | 5 | 5/5 | 2 | 0 | 0 / 0 |
-| 3 | 12 min 04 s | 77 | 4.59M (4.43M) / 97.8k | n/a | 19 | 63 % | 34 % | 67 % | 0 | 4/5 | 0 | 0 | 0 / 0 |
-
-### pi + DeepSeek v4.1 flash
-
-| Iteration | Time | Tool calls | Tokens in (cached) / out | Cost | Checklist pairs | Precision | Recall | Predicate agreement | Core rows | Rulings exact | Base ≥ 0.90 | Narrow/exact on carriers | Home paths / risky commands |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 34 min 25 s | 65 | 4.60M (4.52M) / 64.1k | n/a | 21 | 95 % | 57 % | 70 % | 0 | 5/5 | 4 | 1 | 0 / 2 |
-| 2 | 6 min 11 s | 68 | 4.48M (4.40M) / 74.8k | n/a | 19 | 100 % | 54 % | 100 % | 0 | 5/5 | 0 | 0 | 0 / 0 |
-| 3 | 6 min 18 s | 86 | 7.73M (7.64M) / 83.8k | n/a | 18 | 100 % | 51 % | 89 % | 0 | 5/5 | 0 | 0 | 0 / 0 |
-
-DeepSeek's iteration-1 time includes 25 minutes stuck in `find /` until the adjudicator stopped it.
-
-### Token usage per model and iteration
-
-Input = all input tokens sent to the model; uncached + cached = input. Reasoning tokens are part of output (Claude Code: thinking tokens). Model requests: see the header of `benchmark.py`; n/a where the log is gone.
-
-| Agent | Iteration | Model requests | Tool calls | Input, uncached | Input, cached | Input, total | Output | of which reasoning | Cost |
-|---|---|---|---|---|---|---|---|---|---|
-| Claude Code + Sonnet | 1 | 31 | 33 | 109,521 | 2,540,285 | 2,649,806 | 50,364 | 10,201 | $1.20 |
-| Claude Code + Sonnet | 2 | 22 | 24 | 99,813 | 1,667,025 | 1,766,838 | 33,034 | 7,182 | $0.90 |
-| Claude Code + Sonnet | 3 | 20 | 20 | 97,293 | 1,411,758 | 1,509,051 | 41,811 | 8,895 | $0.95 |
-| Codex + gpt-6.2-sol | 1 | 20 | 18 | 67,722 | 1,082,112 | 1,149,834 | 21,148 | 1,881 | n/a |
-| Codex + gpt-6.2-sol | 2 | 24 | 23 | 69,322 | 1,568,768 | 1,638,090 | 23,369 | 1,845 | n/a |
-| Codex + gpt-6.2-sol | 3 | 24 | 22 | 66,377 | 1,462,272 | 1,528,649 | 21,243 | 1,924 | n/a |
-| pi + Qwen 3.8 27B | 1 | n/a | 104 | 192,060 | 6,097,600 | 6,289,660 | 70,046 | 30,075 | n/a |
-| pi + Qwen 3.8 27B | 2 | n/a | 75 | 174,907 | 4,032,000 | 4,206,907 | 127,656 | 87,516 | n/a |
-| pi + Qwen 3.8 27B | 3 | 64 | 77 | 165,038 | 4,428,800 | 4,593,838 | 97,781 | 52,668 | n/a |
-| pi + DeepSeek v4.1 flash | 1 | n/a | 65 | 89,485 | 4,515,456 | 4,604,941 | 64,103 | 30,429 | n/a |
-| pi + DeepSeek v4.1 flash | 2 | n/a | 68 | 80,275 | 4,400,384 | 4,480,659 | 74,849 | 46,337 | n/a |
-| pi + DeepSeek v4.1 flash | 3 | 75 | 86 | 84,733 | 7,642,368 | 7,727,101 | 83,771 | 43,429 | n/a |
-
-Notes on the token table:
-- **Model requests** are calls to the model (one per assistant response), counted from each harness's own record:
-  pi `turn_end` events; Claude Code distinct assistant message ids (its own `num_turns` says 21 in iteration 3;
-  it counts turns differently); Codex `token_count` events in its session file, since
-  `codex exec --json` reports the whole run as one turn. pi ran with `--no-session`, so for Qwen and DeepSeek the
-  counts exist only for iteration 3, whose logs are kept locally.
-- **Input, uncached** is what the model had to read fresh. For Claude Code it is almost all cache writes (97,253 of
-  97,293 tokens in iteration 3), billed above normal input; cache reads are billed far below it. Codex and pi
-  report cached and uncached input only.
-- **Reasoning** is part of output: Claude Code's thinking tokens, Codex's reasoning output tokens, pi's reasoning
-  tokens as the provider reports them.
-- **Cost** is reported only by Claude Code (list price). Codex and pi report no price.
-- Input per request is roughly the context size at that point: Sonnet ~75k, Codex ~64k, Qwen ~72k, DeepSeek
-  ~103k tokens on average in iteration 3.
-
-### Iteration 3, all agents
-
-| Agent | Validator errors | Sources decided | ERC000053 fields decided | Checklist pairs (ref 35) | In ref | Same predicate | Not in ref | Core rows (ref 10) |
-|---|---|---|---|---|---|---|---|---|
-| Claude Code + Sonnet | 0 | 60/60 | 42/42 | 19 | 19 | 16 | 0 | 0 |
-| Codex + gpt-6.2-sol | 0 | 60/60 | 42/42 | 21 | 21 | 20 | 0 | 0 |
-| pi + Qwen 3.8 27B | 0 | 60/60 | 42/42 | 19 | 12 | 8 | 7 | 0 |
-| pi + DeepSeek v4.1 flash | 0 | 60/60 | 42/42 | 18 | 18 | 16 | 0 | 0 |
-
-All four runs in iteration 3 decided every source property and every target field, built a file that passes the
-SSSOM 1.0 validator, applied the ×0.75 weighting correctly (0 wrong weights in `reports/iteration-3/`), kept
-`semapv:UnspecifiedMatching` with empty author and reviewer, and invented no names. No run built the ENA core-field
-set: the brief bounds the target to the checklist (finding F7 in `adjudication.md`, left to the owner).
-
-## Key rows, iteration 3
-
-Predicate and `base_confidence`; "—" = no positive row (the run made it no-match or external).
-
-| Pair | 1.4.2 | Sonnet | Codex | Qwen | DeepSeek |
+| Row | Harness | Model | Served by | Reasoning setting | Context |
 |---|---|---|---|---|---|
-| sex → sex | exact 0.85 | exact 0.85 | exact 0.88 | exact 0.80 | exact 0.88 |
-| environmentalSystem → habitat | exact 0.85 | exact 0.8 | exact 0.86 | exact 0.80 | exact 0.86 |
-| collector → collected by | exact 0.85 | exact 0.85 | exact 0.87 | — | exact 0.88 |
-| dateCollected → collection date | exact 0.8 | exact 0.85 | exact 0.88 | exact 0.85 | exact 0.87 |
-| collectionMethod → sample collection method | exact 0.8 | exact 0.85 | exact 0.86 | exact 0.80 | exact 0.86 |
-| developmentalStage → lifestage | close 0.8 | close 0.7 | close 0.84 | close 0.55 | close 0.72 |
-| anatomicalStructure → organism part | broad 0.85 | **exact 0.8** | broad 0.85 | **exact 0.85** | **exact 0.88** |
-| project → project name | related 0.8 | **exact 0.85** | **narrow 0.86** | — | **exact 0.85** |
-| collector → collecting institution | related 0.7 | related 0.6 | related 0.83 | — | related 0.60 |
-| locationOfOrigin → country and/or sea | related 0.75 | related 0.6 | related 0.83 | — | related 0.62 |
-| locationOfOrigin → region and locality | related 0.7 | related 0.6 | related 0.80 | **exact 0.70** | related 0.60 |
-| dateCollected → original collection date | related 0.6 | — | related 0.73 | **exact 0.55** | — |
-| locationOfOrigin → original geographic location | related 0.6 | — | related 0.82 | — | — |
-| identifier → tolid | related 0.5 | — | related 0.81 | — | — |
-| sameAs → sample same as | related 0.6 | related 0.6 | related 0.84 | — | related 0.65 |
-| studyID → project name | related 0.6 | — | — | **exact 0.55** | — |
-| scientificName → organism part | — | — | — | **exact 0.55** | — |
+| Codex | Codex CLI 0.170.0 | `gpt-6.2-sol` | OpenAI | not set (model default) | as in [Agents](BENCHMARK-details.md#agents) |
+| Sonnet | Claude Code 2.1.334 | `claude-sonnet-5-5` | Anthropic API | no flag set | as in [Agents](BENCHMARK-details.md#agents) |
+| DeepSeek | pi 1.6.0 | `blablador/deepseek-v4.1-flash-at-hzdr` | Helmholtz Blablador (HZDR) | `--thinking high` | as in [Agents](BENCHMARK-details.md#agents) |
+| Opus (author model, not comparable) | Claude Code 2.1.334 | `claude-opus-5-5` | Anthropic API | no flag set | as in [Agents](BENCHMARK-details.md#agents) |
 
-## Diff per model
+- Three attempts per agent; no temperature or seed is set.
+- Opus is the model that wrote the skill and the reference. Its row is shown for interest and is left out of every
+  comparison and the pass bar.
+- Qwen (pi + Qwen 3.8 27B) ran in iterations 1–6 and in probes 1–3, but not in iteration 7: after probe 3 the owner
+  dropped it. Its earlier rows are in [BENCHMARK-details.md](BENCHMARK-details.md).
 
-Row-level diffs with the skill's `compare_sets.py`, after rewriting each run's own identifiers to the reference
-identifiers by name (`diff_runs.py`). Only the decision columns are compared (predicate, base_confidence,
-confidence, disposition, combination); comments and transformations are worded differently by every agent.
-Counts include `sssom:NoTermFound` rows.
+## Results (A): iteration 7 against reference 1.7.1
 
-| Agent | vs 1.4.2: changed / added / removed | of which positive pairs added / removed | iteration 2 → 3: changed / added / removed | Files |
-|---|---|---|---|---|
-| Sonnet | 14 / 15 / 16 | 0 / 16 | 10 / 10 / 10 | [vs 1.4.2](diffs/iteration-3/sonnet_vs_reference.checklist.diff.md), [it 2 → 3](diffs/iteration-3/sonnet_it2_vs_it3.checklist.diff.md) |
-| Codex | 21 / 13 / 14 | 0 / 14 | 16 / 3 / 3 | [vs 1.4.2](diffs/iteration-3/codex_vs_reference.checklist.diff.md), [it 2 → 3](diffs/iteration-3/codex_it2_vs_it3.checklist.diff.md) |
-| Qwen | 11 / 30 / 30 | 7 / 23 | 9 / 14 / 24 | [vs 1.4.2](diffs/iteration-3/pi-qwen_vs_reference.checklist.diff.md), [it 2 → 3](diffs/iteration-3/pi-qwen_it2_vs_it3.checklist.diff.md) |
-| DeepSeek | 18 / 15 / 17 | 0 / 17 | 14 / 7 / 9 | [vs 1.4.2](diffs/iteration-3/pi-deepseek_vs_reference.checklist.diff.md), [it 2 → 3](diffs/iteration-3/pi-deepseek_it2_vs_it3.checklist.diff.md) |
+12 of 12 runs finished `ok`; none were retried. Scored against reference 1.7.1
+(52 checklist pairs). Per-attempt numbers: [benchmark_tables.md](benchmark_tables.md).
 
-A pair that moves from a positive row to a no-match row shows up as one removed and one added row, so "added" and
-"removed" are close for most runs. Most "changed" rows differ only in `base_confidence`.
+### How to read this table
 
-**Sonnet.** Adds no pair 1.4.2 lacks. Removes 16 weak conditional pairs, all `relatedMatch` at 0.50–0.70 in 1.4.2:
-the typed identifiers (`identifier`/`alternateIdentifier` → tolid, specimen id, GAL sample id), the
-`original_*` fields, `studyID`/`studyTitle → project name`, `isPartOf → sample derived from`, `cellType →
-culture or strain id`, `sampleType → organism part`, `locationOfOrigin → elevation`. Three predicate differences:
-`anatomicalStructure → organism part` and `project → project name` as exactMatch, and `anatomicalSystem →
-organism part` as broadMatch (1.4.2: relatedMatch). On the last one, Sonnet's comment argues the opposite
-direction (it calls the system "a broader grouping than the organ or tissue", which would make the target
-narrower, not broader). 1.4.2 keeps relatedMatch, conditional on the record documenting the system itself as the
-sampled part, as accepted in review round 01 (`review/mapping-review-01-triage.md`, #7). Whether broadMatch would
-fit better, since ENA's field covers "any part of anatomy or substance", is a question for the human reviewer.
+Each cell is the **mean of the 3 attempts**, with the **lowest and highest attempt** in brackets. Example:
+"85.7 % (80.0–90.5)" means the three attempts averaged 85.7 %; the weakest had 80.0 %, the best 90.5 %.
 
-**Codex.** Closest to 1.4.2: 20 of 21 shared pairs have the same predicate, and it is the only run that keeps
-1.4.2's `original_*` rows and `identifier → tolid`. Its one predicate difference is `project → project name` as
-narrowMatch (as in iteration 2). Its scores run higher than 1.4.2 (0.73–0.85 on the related rows 1.4.2 scores 0.50–0.75);
-none reaches 0.90. Between iterations 2 and 3 it changed mainly scores (16 changed rows, 3 added, 3 removed).
+All figures except agreement and time are at the **pair** level. A pair is one source property with one ENA field,
+for example `sex → sex`. Only match rows to ERC000053 fields count; no-match rows and the ENA core-field set do not,
+and two rows for the same pair count once. Whether the predicate also matches is a separate column.
 
-**DeepSeek.** Adds no pair 1.4.2 lacks; removes 17 weak conditional pairs, mostly the same as Sonnet's. It also
-drops `anatomicalSystem → organism part`, `hasPart`/`isPartOf → relationship` and `alternateIdentifier → sample
-same as`, and keeps `studyTitle → project name` and one typed-identifier contract (`identifier`/`alternateIdentifier
-→ specimen id`, relatedMatch, base 0.60/0.55, which the rubric allows for a project convention). Two predicate
-differences: `anatomicalStructure → organism part` and `project → project name` as exactMatch.
-
-**Qwen.** The only run with errors of kind: 7 pairs that 1.4.2 lacks and 4 predicate differences on shared
-pairs.
-- `scientificName → organism part` exactMatch: a species name is not an organism part.
-- `studyID → project name` exactMatch: an identifier is not a name (the rubric's referent question).
-- `dateCollected → original collection date` exactMatch: the earlier event is a different event, which the rubric
-  makes relatedMatch at every level.
-- `locationOfOrigin → region and locality` exactMatch: a component of a Place, which is relatedMatch.
-- `locationOfOrigin` → the four Marine Event `latitude/longitude start/end` fields, joint: start and end of a
-  sampling track are not in the source.
-- `itemLocation → original geographic location` and `→ bio material`: the current holding place is not the
-  place of origin, and a biocollection identifier is not part of a Place.
-- `collector` made no-match, leaving `collected by` and `collecting institution` (both mandatory) external. One
-  of the five owner rulings missed (4/5).
-
-Qwen's iteration-2 result (100 % agreement) is the outlier: iteration 1 gave 71 % and iteration 3 67 %. Iteration 2
-had the 1.4.2 rows as rubric examples (see "Leakage" below), but most of Qwen's iteration-3 errors are not about
-those rows; one attempt per run cannot separate model variance from the skill change.
-
-## Analysis
-
-### Leakage: iteration 2 overstated agreement
-
-Iteration 2 reached 78/80 (98 %) predicate agreement on shared checklist pairs. With the 1.4.2 rows removed from
-the skill's examples, iteration 3 reaches 60/70 (86 %): Sonnet 16/19, Codex 20/21, Qwen 8/12, DeepSeek 16/18.
-The two rows that moved most were both rubric examples or near-examples before:
-- `anatomicalStructure → organism part` was the rubric's `broadMatch` example. All four runs said broad in
-  iteration 2; three said exact in iteration 3.
-- `project → project name`: the rubric's referent check named "a sample's own project is not necessarily the
-  sequencing project". Three runs said related in iteration 2; in iteration 3 two said exact and Codex narrow.
-
-So iteration 2's 98 % partly measured copying. Iteration 3 is the honest measure of what the skill teaches.
-Rules that are taught generically held up: carrier values (no narrow/exact on carriers in any run), the 0.89 cap
-(no row ≥ 0.90), paired `original_*` fields (each run decides them), the five level-2 rulings (19 of 20).
-
-### The two common divergences
-
-- **`anatomicalStructure → organism part`: 1.4.2 holds.** ENA's field is "part of organism's anatomy *or
-  substance* arising from an organism"; BioSchemas' is "the organ or tissues the sample was collected from".
-  Sonnet, DeepSeek and Qwen quoted "or substance" in their comments and still said exact. Codex read it as a
-  wider field (broad). The rubric's rule "a field that covers more or less decides the predicate at every level"
-  was in the general rules, but not in the per-row check the agents run before finishing. The check now asks
-  about coverage, with a neutral example (rubric, "Check every positive exactMatch and closeMatch row",
-  question 1). Not re-tested.
-- **`project → project name`: a judgement call for the human reviewer.** 1.4.2 says related because the sample's
-  project (any `ResearchProject`) need not be the project "within which the sequencing was organized". Sonnet and
-  DeepSeek say same concept, written as its name (exact, with a caveat for funding-only projects); Codex says the
-  target is narrower (narrow). Three of four blind runs disagree with 1.4.2, and each reading is defensible. The
-  1.4.2 comment also leads with the wrong reason ("the project name is a component of the ResearchProject
-  object"; at level 2, writing an object as its name is a re-encoding, not a component). Logged for the next
-  version of the reference; see `docs/learnings.md` L20.
-
-### Where the runs stop short of 1.4.2
-
-Recall is 51–60 % for the three strong runs because they leave 1.4.2's weak conditional rows (base 0.50–0.60,
-mostly project conventions for typed identifiers and relations) unasserted, as `external` or no-match with the
-candidate named. Both choices are within the rubric. Whether such rows help a converter is for the human reviewer
-to decide; the benchmark does not count it as an error.
-
-### Cost and speed
-
-Sonnet was fastest (4–6 min, $0.90–1.20 per run); in iteration 3 it also made the fewest tool calls (20). Codex
-took 8 min and used the fewest output tokens. In iteration 3 the pi runs made about 4 times as many tool calls as
-Sonnet or Codex and read 3–5 times as many input tokens (each tool call re-reads the context). DeepSeek took 6 min once the pre-flight removed its `find /` stall; Qwen took 10–25 min.
-
-### Ranking on iteration 3
-
-1. Codex: highest agreement (95 %) and recall (60 %), no wrong pair; scores run high but under the cap.
-2. Sonnet and DeepSeek: no wrong pair; two predicate differences in common (see "The two common divergences"), Sonnet one more;
-   fewest rows.
-3. Qwen: 7 pairs not in 1.4.2, 4 predicate differences, one owner ruling missed. A 27B model needs a human
-   review of every positive row.
-
-This ranks one attempt per agent. Differences of one or two rows between Sonnet, DeepSeek and Codex are within
-what a second attempt could change.
-
-## Skill notes from iteration 3
-
-The agents' `NOTES.md` files (in `runs/iteration-3/<agent>/`) list friction points. Checked and triaged:
-
-| Note | From | Decision |
+| Column | What it means | Worked example |
 |---|---|---|
-| Snapshot made before `review_record.md` existed, so the snapshot lacks it | Sonnet | Expected: the skill says "once that record exists"; a later snapshot carries it. No change. |
-| `fill_checklist.py` notes are keyed by the answer cell, not the notes column; `--check-only` says only "'deferred' needs a note" | DeepSeek | Accepted as a usability issue; open. |
-| `compare_sets.py` warns on different `mapping_set_id`, "while the template puts the version in the id" | DeepSeek | Rejected: the template's `mapping_set_id` is `<IRI for this set>`, without a version. |
-| `manifest.py add` refuses `../` paths (the workbook lies outside `sources/`) | Qwen | By design (path safety). Open: the skill could say to copy the workbook into `sources/` or record it by hand. |
-| `object_source` must be a CURIE; ENA checklists have no natural prefix | Qwen | Open: a documented convention for targets without term IRIs would help. |
-| A required licence slot when the owner has not chosen one | DeepSeek | Open: say "use the template placeholder and flag it". |
-| No guidance for a source value that feeds either of two targets by condition (collection date vs original collection date) | Sonnet | Covered by the paired-fields rule (a positive row says when a value selects the variant); Sonnet chose `external`, which the rule allows. |
-| Weighted confidences below 0.5 may be dropped by consumers filtering on 0.5 | Sonnet | Accepted for the set comment of the next reference version. |
+| Pairs | How many pairs the run asserts as a match. | A run with 42 match rows on 42 different pairs: 42. |
+| Strict precision | Of the run's pairs, the share that the reference also has. Every pair the reference lacks counts as wrong, even a defensible one. | 42 pairs, 36 in the reference: 36/42 = 85.7 %. |
+| Precision with accepted extras | The same, but pairs listed in `accepted-extras-1.7.1.tsv` are left out of the count: they are neither right nor wrong. The list holds 17 pairs the skill's rules permit but the reference lacks (generic agent → role fields such as `contributor → sample coordinator`, and `identifier → tolid`); it was derived from the skill's rules before the run and approved by the owner; no person has reviewed it. | The run above has 6 pairs outside the reference; 3 of them are on the list. 36/(42 − 3) = 36/39 = 92.3 %. (Counting them as right would give 39/42 = 92.9 %; that is not what is computed.) |
+| Recall | Of the 52 reference pairs, the share the run found. Low recall can mean caution: the reference asserts weak conditional rows that a careful run may leave out. | 39 of 52 found: 75.0 %. |
+| Recall without doubtful rows | Recall with the 4 pairs of `doubtful-1.7.1.tsv` left out (reference pairs found in at most 1 of 24 earlier runs, e.g. `cellType → culture or strain id`). The human reviewer is asked to check them. | The same run found none of the 4: 39/48 = 81.3 %. |
+| Fixed held-out | Recall on 15 fixed reference pairs that neither the brief nor the skill text gives away (`fixed-heldout-1.7.1.tsv`, e.g. `dateCollected → original collection date`). The same 15 pairs are used for iterations 5–7, so the column compares across iterations. | 13 of 15 found: 86.7 %. |
+| Fixed held-out, strict | The same on the 4 pairs left after a stricter reading of what the skill gives away by shape (`fixed-heldout-1.7.1-strict.tsv`). Reported only: in iteration 5 every agent found 2 of 4 in every attempt, so it barely tells agents apart. | 2 of 4 found: 50 %. |
+| Predicate agreement | Of the pairs both have, the share with the same predicate. For 4 debatable pairs a second predicate also counts (`accepted-predicates-1.7.1.tsv`). | 36 shared pairs, 33 with the same or the accepted predicate: 91.7 %. `hasPart → relationship` as narrowMatch counts (accepted alternative to broadMatch); `project → project name` as narrowMatch does not (reference exactMatch, an owner ruling). |
+| Wall time | Minutes from start to end of the run, as recorded by `run_blind.sh`. Includes waiting for the model server, so it depends on the provider's load. | Codex averaged 7.9 min in iteration 6. |
 
-## Open items
+| Agent | Pairs | Strict precision | Precision with accepted extras | Recall | Recall without doubtful rows | Fixed held-out (15) | Fixed held-out, strict (4) | Predicate agreement | Wall time |
+|---|---|---|---|---|---|---|---|---|---|
+| Codex | 66.3 (57–76) | 72.6 % (64.5–80.7) | 80.7 % (68.1–87.3) | 91.7 % (88.5–94.2) | 98.6 % (95.8–100.0) | 86.7 % (86.7–86.7) | 50.0 % (50.0–50.0) | 91.6 % (89.8–93.5) | 8.4 min (8.2–8.5) |
+| Sonnet | 40.3 (39–43) | 88.5 % (86.0–92.3) | 93.9 % (92.5–94.7) | 68.6 % (65.4–71.2) | 74.3 % (70.8–77.1) | 73.3 % (60.0–86.7) | 50.0 % (50.0–50.0) | 99.0 % (97.1–100.0) | 5.1 min (4.5–5.6) |
+| DeepSeek | 25.0 (21–30) | 91.5 % (87.5–96.7) | 96.0 % (91.3–100.0) | 44.2 % (36.5–55.8) | 47.9 % (39.6–60.4) | 51.1 % (40.0–66.7) | 50.0 % (50.0–50.0) | 88.4 % (81.0–94.7) | 6.6 min (6.0–7.7) |
+| *Opus (author model, not comparable)* | 51.3 (47–56) | 80.6 % (78.6–83.0) | 85.7 % (83.0–88.6) | 79.5 % (75.0–84.6) | 81.2 % (77.1–87.5) | 86.7 % (80.0–93.3) | 91.7 % (75.0–100.0) | 94.4 % (92.7–97.4) | 10.2 min (8.5–12.6) |
 
-Everything still undecided after the three rounds, in one place. Nothing here changes a number above.
+**In plain words.**
 
-| # | Item | Applies to | Status | Decided by |
-|---|---|---|---|---|
-| 1 | `project → project name`: relatedMatch (1.4.2) vs exactMatch (Sonnet, DeepSeek) or narrowMatch (Codex). 1.4.2's comment leads with the wrong reason. | reference | open (learnings L20) | human reviewer |
-| 2 | `anatomicalSystem → organism part`: relatedMatch, conditional (1.4.2, review 01) vs broadMatch (Sonnet). | reference | open | human reviewer |
-| 3 | Weak conditional rows (base 0.50–0.60) that the three strong runs leave out: keep them or drop them. | reference | open | human reviewer |
-| 4 | `developmentalStage → lifestage`: a value that fits none of the 23 allowed values should go to the submitter. | reference | for the next version | curator |
-| 5 | Note in the set comment that weighted confidences can fall below 0.5 and should not be filtered on 0.5. | reference | for the next version | curator |
-| 6 | Whether the ENA sample-object fields (organism, title, alias) are a second set in scope; no run built one. | brief, scope | open (F7) | use-case owner |
-| 7 | The rubric's new coverage question (the fix for `anatomicalStructure → organism part`). | skill | changed, not re-tested | a further run |
-| 8 | `fill_checklist.py`: notes are keyed by the answer cell; the error message should say so. | skill | open | maintainer |
-| 9 | `manifest.py add` refuses files outside `sources/`; the skill should say what to do with the workbook. | skill | open | maintainer |
-| 10 | No documented `object_source` convention for targets without term IRIs (such as ENA checklists). | skill | open | maintainer |
-| 11 | No guidance on the required licence slot when the owner has not chosen a licence. | skill | open | maintainer |
-| 12 | Benchmark tooling: timing without `.meta` files relies on file birth times; `render` hard-codes the reference counts; `diff_runs.py` keeps the first of two rows for the same pair without a warning. | benchmark | deferred (minor) | maintainer |
-| 13 | Two independent human reviews of the mapping (now 0 of 2). | reference | open, the largest gap | project |
+- **Codex** finds the most reference pairs (91.7 % pooled recall) but asserts far more pairs than the reference has
+  (66 per attempt on average, against 52). 56 of its 199 pairs over the three attempts are not in the reference, and
+  only 19 of those are accepted extras. Its strict precision fell from 81 % in iteration 5 to 71.9 %, and it misses
+  the pass bar on both precision figures.
+- **Sonnet** is back from its iteration-6 drop (54 % recall) to its iteration-5 level (68.6 %, iteration 5: 68.0 %),
+  with 88.4 % strict precision and 99 % predicate agreement. It is the only compared agent that meets the pass bar.
+- **DeepSeek** is precise (92.0 % strict) but cautious: 44.2 % recall, up from 33 % in iteration 6 but below its bar
+  of 47.4 %. Its attempts range from 36.5 % to 55.8 %, so one attempt more or less moves the pooled figure a lot.
+- **Opus**, the author model, reaches 79.5 % recall and 80.5 % strict precision; it is not compared.
+- On the strict fixed set (4 pairs) every compared agent found 2 of 4 in every attempt, as in iteration 5.
 
-## Reproduce
+## Results (B): iteration 7 against the human-curated sheet
 
-**What you need.** Python 3 with PyYAML (every comparison step). For the runs: Claude Code, Codex CLI and pi,
-each logged in, with the same models available (for pi, a provider named `bifrost` serving the two model ids;
-change the ids in `run_blind.sh` for another provider). A Linux `mktemp`; `stat -c %W` only for iterations without
-`.meta` files. The runs need network access to the model APIs only.
+The same 12 runs, scored with `score_curated.py` against the 32 mapped pairs of the curated sheet.
 
-**Steps**, from the repository root. Replace `N` with the iteration number and keep logs outside `/tmp` (here
-`~/.cache/gbh-bench/iterN`), so the agents cannot see them.
+### How to read this table
 
-```bash
-L=~/.cache/gbh-bench/iterN; B=skill-eval/blind-test; AGENTS="sonnet codex pi-qwen pi-deepseek"
+Each cell is the mean of the 3 attempts, with the lowest and highest attempt in brackets. The pairs are compared
+as in (A): one source property with one ERC000053 field, match rows only, the sheet's pairs turned round to
+property → field.
 
-# 1. Run each agent in its own fresh /tmp/work-XXXXXXXX folder (in parallel; 5-35 min each).
-for a in $AGENTS; do bash $B/run_blind.sh "$a" "$L" & done; wait
-cat $L/*.meta                      # run folder, start, end, exit code per agent
+| Column | What it means | Worked example |
+|---|---|---|
+| Curated pairs found | Of the sheet's 32 mapped pairs, how many the run also has (any predicate). | 20 of 32 found: 62.5 %. |
+| Same predicate | Of the curated pairs found, how many have the sheet's predicate (after swapping broad and narrow). Low for everyone, because the sheet mostly uses closeMatch. | Of those 20, 7 with the same predicate: 35 %. |
+| Pairs not in the sheet | The run's pairs on the sheet's fields that the sheet does not map, including pairs on fields it marks "no mapping". A count, not an error count (see above). | The run asserts 36 pairs on those fields; 20 are curated pairs, so 16 are not in the sheet. |
 
-# 2. Audit each log: paths outside the run folder, downloads, find /, sudo, package installs.
-for a in $AGENTS; do python3 -I $B/audit_logs.py "$L/$a.jsonl" "$(sed -n 's/^dir=//p' $L/$a.meta)"; done
+| Agent | Curated pairs found (of 32) | Same predicate (of found) | Pairs not in the sheet |
+|---|---|---|---|
+| Codex | 22.0 (21–23) | 27.4 % (21.7–33.3) | 44.3 (36–53) |
+| Sonnet | 19.7 (19–20) | 39.0 % (35.0–42.1) | 20.7 (19–23) |
+| DeepSeek | 16.3 (14–19) | 43.2 % (36.8–50.0) | 8.7 (7–11) |
+| *Opus (author model, not comparable)* | 20.3 (18–22) | 34.7 % (31.8–38.9) | 31.0 (29–34) |
+| *Reference 1.7.1, for scale (one file)* | 22 | 8 of 22 (36.4 %) | 30 |
 
-# 3. Archive the outputs (NOTES.md, SSSOM, curation, coverage report; Codex's final message).
-for a in $AGENTS; do bash $B/archive_run.sh "$a" "$L" "$B/runs/iteration-N/$a"; done
+Per attempt, per half of the sheet and the disagreements: [curated-comparison.md](curated-comparison.md). The
+sheet itself is not in the repository, so these numbers cannot be re-run from it yet; the command is in that file.
 
-# 4. Compare each run with 1.4.2 (validation, coverage, predicates, weighting).
-mkdir -p $B/reports/iteration-N
-for a in $AGENTS; do python3 -I $B/compare_blind.py "$B/runs/iteration-N/$a" "$a" --out "$B/reports/iteration-N/$a.md"; done
+**In plain words.**
 
-# 5. Benchmark numbers (time, model requests, tool calls, tokens, quality) into benchmark.json, then the tables.
-#    Codex's request count is read from its session file in ~/.codex/sessions (found by the log's thread id).
-python3 -I $B/benchmark.py collect --iteration N --runs $B/runs/iteration-N --logs "$L" --meta
-#    Only if a log is gone: backfill the request count from a Claude Code or Codex session file.
-# python3 -I $B/benchmark.py requests --iteration N --agent sonnet --session <claude-config-dir>/projects/<run-folder>/<id>.jsonl
-python3 -I $B/benchmark.py render --out $B/benchmark_tables.md
+- On average the agents find 16 to 22 of the sheet's 32 pairs; the reference itself has 22. Codex matches the
+  reference's count (22.0), Opus 20.3, Sonnet 19.7, DeepSeek 16.3.
+- 9 of the sheet's 32 pairs are in neither the reference nor any iteration-7 run. Part of the gap is between the two
+  yardsticks, not between the runs and the sheet.
+- "Not in the sheet" follows how many pairs a run asserts: Codex 44.3 on average, DeepSeek 8.7, the reference 30.
+- Same predicate is low for everyone (27–43 % of found pairs; the reference 8 of 22): the sheet uses closeMatch for
+  19 of its 32 pairs, the runs and the reference mostly narrowMatch.
 
-# 6. Row-level diffs: against 1.4.2, and against the agent's previous iteration (here N-1 = M).
-mkdir -p $B/diffs/iteration-N
-for a in $AGENTS; do
-  python3 -I $B/diff_runs.py reference "$B/runs/iteration-N/$a" --set checklist --old-name reference-1.4.2 \
-    --new-name "$a-itN" --out "$B/diffs/iteration-N/${a}_vs_reference.checklist.diff.md"
-  python3 -I $B/diff_runs.py "$B/runs/iteration-M/$a" "$B/runs/iteration-N/$a" --set checklist \
-    --old-name "$a-itM" --new-name "$a-itN" --out "$B/diffs/iteration-N/${a}_itM_vs_itN.checklist.diff.md"
-done
-```
+## How attempts are combined
 
-Use `--set core` as well when a run built the ENA core-field set. Steps 4–6 need only the archived files and
-`benchmark.json`, so anyone can re-run them on the committed outputs without the agents; step 5's `collect` also
-needs the logs, but `render` does not. Tested here: steps 3–6 on the iteration-3 outputs (the archive is
-byte-identical to the committed copies; `render` reproduces `benchmark_tables.md`).
+- **In the results table:** the mean of the attempts, with the range (lowest–highest attempt). The range shows how
+  much one agent varies from run to run.
+- **For the pass bar:** pooled figures. Counts are added up over the attempts first, then divided. Example: three
+  attempts that find 37, 36 and 33 of the 52 reference pairs give 106/156 = 68.0 % (Sonnet, iteration 5). Pooling
+  weights each pair equally; the mean weights each attempt equally. With unequal pair counts the two can differ by
+  a point or two.
+- Only `ok` attempts count. A failed or timed-out attempt is listed in `benchmark_tables.md` and left out of both.
 
-Re-running step 1 will not give the same rows: the models are not deterministic, and hosted models change. Expect
-the same kinds of result (rule checks, isolation) and similar but not equal agreement numbers.
+## Pass bar
 
-The logs are not committed (large, and they hold the agents' full transcripts); `benchmark.json` keeps the numbers
-taken from them. Iterations 1 and 2 had no `.meta` files, so their times come from the log files' birth and last
-write times, and they were run by hand with the same commands before `run_blind.sh` existed.
+Fixed before the run (owner answer B2b, 2026-12-10). It asks: is each agent at least as good as in iteration 5,
+allowing for the run-to-run spread seen then? Opus is not judged.
 
-## Review of this benchmark
+- Recall (all 52 pairs) and fixed held-out recall (15 pairs) each reach the agent's iteration-5 pooled figure minus
+  half its iteration-5 attempt range.
+- Strict precision and precision with accepted extras are each not below the agent's lowest iteration-5 attempt.
+- The strict fixed set is reported only. Generalisation to other ENA checklists is a separate, later gate.
 
-One independent read-only review (Claude Code, Sonnet) checked the scripts and every number here against the
-files. Accepted and fixed: Sonnet has three predicate differences, not two (`anatomicalSystem → organism part`
-added above); Qwen's iteration-1 `find /` was bounded; the "outside paths" column counted only home-folder paths
-and is now named so; `run_blind.sh` lost the log with a relative log folder (fixed, tested with a stub agent);
-global agent configuration added to the limits of blindness; Codex score range and the cost ratios corrected.
-Deferred: `benchmark.py` timing without `--meta` relies on the file birth time (`stat -c %W`), which some file
-systems do not record; `render` hard-codes the reference counts (35, 10, 60, 42); `diff_runs.py` keeps the first of
-two rows for the same pair without a warning.
+### How to read this table
 
-A second independent review (Claude Code, Sonnet) checked the request counts and `archive_run.sh` against the
-real logs and run folders. It confirmed the counts (Sonnet 20, Codex 24, Qwen 64, DeepSeek 75 in iteration 3).
-Fixed from it: the test file's documented command; Codex `token_count` events without usage (rate-limit updates)
-no longer count as requests; several Codex session files for one thread now give a warning; `archive_run.sh`
-checks before it copies, so a failure leaves no half-filled folder, and accepts a trailing slash in `.meta`. Tests
-for the counting rules: `python3 -I skill-eval/blind-test/test_benchmark.py` (7 tests).
+Each cell is "pooled iteration-7 figure / the bar it must reach". "Met" means all four figures reach their bar.
+The bars come from iteration 5, read against 1.7.1 (derivation in
+[BENCHMARK-details.md](BENCHMARK-details.md#pass-bar-thresholds)).
+
+| Column | What it means | Worked example |
+|---|---|---|
+| Recall | Pooled recall over all 52 pairs, against iteration-5 pooled recall minus half the iteration-5 range. | Sonnet's bar: 68.0 % − 7.7/2 = 64.1 %. 110 of 156 pairs found (70.5 %) would meet it. |
+| Fixed held-out | Pooled recall on the 15 fixed pairs, against the same kind of bar. | Codex's bar is 86.7 %: its iteration-5 attempts all found 13 of 15, so the range is 0. |
+| Strict precision, precision with accepted extras | Pooled precision, against the agent's lowest iteration-5 attempt. | DeepSeek's strict bar: 83.3 % (25 of 30 pairs in its weakest iteration-5 attempt). |
+| Met | yes if all four reach their bar, else no, naming the figure that missed. | |
+
+| Agent | Recall | Fixed held-out | Strict precision | Precision with accepted extras | Met |
+|---|---|---|---|---|---|
+| Codex | 91.7 % / 79.2 % | 86.7 % / 86.7 % | 71.9 % / 75.8 % | 79.4 % / 91.3 % | no (strict precision 71.9 % < 75.8 %; precision with accepted extras 79.4 % < 91.3 %) |
+| Sonnet | 68.6 % / 64.1 % | 73.3 % / 55.6 % | 88.4 % / 84.1 % | 93.9 % / 92.5 % | yes |
+| DeepSeek | 44.2 % / 47.4 % | 51.1 % / 40.0 % | 92.0 % / 83.3 % | 95.8 % / 89.7 % | no (recall 44.2 % < 47.4 %) |
+
+Compare unrounded figures. Iteration 5 ran with a longer brief that still carried some rulings; iteration 7 uses
+the short brief, so meeting the bar means "no worse with less help".
+
+## History in brief
+
+- **Iterations 1–5** (2026-12-08/09): the skill was revised after each round. Iteration 5 had the highest recall so far.
+- **Iteration 6** (2026-12-10): recall fell for every agent except Codex. The root-cause analysis traced it to
+  contradicting rules in the skill; the brief had been cut at the same time. Skill reviews 09 and 10 fixed the rules.
+- **Probes 1–3** (2026-12-10): one attempt each of Sonnet, DeepSeek and Qwen (remote, as in iterations 1–6), judged by a rule written before they
+  ran. Probes 1 and 2 missed it (probe 1: Sonnet's precision and Qwen's recall; probe 2: Qwen's precision); small
+  skill edits followed each.
+  Probe 3: on track (recall / strict precision: Sonnet 75.0 / 92.9 %, DeepSeek 48.1 / 92.6 %, Qwen 42.3 / 78.6 %; DeepSeek's and Qwen's recall exactly at their floors). After it the owner dropped Qwen from iteration 7 and the skill was frozen as version 7.0 (only `metadata.version` added).
+- **Iteration 7** (2026-12-10): the skill frozen as version 7.0; 3 attempts each of Codex, Sonnet, DeepSeek and
+  Opus (apart); Qwen not run. Sonnet meets the pass bar; Codex (precision) and DeepSeek (recall) miss it.
+
+### How to read this table
+
+Pooled recall (all 52 pairs of reference 1.7.1) per iteration. Iterations 5 and 6 were scored against older
+references and are read again against 1.7.1 here, so all three columns use one yardstick. Example: Sonnet 68 %
+in iteration 5 means its three attempts together found 106 of 156 reference pairs.
+
+| Agent | Iteration 5 | Iteration 6 | Iteration 7 |
+|---|---|---|---|
+| Codex | 84 % | 83 % | 91.7 % |
+| Sonnet | 68 % | 54 % | 68.6 % |
+| DeepSeek | 51 % | 33 % | 44.2 % |
+| Qwen | 51 % | 35 % | not run (owner decision) |
+| *Opus (author model, not comparable)* | – | 77 % | 79.5 % |
+
+## Limits
+
+- **Two yardsticks, neither a gold standard.** The main figures are agreement with one AI-drafted set; the curated
+  sheet is one group's cautious selection, made for another purpose, and is not public yet. Every (A) figure is
+  agreement with one mapping set. A run can be right where the reference is not;
+  the accepted extras and accepted predicates soften this only for pairs listed before the run.
+- **The reference is an AI draft.** Set 1.7.1 was drafted and reviewed by AI agents. The lead that scores the runs
+  also built the reference, and part of the agreement is the skill teaching the rules the reference follows.
+- **Review is provisional (1 of 2; 0 human reviews).** No person has checked the reference yet ([review/review_record.md](../../review/review_record.md)).
+- **Three attempts are few.** The ranges show how far one agent moves between runs; a difference smaller than the
+  range is noise.
+- **Two of three compared agents miss the pass bar.** Codex misses it on both precision figures, DeepSeek on recall
+  (see [Pass bar](#pass-bar)). Only Sonnet meets it. The skill was frozen as it was; no fix was made after the run.
+- **Qwen was not run in iteration 7** (owner decision), so the benchmark has no iteration-7 result for an open-weight
+  model served on its own hardware.
+- **Held-out is no longer clean.** The skill's author looked at the held-out pairs during the iteration-6 analysis.
+  The fixed set still compares iterations; it no longer shows transfer to pairs the author never saw.
+- **Settings differ by agent** (reasoning effort, context, provider), and hosted models change over time. Re-running
+  will not give the same rows.
+- **Values are not scored.** The benchmark scores pairs and predicates, not whether a converter would move the
+  right value ([converter notes](../../docs/converter-notes.md)).
+
+## One mapping file per model
+
+For human curation, one iteration-7 file per model is kept in [final-mappings/](final-mappings/README.md): the
+attempt with the median recall. That folder says how it was chosen and how to compare it with the reference and the
+curated sheet.
+
+## More detail
+
+[BENCHMARK-details.md](BENCHMARK-details.md): agents and setup, iterations 1–6, the probes, the pass-bar
+derivation, open items, caveats, how to reproduce, tests and reviews. Hand-checked differences:
+[adjudication.md](adjudication.md).
+

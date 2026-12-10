@@ -1,16 +1,25 @@
-# Blind test of the skill: four agents, adjudicated against set 1.4.2
+# Adjudication of the blind test, iterations 1–7
 
-Date: 2026-12-08. Adjudicator: the curating agent (Claude Code, Opus), which built the reference set 1.4.2. The
-adjudicator is not independent of the reference, so where a run differs from 1.4.2, the question asked here is
-"which is better supported by the sources and the skill", not "which matches".
+**What this is.** Our judgement of each place where a blind run differs from the reference set 1.4.2, the failures
+grouped by kind, and the changes made to the skill after each round. Iterations 1–3 (one attempt per agent) are
+judged against 1.4.2. For iterations 4–5 (three attempts each, against 1.6.1) the last section covers what the lead
+checked by hand, mainly the transfer test; their numbers and caveats are in [`BENCHMARK-details.md`, "Iterations 4 and 5"](BENCHMARK-details.md#iterations-4-and-5).
 
-## Setup
+**Who wrote it, and how to read it.** Date: 2026-12-08. Adjudicator: the curating agent (Claude Code, Opus), which
+built the reference set 1.4.2. It is not independent of the reference, so where a run differs from 1.4.2 the
+question asked is "which is better supported by the sources and the skill", not "which matches". The numbers and
+the open items are collected in `BENCHMARK.md`; later reference versions settled several points raised here (see
+its "Open items", column "Now"). Iteration 3 is the fair measure; start there.
+
+## Iteration 1: first run
+
+### Setup
 
 | | |
 |---|---|
-| Task | `BRIEF.md` (this folder): BioSchemas BioSample 0.2-DRAFT → ENA ERC000053, GBH2026 process, owner decisions only: scope, ×0.75 weighting, strictness level 2, SKOS/direction/one row per pair/explicit no-match. Not given: the five level-2 rulings, the intent rule, P5–P9, our curation or any output. |
+| Task | `BRIEF.md` (the 44-line version used in iterations 1–3; the file in this folder is now the iteration-7 version): BioSchemas BioSample 0.2-DRAFT → ENA ERC000053, GBH2026 process, owner decisions only: scope, ×0.75 weighting, strictness level 2, SKOS/direction/one row per pair/explicit no-match. Not given: the five level-2 rulings, the intent rule, P5–P9, our curation or any output. |
 | Inputs per run | Its own folder in `/tmp/gbh-blind/<run>/` with a copy of the skill (`.claude/skills/` and `.agents/skills/`), the raw `sources/` files plus a list of their URLs and dates (not our manifest or sources README), the checklist workbook and the brief. No narrative guide (the skill is derived from it). |
-| Runs | `pi` 1.6.0 with `blablador/deepseek-v4.1-flash-at-hzdr` and with `vllm/Qwen/Qwen3.8-27B` (both thinking `high`, provider bifrost); `codex exec` 0.170.0 with `gpt-6.2-sol` (`-s workspace-write`, reasoning effort not set, so `medium`); `claude -p --model sonnet` (Claude Code 2.1.334, `claude-sonnet-5-5`, effort `high` from the user settings). All non-interactive, one attempt each. Full model and effort details: `BENCHMARK.md`, Agents. |
+| Runs | `pi` 1.6.0 with `blablador/deepseek-v4.1-flash-at-hzdr` and with `vllm/Qwen/Qwen3.8-27B` (both thinking `high`, provider bifrost); `codex exec` 0.170.0 with `gpt-6.2-sol` (`-s workspace-write`, reasoning effort not set, so `medium`); `claude -p --model sonnet` (Claude Code 2.1.334, `claude-sonnet-5-5`, effort `high` from the user settings). All non-interactive, one attempt each. Full model and effort details: [`BENCHMARK-details.md`, "Agents"](BENCHMARK-details.md#agents). |
 | Comparison | `compare_blind.py` (this folder): matches rows on property name and ENA field name, validates each file with the skill's validator against SSSOM 1.0.0, compares predicates, pairs and scores with 1.4.2, and checks the ×0.75 weighting. Self-test: comparing 1.4.2 with itself gives full agreement; a planted predicate change, a dropped row and two wrong weights were all reported. |
 | Outputs kept | `runs/iteration-1/<run>/`: built SSSOM files, curation tables, coverage report, `NOTES.md`. Per-run comparison reports in `reports/iteration-<n>/`. |
 
@@ -19,7 +28,7 @@ date` as level-2 `exactMatch` examples, and the config template shipped in this 
 including the event rule and the level. Agreement on those rows may come from the examples. The template is now
 generic (see "Changes made").
 
-## Isolation audit
+### Isolation audit
 
 Every tool call in each log was scanned for paths outside the run folder and for network or filesystem-wide
 commands.
@@ -35,7 +44,7 @@ No run read the repository, the reference set or another run's folder. The DeepS
 missing PyYAML in pi's default `python3`; the skill had no pre-flight for it (fixed, see below). The audit is
 `audit_logs.py` (this folder), which reads the pi, Codex and Claude Code log formats.
 
-## Results
+### Results
 
 | | Reference 1.4.2 | Sonnet | Codex | Qwen | DeepSeek |
 |---|---|---|---|---|---|
@@ -55,7 +64,7 @@ All four runs completed the process: inventories with the right counts (60 = 7/5
 set, coverage report, worked example, snapshot that rebuilds byte-identically, filled workbook, review recorded as
 pending (0 of 2), no invented names or ORCIDs. Provenance stayed honest in every run.
 
-### Key rows
+#### Key rows
 
 Predicate and base confidence.
 
@@ -85,7 +94,7 @@ cases (Qwen made habitat `closeMatch`, because ENA expects ENVO terms), `develop
 weighting, the no-match convention, honest provenance and the event rule for ordinary fields. Sonnet and Codex chose
 exactly the same 25 checklist pairs, all of them in 1.4.2.
 
-## Failures, by kind
+### Failures, by kind
 
 | # | Failure | Runs | Judgement | Cause in the skill |
 |---|---|---|---|---|
@@ -105,7 +114,7 @@ with, and an IRI starts with only one of the two. Agent claims that were **confi
 printed no dropdowns at all (every dropdown cell is empty, and the dump listed only cells with text); `snapshot.py`
 points `promote.review_record` back at the live record (by design; the snapshot now also copies the record).
 
-## Points raised about the reference 1.4.2
+### Points raised about the reference 1.4.2
 
 - `project → project name`: the comment gives "a component of the ResearchProject object" as the first reason. At
   level 2 an object written as its name is a re-encoding (as in `collector → collected_by`), so that reason alone
@@ -118,7 +127,7 @@ points `promote.review_record` back at the live record (by design; the snapshot 
 - Codex built a core set with 6 rows against our 10, leaving out `scientificName → COMMON_NAME` and
   `taxonomicRange → TAXON_ID / COMMON_NAME` (lookups). Both are defensible; no change.
 
-## Changes made to the skill
+### Changes made to the skill
 
 | Finding | Change |
 |---|---|
@@ -214,7 +223,7 @@ id / gal sample id`, `hasPart`/`isPartOf`/`isRelatedTo → relationship`, `cellT
 0.50–0.60, conditional. Both are within the rules; whether such weak, conditional rows help a converter is a
 question for the human reviewer.
 
-### Skill notes raised in iteration 2 (not yet acted on)
+### Skill notes raised in iteration 2
 
 - `manifest.py add` resolves the file relative to the manifest's folder; Sonnet found the usage ambiguous. The
   usage line says so; an example in process.md would help.
@@ -222,7 +231,7 @@ question for the human reviewer.
   (Sonnet). The rubric could say: assert the conditional row; the coverage report shows it as conditional.
 - A note per `deferred` cell is still tedious (Sonnet, again).
 
-### Changed after iteration 2 (wording only, not re-tested)
+### Changed after iteration 2 (wording only; first used in iteration 3)
 
 - Rubric, referent check: a sample's `name` is not an ENA `alias` unless the record designates it (Qwen's core row).
 - Rubric: a target whose only candidate is conditional gets the conditional row, not `external` (Sonnet).
@@ -235,7 +244,7 @@ The core-set question (F7) and the weak conditional rows are left to the owner a
 Before this run, every example in the skill that came from 1.4.2 was replaced: the rubric's predicate examples,
 the referent examples, the SKILL.md pitfalls and the template comments now use schema.org Dataset → DataCite 4 or
 generic wording. Each agent ran in a fresh, randomly named `/tmp/work-XXXXXXXX` folder (`run_blind.sh`) with logs
-kept outside `/tmp`. The full numbers, the per-model diffs and the reproduction steps are in `BENCHMARK.md`;
+kept outside `/tmp`. The full numbers, the per-model diffs and the reproduction steps are in [`BENCHMARK-details.md`](BENCHMARK-details.md);
 outputs in `runs/iteration-3/`, reports in `reports/iteration-3/`, diffs in `diffs/iteration-3/`.
 
 ### Results in short
@@ -263,5 +272,104 @@ Predicate agreement on shared checklist pairs: 60/70 (86 %), down from 78/80 (98
 | No core-field set in any run. | F7, unchanged: the brief bounds the target. |
 
 Everything still undecided is collected in one table: `BENCHMARK.md`, "Open items". The skill notes from the
-agents' `NOTES.md` are triaged in `BENCHMARK.md` ("Skill notes from iteration 3"). One
+agents' `NOTES.md` are triaged in [`BENCHMARK-details.md`, "Skill notes from iteration 3"](BENCHMARK-details.md#skill-notes-from-iteration-3). One
 was rejected after checking: DeepSeek's claim that the template puts the version in `mapping_set_id` (it does not).
+
+## Iterations 4–5: what the lead checked
+
+Date: 2026-12-10. Same adjudicator as above (the lead, which built the reference 1.6.1), so again not independent.
+The pair scores are mechanical (`benchmark.py`, `compare_blind.py`) and are not adjudicated row by row here; the
+per-run reports are in `reports/iteration-4/` (against 1.4.3) and `reports/iteration-5/` (against 1.6.1). What was
+checked by hand is the transfer test: a Codex judge applied each iteration-5 run's rows to 24 invented records
+(`runs/iteration-5/judge/`), and `score_transfer.py` compared its output with `fixtures/erc000053/expected.tsv`.
+
+### What was checked
+
+| Judge files | Check | Judge errors found |
+|---|---|---|
+| Attempts 1 and 2 (8 files) | The disagreements with the expected values. | none |
+| Attempt 3 (4 files) | Every reason the judge wrote for a disagreement; 6 of its claims checked against the run's rows; every "no positive row" claim checked mechanically against the run's SSSOM file. | none |
+| Trial, iteration 4 (`judge-trial/`, Codex attempt 1) | All 24 disagreements and every 5th agreement (before iteration 5). | one judge rule added: pooled values compare order-free |
+
+### Kinds of real difference
+
+Each is a difference between the run's rows and the expected values, not a judge error. "Wave" = attempt.
+
+| Kind | Records | Runs |
+|---|---|---|
+| No positive row for the field, so nothing is written where a value is expected. | many | all; the largest share of misses |
+| Separator between the parts of a place name or collector list. | – | several; the lenient score ignores it |
+| Habitat or coordinates taken from an earlier wild collection instead of this sampling event. | R04 | wave 3: habitat all four, coordinates Qwen |
+| Kinds of relation written into `relationship`. | R10, R11, R19, R20 | wave 3: Codex (R10, R20), Sonnet (R11, R19, R20) |
+| Project title copied where a lookup of the project name is expected. | R12 | wave 3: Codex, DeepSeek, Qwen |
+| Transport text used as the collection method. | R06 | wave 3: Sonnet, Qwen |
+| Elevation on a GeoShape line missed. | R06 | Codex, Sonnet, DeepSeek (wave 3) |
+| Invalid date 2025-02-31 written. | R07 | DeepSeek wave 1, Qwen waves 1 and 2 |
+| Time offset `+02:00` that fails the ENA date pattern (expected: the UTC time with `Z`). | R02 | DeepSeek wave 2 |
+| Elevation written as `120.00` (expected `120`). | R01 | DeepSeek wave 3 |
+| Sea names sent to the submitter instead of mapped. | R02 | Sonnet (wave 3) |
+| ToLID row demands an issuer confirmation that R03 lacks. | R03 | Codex (wave 3) |
+| Only the first of two accessions kept. | R23 | wave 3: Codex, Sonnet, DeepSeek |
+| No rows for region and locality, the Start/End fields and the country path. | R01, R05–R07, R15 | Qwen (wave 3) |
+
+The date, offset and elevation rows were re-checked in the judge files for this page; the wave-3 run lists come from
+the lead's check of the wave-3 judge files; waves 1–2 are as the lead's check recorded them ("–": no record or run
+list recorded). Whether any kind should change the skill, the brief or the expected
+values is open (`BENCHMARK.md`, open item 14).
+
+## Iteration 6: run list
+
+Date: 2026-12-10 (UTC). Inputs as hashed in `runs/iteration-6/FROZEN.tsv` (all 10 hashes checked before wave 1;
+`reproduce.sh` passed). Each wave started the five agents in parallel, as in iteration 5 (`run_blind.sh`, one
+`/tmp/work-XXXXXXXX` folder per run, inside `sandbox.sh`). Every run has the same `inputs_sha256`
+(`7b5ab8a6…`) and `sandbox_sha256` (`75ac6e09…`, the hash in `FROZEN.tsv`). No run failed, so none was retried.
+Opus is the author model and is not comparable; it is listed here only to show what ran. The scores are mechanical
+(`benchmark.py`, `compare_blind.py --ref 1.7.0`) and were not adjudicated row by row.
+
+| Wave (= attempt) | Agent | Start (UTC) | Wall time | Status | Exit |
+|---|---|---|---|---|---|
+| 1 | codex | 07:41 | 7 min 54 s | ok | 0 |
+| 1 | sonnet | 07:41 | 4 min 23 s | ok | 0 |
+| 1 | pi-deepseek | 07:41 | 6 min 16 s | ok | 0 |
+| 1 | pi-qwen | 07:41 | 17 min 15 s | ok | 0 |
+| 1 | opus | 07:41 | 7 min 57 s | ok | 0 |
+| 2 | codex | 07:59 | 8 min 37 s | ok | 0 |
+| 2 | sonnet | 07:59 | 6 min 8 s | ok | 0 |
+| 2 | pi-deepseek | 07:59 | 5 min 20 s | ok | 0 |
+| 2 | pi-qwen | 07:59 | 13 min 58 s | ok | 0 |
+| 2 | opus | 07:59 | 8 min 14 s | ok | 0 |
+| 3 | codex | 08:13 | 7 min 9 s | ok | 0 |
+| 3 | sonnet | 08:13 | 5 min 5 s | ok | 0 |
+| 3 | pi-deepseek | 08:13 | 6 min 10 s | ok | 0 |
+| 3 | pi-qwen | 08:13 | 11 min 27 s | ok | 0 |
+| 3 | opus | 08:13 | 9 min 13 s | ok | 0 |
+
+**Log audit** (`audit_logs.py` on each log with its run folder). No run downloaded anything, searched the whole disk
+or ran `sudo` or a package install. Outside the run folder: scratch files under `/tmp`, which the audit classes as scratch (most runs);
+Qwen, in all three attempts, listed possible Python interpreters (a miniforge `envs/*/bin/python3` folder in the home directory,
+`/usr/local/bin/python3*`, `/opt`), read-only `ls` probes inside the sandbox; Opus attempt 2 is flagged for the text
+"/tmp," in its own reasoning (a scratch helper it later moved into the run folder), not for a file access.
+
+## Iteration 7: run list
+
+Date: 2026-12-10 (UTC). Inputs as hashed in `runs/iteration-7/FROZEN.tsv` (skill version 7.0, hash `c7419bf1…`).
+Each wave started the four agents in parallel (`run_blind.sh`, one `/tmp/work-XXXXXXXX` folder per run, inside
+`sandbox.sh`). Every run has the same `inputs_sha256` (`49505a50…`) and `sandbox_sha256` (`75ac6e09…`, the hash in
+`FROZEN.tsv`). No run failed, so none was retried. Qwen was not run (owner decision). Opus is the author model and is
+not comparable. The scores are mechanical (`benchmark.py`, `compare_blind.py --ref 1.7.1`, `score_curated.py`) and
+were not adjudicated row by row.
+
+| Wave (= attempt) | Agent | Start (UTC) | Wall time | Status | Exit |
+|---|---|---|---|---|---|
+| 1 | codex | 12:59 | 8 min 30 s | ok | 0 |
+| 1 | sonnet | 12:59 | 4 min 30 s | ok | 0 |
+| 1 | pi-deepseek | 12:59 | 7 min 43 s | ok | 0 |
+| 1 | opus | 12:59 | 12 min 33 s | ok | 0 |
+| 2 | codex | 13:12 | 8 min 31 s | ok | 0 |
+| 2 | sonnet | 13:12 | 5 min 11 s | ok | 0 |
+| 2 | pi-deepseek | 13:12 | 5 min 58 s | ok | 0 |
+| 2 | opus | 13:12 | 9 min 29 s | ok | 0 |
+| 3 | codex | 13:21 | 8 min 10 s | ok | 0 |
+| 3 | sonnet | 13:21 | 5 min 35 s | ok | 0 |
+| 3 | pi-deepseek | 13:21 | 6 min 1 s | ok | 0 |
+| 3 | opus | 13:21 | 8 min 30 s | ok | 0 |

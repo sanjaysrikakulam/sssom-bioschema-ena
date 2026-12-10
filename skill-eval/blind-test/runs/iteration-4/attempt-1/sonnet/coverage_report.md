@@ -1,0 +1,42 @@
+# Coverage report
+
+## BioSchemas BioSample 0.2-DRAFT to ENA sample checklist ERC000053 (Tree of Life Checklist)
+
+File: `bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv` (next to its set config) · version 0.1.0 · 92 rows
+
+Positive rows per predicate: `skos:broadMatch` 2, `skos:closeMatch` 1, `skos:exactMatch` 4, `skos:narrowMatch` 2, `skos:relatedMatch` 19
+
+No-match rows: 45 unmapped source properties, 19 target fields without a source.
+
+Target status counts: conditional 23, external 19
+
+### Mandatory and recommended target fields
+
+| Field (target label) | Requirement | Status | Source properties (predicate) | Submitter must still supply / note |
+|---|---|---|---|---|
+| organism part | mandatory | **conditional** | anatomicalStructure (broadMatch, conditional), anatomicalSystem (broadMatch, conditional) | anatomicalStructure: Primary row. Value: AnatomicalStructure or DefinedTerm -> its name (text); URL -> label of the term if the record gives it, else submitter ; Only when the structure names the part the biomaterial was derived from (confirms, does not select); a name that denotes cells or a cell type feeds nothing (target excludes cells) -> submitter ; Precedence over anatomicalSystem: that row applies only when this one yields no value; two different verified values -> submitter / anatomicalSystem: Fallback row: only when anatomicalStructure yields no value. Value: AnatomicalSystem or DefinedTerm -> its name; URL -> label if given, else submitter ; An anatomical system (e.g. 'digestive') is coarser than the organ or tissue the target usually holds; accept it only if the submitter does not supply a finer part |
+| lifestage | mandatory | **conditional** | developmentalStage (closeMatch, conditional) | developmentalStage: Value: Text or DefinedTerm name -> exactly one of the 23 allowed lifestage values (adult, egg, embryo, gametophyte, juvenile, larva, pupa, spore-bearing structure, sporophyte, vegetative cell, vegetative structure, zygote, plus not applicable / not collected / not provided / missing: ...) ; Value with no allowed counterpart, or a QuantitativeValue (an age such as '12 weeks') -> submitter; never the nearest allowed value ; Only when the stage is that of the organism at collection; a stage reached later -> submitter |
+| project name | mandatory | **conditional** | project (relatedMatch, conditional), studyTitle (relatedMatch, conditional) | project: Component path: project (ResearchProject) .name -> text; one entry per project (the target is multiple) ; Primary row. The studyTitle row applies only when no project name exists; both present -> project wins, studyTitle is not added ; A project that is not the one within which the sequencing was organized -> submitter / studyTitle: Fallback: only when the project row yields no name. Value: Text copied ; Only when the submitter confirms that the study is the project within which the sequencing was organized; otherwise empty |
+| collected_by | mandatory | **conditional** | collector (exactMatch, conditional) | collector: Person -> its name; Organization -> its name; several collectors -> one text, names joined with ' \| ' (project convention C4) ; A collector object without a name -> submitter |
+| collection date | mandatory | **conditional** | dateCollected (exactMatch, conditional) | dateCollected: Date -> ISO 8601 text YYYY-MM-DD; DateTime -> ISO 8601 text, a time-zone offset converted to UTC (Z) for the same instant; must match the target regex (offsets such as +01:00 and fractional seconds are not accepted) ; Value that cannot be written within the regex without dropping meaning (fractional seconds, an interval given as text) -> submitter, never truncated ; Default event: the collection of this sample. If the record shows the date belongs to an earlier collection of a zoo/botanic-garden/culture-collection specimen, route to original_collection_date instead (one value never feeds both); two disagreeing dates -> submitter |
+| geographic location (latitude) | recommended | **conditional** | locationOfOrigin (relatedMatch, conditional, joint) | locationOfOrigin: Component path: locationOfOrigin (GeoCoordinates or Place.geo) .latitude -> decimal degrees, WGS 84, matching the target regex (at most 8 decimals; more decimals -> submitter, no silent rounding) ; Joint with the geographic_location_longitude row: use only when both are present (project rule C5: a coordinate is only meaningful as a pair; the target does not require the pairing) ; Datum not stated -> submitter confirms WGS 84; Place or Text without coordinates -> no value |
+| geographic location (longitude) | recommended | **conditional** | locationOfOrigin (relatedMatch, conditional, joint) | locationOfOrigin: Component path: locationOfOrigin (GeoCoordinates or Place.geo) .longitude -> decimal degrees, WGS 84, matching the target regex (at most 8 decimals; more -> submitter) ; Joint with the geographic_location_latitude row (project rule C5) ; Datum not stated -> submitter confirms WGS 84 |
+| geographic location (region and locality) | mandatory | **conditional** | locationOfOrigin (narrowMatch, conditional) | locationOfOrigin: Text: copied only if it names a region followed by a locality; Place -> addressRegion then addressLocality (or Place.name), written 'region, locality' ; GeoCoordinates alone, or Text that is only coordinates or only a country -> no value here (coordinates feed the latitude/longitude rows, the country the country row); submitter supplies the name ; Default event: where this sample was collected. If the record shows an earlier original location of a zoo/botanic-garden specimen, route to the original_geographic_location row |
+| habitat | mandatory | **conditional** | environmentalSystem (exactMatch, conditional) | environmentalSystem: Text copied; DefinedTerm -> its name; URL (e.g. an ENVO IRI) -> its label if the record gives it, else submitter; prefer ENVO labels as the target advises ; Value that describes the organism instead of the place -> submitter |
+| sex | mandatory | **conditional** | sex (exactMatch, conditional) | sex: Value: Text copied; DefinedTerm -> its name; URL -> label of the term if the record gives it, else submitter ; Only when the value states the sex of the organism the sample came from; no mapping to a closed list is imposed (target sex is free text with no value list) |
+| geographic location (country and/or sea) | mandatory | **conditional** | locationOfOrigin (relatedMatch, conditional) | locationOfOrigin: Component path: locationOfOrigin (Place) .address.addressCountry (name or ISO 3166 code) -> exactly one of the 294 INSDC country/sea names in the target list ; Value not in the list, or a Place/Text without a country -> submitter; never the nearest name |
+| collecting institution | mandatory | **conditional** | collector (relatedMatch, conditional) | collector: Component path: collector (Person) .affiliation (Organization) .name; with its address when present, written 'Institute Name, Institute Address' as the target requires ; Structures without the component, or a collector that is only an Organization with no stated affiliation -> no value, submitter ; Several collectors with different institutions -> submitter |
+| specimen_voucher | recommended | **external** | — | Identifier of the physical specimen kept after sequencing. Candidate identifier, but it names a different object (the voucher) from the sample record; not asserted. Submitter supplies (recommended field). |
+
+### Source properties without a target in `enachecklist:ERC000053`
+
+- **BioSample** (3): scientificName, associatedPhenotype, cellType
+- **BioChemEntity** (5): associatedDisease, biologicalRole, isInvolvedInBiologicalProcess, isLocatedInSubcellularLocation, taxonomicRange
+- **Sample** (28): additionalProperty, contributor, contactPoint, maintainer, submitter, keywords, datePublished, dateModified, dateCreated, dateProcessed, instrument, locationCreated, itemLocation, sampleQuantity, sampleState, sampleType, sampleStorageTemperature, sampleProcess, experimentalPurpose, funding, conditionsOfAccess, ethics, studyID, sampleAvailability, hasPart, isPartOf, citation, isControl
+- **Thing** (9): additionalType, description, disambiguatingDescription, image, mainEntityOfPage, name, potentialAction, subjectOf, url
+
+Optional fields (29): conditional 11, external 18
+
+## Worked example
+
+See `worked_example.md` (next to this report).

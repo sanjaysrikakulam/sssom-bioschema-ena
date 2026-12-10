@@ -1,0 +1,1009 @@
+record_id	field	rows_used	source_path	output	path_agrees	output_agrees	reason
+R01	Latitude Start	-	-	NONE	y	y	The geometry is a point.
+R01	Longitude Start	-	-	NONE	y	y	The geometry is a point.
+R01	Latitude End	-	-	NONE	y	y	The geometry is a point.
+R01	Longitude End	-	-	NONE	y	y	The geometry is a point.
+R01	organism part	bioschemastypesdrafts:anatomicalStructure	anatomicalStructure(DefinedTerm).name	head	y	y	The record identifies the non-cellular part.
+R01	lifestage	bioschemastypesdrafts:developmentalStage	developmentalStage(DefinedTerm).name	adult	y	y	The confirmed stage has an exact label.
+R01	relationship	-	-	NONE	y	y	No related specimen is supplied.
+R01	sample symbiont of	-	-	NONE	y	y	No host link is supplied.
+R01	symbiont	-	-	NONE	y	y	No symbiotic link is supplied.
+R01	sample collection method	bioschemastypesdraftshttp:collectionMethod	collectionMethod	Malaise trap	y	y	The row copies the acquisition method.
+R01	sample coordinator affiliation	-	-	NONE	y	y	No coordinating agent is supplied.
+R01	sample same as	-	-	NONE	y	y	No equivalence link is supplied.
+R01	sample derived from	-	-	NONE	y	y	No parent link is supplied.
+R01	project name	bioschemastypesdraftshttp:project	project(ResearchProject).name	DToL	y	y	The sequencing project is confirmed.
+R01	barcoding center	-	-	NONE	y	y	No eligible facility is supplied.
+R01	tolid	-	-	NONE	y	y	The identifier has no qualifying issuer or type.
+R01	collected_by	bioschemastypesdraftshttp:collector	collector(Person).name	Anna Berg	y	y	One collector is named.
+R01	collection date	bioschemastypesdraftshttp:dateCollected	dateCollected	2025-06-14	y	y	The valid default date retains day precision.
+R01	geographic location (latitude)	bioschemastypesdraftshttp:locationOfOrigin	locationOfOrigin(Place).geo(GeoCoordinates).latitude	51.7712	y	y	The current point supplies a valid pair.
+R01	geographic location (longitude)	bioschemastypesdraftshttp:locationOfOrigin	locationOfOrigin(Place).geo(GeoCoordinates).longitude	-1.3378	y	y	The current point supplies a valid pair.
+R01	geographic location (region and locality)	bioschemastypesdraftshttp:locationOfOrigin	locationOfOrigin(Place).address(PostalAddress).addressRegion+addressLocality	Oxfordshire, Wytham	y	n	The row serializes region and locality with a comma.
+R01	identified_by	-	-	NONE	y	y	No identifying contributor is supplied.
+R01	elevation	bioschemastypesdraftshttp:locationOfOrigin	locationOfOrigin(Place).geo(GeoCoordinates).elevation	120	y	y	The point elevation has a confirmed datum.
+R01	habitat	-	-	NONE	n	n	The row specifies Text and gives no extraction rule for DefinedTerm.
+R01	identifier_affiliation	-	-	NONE	y	y	No identifying contributor is supplied.
+R01	original collection date	-	-	NONE	y	y	No earlier provenance event is supplied.
+R01	original geographic location	-	-	NONE	y	y	No earlier provenance event is supplied.
+R01	original geographic location (latitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R01	original geographic location (longitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R01	sample coordinator	-	-	NONE	y	y	No coordinating agent is supplied.
+R01	sex	bioschemastypesdrafts:sex	sex(DefinedTerm).name	female	y	y	The row serializes the term name.
+R01	geographic location (country and/or sea)	bioschemastypesdraftshttp:locationOfOrigin	locationOfOrigin(Place).address(PostalAddress).addressCountry	United Kingdom	y	y	The address supplies the country label.
+R01	collecting institution	-	-	NONE	n	n	The collection-time affiliation lacks confirmation.
+R01	GAL	-	-	NONE	y	y	No eligible lab contributor is supplied.
+R01	specimen_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R01	GAL_sample_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R01	proxy voucher	-	-	NONE	y	y	No proxy link is supplied.
+R01	proxy biomaterial	-	-	NONE	y	y	No proxy link is supplied.
+R01	bio_material	-	-	NONE	y	y	No source material link is supplied.
+R01	specimen_voucher	-	-	NONE	y	y	No voucher link is supplied.
+R01	culture_or_strain_id	-	-	NONE	y	y	No strain link is supplied.
+R01	depth	-	-	NONE	y	y	No positive row exists.
+R02	Latitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R02	Longitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R02	Latitude End	-	-	NONE	y	y	No ordered line is supplied.
+R02	Longitude End	-	-	NONE	y	y	No ordered line is supplied.
+R02	organism part	-	-	NONE	n	n	No positive row uses sampleType.
+R02	lifestage	-	-	NONE	y	y	No stage is supplied.
+R02	relationship	-	-	NONE	y	y	No related specimen is supplied.
+R02	sample symbiont of	-	-	NONE	y	y	No host link is supplied.
+R02	symbiont	-	-	NONE	y	y	No symbiotic link is supplied.
+R02	sample collection method	-	-	NONE	y	y	No acquisition method is supplied.
+R02	sample coordinator affiliation	-	-	NONE	y	y	No coordinating agent is supplied.
+R02	sample same as	-	-	NONE	y	y	No equivalence link is supplied.
+R02	sample derived from	-	-	NONE	y	y	No parent link is supplied.
+R02	project name	-	-	NONE	y	y	No project or study title is supplied.
+R02	barcoding center	-	-	NONE	y	y	No eligible facility is supplied.
+R02	tolid	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R02	collected_by	-	-	NONE	y	y	No collector is supplied.
+R02	collection date	bioschemastypesdraftshttp:dateCollected	dateCollected	2024-08-03T12:20:00Z	y	y	The offset normalizes losslessly to UTC.
+R02	geographic location (latitude)	-	-	NONE	y	y	No point is supplied.
+R02	geographic location (longitude)	-	-	NONE	y	y	No point is supplied.
+R02	geographic location (region and locality)	-	-	NONE	y	y	The text supplies no region and locality pair.
+R02	identified_by	-	-	NONE	y	y	No identifying contributor is supplied.
+R02	elevation	-	-	NONE	y	y	No point elevation is supplied.
+R02	habitat	-	-	NONE	y	y	No environmental system is supplied.
+R02	identifier_affiliation	-	-	NONE	y	y	No identifying contributor is supplied.
+R02	original collection date	-	-	NONE	y	y	No earlier provenance event is supplied.
+R02	original geographic location	-	-	NONE	y	y	No earlier provenance event is supplied.
+R02	original geographic location (latitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R02	original geographic location (longitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R02	sample coordinator	-	-	NONE	y	y	No coordinating agent is supplied.
+R02	sex	bioschemastypesdrafts:sex	sex(Text)	male	y	y	The row copies the text.
+R02	geographic location (country and/or sea)	bioschemastypesdraftshttp:locationOfOrigin	locationOfOrigin(Text)	North Sea	y	y	The text explicitly names the sea.
+R02	collecting institution	-	-	NONE	y	y	No collector is supplied.
+R02	GAL	-	-	NONE	y	y	No eligible lab contributor is supplied.
+R02	specimen_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R02	GAL_sample_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R02	proxy voucher	-	-	NONE	y	y	No proxy link is supplied.
+R02	proxy biomaterial	-	-	NONE	y	y	No proxy link is supplied.
+R02	bio_material	-	-	NONE	y	y	No source material link is supplied.
+R02	specimen_voucher	-	-	NONE	y	y	No voucher link is supplied.
+R02	culture_or_strain_id	-	-	NONE	y	y	No strain link is supplied.
+R02	depth	-	-	NONE	y	y	No positive row exists.
+R03	Latitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R03	Longitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R03	Latitude End	-	-	NONE	y	y	No ordered line is supplied.
+R03	Longitude End	-	-	NONE	y	y	No ordered line is supplied.
+R03	organism part	-	-	NONE	y	y	No anatomical part is supplied.
+R03	lifestage	-	-	NONE	y	y	No stage is supplied.
+R03	relationship	-	-	NONE	y	y	No related specimen is supplied.
+R03	sample symbiont of	-	-	NONE	y	y	No host link is supplied.
+R03	symbiont	-	-	NONE	y	y	No symbiotic link is supplied.
+R03	sample collection method	-	-	NONE	y	y	No acquisition method is supplied.
+R03	sample coordinator affiliation	-	-	NONE	y	y	No coordinating agent is supplied.
+R03	sample same as	-	-	NONE	y	y	No qualifying equivalence link is supplied.
+R03	sample derived from	-	-	NONE	y	y	No parent link is supplied.
+R03	project name	-	-	NONE	y	y	No project or study title is supplied.
+R03	barcoding center	-	-	NONE	y	y	No eligible facility is supplied.
+R03	tolid	schema:identifier	identifier(PropertyValue)[propertyID=ToLID].value	iyAndFulv7	y	y	The exact key and documented issuer qualify.
+R03	collected_by	bioschemastypesdraftshttp:collector	collector(Person).name	Pia Lund	y	y	One collector is named.
+R03	collection date	bioschemastypesdraftshttp:dateCollected	dateCollected	2025-05	y	y	The valid default date retains month precision.
+R03	geographic location (latitude)	-	-	NONE	y	y	No point is supplied.
+R03	geographic location (longitude)	-	-	NONE	y	y	No point is supplied.
+R03	geographic location (region and locality)	-	-	NONE	y	y	No collection address is supplied.
+R03	identified_by	-	-	NONE	y	y	No identifying contributor is supplied.
+R03	elevation	-	-	NONE	y	y	No point elevation is supplied.
+R03	habitat	-	-	NONE	y	y	No environmental system is supplied.
+R03	identifier_affiliation	-	-	NONE	y	y	No identifying contributor is supplied.
+R03	original collection date	-	-	NONE	y	y	No earlier provenance event is supplied.
+R03	original geographic location	-	-	NONE	y	y	No earlier provenance event is supplied.
+R03	original geographic location (latitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R03	original geographic location (longitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R03	sample coordinator	-	-	NONE	y	y	No coordinating agent is supplied.
+R03	sex	-	-	NONE	y	y	No sex is supplied.
+R03	geographic location (country and/or sea)	-	-	NONE	y	y	No collection place is supplied.
+R03	collecting institution	-	-	NONE	y	y	The collector has no affiliation or address.
+R03	GAL	-	-	NONE	y	y	No eligible lab contributor is supplied.
+R03	specimen_id	bioschemastypesdraftshttp:alternateIdentifier	alternateIdentifier(PropertyValue)[propertyID=specimen_id].value	NHMUK014425871	y	y	The typed alternate documents the specimen authority.
+R03	GAL_sample_id	bioschemastypesdraftshttp:alternateIdentifier	alternateIdentifier(PropertyValue)[propertyID=GAL_sample_id].value	NHM-GAL-0042	y	y	The typed alternate documents the assigning genome acquisition lab.
+R03	proxy voucher	-	-	NONE	y	y	No proxy link is supplied.
+R03	proxy biomaterial	-	-	NONE	y	y	No proxy link is supplied.
+R03	bio_material	-	-	NONE	y	y	No source material link is supplied.
+R03	specimen_voucher	-	-	NONE	y	y	The typed alternate supplies no voucher link.
+R03	culture_or_strain_id	-	-	NONE	y	y	No strain link is supplied.
+R03	depth	-	-	NONE	y	y	No positive row exists.
+R04	Latitude Start	-	-	NONE	y	y	No current ordered line is supplied.
+R04	Longitude Start	-	-	NONE	y	y	No current ordered line is supplied.
+R04	Latitude End	-	-	NONE	y	y	No current ordered line is supplied.
+R04	Longitude End	-	-	NONE	y	y	No current ordered line is supplied.
+R04	organism part	-	-	NONE	y	y	No eligible anatomy property is supplied.
+R04	lifestage	-	-	NONE	y	y	No stage is supplied.
+R04	relationship	-	-	NONE	y	y	No related specimen is supplied.
+R04	sample symbiont of	-	-	NONE	y	y	No host link is supplied.
+R04	symbiont	-	-	NONE	y	y	No symbiotic link is supplied.
+R04	sample collection method	-	-	NONE	y	y	No acquisition method is supplied.
+R04	sample coordinator affiliation	-	-	NONE	y	y	No coordinating agent is supplied.
+R04	sample same as	-	-	NONE	y	y	No equivalence link is supplied.
+R04	sample derived from	-	-	NONE	y	y	No parent link is supplied.
+R04	project name	-	-	NONE	y	y	No project or study title is supplied.
+R04	barcoding center	-	-	NONE	y	y	No eligible facility is supplied.
+R04	tolid	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R04	collected_by	-	-	NONE	y	y	No collector is supplied.
+R04	collection date	-	-	NONE	y	y	The date belongs to the documented earlier event.
+R04	geographic location (latitude)	-	-	NONE	y	y	The point belongs to the earlier event.
+R04	geographic location (longitude)	-	-	NONE	y	y	The point belongs to the earlier event.
+R04	geographic location (region and locality)	-	-	NONE	y	y	The address belongs to the earlier event.
+R04	identified_by	-	-	NONE	y	y	No identifying contributor is supplied.
+R04	elevation	-	-	NONE	y	y	The elevation belongs to the earlier event.
+R04	habitat	-	-	NONE	y	y	The habitat belongs to the earlier event.
+R04	identifier_affiliation	-	-	NONE	y	y	No identifying contributor is supplied.
+R04	original collection date	bioschemastypesdraftshttp:dateCollected	dateCollected	1998-05-12	y	y	The date documents collection before the plant entered the garden.
+R04	original geographic location	bioschemastypesdraftshttp:locationOfOrigin	locationOfOrigin(Place).address(PostalAddress).addressCountry+addressRegion+addressLocality	China | Yunnan | Lijiang	y	y	The row joins the earlier address from country to locality.
+R04	original geographic location (latitude)	bioschemastypesdraftshttp:locationOfOrigin	locationOfOrigin(Place).geo(GeoCoordinates).latitude	27.0583	y	y	The documented earlier site supplies a valid point.
+R04	original geographic location (longitude)	bioschemastypesdraftshttp:locationOfOrigin	locationOfOrigin(Place).geo(GeoCoordinates).longitude	100.2311	y	y	The documented earlier site supplies a valid point.
+R04	sample coordinator	-	-	NONE	y	y	No coordinating agent is supplied.
+R04	sex	-	-	NONE	y	y	No sex is supplied.
+R04	geographic location (country and/or sea)	-	-	NONE	y	y	The country belongs to the earlier event.
+R04	collecting institution	-	-	NONE	y	y	No collector is supplied.
+R04	GAL	-	-	NONE	y	y	No eligible lab contributor is supplied.
+R04	specimen_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R04	GAL_sample_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R04	proxy voucher	-	-	NONE	y	y	No proxy link is supplied.
+R04	proxy biomaterial	-	-	NONE	y	y	No proxy link is supplied.
+R04	bio_material	-	-	NONE	y	y	No source material link is supplied.
+R04	specimen_voucher	-	-	NONE	y	y	No voucher link is supplied.
+R04	culture_or_strain_id	-	-	NONE	y	y	No strain link is supplied.
+R04	depth	-	-	NONE	y	y	No positive row exists.
+R05	Latitude Start	bioschemastypesdraftshttp:locationOfOrigin	locationOfOrigin(Place).geo(GeoShape).line[first].latitude	54.1234	y	y	The confirmed line supplies the first latitude.
+R05	Longitude Start	bioschemastypesdraftshttp:locationOfOrigin	locationOfOrigin(Place).geo(GeoShape).line[first].longitude	7.8912	y	y	The confirmed line supplies the first longitude.
+R05	Latitude End	bioschemastypesdraftshttp:locationOfOrigin	locationOfOrigin(Place).geo(GeoShape).line[last].latitude	54.2011	y	y	The confirmed line supplies the last latitude.
+R05	Longitude End	bioschemastypesdraftshttp:locationOfOrigin	locationOfOrigin(Place).geo(GeoShape).line[last].longitude	8.0123	y	y	The confirmed line supplies the last longitude.
+R05	organism part	-	-	NONE	y	y	No anatomical part is supplied.
+R05	lifestage	-	-	NONE	y	y	Nauplius lacks an exact allowed label.
+R05	relationship	-	-	NONE	y	y	No related specimen is supplied.
+R05	sample symbiont of	-	-	NONE	y	y	No host link is supplied.
+R05	symbiont	-	-	NONE	y	y	No symbiotic link is supplied.
+R05	sample collection method	bioschemastypesdraftshttp:collectionMethod	collectionMethod	horizontal plankton net tow, 200 micrometre mesh	y	y	The row preserves the method detail.
+R05	sample coordinator affiliation	-	-	NONE	y	y	No coordinating agent is supplied.
+R05	sample same as	-	-	NONE	y	y	No equivalence link is supplied.
+R05	sample derived from	-	-	NONE	y	y	No parent link is supplied.
+R05	project name	-	-	NONE	y	y	No project or study title is supplied.
+R05	barcoding center	-	-	NONE	y	y	No eligible facility is supplied.
+R05	tolid	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R05	collected_by	-	-	NONE	n	n	The row asks the submitter to select among eligible collectors.
+R05	collection date	bioschemastypesdraftshttp:dateCollected	dateCollected	2025-07-02	y	y	The valid default date retains day precision.
+R05	geographic location (latitude)	-	-	NONE	y	y	The line supplies no qualifying point.
+R05	geographic location (longitude)	-	-	NONE	y	y	The line supplies no qualifying point.
+R05	geographic location (region and locality)	bioschemastypesdraftshttp:locationOfOrigin	locationOfOrigin(Place).address(PostalAddress).addressRegion+addressLocality	Schleswig-Holstein, Helgoland	y	n	The row serializes region and locality with a comma.
+R05	identified_by	-	-	NONE	y	y	No identifying contributor is supplied.
+R05	elevation	-	-	NONE	y	y	No point elevation is supplied.
+R05	habitat	bioschemastypesdraftshttp:environmentalSystem	environmentalSystem(Text)	coastal sea water	y	y	The row copies the habitat text.
+R05	identifier_affiliation	-	-	NONE	y	y	No identifying contributor is supplied.
+R05	original collection date	-	-	NONE	y	y	No earlier provenance event is supplied.
+R05	original geographic location	-	-	NONE	y	y	No earlier provenance event is supplied.
+R05	original geographic location (latitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R05	original geographic location (longitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R05	sample coordinator	-	-	NONE	y	y	No coordinating agent is supplied.
+R05	sex	-	-	NONE	y	y	No sex is supplied.
+R05	geographic location (country and/or sea)	bioschemastypesdraftshttp:locationOfOrigin	locationOfOrigin(Place).address(PostalAddress).addressCountry	Germany	y	y	The current address supplies the country label.
+R05	collecting institution	-	-	NONE	y	y	No collector is selected or affiliated.
+R05	GAL	-	-	NONE	y	y	No eligible lab contributor is supplied.
+R05	specimen_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R05	GAL_sample_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R05	proxy voucher	-	-	NONE	y	y	No proxy link is supplied.
+R05	proxy biomaterial	-	-	NONE	y	y	No proxy link is supplied.
+R05	bio_material	-	-	NONE	y	y	No source material link is supplied.
+R05	specimen_voucher	-	-	NONE	y	y	No voucher link is supplied.
+R05	culture_or_strain_id	-	-	NONE	y	y	No strain link is supplied.
+R05	depth	-	-	NONE	y	y	No positive row exists.
+R06	Latitude Start	-	-	NONE	y	y	The polygon fails the line condition.
+R06	Longitude Start	-	-	NONE	y	y	The polygon fails the line condition.
+R06	Latitude End	-	-	NONE	y	y	The polygon fails the line condition.
+R06	Longitude End	-	-	NONE	y	y	The polygon fails the line condition.
+R06	organism part	-	-	NONE	y	y	No anatomical part is supplied.
+R06	lifestage	-	-	NONE	y	y	No stage is supplied.
+R06	relationship	-	-	NONE	y	y	No related specimen is supplied.
+R06	sample symbiont of	-	-	NONE	y	y	No host link is supplied.
+R06	symbiont	-	-	NONE	y	y	No symbiotic link is supplied.
+R06	sample collection method	-	-	NONE	y	y	The text gives only transport conditions.
+R06	sample coordinator affiliation	-	-	NONE	y	y	No coordinating agent is supplied.
+R06	sample same as	-	-	NONE	y	y	No equivalence link is supplied.
+R06	sample derived from	-	-	NONE	y	y	No parent link is supplied.
+R06	project name	-	-	NONE	y	y	No project or study title is supplied.
+R06	barcoding center	-	-	NONE	y	y	No eligible facility is supplied.
+R06	tolid	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R06	collected_by	-	-	NONE	y	y	No collector is supplied.
+R06	collection date	bioschemastypesdraftshttp:dateCollected	dateCollected	2025-07-03	y	y	The valid default date retains day precision.
+R06	geographic location (latitude)	-	-	NONE	y	y	The polygon supplies no qualifying point.
+R06	geographic location (longitude)	-	-	NONE	y	y	The polygon supplies no qualifying point.
+R06	geographic location (region and locality)	bioschemastypesdraftshttp:locationOfOrigin	locationOfOrigin(Place).address(PostalAddress).addressRegion+addressLocality	Schleswig-Holstein, Helgoland	y	n	The row serializes region and locality with a comma.
+R06	identified_by	-	-	NONE	y	y	No identifying contributor is supplied.
+R06	elevation	-	-	NONE	n	n	The row rejects elevation on GeoShape geometry.
+R06	habitat	-	-	NONE	y	y	No environmental system is supplied.
+R06	identifier_affiliation	-	-	NONE	y	y	No identifying contributor is supplied.
+R06	original collection date	-	-	NONE	y	y	No earlier provenance event is supplied.
+R06	original geographic location	-	-	NONE	y	y	No earlier provenance event is supplied.
+R06	original geographic location (latitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R06	original geographic location (longitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R06	sample coordinator	-	-	NONE	y	y	No coordinating agent is supplied.
+R06	sex	-	-	NONE	y	y	No sex is supplied.
+R06	geographic location (country and/or sea)	bioschemastypesdraftshttp:locationOfOrigin	locationOfOrigin(Place).address(PostalAddress).addressCountry	Germany	y	y	The current address supplies the country label.
+R06	collecting institution	-	-	NONE	y	y	No collector is supplied.
+R06	GAL	-	-	NONE	y	y	No eligible lab contributor is supplied.
+R06	specimen_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R06	GAL_sample_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R06	proxy voucher	-	-	NONE	y	y	No proxy link is supplied.
+R06	proxy biomaterial	-	-	NONE	y	y	No proxy link is supplied.
+R06	bio_material	-	-	NONE	y	y	No source material link is supplied.
+R06	specimen_voucher	-	-	NONE	y	y	No voucher link is supplied.
+R06	culture_or_strain_id	-	-	NONE	y	y	No strain link is supplied.
+R06	depth	-	-	NONE	y	y	No positive row exists.
+R07	Latitude Start	-	-	NONE	y	y	Sampling order lacks confirmation.
+R07	Longitude Start	-	-	NONE	y	y	Sampling order lacks confirmation.
+R07	Latitude End	-	-	NONE	y	y	Sampling order lacks confirmation.
+R07	Longitude End	-	-	NONE	y	y	Sampling order lacks confirmation.
+R07	organism part	-	-	NONE	y	y	No anatomical part is supplied.
+R07	lifestage	-	-	NONE	y	y	No stage is supplied.
+R07	relationship	-	-	NONE	y	y	No related specimen is supplied.
+R07	sample symbiont of	-	-	NONE	y	y	No host link is supplied.
+R07	symbiont	-	-	NONE	y	y	No symbiotic link is supplied.
+R07	sample collection method	-	-	NONE	y	y	No acquisition method is supplied.
+R07	sample coordinator affiliation	-	-	NONE	y	y	No coordinating agent is supplied.
+R07	sample same as	-	-	NONE	y	y	No equivalence link is supplied.
+R07	sample derived from	-	-	NONE	y	y	No parent link is supplied.
+R07	project name	-	-	NONE	y	y	No project or study title is supplied.
+R07	barcoding center	-	-	NONE	y	y	No eligible facility is supplied.
+R07	tolid	-	-	NONE	y	y	The typed identifier lacks issuer verification.
+R07	collected_by	-	-	NONE	y	y	No collector is supplied.
+R07	collection date	-	-	NONE	y	y	February 31 fails calendar validation.
+R07	geographic location (latitude)	-	-	NONE	y	y	The line supplies no qualifying point.
+R07	geographic location (longitude)	-	-	NONE	y	y	The line supplies no qualifying point.
+R07	geographic location (region and locality)	bioschemastypesdraftshttp:locationOfOrigin	locationOfOrigin(Place).address(PostalAddress).addressRegion+addressLocality	Schleswig-Holstein, Helgoland	y	n	The row serializes region and locality with a comma.
+R07	identified_by	-	-	NONE	y	y	No identifying contributor is supplied.
+R07	elevation	-	-	NONE	y	y	No point elevation is supplied.
+R07	habitat	-	-	NONE	y	y	No environmental system is supplied.
+R07	identifier_affiliation	-	-	NONE	y	y	No identifying contributor is supplied.
+R07	original collection date	-	-	NONE	y	y	No earlier provenance event is supplied.
+R07	original geographic location	-	-	NONE	y	y	No earlier provenance event is supplied.
+R07	original geographic location (latitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R07	original geographic location (longitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R07	sample coordinator	-	-	NONE	y	y	No coordinating agent is supplied.
+R07	sex	-	-	NONE	y	y	No sex is supplied.
+R07	geographic location (country and/or sea)	bioschemastypesdraftshttp:locationOfOrigin	locationOfOrigin(Place).address(PostalAddress).addressCountry	Germany	y	y	The current address supplies the country label.
+R07	collecting institution	-	-	NONE	y	y	No collector is supplied.
+R07	GAL	-	-	NONE	y	y	No eligible lab contributor is supplied.
+R07	specimen_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R07	GAL_sample_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R07	proxy voucher	-	-	NONE	y	y	No proxy link is supplied.
+R07	proxy biomaterial	-	-	NONE	y	y	No proxy link is supplied.
+R07	bio_material	-	-	NONE	y	y	No source material link is supplied.
+R07	specimen_voucher	-	-	NONE	y	y	No voucher link is supplied.
+R07	culture_or_strain_id	-	-	NONE	y	y	No strain link is supplied.
+R07	depth	-	-	NONE	y	y	No positive row exists.
+R08	Latitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R08	Longitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R08	Latitude End	-	-	NONE	y	y	No ordered line is supplied.
+R08	Longitude End	-	-	NONE	y	y	No ordered line is supplied.
+R08	organism part	-	-	NONE	y	y	No anatomical part is supplied.
+R08	lifestage	-	-	NONE	y	y	No stage is supplied.
+R08	relationship	-	-	NONE	y	y	No related specimen is supplied.
+R08	sample symbiont of	-	-	NONE	y	y	No host link is supplied.
+R08	symbiont	-	-	NONE	y	y	No symbiotic link is supplied.
+R08	sample collection method	-	-	NONE	y	y	No acquisition method is supplied.
+R08	sample coordinator affiliation	-	-	NONE	n	n	The role confirmation does not establish the affiliation used for coordination.
+R08	sample same as	-	-	NONE	y	y	No equivalence link is supplied.
+R08	sample derived from	-	-	NONE	y	y	No parent link is supplied.
+R08	project name	-	-	NONE	y	y	No project or study title is supplied.
+R08	barcoding center	-	-	NONE	y	y	No eligible facility is supplied.
+R08	tolid	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R08	collected_by	-	-	NONE	y	y	No collector is supplied.
+R08	collection date	-	-	NONE	y	y	No collection date is supplied.
+R08	geographic location (latitude)	-	-	NONE	y	y	No point is supplied.
+R08	geographic location (longitude)	-	-	NONE	y	y	No point is supplied.
+R08	geographic location (region and locality)	-	-	NONE	y	y	No collection address is supplied.
+R08	identified_by	-	-	NONE	y	y	No identifying contributor is supplied.
+R08	elevation	-	-	NONE	y	y	No point elevation is supplied.
+R08	habitat	-	-	NONE	y	y	No environmental system is supplied.
+R08	identifier_affiliation	-	-	NONE	y	y	No identifying contributor is supplied.
+R08	original collection date	-	-	NONE	y	y	No earlier provenance event is supplied.
+R08	original geographic location	-	-	NONE	y	y	No earlier provenance event is supplied.
+R08	original geographic location (latitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R08	original geographic location (longitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R08	sample coordinator	bioschemastypesdraftshttp:maintainer	maintainer(Person).name	Ines Romero	y	y	The maintainer is confirmed as coordinator.
+R08	sex	-	-	NONE	y	y	No sex is supplied.
+R08	geographic location (country and/or sea)	-	-	NONE	y	y	No collection place is supplied.
+R08	collecting institution	-	-	NONE	y	y	No collector is supplied.
+R08	GAL	-	-	NONE	y	y	No eligible lab contributor is supplied.
+R08	specimen_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R08	GAL_sample_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R08	proxy voucher	-	-	NONE	y	y	No proxy link is supplied.
+R08	proxy biomaterial	-	-	NONE	y	y	No proxy link is supplied.
+R08	bio_material	-	-	NONE	y	y	No source material link is supplied.
+R08	specimen_voucher	-	-	NONE	y	y	No voucher link is supplied.
+R08	culture_or_strain_id	-	-	NONE	y	y	No strain link is supplied.
+R08	depth	-	-	NONE	y	y	No positive row exists.
+R09	Latitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R09	Longitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R09	Latitude End	-	-	NONE	y	y	No ordered line is supplied.
+R09	Longitude End	-	-	NONE	y	y	No ordered line is supplied.
+R09	organism part	-	-	NONE	y	y	No anatomical part is supplied.
+R09	lifestage	-	-	NONE	y	y	No stage is supplied.
+R09	relationship	-	-	NONE	y	y	No related specimen is supplied.
+R09	sample symbiont of	-	-	NONE	y	y	No host link is supplied.
+R09	symbiont	-	-	NONE	y	y	No symbiotic link is supplied.
+R09	sample collection method	-	-	NONE	y	y	No acquisition method is supplied.
+R09	sample coordinator affiliation	-	-	NONE	y	y	Neither maintainer has a confirmed coordinator role.
+R09	sample same as	-	-	NONE	y	y	No equivalence link is supplied.
+R09	sample derived from	-	-	NONE	y	y	No parent link is supplied.
+R09	project name	-	-	NONE	y	y	No project or study title is supplied.
+R09	barcoding center	-	-	NONE	y	y	No eligible facility is supplied.
+R09	tolid	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R09	collected_by	-	-	NONE	y	y	No collector is supplied.
+R09	collection date	-	-	NONE	y	y	No collection date is supplied.
+R09	geographic location (latitude)	-	-	NONE	y	y	No point is supplied.
+R09	geographic location (longitude)	-	-	NONE	y	y	No point is supplied.
+R09	geographic location (region and locality)	-	-	NONE	y	y	No collection address is supplied.
+R09	identified_by	-	-	NONE	y	y	No identifying contributor is supplied.
+R09	elevation	-	-	NONE	y	y	No point elevation is supplied.
+R09	habitat	-	-	NONE	y	y	No environmental system is supplied.
+R09	identifier_affiliation	-	-	NONE	y	y	No identifying contributor is supplied.
+R09	original collection date	-	-	NONE	y	y	No earlier provenance event is supplied.
+R09	original geographic location	-	-	NONE	y	y	No earlier provenance event is supplied.
+R09	original geographic location (latitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R09	original geographic location (longitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R09	sample coordinator	-	-	NONE	y	y	Neither maintainer has a confirmed coordinator role.
+R09	sex	-	-	NONE	y	y	No sex is supplied.
+R09	geographic location (country and/or sea)	-	-	NONE	y	y	No collection place is supplied.
+R09	collecting institution	-	-	NONE	y	y	No collector is supplied.
+R09	GAL	-	-	NONE	y	y	No eligible lab contributor is supplied.
+R09	specimen_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R09	GAL_sample_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R09	proxy voucher	-	-	NONE	y	y	No proxy link is supplied.
+R09	proxy biomaterial	-	-	NONE	y	y	No proxy link is supplied.
+R09	bio_material	-	-	NONE	y	y	No source material link is supplied.
+R09	specimen_voucher	-	-	NONE	y	y	No voucher link is supplied.
+R09	culture_or_strain_id	-	-	NONE	y	y	No strain link is supplied.
+R09	depth	-	-	NONE	y	y	No positive row exists.
+R10	Latitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R10	Longitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R10	Latitude End	-	-	NONE	y	y	No ordered line is supplied.
+R10	Longitude End	-	-	NONE	y	y	No ordered line is supplied.
+R10	organism part	-	-	NONE	y	y	No eligible anatomy property is supplied.
+R10	lifestage	-	-	NONE	y	y	No stage is supplied.
+R10	relationship	bioschemastypesdraftshttp:isRelatedTo	isRelatedTo(BioSample)[host].identifier(PropertyValue).value	symbiont of SAMEA112233445	n	n	The confirmed host link qualifies under the broad relationship rule.
+R10	sample symbiont of	bioschemastypesdraftshttp:isRelatedTo	isRelatedTo(BioSample)[host].identifier(PropertyValue).value	SAMEA112233445	y	y	The confirmed host has a registered accession.
+R10	symbiont	bioschemastypesdraftshttp:isRelatedTo	isRelatedTo(BioSample)[host] + confirmed role of this record	Y	y	y	The submission confirms this specimen is the symbiont.
+R10	sample collection method	-	-	NONE	y	y	No acquisition method is supplied.
+R10	sample coordinator affiliation	-	-	NONE	y	y	No coordinating agent is supplied.
+R10	sample same as	-	-	NONE	y	y	No linked sample is confirmed equivalent.
+R10	sample derived from	-	-	NONE	y	y	No qualifying derivation is confirmed.
+R10	project name	-	-	NONE	y	y	No project or study title is supplied.
+R10	barcoding center	-	-	NONE	y	y	No eligible facility is supplied.
+R10	tolid	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R10	collected_by	-	-	NONE	y	y	No collector is supplied.
+R10	collection date	-	-	NONE	y	y	No collection date is supplied.
+R10	geographic location (latitude)	-	-	NONE	y	y	No point is supplied.
+R10	geographic location (longitude)	-	-	NONE	y	y	No point is supplied.
+R10	geographic location (region and locality)	-	-	NONE	y	y	No collection address is supplied.
+R10	identified_by	-	-	NONE	y	y	No identifying contributor is supplied.
+R10	elevation	-	-	NONE	y	y	No point elevation is supplied.
+R10	habitat	-	-	NONE	y	y	No environmental system is supplied.
+R10	identifier_affiliation	-	-	NONE	y	y	No identifying contributor is supplied.
+R10	original collection date	-	-	NONE	y	y	No earlier provenance event is supplied.
+R10	original geographic location	-	-	NONE	y	y	No earlier provenance event is supplied.
+R10	original geographic location (latitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R10	original geographic location (longitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R10	sample coordinator	-	-	NONE	y	y	No coordinating agent is supplied.
+R10	sex	-	-	NONE	y	y	No sex is supplied.
+R10	geographic location (country and/or sea)	-	-	NONE	y	y	No collection place is supplied.
+R10	collecting institution	-	-	NONE	y	y	No collector is supplied.
+R10	GAL	-	-	NONE	y	y	No eligible lab contributor is supplied.
+R10	specimen_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R10	GAL_sample_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R10	proxy voucher	-	-	NONE	y	y	No proxy voucher is confirmed.
+R10	proxy biomaterial	-	-	NONE	y	y	No proxy biomaterial is confirmed.
+R10	bio_material	-	-	NONE	y	y	No linked source material meets the verification conditions.
+R10	specimen_voucher	-	-	NONE	y	y	No voucher is confirmed.
+R10	culture_or_strain_id	-	-	NONE	y	y	No linked strain is confirmed.
+R10	depth	-	-	NONE	y	y	No positive row exists.
+R11	Latitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R11	Longitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R11	Latitude End	-	-	NONE	y	y	No ordered line is supplied.
+R11	Longitude End	-	-	NONE	y	y	No ordered line is supplied.
+R11	organism part	-	-	NONE	y	y	No eligible anatomy property is supplied.
+R11	lifestage	-	-	NONE	y	y	No stage is supplied.
+R11	relationship	bioschemastypesdraftshttp:isRelatedTo	isRelatedTo(BioSample).identifier(PropertyValue).value	sibling of SAMEA7654322	n	n	Only the sibling link has a positive relationship row.
+R11	sample symbiont of	-	-	NONE	y	y	No host link is confirmed.
+R11	symbiont	-	-	NONE	y	y	No symbiotic role is confirmed.
+R11	sample collection method	-	-	NONE	y	y	No acquisition method is supplied.
+R11	sample coordinator affiliation	-	-	NONE	y	y	No coordinating agent is supplied.
+R11	sample same as	-	-	NONE	y	y	No linked sample is confirmed equivalent.
+R11	sample derived from	bioschemastypesdraftshttp:isPartOf	isPartOf(BioSample).identifier(PropertyValue).value	SAMEA7654321	y	y	Derivation from the registered parent is confirmed.
+R11	project name	-	-	NONE	y	y	No project or study title is supplied.
+R11	barcoding center	-	-	NONE	y	y	No eligible facility is supplied.
+R11	tolid	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R11	collected_by	-	-	NONE	y	y	No collector is supplied.
+R11	collection date	-	-	NONE	y	y	No collection date is supplied.
+R11	geographic location (latitude)	-	-	NONE	y	y	No point is supplied.
+R11	geographic location (longitude)	-	-	NONE	y	y	No point is supplied.
+R11	geographic location (region and locality)	-	-	NONE	y	y	No collection address is supplied.
+R11	identified_by	-	-	NONE	y	y	No identifying contributor is supplied.
+R11	elevation	-	-	NONE	y	y	No point elevation is supplied.
+R11	habitat	-	-	NONE	y	y	No environmental system is supplied.
+R11	identifier_affiliation	-	-	NONE	y	y	No identifying contributor is supplied.
+R11	original collection date	-	-	NONE	y	y	No earlier provenance event is supplied.
+R11	original geographic location	-	-	NONE	y	y	No earlier provenance event is supplied.
+R11	original geographic location (latitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R11	original geographic location (longitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R11	sample coordinator	-	-	NONE	y	y	No coordinating agent is supplied.
+R11	sex	-	-	NONE	y	y	No sex is supplied.
+R11	geographic location (country and/or sea)	-	-	NONE	y	y	No collection place is supplied.
+R11	collecting institution	-	-	NONE	y	y	No collector is supplied.
+R11	GAL	-	-	NONE	y	y	No eligible lab contributor is supplied.
+R11	specimen_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R11	GAL_sample_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R11	proxy voucher	-	-	NONE	y	y	No proxy voucher is confirmed.
+R11	proxy biomaterial	-	-	NONE	y	y	No proxy biomaterial is confirmed.
+R11	bio_material	-	-	NONE	y	y	The related sample is a sibling.
+R11	specimen_voucher	-	-	NONE	y	y	No voucher is confirmed.
+R11	culture_or_strain_id	-	-	NONE	y	y	No linked strain is confirmed.
+R11	depth	-	-	NONE	y	y	No positive row exists.
+R12	Latitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R12	Longitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R12	Latitude End	-	-	NONE	y	y	No ordered line is supplied.
+R12	Longitude End	-	-	NONE	y	y	No ordered line is supplied.
+R12	organism part	bioschemastypesdrafts:anatomicalSystem	anatomicalSystem(DefinedTerm).name	digestive system	y	y	The description confirms the whole system was sampled.
+R12	lifestage	-	-	NONE	y	y	No stage is supplied.
+R12	relationship	-	-	NONE	y	y	No related specimen is supplied.
+R12	sample symbiont of	-	-	NONE	y	y	No host link is supplied.
+R12	symbiont	-	-	NONE	y	y	No symbiotic link is supplied.
+R12	sample collection method	-	-	NONE	y	y	No acquisition method is supplied.
+R12	sample coordinator affiliation	-	-	NONE	y	y	No coordinating agent is supplied.
+R12	sample same as	-	-	NONE	y	y	No equivalence link is supplied.
+R12	sample derived from	-	-	NONE	y	y	No parent link is supplied.
+R12	project name	bioschemastypesdraftshttp:studyTitle	studyTitle	Darwin Tree of Life: insect genomes	n	n	The confirmed study qualifies for direct title transfer.
+R12	barcoding center	-	-	NONE	y	y	No eligible facility is supplied.
+R12	tolid	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R12	collected_by	-	-	NONE	y	y	No collector is supplied.
+R12	collection date	-	-	NONE	y	y	No collection date is supplied.
+R12	geographic location (latitude)	-	-	NONE	y	y	No point is supplied.
+R12	geographic location (longitude)	-	-	NONE	y	y	No point is supplied.
+R12	geographic location (region and locality)	-	-	NONE	y	y	No collection address is supplied.
+R12	identified_by	-	-	NONE	y	y	No identifying contributor is supplied.
+R12	elevation	-	-	NONE	y	y	No point elevation is supplied.
+R12	habitat	-	-	NONE	y	y	No environmental system is supplied.
+R12	identifier_affiliation	-	-	NONE	y	y	No identifying contributor is supplied.
+R12	original collection date	-	-	NONE	y	y	No earlier provenance event is supplied.
+R12	original geographic location	-	-	NONE	y	y	No earlier provenance event is supplied.
+R12	original geographic location (latitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R12	original geographic location (longitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R12	sample coordinator	-	-	NONE	y	y	No coordinating agent is supplied.
+R12	sex	-	-	NONE	y	y	No sex is supplied.
+R12	geographic location (country and/or sea)	-	-	NONE	y	y	No collection place is supplied.
+R12	collecting institution	-	-	NONE	y	y	No collector is supplied.
+R12	GAL	-	-	NONE	y	y	No eligible lab contributor is supplied.
+R12	specimen_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R12	GAL_sample_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R12	proxy voucher	-	-	NONE	y	y	No proxy link is supplied.
+R12	proxy biomaterial	-	-	NONE	y	y	No proxy link is supplied.
+R12	bio_material	-	-	NONE	y	y	No source material link is supplied.
+R12	specimen_voucher	-	-	NONE	y	y	No voucher link is supplied.
+R12	culture_or_strain_id	-	-	NONE	y	y	No strain link is supplied.
+R12	depth	-	-	NONE	y	y	No positive row exists.
+R13	Latitude Start	-	-	NONE	y	y	No locationOfOrigin is supplied.
+R13	Longitude Start	-	-	NONE	y	y	No locationOfOrigin is supplied.
+R13	Latitude End	-	-	NONE	y	y	No locationOfOrigin is supplied.
+R13	Longitude End	-	-	NONE	y	y	No locationOfOrigin is supplied.
+R13	organism part	-	-	NONE	y	y	No anatomical part is supplied.
+R13	lifestage	-	-	NONE	y	y	No stage is supplied.
+R13	relationship	-	-	NONE	y	y	No related specimen is supplied.
+R13	sample symbiont of	-	-	NONE	y	y	No host link is supplied.
+R13	symbiont	-	-	NONE	y	y	No symbiotic link is supplied.
+R13	sample collection method	-	-	NONE	y	y	No acquisition method is supplied.
+R13	sample coordinator affiliation	-	-	NONE	y	y	No coordinating agent is supplied.
+R13	sample same as	-	-	NONE	y	y	No equivalence link is supplied.
+R13	sample derived from	-	-	NONE	y	y	No parent link is supplied.
+R13	project name	-	-	NONE	y	y	No project or study title is supplied.
+R13	barcoding center	-	-	NONE	y	y	No eligible facility is supplied.
+R13	tolid	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R13	collected_by	-	-	NONE	y	y	No collector is supplied.
+R13	collection date	-	-	NONE	y	y	No collection date is supplied.
+R13	geographic location (latitude)	-	-	NONE	y	y	No locationOfOrigin is supplied.
+R13	geographic location (longitude)	-	-	NONE	y	y	No locationOfOrigin is supplied.
+R13	geographic location (region and locality)	-	-	NONE	y	y	No locationOfOrigin is supplied.
+R13	identified_by	-	-	NONE	y	y	No identifying contributor is supplied.
+R13	elevation	-	-	NONE	y	y	No locationOfOrigin is supplied.
+R13	habitat	-	-	NONE	y	y	No environmental system is supplied.
+R13	identifier_affiliation	-	-	NONE	y	y	No identifying contributor is supplied.
+R13	original collection date	-	-	NONE	y	y	No earlier provenance event is supplied.
+R13	original geographic location	-	-	NONE	y	y	No earlier provenance event is supplied.
+R13	original geographic location (latitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R13	original geographic location (longitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R13	sample coordinator	-	-	NONE	y	y	No coordinating agent is supplied.
+R13	sex	-	-	NONE	y	y	No sex is supplied.
+R13	geographic location (country and/or sea)	-	-	NONE	y	y	No locationOfOrigin is supplied.
+R13	collecting institution	-	-	NONE	y	y	No collector is supplied.
+R13	GAL	-	-	NONE	y	y	No eligible lab contributor is supplied.
+R13	specimen_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R13	GAL_sample_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R13	proxy voucher	-	-	NONE	y	y	No proxy link is supplied.
+R13	proxy biomaterial	-	-	NONE	y	y	No proxy link is supplied.
+R13	bio_material	-	-	NONE	y	y	No source material link is supplied.
+R13	specimen_voucher	-	-	NONE	y	y	No voucher link is supplied.
+R13	culture_or_strain_id	-	-	NONE	y	y	No strain link is supplied.
+R13	depth	-	-	NONE	y	y	No positive row exists.
+R14	Latitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R14	Longitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R14	Latitude End	-	-	NONE	y	y	No ordered line is supplied.
+R14	Longitude End	-	-	NONE	y	y	No ordered line is supplied.
+R14	organism part	bioschemastypesdrafts:anatomicalStructure	anatomicalStructure(DefinedTerm).name	head	y	y	The record identifies the head as the actual part.
+R14	lifestage	-	-	NONE	y	y	No stage is supplied.
+R14	relationship	-	-	NONE	y	y	No related specimen is supplied.
+R14	sample symbiont of	-	-	NONE	y	y	No host link is supplied.
+R14	symbiont	-	-	NONE	y	y	No symbiotic link is supplied.
+R14	sample collection method	-	-	NONE	y	y	No acquisition method is supplied.
+R14	sample coordinator affiliation	-	-	NONE	y	y	No coordinating agent is supplied.
+R14	sample same as	-	-	NONE	y	y	No equivalence link is supplied.
+R14	sample derived from	-	-	NONE	y	y	No parent link is supplied.
+R14	project name	-	-	NONE	y	y	No project or study title is supplied.
+R14	barcoding center	-	-	NONE	y	y	No eligible facility is supplied.
+R14	tolid	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R14	collected_by	-	-	NONE	y	y	No collector is supplied.
+R14	collection date	-	-	NONE	y	y	No collection date is supplied.
+R14	geographic location (latitude)	-	-	NONE	y	y	No point is supplied.
+R14	geographic location (longitude)	-	-	NONE	y	y	No point is supplied.
+R14	geographic location (region and locality)	-	-	NONE	y	y	No collection address is supplied.
+R14	identified_by	-	-	NONE	y	y	No identifying contributor is supplied.
+R14	elevation	-	-	NONE	y	y	No point elevation is supplied.
+R14	habitat	-	-	NONE	y	y	No environmental system is supplied.
+R14	identifier_affiliation	-	-	NONE	y	y	No identifying contributor is supplied.
+R14	original collection date	-	-	NONE	y	y	No earlier provenance event is supplied.
+R14	original geographic location	-	-	NONE	y	y	No earlier provenance event is supplied.
+R14	original geographic location (latitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R14	original geographic location (longitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R14	sample coordinator	-	-	NONE	y	y	No coordinating agent is supplied.
+R14	sex	-	-	NONE	y	y	No sex is supplied.
+R14	geographic location (country and/or sea)	-	-	NONE	y	y	No collection place is supplied.
+R14	collecting institution	-	-	NONE	y	y	No collector is supplied.
+R14	GAL	-	-	NONE	y	y	No eligible lab contributor is supplied.
+R14	specimen_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R14	GAL_sample_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R14	proxy voucher	-	-	NONE	y	y	No proxy link is supplied.
+R14	proxy biomaterial	-	-	NONE	y	y	No proxy link is supplied.
+R14	bio_material	-	-	NONE	y	y	No source material link is supplied.
+R14	specimen_voucher	-	-	NONE	y	y	No voucher link is supplied.
+R14	culture_or_strain_id	-	-	NONE	y	y	No strain link is supplied.
+R14	depth	-	-	NONE	y	y	No positive row exists.
+R15	Latitude Start	-	-	NONE	y	y	The record supplies multiple lines.
+R15	Longitude Start	-	-	NONE	y	y	The record supplies multiple lines.
+R15	Latitude End	-	-	NONE	y	y	The record supplies multiple lines.
+R15	Longitude End	-	-	NONE	y	y	The record supplies multiple lines.
+R15	organism part	-	-	NONE	y	y	No anatomical part is supplied.
+R15	lifestage	-	-	NONE	y	y	No stage is supplied.
+R15	relationship	-	-	NONE	y	y	No related specimen is supplied.
+R15	sample symbiont of	-	-	NONE	y	y	No host link is supplied.
+R15	symbiont	-	-	NONE	y	y	No symbiotic link is supplied.
+R15	sample collection method	-	-	NONE	y	y	No collectionMethod is supplied.
+R15	sample coordinator affiliation	-	-	NONE	y	y	No coordinating agent is supplied.
+R15	sample same as	-	-	NONE	y	y	No equivalence link is supplied.
+R15	sample derived from	-	-	NONE	y	y	No parent link is supplied.
+R15	project name	-	-	NONE	y	y	No project or study title is supplied.
+R15	barcoding center	-	-	NONE	y	y	No eligible facility is supplied.
+R15	tolid	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R15	collected_by	-	-	NONE	y	y	No collector is supplied.
+R15	collection date	bioschemastypesdraftshttp:dateCollected	dateCollected	2025-07-04	y	y	The record supplies one valid default date.
+R15	geographic location (latitude)	-	-	NONE	y	y	The lines supply no qualifying point.
+R15	geographic location (longitude)	-	-	NONE	y	y	The lines supply no qualifying point.
+R15	geographic location (region and locality)	bioschemastypesdraftshttp:locationOfOrigin	locationOfOrigin(Place).address(PostalAddress).addressRegion+addressLocality	Schleswig-Holstein, Helgoland	y	n	The row serializes region and locality with a comma.
+R15	identified_by	-	-	NONE	y	y	No identifying contributor is supplied.
+R15	elevation	-	-	NONE	y	y	No point elevation is supplied.
+R15	habitat	-	-	NONE	y	y	No environmental system is supplied.
+R15	identifier_affiliation	-	-	NONE	y	y	No identifying contributor is supplied.
+R15	original collection date	-	-	NONE	y	y	No earlier provenance event is supplied.
+R15	original geographic location	-	-	NONE	y	y	No earlier provenance event is supplied.
+R15	original geographic location (latitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R15	original geographic location (longitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R15	sample coordinator	-	-	NONE	y	y	No coordinating agent is supplied.
+R15	sex	-	-	NONE	y	y	No sex is supplied.
+R15	geographic location (country and/or sea)	bioschemastypesdraftshttp:locationOfOrigin	locationOfOrigin(Place).address(PostalAddress).addressCountry	Germany	y	y	The current address supplies the country label.
+R15	collecting institution	-	-	NONE	y	y	No collector is supplied.
+R15	GAL	-	-	NONE	y	y	No eligible lab contributor is supplied.
+R15	specimen_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R15	GAL_sample_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R15	proxy voucher	-	-	NONE	y	y	No proxy link is supplied.
+R15	proxy biomaterial	-	-	NONE	y	y	No proxy link is supplied.
+R15	bio_material	-	-	NONE	y	y	No source material link is supplied.
+R15	specimen_voucher	-	-	NONE	y	y	No voucher link is supplied.
+R15	culture_or_strain_id	-	-	NONE	y	y	No strain link is supplied.
+R15	depth	-	-	NONE	y	y	No positive row exists.
+R16	Latitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R16	Longitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R16	Latitude End	-	-	NONE	y	y	No ordered line is supplied.
+R16	Longitude End	-	-	NONE	y	y	No ordered line is supplied.
+R16	organism part	-	-	NONE	y	y	No anatomical part is supplied.
+R16	lifestage	-	-	NONE	y	y	No stage is supplied.
+R16	relationship	-	-	NONE	y	y	No related specimen is supplied.
+R16	sample symbiont of	-	-	NONE	y	y	No host link is supplied.
+R16	symbiont	-	-	NONE	y	y	No symbiotic link is supplied.
+R16	sample collection method	-	-	NONE	y	y	No acquisition method is supplied.
+R16	sample coordinator affiliation	-	-	NONE	y	y	The maintainer lacks coordinator confirmation.
+R16	sample same as	-	-	NONE	y	y	No equivalence link is supplied.
+R16	sample derived from	-	-	NONE	y	y	No parent link is supplied.
+R16	project name	-	-	NONE	y	y	No project or study title is supplied.
+R16	barcoding center	-	-	NONE	y	y	No eligible facility is supplied.
+R16	tolid	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R16	collected_by	-	-	NONE	y	y	No collector is supplied.
+R16	collection date	-	-	NONE	y	y	No collection date is supplied.
+R16	geographic location (latitude)	-	-	NONE	y	y	No point is supplied.
+R16	geographic location (longitude)	-	-	NONE	y	y	No point is supplied.
+R16	geographic location (region and locality)	-	-	NONE	y	y	No collection address is supplied.
+R16	identified_by	-	-	NONE	y	y	No identifying contributor is supplied.
+R16	elevation	-	-	NONE	y	y	No point elevation is supplied.
+R16	habitat	-	-	NONE	y	y	No environmental system is supplied.
+R16	identifier_affiliation	-	-	NONE	y	y	No identifying contributor is supplied.
+R16	original collection date	-	-	NONE	y	y	No earlier provenance event is supplied.
+R16	original geographic location	-	-	NONE	y	y	No earlier provenance event is supplied.
+R16	original geographic location (latitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R16	original geographic location (longitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R16	sample coordinator	-	-	NONE	y	y	The maintainer lacks coordinator confirmation.
+R16	sex	-	-	NONE	y	y	No sex is supplied.
+R16	geographic location (country and/or sea)	-	-	NONE	y	y	No collection place is supplied.
+R16	collecting institution	-	-	NONE	y	y	No collector is supplied.
+R16	GAL	-	-	NONE	n	n	The GAL row only uses contributor.
+R16	specimen_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R16	GAL_sample_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R16	proxy voucher	-	-	NONE	y	y	No proxy link is supplied.
+R16	proxy biomaterial	-	-	NONE	y	y	No proxy link is supplied.
+R16	bio_material	-	-	NONE	y	y	No source material link is supplied.
+R16	specimen_voucher	-	-	NONE	y	y	No voucher link is supplied.
+R16	culture_or_strain_id	-	-	NONE	y	y	No strain link is supplied.
+R16	depth	-	-	NONE	y	y	No positive row exists.
+R17	Latitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R17	Longitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R17	Latitude End	-	-	NONE	y	y	No ordered line is supplied.
+R17	Longitude End	-	-	NONE	y	y	No ordered line is supplied.
+R17	organism part	-	-	NONE	y	y	No anatomical part is supplied.
+R17	lifestage	-	-	NONE	y	y	No stage is supplied.
+R17	relationship	-	-	NONE	y	y	No related specimen is supplied.
+R17	sample symbiont of	-	-	NONE	y	y	No host link is supplied.
+R17	symbiont	-	-	NONE	y	y	No symbiotic link is supplied.
+R17	sample collection method	-	-	NONE	y	y	No acquisition method is supplied.
+R17	sample coordinator affiliation	-	-	NONE	y	y	No contributor is confirmed as coordinator.
+R17	sample same as	-	-	NONE	y	y	No equivalence link is supplied.
+R17	sample derived from	-	-	NONE	y	y	No parent link is supplied.
+R17	project name	-	-	NONE	y	y	No project or study title is supplied.
+R17	barcoding center	bioschemastypesdraftshttp:contributor	contributor(Organization)[barcoding centre].name	Canadian Centre for DNA Barcoding	y	y	The organization is confirmed as the barcoding facility.
+R17	tolid	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R17	collected_by	-	-	NONE	y	y	No collector is supplied.
+R17	collection date	-	-	NONE	y	y	No collection date is supplied.
+R17	geographic location (latitude)	-	-	NONE	y	y	No point is supplied.
+R17	geographic location (longitude)	-	-	NONE	y	y	No point is supplied.
+R17	geographic location (region and locality)	-	-	NONE	y	y	No collection address is supplied.
+R17	identified_by	bioschemastypesdraftshttp:contributor	contributor(Person)[identifier].name	Marta Kowalska	y	y	One contributor is confirmed as the identifying expert.
+R17	elevation	-	-	NONE	y	y	No point elevation is supplied.
+R17	habitat	-	-	NONE	y	y	No environmental system is supplied.
+R17	identifier_affiliation	bioschemastypesdraftshttp:contributor	contributor(Person)[identifier].affiliation(Organization).name	Natural History Museum	y	y	The selected expert's institution is confirmed responsible.
+R17	original collection date	-	-	NONE	y	y	No earlier provenance event is supplied.
+R17	original geographic location	-	-	NONE	y	y	No earlier provenance event is supplied.
+R17	original geographic location (latitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R17	original geographic location (longitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R17	sample coordinator	-	-	NONE	y	y	No contributor is confirmed as coordinator.
+R17	sex	-	-	NONE	y	y	No sex is supplied.
+R17	geographic location (country and/or sea)	-	-	NONE	y	y	No collection place is supplied.
+R17	collecting institution	-	-	NONE	y	y	No collector is supplied.
+R17	GAL	-	-	NONE	y	y	No contributor is confirmed as the acquisition lab.
+R17	specimen_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R17	GAL_sample_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R17	proxy voucher	-	-	NONE	y	y	No proxy link is supplied.
+R17	proxy biomaterial	-	-	NONE	y	y	No proxy link is supplied.
+R17	bio_material	-	-	NONE	y	y	No source material link is supplied.
+R17	specimen_voucher	-	-	NONE	y	y	No voucher link is supplied.
+R17	culture_or_strain_id	-	-	NONE	y	y	No strain link is supplied.
+R17	depth	-	-	NONE	y	y	No positive row exists.
+R18	Latitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R18	Longitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R18	Latitude End	-	-	NONE	y	y	No ordered line is supplied.
+R18	Longitude End	-	-	NONE	y	y	No ordered line is supplied.
+R18	organism part	-	-	NONE	y	y	No anatomical part is supplied.
+R18	lifestage	-	-	NONE	y	y	No stage is supplied.
+R18	relationship	-	-	NONE	y	y	No related specimen is supplied.
+R18	sample symbiont of	-	-	NONE	y	y	No host link is supplied.
+R18	symbiont	-	-	NONE	y	y	No symbiotic link is supplied.
+R18	sample collection method	-	-	NONE	y	y	No acquisition method is supplied.
+R18	sample coordinator affiliation	-	-	NONE	n	n	The rows omit the confirmed contactPoint.
+R18	sample same as	-	-	NONE	y	y	No equivalence link is supplied.
+R18	sample derived from	-	-	NONE	y	y	No parent link is supplied.
+R18	project name	-	-	NONE	y	y	No project or study title is supplied.
+R18	barcoding center	-	-	NONE	y	y	The named person supplies no qualifying facility affiliation.
+R18	tolid	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R18	collected_by	-	-	NONE	y	y	No collector is supplied.
+R18	collection date	-	-	NONE	y	y	No collection date is supplied.
+R18	geographic location (latitude)	-	-	NONE	y	y	No point is supplied.
+R18	geographic location (longitude)	-	-	NONE	y	y	No point is supplied.
+R18	geographic location (region and locality)	-	-	NONE	y	y	No collection address is supplied.
+R18	identified_by	-	-	NONE	y	y	Two eligible experts require submitter selection.
+R18	elevation	-	-	NONE	y	y	No point elevation is supplied.
+R18	habitat	-	-	NONE	y	y	No environmental system is supplied.
+R18	identifier_affiliation	-	-	NONE	y	y	No single identifying expert is selected.
+R18	original collection date	-	-	NONE	y	y	No earlier provenance event is supplied.
+R18	original geographic location	-	-	NONE	y	y	No earlier provenance event is supplied.
+R18	original geographic location (latitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R18	original geographic location (longitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R18	sample coordinator	-	-	NONE	n	n	The rows omit the confirmed contactPoint.
+R18	sex	-	-	NONE	y	y	No sex is supplied.
+R18	geographic location (country and/or sea)	-	-	NONE	y	y	No collection place is supplied.
+R18	collecting institution	-	-	NONE	y	y	No collector is supplied.
+R18	GAL	-	-	NONE	y	y	The GAL row requires an eligible contributor.
+R18	specimen_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R18	GAL_sample_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R18	proxy voucher	-	-	NONE	y	y	No proxy link is supplied.
+R18	proxy biomaterial	-	-	NONE	y	y	No proxy link is supplied.
+R18	bio_material	-	-	NONE	y	y	No source material link is supplied.
+R18	specimen_voucher	-	-	NONE	y	y	No voucher link is supplied.
+R18	culture_or_strain_id	-	-	NONE	y	y	No strain link is supplied.
+R18	depth	-	-	NONE	y	y	No positive row exists.
+R19	Latitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R19	Longitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R19	Latitude End	-	-	NONE	y	y	No ordered line is supplied.
+R19	Longitude End	-	-	NONE	y	y	No ordered line is supplied.
+R19	organism part	-	-	NONE	y	y	No eligible anatomy property is supplied.
+R19	lifestage	-	-	NONE	y	y	No stage is supplied.
+R19	relationship	-	-	NONE	n	n	The relationship row only uses isRelatedTo.
+R19	sample symbiont of	-	-	NONE	y	y	No host link is supplied.
+R19	symbiont	-	-	NONE	y	y	No symbiotic link is supplied.
+R19	sample collection method	-	-	NONE	y	y	No acquisition method is supplied.
+R19	sample coordinator affiliation	-	-	NONE	y	y	No coordinating agent is supplied.
+R19	sample same as	-	-	NONE	y	y	No equivalence link is supplied.
+R19	sample derived from	-	-	NONE	y	y	The parent has no verified registered accession.
+R19	project name	-	-	NONE	y	y	No project or study title is supplied.
+R19	barcoding center	-	-	NONE	y	y	No eligible facility is supplied.
+R19	tolid	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R19	collected_by	-	-	NONE	y	y	No collector is supplied.
+R19	collection date	-	-	NONE	y	y	No collection date is supplied.
+R19	geographic location (latitude)	-	-	NONE	y	y	No point is supplied.
+R19	geographic location (longitude)	-	-	NONE	y	y	No point is supplied.
+R19	geographic location (region and locality)	-	-	NONE	y	y	No collection address is supplied.
+R19	identified_by	-	-	NONE	y	y	No identifying contributor is supplied.
+R19	elevation	-	-	NONE	y	y	No point elevation is supplied.
+R19	habitat	-	-	NONE	y	y	No environmental system is supplied.
+R19	identifier_affiliation	-	-	NONE	y	y	No identifying contributor is supplied.
+R19	original collection date	-	-	NONE	y	y	No earlier provenance event is supplied.
+R19	original geographic location	-	-	NONE	y	y	No earlier provenance event is supplied.
+R19	original geographic location (latitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R19	original geographic location (longitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R19	sample coordinator	-	-	NONE	y	y	No coordinating agent is supplied.
+R19	sex	-	-	NONE	y	y	No sex is supplied.
+R19	geographic location (country and/or sea)	-	-	NONE	y	y	No collection place is supplied.
+R19	collecting institution	-	-	NONE	y	y	No collector is supplied.
+R19	GAL	-	-	NONE	y	y	No eligible lab contributor is supplied.
+R19	specimen_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R19	GAL_sample_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R19	proxy voucher	-	-	NONE	y	y	No proxy link is supplied.
+R19	proxy biomaterial	-	-	NONE	y	y	No proxy link is supplied.
+R19	bio_material	-	-	NONE	n	n	The source material row only uses isRelatedTo.
+R19	specimen_voucher	-	-	NONE	y	y	No voucher link is supplied.
+R19	culture_or_strain_id	-	-	NONE	y	y	No strain link is supplied.
+R19	depth	-	-	NONE	y	y	No positive row exists.
+R20	Latitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R20	Longitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R20	Latitude End	-	-	NONE	y	y	No ordered line is supplied.
+R20	Longitude End	-	-	NONE	y	y	No ordered line is supplied.
+R20	organism part	-	-	NONE	y	y	No anatomical part is supplied.
+R20	lifestage	-	-	NONE	y	y	No stage is supplied.
+R20	relationship	bioschemastypesdraftshttp:isRelatedTo	isRelatedTo(BioSample)[voucher].identifier(Text) + isRelatedTo(BioSample)[proxy voucher].identifier(PropertyValue).value + isRelatedTo(BioSample)[proxy biomaterial].identifier(Text)	voucher specimen NHMUK:010618235; proxy voucher specimen MNHN:ZA:2021-15; proxy biomaterial MNHN:ZA:2021-16	n	n	The broad relationship rule writes a clause for each confirmed specimen link.
+R20	sample symbiont of	-	-	NONE	y	y	No host link is confirmed.
+R20	symbiont	-	-	NONE	y	y	No symbiotic role is confirmed.
+R20	sample collection method	-	-	NONE	y	y	No acquisition method is supplied.
+R20	sample coordinator affiliation	-	-	NONE	y	y	No coordinating agent is supplied.
+R20	sample same as	-	-	NONE	y	y	No linked sample is confirmed equivalent.
+R20	sample derived from	-	-	NONE	y	y	No qualifying registered derivation is confirmed.
+R20	project name	-	-	NONE	y	y	No project or study title is supplied.
+R20	barcoding center	-	-	NONE	y	y	No eligible facility is supplied.
+R20	tolid	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R20	collected_by	-	-	NONE	y	y	No collector is supplied.
+R20	collection date	-	-	NONE	y	y	No collection date is supplied.
+R20	geographic location (latitude)	-	-	NONE	y	y	No point is supplied.
+R20	geographic location (longitude)	-	-	NONE	y	y	No point is supplied.
+R20	geographic location (region and locality)	-	-	NONE	y	y	No collection address is supplied.
+R20	identified_by	-	-	NONE	y	y	No identifying contributor is supplied.
+R20	elevation	-	-	NONE	y	y	No point elevation is supplied.
+R20	habitat	-	-	NONE	y	y	No environmental system is supplied.
+R20	identifier_affiliation	-	-	NONE	y	y	No identifying contributor is supplied.
+R20	original collection date	-	-	NONE	y	y	No earlier provenance event is supplied.
+R20	original geographic location	-	-	NONE	y	y	No earlier provenance event is supplied.
+R20	original geographic location (latitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R20	original geographic location (longitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R20	sample coordinator	-	-	NONE	y	y	No coordinating agent is supplied.
+R20	sex	-	-	NONE	y	y	No sex is supplied.
+R20	geographic location (country and/or sea)	-	-	NONE	y	y	No collection place is supplied.
+R20	collecting institution	-	-	NONE	y	y	No collector is supplied.
+R20	GAL	-	-	NONE	y	y	No eligible lab contributor is supplied.
+R20	specimen_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R20	GAL_sample_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R20	proxy voucher	-	-	NONE	n	n	The required BioCollections verification is absent.
+R20	proxy biomaterial	-	-	NONE	n	n	The required BioCollections verification is absent.
+R20	bio_material	-	-	NONE	y	y	No link is confirmed as the source of the submitted sample.
+R20	specimen_voucher	-	-	NONE	n	n	The required BioCollections verification is absent.
+R20	culture_or_strain_id	-	-	NONE	y	y	No linked strain is confirmed.
+R20	depth	-	-	NONE	y	y	No positive row exists.
+R21	Latitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R21	Longitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R21	Latitude End	-	-	NONE	y	y	No ordered line is supplied.
+R21	Longitude End	-	-	NONE	y	y	No ordered line is supplied.
+R21	organism part	-	-	NONE	y	y	No anatomical part is supplied.
+R21	lifestage	-	-	NONE	y	y	No stage is supplied.
+R21	relationship	-	-	NONE	y	y	No related specimen is supplied.
+R21	sample symbiont of	-	-	NONE	y	y	No host link is supplied.
+R21	symbiont	-	-	NONE	y	y	No symbiotic link is supplied.
+R21	sample collection method	-	-	NONE	y	y	No acquisition method is supplied.
+R21	sample coordinator affiliation	-	-	NONE	y	y	No coordinating agent is supplied.
+R21	sample same as	-	-	NONE	y	y	No equivalence link is supplied.
+R21	sample derived from	-	-	NONE	y	y	No parent link is supplied.
+R21	project name	bioschemastypesdraftshttp:studyTitle	studyTitle	Pollinators of Bavaria	y	y	The confirmed sequencing project title qualifies for fallback.
+R21	barcoding center	-	-	NONE	y	y	No eligible facility is supplied.
+R21	tolid	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R21	collected_by	-	-	NONE	y	y	No collector is supplied.
+R21	collection date	-	-	NONE	y	y	No collection date is supplied.
+R21	geographic location (latitude)	-	-	NONE	y	y	No point is supplied.
+R21	geographic location (longitude)	-	-	NONE	y	y	No point is supplied.
+R21	geographic location (region and locality)	-	-	NONE	y	y	No collection address is supplied.
+R21	identified_by	-	-	NONE	y	y	No identifying contributor is supplied.
+R21	elevation	-	-	NONE	y	y	No point elevation is supplied.
+R21	habitat	-	-	NONE	y	y	No environmental system is supplied.
+R21	identifier_affiliation	-	-	NONE	y	y	No identifying contributor is supplied.
+R21	original collection date	-	-	NONE	y	y	No earlier provenance event is supplied.
+R21	original geographic location	-	-	NONE	y	y	No earlier provenance event is supplied.
+R21	original geographic location (latitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R21	original geographic location (longitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R21	sample coordinator	-	-	NONE	y	y	No coordinating agent is supplied.
+R21	sex	-	-	NONE	y	y	No sex is supplied.
+R21	geographic location (country and/or sea)	-	-	NONE	y	y	No collection place is supplied.
+R21	collecting institution	-	-	NONE	y	y	No collector is supplied.
+R21	GAL	-	-	NONE	y	y	No eligible lab contributor is supplied.
+R21	specimen_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R21	GAL_sample_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R21	proxy voucher	-	-	NONE	y	y	No proxy link is supplied.
+R21	proxy biomaterial	-	-	NONE	y	y	No proxy link is supplied.
+R21	bio_material	-	-	NONE	y	y	No source material link is supplied.
+R21	specimen_voucher	-	-	NONE	y	y	No voucher link is supplied.
+R21	culture_or_strain_id	-	-	NONE	y	y	No strain link is supplied.
+R21	depth	-	-	NONE	y	y	No positive row exists.
+R22	Latitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R22	Longitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R22	Latitude End	-	-	NONE	y	y	No ordered line is supplied.
+R22	Longitude End	-	-	NONE	y	y	No ordered line is supplied.
+R22	organism part	-	-	NONE	y	y	No eligible anatomy property is supplied.
+R22	lifestage	-	-	NONE	y	y	No stage is supplied.
+R22	relationship	-	-	NONE	y	y	No related specimen is supplied.
+R22	sample symbiont of	-	-	NONE	y	y	No host link is supplied.
+R22	symbiont	-	-	NONE	y	y	No symbiotic link is supplied.
+R22	sample collection method	-	-	NONE	y	y	No acquisition method is supplied.
+R22	sample coordinator affiliation	-	-	NONE	y	y	No coordinating agent is supplied.
+R22	sample same as	-	-	NONE	y	y	No equivalence link is supplied.
+R22	sample derived from	-	-	NONE	y	y	No parent link is supplied.
+R22	project name	-	-	NONE	y	y	No project or study title is supplied.
+R22	barcoding center	-	-	NONE	y	y	No eligible facility is supplied.
+R22	tolid	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R22	collected_by	-	-	NONE	y	y	No collector is supplied.
+R22	collection date	-	-	NONE	y	y	No collection date is supplied.
+R22	geographic location (latitude)	-	-	NONE	y	y	No point is supplied.
+R22	geographic location (longitude)	-	-	NONE	y	y	No point is supplied.
+R22	geographic location (region and locality)	-	-	NONE	y	y	No collection address is supplied.
+R22	identified_by	-	-	NONE	y	y	No identifying contributor is supplied.
+R22	elevation	-	-	NONE	y	y	No point elevation is supplied.
+R22	habitat	-	-	NONE	y	y	No environmental system is supplied.
+R22	identifier_affiliation	-	-	NONE	y	y	No identifying contributor is supplied.
+R22	original collection date	-	-	NONE	y	y	No earlier provenance event is supplied.
+R22	original geographic location	-	-	NONE	y	y	No earlier provenance event is supplied.
+R22	original geographic location (latitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R22	original geographic location (longitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R22	sample coordinator	-	-	NONE	y	y	No coordinating agent is supplied.
+R22	sex	-	-	NONE	y	y	No sex is supplied.
+R22	geographic location (country and/or sea)	-	-	NONE	y	y	No collection place is supplied.
+R22	collecting institution	-	-	NONE	y	y	No collector is supplied.
+R22	GAL	-	-	NONE	y	y	No eligible lab contributor is supplied.
+R22	specimen_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R22	GAL_sample_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R22	proxy voucher	-	-	NONE	y	y	No proxy link is supplied.
+R22	proxy biomaterial	-	-	NONE	y	y	No proxy link is supplied.
+R22	bio_material	-	-	NONE	y	y	No source material link is supplied.
+R22	specimen_voucher	-	-	NONE	y	y	No voucher link is supplied.
+R22	culture_or_strain_id	-	-	NONE	n	n	The strain row requires a distinct object linked by isRelatedTo.
+R22	depth	-	-	NONE	y	y	No positive row exists.
+R23	Latitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R23	Longitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R23	Latitude End	-	-	NONE	y	y	No ordered line is supplied.
+R23	Longitude End	-	-	NONE	y	y	No ordered line is supplied.
+R23	organism part	-	-	NONE	y	y	No anatomical part is supplied.
+R23	lifestage	-	-	NONE	y	y	No stage is supplied.
+R23	relationship	-	-	NONE	y	y	No isRelatedTo link is supplied.
+R23	sample symbiont of	-	-	NONE	y	y	No host link is supplied.
+R23	symbiont	-	-	NONE	y	y	No symbiotic link is supplied.
+R23	sample collection method	-	-	NONE	y	y	No acquisition method is supplied.
+R23	sample coordinator affiliation	-	-	NONE	y	y	No coordinating agent is supplied.
+R23	sample same as	schema:sameAs	sameAs(URL)	SAMEA1112223	n	n	The sameAs row rejects the self-link and no positive row pools alternateIdentifier.
+R23	sample derived from	-	-	NONE	y	y	No parent link is supplied.
+R23	project name	-	-	NONE	y	y	No project or study title is supplied.
+R23	barcoding center	-	-	NONE	y	y	No eligible facility is supplied.
+R23	tolid	-	-	NONE	y	y	The identifiers are sample accessions.
+R23	collected_by	-	-	NONE	y	y	No collector is supplied.
+R23	collection date	-	-	NONE	y	y	No collection date is supplied.
+R23	geographic location (latitude)	-	-	NONE	y	y	No point is supplied.
+R23	geographic location (longitude)	-	-	NONE	y	y	No point is supplied.
+R23	geographic location (region and locality)	-	-	NONE	y	y	No collection address is supplied.
+R23	identified_by	-	-	NONE	y	y	No identifying contributor is supplied.
+R23	elevation	-	-	NONE	y	y	No point elevation is supplied.
+R23	habitat	-	-	NONE	y	y	No environmental system is supplied.
+R23	identifier_affiliation	-	-	NONE	y	y	No identifying contributor is supplied.
+R23	original collection date	-	-	NONE	y	y	No earlier provenance event is supplied.
+R23	original geographic location	-	-	NONE	y	y	No earlier provenance event is supplied.
+R23	original geographic location (latitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R23	original geographic location (longitude)	-	-	NONE	y	y	No earlier provenance event is supplied.
+R23	sample coordinator	-	-	NONE	y	y	No coordinating agent is supplied.
+R23	sex	-	-	NONE	y	y	No sex is supplied.
+R23	geographic location (country and/or sea)	-	-	NONE	y	y	No collection place is supplied.
+R23	collecting institution	-	-	NONE	y	y	No collector is supplied.
+R23	GAL	-	-	NONE	y	y	No eligible lab contributor is supplied.
+R23	specimen_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R23	GAL_sample_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R23	proxy voucher	-	-	NONE	y	y	No proxy link is supplied.
+R23	proxy biomaterial	-	-	NONE	y	y	No proxy link is supplied.
+R23	bio_material	-	-	NONE	y	y	No source material link is supplied.
+R23	specimen_voucher	-	-	NONE	y	y	No voucher link is supplied.
+R23	culture_or_strain_id	-	-	NONE	y	y	No strain link is supplied.
+R23	depth	-	-	NONE	y	y	No positive row exists.
+R24	Latitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R24	Longitude Start	-	-	NONE	y	y	No ordered line is supplied.
+R24	Latitude End	-	-	NONE	y	y	No ordered line is supplied.
+R24	Longitude End	-	-	NONE	y	y	No ordered line is supplied.
+R24	organism part	-	-	NONE	y	y	No eligible anatomy property is supplied.
+R24	lifestage	-	-	NONE	y	y	No stage is supplied.
+R24	relationship	-	-	NONE	y	y	No related specimen is supplied.
+R24	sample symbiont of	-	-	NONE	y	y	No host link is supplied.
+R24	symbiont	-	-	NONE	y	y	No symbiotic link is supplied.
+R24	sample collection method	-	-	NONE	y	y	No collectionMethod is supplied.
+R24	sample coordinator affiliation	-	-	NONE	y	y	No coordinating agent is supplied.
+R24	sample same as	-	-	NONE	y	y	No equivalence link is supplied.
+R24	sample derived from	-	-	NONE	y	y	No parent link is supplied.
+R24	project name	-	-	NONE	y	y	No project or study title is supplied.
+R24	barcoding center	-	-	NONE	y	y	No eligible facility is supplied.
+R24	tolid	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R24	collected_by	-	-	NONE	y	y	No collector is supplied.
+R24	collection date	-	-	NONE	y	y	The structured date is documented as the earlier capture.
+R24	geographic location (latitude)	-	-	NONE	y	y	No point is supplied.
+R24	geographic location (longitude)	-	-	NONE	y	y	No point is supplied.
+R24	geographic location (region and locality)	-	-	NONE	y	y	No collection address is supplied.
+R24	identified_by	-	-	NONE	y	y	No identifying contributor is supplied.
+R24	elevation	-	-	NONE	y	y	No point elevation is supplied.
+R24	habitat	-	-	NONE	y	y	No environmental system is supplied.
+R24	identifier_affiliation	-	-	NONE	y	y	No identifying contributor is supplied.
+R24	original collection date	-	-	NONE	y	y	The earlier capture lacks the required holding collection provenance.
+R24	original geographic location	-	-	NONE	y	y	No eligible earlier place is supplied.
+R24	original geographic location (latitude)	-	-	NONE	y	y	No eligible earlier point is supplied.
+R24	original geographic location (longitude)	-	-	NONE	y	y	No eligible earlier point is supplied.
+R24	sample coordinator	-	-	NONE	y	y	No coordinating agent is supplied.
+R24	sex	-	-	NONE	y	y	No sex is supplied.
+R24	geographic location (country and/or sea)	-	-	NONE	y	y	No collection place is supplied.
+R24	collecting institution	-	-	NONE	y	y	No collector is supplied.
+R24	GAL	-	-	NONE	y	y	No eligible lab contributor is supplied.
+R24	specimen_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R24	GAL_sample_id	-	-	NONE	y	y	No qualifying typed identifier is supplied.
+R24	proxy voucher	-	-	NONE	y	y	No proxy link is supplied.
+R24	proxy biomaterial	-	-	NONE	y	y	No proxy link is supplied.
+R24	bio_material	-	-	NONE	y	y	No source material link is supplied.
+R24	specimen_voucher	-	-	NONE	y	y	No voucher link is supplied.
+R24	culture_or_strain_id	-	-	NONE	y	y	No strain link is supplied.
+R24	depth	-	-	NONE	y	y	No positive row exists.

@@ -1,22 +1,41 @@
 # skill-eval/
 
 ## What this folder is
-Tests of the skill `sssom-crosswalk-mapping` (the set of instructions and scripts, in `.claude/skills/`, that a
-coding agent follows to build a mapping). The question: does an agent that has only the skill produce a good mapping?
-
-There are two tests. **Results are one attempt per model**, so small differences are noise.
+Tests of the skill `sssom-crosswalk-mapping` (the instructions and scripts in `.claude/skills/` that a coding agent
+follows to build a mapping). The question: does an agent that has only the skill produce a good mapping?
 
 ## What's inside
-| Folder | What it is | How to read it / what to expect |
+| Folder | What it is | How to read it |
 |---|---|---|
-| `blind-test/` | The main benchmark. Four agents each rebuilt the ERC000053 mapping "blind" (from the skill and a brief, without seeing ours), in three rounds ("iterations"). Each result is compared with this project's mapping set 1.4.2, a reference, not a gold standard. | Start with its `BENCHMARK.md`. |
-| `sssom-crosswalk-mapping-workspace/` | An earlier, smaller test: 10 BioSchemas properties mapped to a different checklist (ERC000011), once with the skill and once without. | A historical record of one early test, not a result about the final skill. |
+| `blind-test/` | The main benchmark. Up to four agents each rebuild the ERC000053 mapping blind (iteration 7: Codex, Sonnet and DeepSeek, plus the author model Opus in its own row) (from the skill and a brief, without seeing ours), in rounds called "iterations"; the skill changed between them. Each result is compared with one of this project's mapping sets (which one per iteration: `BENCHMARK.md`). A reference set is a yardstick, not a gold standard. | Start with `BENCHMARK.md`. Iterations 1–7 ran; the iteration-7 results (skill 7.0) and the pass-bar outcome went to the use-case owner on 2026-12-10. |
+| `sssom-crosswalk-mapping-workspace/` | An earlier, smaller test: 10 BioSchemas properties mapped to a different checklist (ERC000011), once with the skill and once without. | History of one early test, not a result about the current skill. |
 | `grading/` | The script that graded that earlier test. | Not used for the blind benchmark. |
 
+## The early with/without test
+
+One test task in Claude Code, with sub-agents running claude-opus-5-5: 10 BioSchemas properties mapped to the ENA
+default checklist ERC000011, once with the skill and once without it. Eleven automatic checks covered SSSOM
+validity, honest provenance, explicit no-match rows, no overclaimed `exactMatch`, stated conditions, a coverage
+report, a provisional review record and valid workbook answers.
+
+| Run | Checks passed | Time | Tokens |
+|---|---|---|---|
+| With the skill | 11 of 11 | about 457 s | about 111k |
+| Without the skill | 7 of 11 | about 419 s | about 102k |
+
+- One task and one run each, with checks written by the skill's author: a smoke test, not a benchmark.
+- The skill changed after this run (review fixes, then the strictness levels of protocol 1.4), and this test was not
+  repeated; the blind benchmark was.
+- The "no overclaimed `exactMatch`" check encodes strictness level 3 (the strictest predicate rules; see
+  [docs/glossary.md](../docs/glossary.md#5-terms), "Strictness level"), the skill's default when nobody can be asked;
+  it would not hold at level 2.
+- Outputs and grades: `sssom-crosswalk-mapping-workspace/iteration-1/review.html` (a static page; open it in a
+  browser).
+
 ## Start here
-1. Read `blind-test/BENCHMARK.md`, section "Summary".
-2. Look at `blind-test/reports/iteration-3/` for one agent's comparison.
-3. Read the earlier test last, only if you want the history.
+1. `blind-test/BENCHMARK.md`, section "Results (A): iteration 7 against reference 1.7.1".
+2. `blind-test/final-mappings/`: one iteration-7 mapping file per model, for curation.
+3. The earlier test last, only for the history.
 
 ## See also
 [blind-test/README.md](blind-test/README.md), [grading/README.md](grading/README.md), [sssom-crosswalk-mapping-workspace/README.md](sssom-crosswalk-mapping-workspace/README.md), [project README](../README.md)

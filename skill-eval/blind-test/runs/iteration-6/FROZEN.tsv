@@ -1,0 +1,13 @@
+# Iteration 6, prepared 2026-12-10, no run launched. exposure-1.7.0.tsv audited in skill review 08 (every entry); brief, skill and exposure list re-hashed after the review-08 fixes (skill-review-08-triage.md), before wave 1. Re-hashed 2026-12-10 after the fixture renames and the exposure re-audit (skill-review-08b-triage.md).
+# skill: (cd .claude/skills/sssom-crosswalk-mapping && find . -type f ! -path "*/__pycache__/*" -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
+item	sha256
+skill-eval/blind-test/run_blind.sh	3e2cf89989c2c4e993cba81f94ccbe89a9c5e82a15e550cb5815be2c7187fa02
+skill-eval/blind-test/sandbox.sh	75ac6e093ba295c90b1ecd5e58b2b745bdd58faf5ca7dd9ca7378eac1eddef92
+skill-eval/blind-test/BRIEF.md	2551d395e832970184fdc78160095e147e37a71fd38fc30b1206420287378c11
+skill-eval/blind-test/split-1.6.0.tsv	8a722e34b3d4db852bc7868e1a7d759ad15c9b24491e7dc0e44bb0b384b3e669
+GBH2026-mapping-checklist.xlsx	ea2fd1b5687c5b642dfb0e459d6fa6c6c9d64d6726678401fe7301b24307f3ca
+mapping/versions/1.7.0/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv	309780ffd31dd0746e765fe6ccffb8bdb3279d228ec205e3617ed5cf51f63656
+mapping/versions/1.7.0/bioschemas-biosample-0.2-draft_to_ena-sample-core.sssom.tsv	c87c1870b22a7f7620eed0349cad73198abb0e668a3e8d9ca01354a82636cba2
+skill (sorted file list + contents, command above)	54d53ee12464fdced8b1c6e293257d4793cc3341a493f849d7bf4aaf72666058
+sources/manifest.tsv	560783559400aec67f18b38ba294c6f76f0895f1718b407becf2902c868c83c6
+skill-eval/blind-test/exposure-1.7.0.tsv	09e5091dc7042e3633898a538ce6b732250479cb1828d47107fbec5de612ac81

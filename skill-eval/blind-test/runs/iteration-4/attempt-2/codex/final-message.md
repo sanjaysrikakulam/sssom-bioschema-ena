@@ -1,0 +1,9 @@
+Built the **BioSchemas BioSample 0.2-DRAFT → ENA ERC000053** SSSOM crosswalk. It covers all 60 source properties and 42 checklist fields. The bundled SSSOM 1.0 validator reported **0 errors**, the filled workbook passed read-back, and the version 0.1.0 snapshot rebuilt byte for byte.
+
+The 46 positive mappings include 39 `relatedMatch`, 4 `exactMatch`, and one each of `broadMatch`, `closeMatch`, and `narrowMatch`. All 10 mandatory fields have conditional mappings: organism part, life stage, project name, collector, collecting institution, collection date, habitat, sex, country or sea, and region and locality. Seven optional fields require submitter input.
+
+- [SSSOM crosswalk](/tmp/work-XMJww10i/mapping/biosample-0.2-draft_to_erc000053.sssom.tsv) · [Curation TSV](/tmp/work-XMJww10i/mapping/curation.main.tsv) · [Validation log](/tmp/work-XMJww10i/mapping/validation.log)
+- [Coverage report](/tmp/work-XMJww10i/mapping/coverage_report.md) · [Worked examples](/tmp/work-XMJww10i/mapping/worked_example.md)
+- [Filled GBH2026 workbook](/tmp/work-XMJww10i/protocol/GBH2026-mapping-checklist-filled.xlsx) · [Checklist answers](/tmp/work-XMJww10i/protocol/checklist_answers.yaml) · [Versioned snapshot](/tmp/work-XMJww10i/mapping/versions/0.1.0/)
+
+Independent review is pending (**0 of 2**). The reference `sssom-py` validator was unavailable offline. The release licence, participant name, and ORCID remain open. The scope follows the brief and covers the checklist, with ENA sample-object fields such as taxonomy documented separately in the examples. [Review record](/tmp/work-XMJww10i/review/review_record.md) · [Decisions and assumptions](/tmp/work-XMJww10i/NOTES.md)
