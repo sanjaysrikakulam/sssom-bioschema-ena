@@ -82,8 +82,8 @@ iteration-7 runs and reference 1.7.1.
 
 - One sheet, made by other curators for their own purpose; 32 pairs against the reference's 52, so "not in sheet"
   is not the same as wrong.
-- The owner has not followed some sheet rows (e.g. `itemLocation` → geographic location fields: the sheet reads it
-  as the collection place, the owner as the current location; [learnings L22](../../docs/learnings.md)).
+- The project has not followed some sheet rows (e.g. `itemLocation` → geographic location fields: the sheet reads it
+  as the collection place, the project as the current location; [learnings L22](../../docs/learnings.md)).
 - The sheet is not public yet, so these numbers can be checked only by someone who has it.
 - Three attempts per model; the final file is the median-recall attempt against 1.7.1, not against the sheet.
 - Counted by script; no person has checked the counts.

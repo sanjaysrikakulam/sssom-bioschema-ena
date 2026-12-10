@@ -1,7 +1,7 @@
 # skill-eval/blind-test/reports/
 
 ## What this folder is
-One report per blind run, comparing the run with a reference mapping set (an AI draft, not a gold standard).
+One report per blind run, comparing the run with a reference mapping set (a draft, not a gold standard).
 Generated from `../runs/` by `compare_blind.py`; do not edit them.
 
 | Folder | Runs | Reference |

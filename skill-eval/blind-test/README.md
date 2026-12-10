@@ -7,11 +7,11 @@ seeing this project's mapping. Each result is compared with one of this project'
 a gold standard**. Iterations 1–3 had one attempt per agent; iterations 4–7 had three attempts per agent and add a
 held-out split. Iteration 5 also has a transfer test (a trial on one iteration-4 run); it scores value
 conversion. Every iteration is written up in `BENCHMARK.md` and `BENCHMARK-details.md`; the iteration-7
-results went to the use-case owner on 2026-12-10.
+results were reported to the project on 2026-12-10.
 
 **Iterations 6 and 7** ran on 2026-12-10 (3 attempts per agent; Opus, the author model, in its own row). Iteration 7
 used the frozen skill version 7.0 after three probes (`runs/iteration-7-probe*/`) and was run with Codex, Sonnet,
-DeepSeek and Opus; Qwen was not run (owner decision). It is scored against reference 1.7.1 and, as a second view,
+DeepSeek and Opus; Qwen was not run (a project decision). It is scored against reference 1.7.1 and, as a second view,
 against a human-curated sheet that is not in the repository (`curated-comparison.md`). Plans, probes, pass bar and
 results: `BENCHMARK.md` and `BENCHMARK-details.md`.
 
@@ -40,9 +40,9 @@ results: `BENCHMARK.md` and `BENCHMARK-details.md`.
 | `BRIEF.md` | The task every agent gets. The current file is the iteration-7 version; earlier versions are kept as `runs/iteration-5/BRIEF.md` and `runs/iteration-6/BRIEF.md` (sha256 as in their `FROZEN.tsv`). |
 | `split.tsv`, `split-1.6.0.tsv` | Seeded train/held-out splits of the reference pairs (from 1.4.3 and from 1.6.0), made by `make_split.py`. |
 | `exposure-criteria.md`, `exposure-1.6.0.tsv`, `exposure-1.7.0.tsv` | When a held-out pair counts as "exposed" (the brief or skill gives it away), and the lists of exposed pairs: iterations 4–5, and iterations 6–7 (audited in skill review 08, no transfer entries). `benchmark.py` refuses another iteration's list. |
-| `accepted-predicates-1.7.0.tsv` | Three reference pairs whose predicate is debatable, with the alternative that also counts as agreeing from iteration 7 on (owner approval). |
+| `accepted-predicates-1.7.0.tsv` | Three reference pairs whose predicate is debatable, with the alternative that also counts as agreeing from iteration 7 on (approved by the project). |
 | `fixed-heldout-1.7.0.tsv` | The 16 held-out pairs no iteration-5/6/7 exposure list marks as pair-exposed: one fixed set for like-for-like recall. |
-| `split-1.7.1.tsv`, `fixed-heldout-1.7.1.tsv` | The same split and fixed set without `identifier → tolid`, for reference 1.7.1 (owner decision 3b): 32 train and 20 held-out pairs, 15 fixed pairs. Used from iteration 7 on. |
+| `split-1.7.1.tsv`, `fixed-heldout-1.7.1.tsv` | The same split and fixed set without `identifier → tolid`, for reference 1.7.1 (a project decision): 32 train and 20 held-out pairs, 15 fixed pairs. Used from iteration 7 on. |
 | `exposure-1.7.1.tsv`, `fixed-heldout-1.7.1-strict.tsv` | Iteration 7, reported next to `exposure-1.7.0.tsv` and `fixed-heldout-1.7.1.tsv`: the strict exposure list (what the skill text gives away by shape; 72 entries since the 2026-12-10 re-check) and its 4-pair fixed set, reported only, not in the pass bar. |
 | `accepted-predicates-1.7.1.tsv`, `accepted-extras-1.7.1.tsv`, `doubtful-1.7.1.tsv` | Iteration 7, reference 1.7.1: the accepted alternatives of 1.7.0 plus `studyTitle → project name`; 17 rule-permitted pairs the reference lacks (neither hit nor miss in the accepted-extras precision); 4 rarely found reference pairs (recall also without them). |
 | `leak_allow.tsv` | Files in the skill that the leak check may skip, each with its hash and a reason (empty since review 08b: the two example files were renamed). |
@@ -82,7 +82,7 @@ tests with `bash skill-eval/blind-test/<test>.sh`, from the repository root.
 **Reviews** (by a second model, not a person; read the triage first)
 | Files | What they are |
 |---|---|
-| `skill-review-NN-…` (`-prompt.md`, `-codex.md`, `-triage.md`; 07, 08 and 08b also `-diff.patch`, 08 also `-code.diff`; 08b is a short re-audit of the exposure list) | One set per review of the skill: the prompt, the reviewer's report and our answer to each finding. Review 05 was done by a Claude agent and has no `-codex.md`; its findings are in the triage. |
+| `skill-review-NN-…` (`-prompt.md`, `-codex.md`, `-triage.md`; 07, 08 and 08b also `-diff.patch`, 08 also `-code.diff`; 08b is a short re-audit of the exposure list) | One set per review of the skill: the prompt, the reviewer's report and our answer to each finding. Review 05 was done by Claude, not Codex, and has no `-codex.md`; its findings are in the triage. |
 | `exposure-audit-prompt.md`, `-codex.md`, `-triage.md` | An independent check of the exposure list before iteration 5. |
 
 **Outputs**

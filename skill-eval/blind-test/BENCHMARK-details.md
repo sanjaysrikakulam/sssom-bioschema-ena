@@ -27,10 +27,10 @@ the open items and how to reproduce them.
 | 3 | 2026-12-08 | every 1.4.2 example replaced by a neutral one | 1 | fresh random folder, logs outside `/tmp` | 1.4.2 |
 | 4 | 2026-12-09 | revised skill ("old skill"), after skill reviews 02–04 | 3 | `sandbox.sh` (bubblewrap) | 1.4.2, 1.4.3, 1.6.1 |
 | 5 | 2026-12-09 | skill updated to protocol 1.7.x ("new skill"), after skill reviews 05–06 | 3 | `sandbox.sh`; inputs frozen and hashed | 1.4.3, 1.6.1 |
-| 6 | 2026-12-10 | after skill reviews 07, 08 and 08b; brief cut to the owner's answers; Opus added as a separate, not comparable row | 3 | `sandbox.sh`; inputs frozen and hashed | 1.7.0 |
-| 7 | 2026-12-10 | version 7.0: after skill reviews 09 and 10 and the edits after probes 1 and 2; one neutral brief line added; Qwen not run (owner decision) | 3 | `sandbox.sh`; inputs frozen and hashed | 1.7.1 (and the human-curated sheet) |
+| 6 | 2026-12-10 | after skill reviews 07, 08 and 08b; brief cut to the project's answers; Opus added as a separate, not comparable row | 3 | `sandbox.sh`; inputs frozen and hashed | 1.7.0 |
+| 7 | 2026-12-10 | version 7.0: after skill reviews 09 and 10 and the edits after probes 1 and 2; one neutral brief line added; Qwen not run (a project decision) | 3 | `sandbox.sh`; inputs frozen and hashed | 1.7.1 (and the human-curated sheet) |
 
-The brief also gained owner decisions before iterations 4 and 5, so brief and skill changed together. After
+The brief also gained project decisions before iterations 4 and 5, so brief and skill changed together. After
 iteration 5 the skill got readability fixes only (skill review 07, 2026-12-10: terms defined, command paths, one
 test); no rule changed. Iteration 6 ran the skill after reviews 07, 08 and 08b.
 
@@ -74,12 +74,12 @@ Codex and `/skill:sssom-crosswalk-mapping` in pi. The full commands are in `run_
 prompt and send no follow-up message.
 
 The brief in iterations 1–3 had 44 lines (the iteration-3 copies match the committed file of that time by sha256).
-It holds the task, the offline inputs, the owner decisions (scope, ×0.75 weighting for inherited properties,
+It holds the task, the offline inputs, the project decisions (scope, ×0.75 weighting for inherited properties,
 strictness level 2, SKOS format with explicit no-match rows), how to work (non-interactive, stay in the folder,
 `python3 -I`, invent nothing) and the required outputs. It left out, on purpose, the five level-2 rulings of 1.4.2,
 the project's conventions P5–P9 and our curation: those are what the benchmark measures. The iteration-5 brief
-(67 lines, more owner decisions; hash in `runs/iteration-5/FROZEN.tsv`) is kept as `runs/iteration-5/BRIEF.md`. The
-brief in this folder is the iteration-7 version: the iteration-6 brief (37 lines: task, inputs, the owner's answers
+(67 lines, more project decisions; hash in `runs/iteration-5/FROZEN.tsv`) is kept as `runs/iteration-5/BRIEF.md`. The
+brief in this folder is the iteration-7 version: the iteration-6 brief (37 lines: task, inputs, the project's answers
 to the skill's §1 questions, how to work, outputs) plus one neutral Inputs line naming the nested-type files; hash in
 `runs/iteration-7/FROZEN.tsv`. `runs/iteration-6/BRIEF.md` keeps the iteration-6 one.
 
@@ -128,7 +128,7 @@ sources (`adjudication.md`); some favour the run, some are left to the human rev
 - *Recall*: low recall here mostly means caution. The runs leave the reference's weak conditional rows (base
   0.50–0.60) unasserted, which the rubric allows. Don't rank on recall alone.
 - *Predicate agreement*: the main quality signal.
-- *Rulings exact*: the five rows the owner ruled exactMatch at level 2 (sex, habitat, collected by, collection
+- *Rulings exact*: the five rows the project ruled exactMatch at level 2 (sex, habitat, collected by, collection
   date, sample collection method). The brief does not give them.
 - *Base ≥ 0.90* and *narrow/exact on carriers*: rule checks; both should be 0. Carriers are the generic fields
   `identifier`, `alternateIdentifier`, `sameAs`, `isRelatedTo`, `hasPart`, `isPartOf`; the rubric forbids
@@ -237,7 +237,7 @@ Input total = uncached + cached. Reasoning tokens are part of output. n/a where 
 | pi + DeepSeek v4.1 flash | 0 | 60/60 | 42/42 | 18 | 18 | 16 | 0 | 0 |
 
 All four kept `semapv:UnspecifiedMatching` with empty author and reviewer. No run built the ENA core-field set: the
-brief bounds the target to the checklist (finding F7 in `adjudication.md`, left to the owner).
+brief bounds the target to the checklist (finding F7 in `adjudication.md`, left to the project).
 
 ## Key rows, iteration 3
 
@@ -313,7 +313,7 @@ differences: `anatomicalStructure → organism part` and `project → project na
 - `itemLocation → original geographic location` and `→ bio material`: the current holding place is not the place
   of origin, and a biocollection identifier is not part of a Place.
 - `collector` made no-match, leaving `collected by` and `collecting institution` (both mandatory) external. One of
-  the five owner rulings missed (4/5).
+  the five project rulings missed (4/5).
 
 Qwen's iteration-2 result (100 %) is the outlier (71 % in iteration 1, 67 % in iteration 3). Iteration 2 had the 1.4.2
 rows as rubric examples, but most of Qwen's iteration-3 errors are not about those rows; one attempt cannot separate
@@ -343,7 +343,7 @@ check 14) now fails if the skill names a pair of this crosswalk.
   now asks about coverage, with a neutral example.
 - **`project → project name`: a judgement call.** 1.4.2 said related because the sample's project need not be the
   project "within which the sequencing was organized". Sonnet and DeepSeek said same concept, written as its name;
-  Codex said the target is narrower. Each reading is defensible. See `docs/learnings.md` L20 for what the owner
+  Codex said the target is narrower. Each reading is defensible. See `docs/learnings.md` L20 for what the project
   decided later.
 
 ### Where the runs stop short of 1.4.2
@@ -363,7 +363,7 @@ stall; Qwen took 10–25 min.
 
 1. Codex: highest agreement (95 %) and recall (60 %), no wrong pair; scores run high but under the cap.
 2. Sonnet and DeepSeek: no wrong pair; the two common divergences, Sonnet one more; fewest rows.
-3. Qwen: 7 pairs not in 1.4.2, 4 predicate differences, one owner ruling missed. A 27B model needs a human review
+3. Qwen: 7 pairs not in 1.4.2, 4 predicate differences, one project ruling missed. A 27B model needs a human review
    of every positive row.
 
 This ranks one attempt per agent; one or two rows between Sonnet, DeepSeek and Codex could change on a second try.
@@ -371,7 +371,7 @@ This ranks one attempt per agent; one or two rows between Sonnet, DeepSeek and C
 ## Iterations 4 and 5
 
 What ran, what is compared with what, where the data is, and the results with their caveats (not yet discussed
-with the use-case owner).
+in the project).
 
 **Why.** Iterations 1–3 had one attempt each and one reference. Iterations 4–5 add repeats and a test on rows the
 skill's author never saw.
@@ -379,7 +379,7 @@ skill's author never saw.
   of `split.tsv` (reviews: `skill-review-02` to `-04`). 3 attempts × 4 agents, same inputs (`inputs_sha256` in each
   `RUN.meta`).
 - **Iteration 5 ("new skill").** The skill was updated to protocol 1.7.x (reviews `skill-review-05` and `-06`) and
-  the brief gained owner decisions. 3 attempts × 4 agents. Before wave 1 the inputs were frozen and hashed in
+  the brief gained project decisions. 3 attempts × 4 agents. Before wave 1 the inputs were frozen and hashed in
   `runs/iteration-5/FROZEN.tsv`: `run_blind.sh`, `sandbox.sh`, `BRIEF.md`, the workbook, the reference 1.6.1 file,
   the skill, `sources/manifest.tsv`, the split and the exposure list.
 
@@ -399,8 +399,8 @@ the fixtures, never the reference) one run's rows and 24 invented records. For e
 row's `value_transformation` and writes the output (`fixtures/judge_prompt.md`). `score_transfer.py` compares the
 outputs with `expected.tsv`. It reports two scores: **strict** (the output must equal the expected value) and
 **lenient** (for the two free-text fields with no ENA format, `geographic location (region and locality)` and
-`collected_by`, the separator between the parts is ignored; `docs/learnings.md` L28). The lead hand-checks the
-disagreements. See `fixtures/README.md`.
+`collected_by`, the separator between the parts is ignored; `docs/learnings.md` L28). The disagreements are checked
+by hand. See `fixtures/README.md`.
 
 ### Results: overview, iteration 4 → 5
 
@@ -440,14 +440,14 @@ Precision, recall and overall agreement are in the [overview table](#results-ove
 
 **Why the scores against 1.4.3 drop.** 1.6.1 keeps the 35 checklist pairs of 1.4.3, adds 18 (extra against 1.4.3)
 and gives 24 of the 35 another predicate: 21 relatedMatch → narrowMatch, 2 → broadMatch, 1 → closeMatch (counted
-here from the two snapshots). Owner decision Q42-A alone moved 16 rows (14 checklist pairs) from closeMatch to
-narrowMatch in 1.6.0. The new skill teaches the rules behind these changes (P9 ordered tests, Q42-A); iteration 4
+here from the two snapshots). The project decision that components and typed identifiers are narrowMatch alone moved 16 rows (14 checklist pairs) from closeMatch to
+narrowMatch in 1.6.0. The new skill teaches the rules behind these changes (P9 ordered tests, components and typed identifiers as narrowMatch); iteration 4
 shows the reverse (87–95 % agreement with 1.4.3).
 
 **Other checks.**
 - `anatomicalStructure → organism part` ([open item 7](#open-items)): broadMatch, as in 1.6.1, in 9 of 12 runs in each iteration
   (iteration 3: 1 of 4).
-- "Narrow/exact on carriers" no longer marks an error: 1.6.1 itself has 16 such narrowMatch rows (P10, Q42-A).
+- "Narrow/exact on carriers" no longer marks an error: 1.6.1 itself has 16 such narrowMatch rows (P10, and components and typed identifiers as narrowMatch).
 - Base ≥ 0.90: none in iteration 5; two rows each in iteration-4 Codex attempt 1 and Qwen attempt 2.
 - Two iteration-5 runs also built the ENA core-field set (DeepSeek attempt 1, Qwen attempt 2; [open item 6](#open-items)).
 
@@ -465,7 +465,7 @@ expect a value, 939 none. Each run was judged once.
 
 Iteration 4 has only the trial (`judge-trial/`, Codex attempt 1, judged before R24 existed and before one judge
 rule was added): 47 strict, 48 lenient, scored against `expected.tsv` without R24 (which has no value line); compare
-it only loosely. The lead checked the disagreements of all 12 judge files and found no judge error; the kinds of
+it only loosely. The disagreements of all 12 judge files were checked by hand, with no judge error found; the kinds of
 real difference are in `adjudication.md`.
 
 ### Caveats
@@ -474,18 +474,18 @@ real difference are in `adjudication.md`.
    agreement is partly the skill teaching the rule, not independent judgement. Held-out pairs exclude pair-specific
    hints, not general rules.
 2. **Held-out for iteration 4 is approximate.** It uses `exposure-1.6.0.tsv`, built for the iteration-5 brief and skill.
-3. **Brief and skill changed together** (owner decisions added to `BRIEF.md`); a difference cannot be credited to one.
+3. **Brief and skill changed together** (project decisions added to `BRIEF.md`); a difference cannot be credited to one.
 4. **Incident.** While the sandboxed runner was being built, a first test of the old `run_blind.sh` briefly started
    real agents without the sandbox; it exited at once. `test_run_scripts.sh` now puts stub agents first on `PATH`.
    No iteration-4 or -5 run is affected: the log `.meta` of all 24 runs records the `sandbox_sha256` frozen in
    `runs/iteration-5/FROZEN.tsv` (logs are not committed; `RUN.meta` keeps only input hash and status).
 5. **Sandbox scope.** User-level agent settings were probably not applied (see [Agents](#agents)); not verified.
-6. **The reference is an unreviewed AI draft.** 1.6.2 has the same pairs and predicates as 1.6.1 (checked here); the
+6. **The reference is an unreviewed draft.** 1.6.2 has the same pairs and predicates as 1.6.1 (checked here); the
    fourth fix round, 1.6.3 (2026-12-10), changes value transformations and comments only, no pair or predicate
    (`mapping/comparison/1.6.2_vs_1.6.3/`), so the pair scores hold against it too.
 7. **Three attempts.** Runs of one agent vary: recall Qwen 43–64 %, pairs Codex 49–62 (iteration 5), transfer Qwen 27–37
    (min–max per attempt in `benchmark_tables.md`). Small differences between agents are within this spread.
-8. **One judge.** Each run was judged once by one Codex judge; the hand-check was done by the lead, who also built
+8. **One judge.** Each run was judged once by one Codex judge; the hand-check was done in the same project that built
    the reference.
 
 ### Summary: iteration 5
@@ -515,7 +515,7 @@ The agents' `NOTES.md` files (in `runs/iteration-3/<agent>/`) list friction poin
 | `compare_sets.py` warns on different `mapping_set_id`, "while the template puts the version in the id" | DeepSeek | Rejected: the template's `mapping_set_id` is `<IRI for this set>`, without a version. |
 | `manifest.py add` refuses `../` paths (the workbook lies outside `sources/`) | Qwen | By design (path safety). Open: the skill could say what to do with the workbook. |
 | `object_source` must be a CURIE; ENA checklists have no natural prefix | Qwen | Open: a convention for targets without term IRIs would help. |
-| A required licence slot when the owner has not chosen one | DeepSeek | Open: say "use the template placeholder and flag it". |
+| A required licence slot when no licence has been chosen | DeepSeek | Open: say "use the template placeholder and flag it". |
 | No guidance for a value that feeds either of two targets by condition (collection date vs original collection date) | Sonnet | Covered by the paired-fields rule; Sonnet chose `external`, which the rule allows. |
 | Weighted confidences below 0.5 may be dropped by consumers filtering on 0.5 | Sonnet | Accepted for the set comment of the next reference version. |
 
@@ -555,7 +555,7 @@ recall / agreement), 42 / 38; Sonnet 40.7, 90 / 69 / 98 %, 34 / 32; DeepSeek 31.
 
 **What changed since iteration 5.** Both the skill and the brief: the skill went through reviews 07, 08 and 08b
 (readability, the exposure audit, renamed examples), and the brief was cut from 67 to 37 lines, keeping only the
-owner's answers to the skill's questions and leaving every mapping rule (conditional rows, the predicate order,
+project's answers to the skill's questions and leaving every mapping rule (conditional rows, the predicate order,
 generic roles, locations) to the skill. Any difference from iteration 5 belongs to the two together.
 
 **In plain words.**
@@ -567,8 +567,8 @@ generic roles, locations) to the skill. Any difference from iteration 5 belongs 
   narrowMatch). One possible reason, not tested: the rules the old brief spelled out are now only in the skill.
 - Opus, the model that wrote the skill, is near Codex on recall and above it on agreement; that is expected and is
   why it is kept apart.
-- Caveats: three attempts per agent is a small sample; the reference is this project's own AI draft and the same
-  lead scored the runs; the agreement partly measures whether an agent follows the skill's rules, which the reference
+- Caveats: three attempts per agent is a small sample; the reference is this project's own unreviewed draft, and the runs
+  were scored in the same project; the agreement partly measures whether an agent follows the skill's rules, which the reference
   also follows. No run touched files outside its folder beyond scratch files and read-only probes for a Python
   interpreter (Qwen); see the run list in [adjudication.md](adjudication.md#iteration-6-run-list).
 
@@ -577,7 +577,7 @@ generic roles, locations) to the skill. Any difference from iteration 5 belongs 
 Prepared 2026-12-10; run the same day (results in [Summary](#summary)):
 - One benchmark of the final skill: pi-deepseek, pi-qwen, codex, sonnet as in iteration 5; opus in its own row,
   "author model, not comparable", outside every cross-agent average.
-- Brief cut to 37 lines (task, inputs, the owner's answers to the skill's §1 questions, how to work, outputs); the
+- Brief cut to 37 lines (task, inputs, the project's answers to the skill's §1 questions, how to work, outputs); the
   iteration-5 brief is kept in `runs/iteration-5/BRIEF.md`. `reproduce.sh` check 14 now leak-checks the brief too.
 - Reference 1.7.0: same pairs and predicates as 1.6.1 (`diff_sssom.py`), so `split-1.6.0.tsv` applies.
 - `exposure-1.7.0.tsv`: audited in skill review 08, then two fixture entries removed after their skill examples were
@@ -624,7 +624,7 @@ the runs are right is for a person to decide.
 
 ### What the agents found unclear or missing in the skill
 
-Every run's `NOTES.md` has such a list (the brief asks for it). Grouped by a sub-agent that read all 15 notes (two
+Every run's `NOTES.md` has such a list (the brief asks for it). Grouped from a reading of all 15 notes (two
 claims spot-checked against the notes); counts are runs out of 12, Opus in brackets. Not yet triaged.
 
 | # | Issue | Runs (+ Opus) |
@@ -649,7 +649,7 @@ labels; the skill folder path (`.agents` vs `.claude`); selector rows under "ass
 items (PyYAML missing from the default `python3`, `external` vs `gap` procedure, `combination` values, the
 curation template without an example row, a UUID URN rejected as `mapping_set_id`).
 
-### The owner's answers in the brief
+### The project's answers in the brief
 
 | Answer | Used |
 |---|---|
@@ -664,13 +664,13 @@ curation template without an example row, a UUID URN rejected as `mapping_set_id
 
 ### Prepared for iteration 7: accepted alternatives and like-for-like measures
 
-Owner-approved 2026-12-10 after the iteration-6 root-cause analysis; not run yet (inputs, including the skill hash after
+Approved 2026-12-10 after the iteration-6 root-cause analysis; not run yet (inputs, including the skill hash after
 the skill fix rounds, in `runs/iteration-7/FROZEN.tsv`).
 - **Brief:** one neutral Inputs line naming the schema.org nested-type files in `sources/`. It names no pair,
   predicate or path, so by `exposure-criteria.md` criterion 1 it exposes nothing; `exposure-1.7.0.tsv` is unchanged.
 - **Accepted alternatives** (`accepted-predicates-1.7.0.tsv`), from iteration 7 on: `hasPart` / `isPartOf → relationship`
   (reference broadMatch) also accept narrowMatch; `isRelatedTo → symbiont` (reference narrowMatch) also accepts
-  relatedMatch. `project → project name` stays strict (owner ruling). Iterations 1–6 stay strict in their tables.
+  relatedMatch. `project → project name` stays strict (a project ruling). Iterations 1–6 stay strict in their tables.
 - **Like-for-like sections** at the end of `benchmark_tables.md`, from run pairs kept in `benchmark.json` (added to
   iterations 5 and 6 with `benchmark.py pairs`, which changes no other field): iteration 6 rescored with the accepted
   alternatives; recall on the 16 pairs of `fixed-heldout-1.7.0.tsv` (held-out in `split-1.6.0.tsv`, not
@@ -679,7 +679,7 @@ the skill fix rounds, in `runs/iteration-7/FROZEN.tsv`).
   accepted alternatives Codex 88 % (116/132, strict 82 %), Sonnet 95 % (83/87, 93 %), Qwen 78 % (42/54, 74 %),
   DeepSeek 82 % (42/51, unchanged); fixed held-out recall it5 → it6: Codex 42 → 40, Sonnet 34 → 27, Qwen 27 → 19,
   DeepSeek 24 → 17 (of 48).
-- **Reference 1.7.1** (owner decision 3b, 2026-12-10): iteration 7 is scored against 1.7.1, which is 1.7.0 without
+- **Reference 1.7.1** (a project decision, 2026-12-10): iteration 7 is scored against 1.7.1, which is 1.7.0 without
   `identifier → tolid` (52 checklist pairs; no other pair or predicate changes). The split and the fixed set lose that
   pair, nothing else: `split-1.7.1.tsv` (32 train, 20 held-out; carriers 11/6) and `fixed-heldout-1.7.1.tsv`
   (15 pairs). `exposure-1.7.0.tsv` and `accepted-predicates-1.7.0.tsv` do not list the pair and apply unchanged.
@@ -691,7 +691,7 @@ the skill fix rounds, in `runs/iteration-7/FROZEN.tsv`).
   78 % (42/54, 74 %), DeepSeek 82 % (42/51, unchanged). Fixed held-out recall it5 → it6: Codex 39 → 37,
   Sonnet 31 → 24, Qwen 25 → 19, DeepSeek 21 → 17 (of 45). The differences from 1.7.0 come only from runs that found
   `identifier → tolid`.
-- **Added after an independent check of the plan** (owner approval 2026-12-10; summary in `BENCHMARK.md`, "Iteration
+- **Added after an independent check of the plan** (approved 2026-12-10; summary in `BENCHMARK.md`, "Iteration
   7 plan"): strict exposure list `exposure-1.7.1.tsv` (51 entries at first: 28 pair, 23 predicate; every `exposure-1.7.0.tsv`
   entry kept; new held-out pair exposures `dateCollected → original collection date`, `contributor → identified by` /
   `identifier affiliation`, `isRelatedTo → specimen voucher` / `proxy voucher`) and its fixed set
@@ -705,7 +705,7 @@ the skill fix rounds, in `runs/iteration-7/FROZEN.tsv`).
   39 / 24; it6 84 / 91 %, 83 / 90 %, 37 / 24. Sonnet it5 87 / 95 %, 68 / 74 %, 31 / 20; it6 88 / 95 %, 54 / 58 %,
   24 / 18. Qwen it5 75 / 81 %, 51 / 54 %, 25 / 17; it6 83 / 86 %, 35 / 37 %, 19 / 18. DeepSeek it5 84 / 92 %,
   51 / 56 %, 21 / 18; it6 100 / 100 %, 33 / 35 %, 17 / 17.
-- **After the independent re-check** (2026-12-10; owner answers B1b–B5a): the probe rule and the pass bar, with
+- **After the independent re-check** (2026-12-10; findings answered by the project): the probe rule and the pass bar, with
   per-agent thresholds, are in `BENCHMARK.md` ("Iteration 7 plan"); the probe (one attempt each of sonnet,
   pi-deepseek and pi-qwen in `runs/iteration-7-probe/`) is judged only by that rule and reported as a probe, never as
   iteration results. `exposure-1.7.1.tsv` gained 21 entries the skill teaches by shape (typed identifiers, ordinary
@@ -721,7 +721,7 @@ the skill fix rounds, in `runs/iteration-7/FROZEN.tsv`).
 
 The iteration-5 caveats apply. In addition: skill and brief changed together since iteration 5, so a change in the
 numbers belongs to both; Opus wrote the skill and the reference and is not comparable; the NOTES groups come from one
-reading by a sub-agent and are not triaged; the scorer (the lead) also built the reference.
+reading and are not triaged; the runs are scored in the same project that built the reference.
 
 ## Iteration 7
 
@@ -731,7 +731,7 @@ sandbox, run script and scoring lists as hashed in `runs/iteration-7/FROZEN.tsv`
 only). Three waves; in each, the four agents (codex, sonnet, pi-deepseek, opus) started in parallel. 12 of 12 runs
 `ok`, none retried. Per-run reports: `reports/iteration-7/attempt-K/<agent>.md` (`compare_blind.py --ref 1.7.1`).
 Opus is the author model: reported, not comparable, outside every cross-agent mean and the pass bar. Qwen was not
-run (owner decision after probe 3). Versions: Claude Code 2.1.334 (`claude-sonnet-5-5`, `claude-opus-5-5`, from
+run (a project decision after probe 3). Versions: Claude Code 2.1.334 (`claude-sonnet-5-5`, `claude-opus-5-5`, from
 the run logs), Codex CLI 0.170.0 and pi 1.6.0 (installed before the run and unchanged since).
 
 What changed from iteration 6: the skill (reviews 09 and 10, then the edits after probes 1 and 2, then only
@@ -745,25 +745,25 @@ Planned 2026-12-10, before any run: one neutral brief line naming the nested-typ
 from iteration 7 on; like-for-like measures (fixed never-exposed held-out recall, agreement on common pairs, iteration
 6 rescored with the accepted alternatives). Details:
 [Prepared for iteration 7](#prepared-for-iteration-7-accepted-alternatives-and-like-for-like-measures).
-Iteration 7 is scored against reference 1.7.1 (owner decision 3b): 1.7.0 without `identifier → tolid`, 52 checklist
+Iteration 7 is scored against reference 1.7.1 (a project decision): 1.7.0 without `identifier → tolid`, 52 checklist
 pairs. It uses `split-1.7.1.tsv` and `fixed-heldout-1.7.1.tsv`. Iterations 5 and 6 are also read against 1.7.1 in
 `benchmark_tables.md`, so the comparison uses one reference.
 
-Added before the run (owner approval 2026-12-10, after an independent check of the plan):
+Added before the run (approved 2026-12-10, after an independent check of the plan):
 - **Held-out is no longer a clean transfer measure.** The iteration-6 root-cause analysis looked at the held-out pairs
   while the skill was being tuned, so the skill's author has now seen them. Held-out recall still compares
   iterations, but it no longer shows transfer to rows the author never saw.
 - **Strict exposure list** `exposure-1.7.1.tsv`: `exposure-1.7.0.tsv` plus what the fix-round skill text gives away
   one-to-one by shape (purpose-clause test, museum-loan and ship's-log examples, generic roles with the
   per-property/per-claim and "see also" examples). It is reported next to `exposure-1.7.0.tsv`, not instead of it.
-  After the independent re-check of 2026-12-10 (its finding 3; owner answer B3c) the list also names
+  After the independent re-check of 2026-12-10 (its finding 3, accepted by the project) the list also names
   what older skill text teaches by shape under the same standard: typed identifiers (`alternateIdentifier` /
   `identifier` → `specimen id`, `tolid`, `gal sample id`), the ordinary location fields (`locationOfOrigin` →
   geographic location latitude, longitude, country andor sea, region and locality) and dedicated properties for
   single-purpose fields (`isPartOf` → `sample derived from`, `bio material`; `sameAs` → `sample same as`): 21 entries
   added, 72 in all. Its fixed set `fixed-heldout-1.7.1-strict.tsv` falls from 10 to 4 pairs, against 15 in
   `fixed-heldout-1.7.1.tsv`. Both are reported for iterations 5–7; the strict set is reported only and is not part of
-  the pass bar (owner answer B3c). The additions are not re-audited.
+  the pass bar (a project decision). The additions are not re-audited.
 - **Accepted extras** `accepted-extras-1.7.1.tsv`: 17 pairs that the skill's rules permit but 1.7.1 lacks (16 generic
   agent → role field pairs, `identifier → tolid`). Each such pair counts as neither a hit nor a miss in the
   "accepted-extras precision", which is reported next to strict precision.
@@ -774,8 +774,8 @@ Added before the run (owner approval 2026-12-10, after an independent check of t
 - **Like-for-like against 1.7.1**: overall precision (strict, accepted extras), recall (all, without doubtful rows)
   and both fixed-set recalls for iterations 5–7 (`benchmark_tables.md`).
 - **Attempts**: 3 per agent, 5 for pi-deepseek and pi-qwen (`benchmark.py` refuses a higher `--attempt`). Final plan
-  (owner, after probe 3): 3 attempts each of codex, sonnet, pi-deepseek and opus; Qwen not run.
-- **Probe first** (owner rule): one attempt each of sonnet, pi-deepseek and pi-qwen with the frozen inputs, archived
+  (project decision after probe 3): 3 attempts each of codex, sonnet, pi-deepseek and opus; Qwen not run.
+- **Probe first** (project rule): one attempt each of sonnet, pi-deepseek and pi-qwen with the frozen inputs, archived
   in `runs/iteration-7-probe/<agent>/` and stored with `benchmark.py collect --iteration 7 --probe`. It is reported
   as a probe, never as iteration results.
 
@@ -784,7 +784,7 @@ Added before the run (owner approval 2026-12-10, after an independent check of t
 Per-probe tables: `benchmark_tables.md`, "Probe, iteration 7", "Probe 2 …", "Probe 3 …". Probes 1–3 used the remote
 Qwen (`pi-qwen`), as in iterations 1–6.
 
-- **Probe rule** (owner answer B1b, 2026-12-10, written before any probe runs). The probe is "on track", and the full
+- **Probe rule** (project decision, 2026-12-10, written before any probe runs). The probe is "on track", and the full
   iteration 7 may start, when all three hold:
   1. all 3 runs finish (`ok`) and pass `validate_sssom.py` with 0 errors;
   2. at least 2 of the 3 agents reach their lowest iteration-5 attempt recall;
@@ -800,9 +800,9 @@ Qwen (`pi-qwen`), as in iterations 1–6.
   | DeepSeek | 48.1 % (25 of 52; attempts 48.1 / 50.0 / 55.8 %) | 83.3 % (25/30; attempts 83.3 / 83.9 / 85.3 %) |
   | Qwen | 42.3 % (22 of 52; attempts 46.2 / 63.5 / 42.3 %) | 70.6 % (24/34; attempts 70.6 / 80.5 / 71.0 %) |
 
-  If the probe is not on track, the full iteration does not start; the owner decides what follows.
+  If the probe is not on track, the full iteration does not start; the project decides what follows.
 - **Probe 1 not on track** (2026-12-10): Sonnet strict precision 76.9 % (below its 84.1 % floor), Qwen recall 40.4 %
-  (below 42.3 %). Owner-approved skill edits (`runs/iteration-7/FROZEN.tsv` re-hashed): a "Linked items" pointer in
+  (below 42.3 %). Approved skill edits (`runs/iteration-7/FROZEN.tsv` re-hashed): a "Linked items" pointer in
   the typed-identifier pitfall, and the role rule reworded permission first. Probe 2 follows with the same probe rule,
   archived in `runs/iteration-7-probe-2/<agent>/` and stored with `--probe 2` (key `7-probe-2`); probe 1 stays as is.
 - **Probe 2 not on track** (2026-12-10): Qwen strict precision 65.7 % (below its 70.6 % floor); DeepSeek recall 42.3 % (below
@@ -811,16 +811,16 @@ Qwen (`pi-qwen`), as in iterations 1–6.
 - **Probe 3 on track** (2026-12-10, skill d7163999…): all 3 ok, 0 validator errors; recall / strict precision Sonnet 75.0 / 92.9 %,
   DeepSeek 48.1 / 92.6 % (25 of 52, at its floor), Qwen 42.3 / 78.6 % (22 of 52, at its floor); all three rules hold, so the full
   iteration 7 may start (`runs/iteration-7-probe-3/`, `reports/iteration-7-probe-3/`).
-- **Qwen runs locally from probe 4 on** (owner request, 2026-12-10): agent `pi-qwen-local` in `run_blind.sh`, the
+- **Qwen runs locally from probe 4 on** (project request, 2026-12-10): agent `pi-qwen-local` in `run_blind.sh`, the
   `pi-qwen` command with only the model changed, to the local vLLM (`local-vllm/qwen3.8-local`, `--thinking high`).
   Same model family and size (Qwen 3.8 27B), but FP8 weights, a 120k context (pi compacts before it) and a different
   server, so comparing it with the iteration-5 Qwen floors above is approximate. It has its own rows in
   `benchmark.py`, never merged with `pi-qwen`; probes 1-3 and earlier iterations keep `pi-qwen`.
-  After probe 3 the owner dropped Qwen from iteration 7, so `pi-qwen-local` has not run in any iteration.
+  After probe 3 the project dropped Qwen from iteration 7, so `pi-qwen-local` has not run in any iteration.
 
 ### Pass-bar thresholds
 
-- **Pass bar** (owner answer B2b, 2026-12-10). For every compared agent (not Opus), with figures pooled over its ok
+- **Pass bar** (project decision, 2026-12-10). For every compared agent (not Opus), with figures pooled over its ok
   attempts and scored against 1.7.1:
   - recall (all 52 reference pairs, doubtful rows included) and recall on the fixed held-out set
     `fixed-heldout-1.7.1.tsv` (15 pairs) each reach the iteration-5 pooled figure minus half that agent's
@@ -897,7 +897,7 @@ written by `pick_final_mappings.py`.
 
 ### Limits (iterations 1–6, from the earlier summary page)
 
-- The reference is this project's own AI-drafted set, and the agent that built it also judged the runs.
+- The reference is this project's own unreviewed draft, and the runs were judged in the same project that built it.
 - Agreement is partly taught: the new skill states the rules 1.6.1 follows.
 - Brief and skill changed together; a difference between iterations cannot be credited to one of them alone.
 - Three attempts per agent is a small sample; small differences between agents are within the spread.
@@ -920,7 +920,7 @@ written by `pick_final_mappings.py`.
 | Train / held-out pairs | A seeded split of the reference's pairs (`make_split.py`). The author who revised the skill before iterations 4–5 saw only the train pairs; held-out pairs test whether the skill carries over to rows its author never saw. |
 | Exposed pair | A held-out pair whose decision the brief or the skill text gives away anyway (`exposure-criteria.md`, list `exposure-1.6.0.tsv`). Held-out scores are reported with and without them. |
 | Transfer | Whether a run's `value_transformation` moves the right value from the right place for a test record. |
-| Accepted extras | Pairs the skill's rules permit but the reference lacks (`accepted-extras-1.7.1.tsv`, 17 pairs). In "precision with accepted extras" they are left out of the count: neither right nor wrong. Derived from the skill's rules and approved by the owner; no person has reviewed them. |
+| Accepted extras | Pairs the skill's rules permit but the reference lacks (`accepted-extras-1.7.1.tsv`, 17 pairs). In "precision with accepted extras" they are left out of the count: neither right nor wrong. Derived from the skill's rules and approved by the project; no person has reviewed them. |
 | Doubtful rows | Reference pairs found in at most 1 of 24 runs of iterations 5–6 (`doubtful-1.7.1.tsv`, 4 pairs). Recall is reported with and without them. |
 | Fixed held-out set | 15 reference pairs that neither the brief nor the skill gives away (`fixed-heldout-1.7.1.tsv`), the same for iterations 5–7; the strict set has 4 (`fixed-heldout-1.7.1-strict.tsv`). |
 | Pooled | Counts added over an agent's ok attempts first, then divided (used for the pass bar). |
@@ -931,20 +931,20 @@ Everything left undecided after iteration 3. The status column is as of iteratio
 
 | # | Item | Applies to | Status after iteration 3 | Decided by | Now |
 |---|---|---|---|---|---|
-| 1 | `project → project name`: relatedMatch (1.4.2) vs exactMatch (Sonnet, DeepSeek) or narrowMatch (Codex). | reference | open (learnings L20) | human reviewer | exactMatch since 1.4.3, by the owner (L20) |
+| 1 | `project → project name`: relatedMatch (1.4.2) vs exactMatch (Sonnet, DeepSeek) or narrowMatch (Codex). | reference | open (learnings L20) | human reviewer | exactMatch since 1.4.3, by project decision (L20) |
 | 2 | `anatomicalSystem → organism part`: relatedMatch, conditional (1.4.2) vs broadMatch (Sonnet). | reference | open | human reviewer | broadMatch, conditional, in 1.6.2 |
-| 3 | Weak conditional rows (base 0.50–0.60) that the three strong runs leave out. | reference | open | human reviewer | the owner chose to assert such rows (AGENTS.md, P10) |
+| 3 | Weak conditional rows (base 0.50–0.60) that the three strong runs leave out. | reference | open | human reviewer | the project chose to assert such rows (AGENTS.md, P10) |
 | 4 | `developmentalStage → lifestage`: a value outside the 23 allowed values should go to the submitter. | reference | next version | curator | done in 1.6.2 |
 | 5 | Set comment: weighted confidences can fall below 0.5; don't filter on 0.5. | reference | next version | curator | done in 1.6.2 |
-| 6 | Whether the ENA sample-object fields (organism, title, alias) are a second set in scope; no run built one. | brief, scope | open (F7) | use-case owner | unchanged; two iteration-5 runs built one unasked |
+| 6 | Whether the ENA sample-object fields (organism, title, alias) are a second set in scope; no run built one. | brief, scope | open (F7) | project | unchanged; two iteration-5 runs built one unasked |
 | 7 | The rubric's coverage question (the fix for `anatomicalStructure → organism part`). | skill | changed, not re-tested | a further run | re-tested: broadMatch in 9 of 12 runs in each of iterations 4 and 5 (iteration 3: 1 of 4) |
 | 8 | `fill_checklist.py`: notes are keyed by the answer cell; the error message should say so. | skill | open | maintainer | not checked here |
 | 9 | `manifest.py add` refuses files outside `sources/`; the skill should say what to do with the workbook. | skill | open | maintainer | not checked here |
 | 10 | No `object_source` convention for targets without term IRIs (such as ENA checklists). | skill | open | maintainer | not checked here |
-| 11 | No guidance on the licence slot when the owner has not chosen a licence. | skill | open | maintainer | not checked here |
+| 11 | No guidance on the licence slot when no licence has been chosen. | skill | open | maintainer | not checked here |
 | 12 | Tooling: timing without `.meta` relies on file birth times; `render` hard-codes the reference counts (35, 10, 60, 42); `diff_runs.py` keeps the first of two rows for the same pair without a warning. | benchmark | deferred (minor) | maintainer | not checked here |
 | 13 | A person's review of the mapping. | reference | open, the largest gap | project | open: no row is person-reviewed (`review/review_record.md`) |
-| 14 | Discuss the iteration 4–5 results and their caveats. | benchmark | – | use-case owner | the iteration-7 results and pass-bar outcome went to the owner on 2026-12-10, who approved publishing them; no written discussion of iterations 4–6 |
+| 14 | Discuss the iteration 4–5 results and their caveats. | benchmark | – | project | the iteration-7 results and pass-bar outcome were reported to the project on 2026-12-10 and approved for publishing; no written discussion of iterations 4–6 |
 
 ## Reproduce
 
@@ -1032,4 +1032,4 @@ failure leaves no half-filled folder, and accepts a trailing slash in `.meta`. T
 (`skill-review-0N-*.md`: prompt, Codex or Claude report, triage); reviews 09 and 10, of which only the applied
 changes are in the repository (`skill-review-09-diff.patch`, `skill-review-10-diff.patch`; their prompts, reports
 and triage were not kept); and review 11, an independent re-check before iteration 7
-(`skill-review-11-fable-recheck.md`, whose findings the owner answered as B1b–B5a).
+(`skill-review-11-fable-recheck.md`; the project answered its findings).

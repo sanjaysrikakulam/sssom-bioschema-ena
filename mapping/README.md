@@ -6,7 +6,7 @@ It is written in SSSOM (Simple Standard for Sharing Ontological Mappings), a tab
 Each row has a predicate, the word for how the two terms relate, such as `skos:exactMatch` (same meaning) or
 `skos:narrowMatch` (the ENA field is narrower).
 
-Current version **1.7.2** (protocol 1.8.1). 1.7.1 removed the row `identifier → tolid` (owner decision 3b,
+Current version **1.7.2** (protocol 1.8.1). 1.7.1 removed the row `identifier → tolid` (a project decision,
 [docs/learnings.md](../docs/learnings.md) L33); 1.7.2 sets the remaining `alternateIdentifier → tolid` row's
 `combination` to `alone`. It is a **draft**: no person has reviewed it yet (review decision:
 provisional, 1 of 2; see [review/](../review/README.md)).

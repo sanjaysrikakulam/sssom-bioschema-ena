@@ -3,7 +3,7 @@
 ## What this page is
 
 - Guidance for whoever writes a converter from BioSchemas BioSample markup to ENA ERC000053.
-- It was moved out of the mapping rows by owner decision B (2026-12-10; mapping set 1.7.0, protocol 1.8.0;
+- It was moved out of the mapping rows when the project limited them to keys, not values (2026-12-10; mapping set 1.7.0, protocol 1.8.0;
   [learnings](learnings.md) L31).
 - It is **not reviewed**. The rules below were written and reviewed during rounds 01–14, when they still sat in the
   rows. Since 1.7.0 they are kept here and no reviewer checks them.
@@ -20,7 +20,7 @@ Worked examples: [`mapping/test_records.tsv`](../mapping/test_records.tsv) gives
 converter should write, or `NONE` and why.
 
 Citations: "protocol 1.x" is the protocol version that added the rule; "review NN" is the review round that asked
-for it ([review/](../review/README.md)); codes such as 43A are owner decisions.
+for it ([review/](../review/README.md)).
 
 Contents:
 - [Events and several values](#events-and-several-values)
@@ -82,7 +82,7 @@ The `propertyID` label contract (which label selects which field) stays in P6. T
 
 - **tolid, specimen_id, GAL_sample_id** (P6 multiplicity rule): single-valued. For specimen_id and GAL_sample_id,
   `identifier` and `alternateIdentifier` with the same value → one value; different values → review. tolid is read
-  from `alternateIdentifier` only (set 1.7.1, owner decision 3b); two different ToLIDs there → review. The value is
+  from `alternateIdentifier` only (set 1.7.1, a project decision); two different ToLIDs there → review. The value is
   `PropertyValue.value` as one scalar text (trimmed); a Boolean, number-only or structured value → review (review 08).
 - **sample alias** (core set): unique within the Webin account (not checked by the mapping); conflicting local ids,
   or two designated aliases that disagree → review.
@@ -105,7 +105,7 @@ The `propertyID` label contract (which label selects which field) stays in P6. T
   symbiont.
 - **symbiont**: the role of this record must be unambiguous; competing or unclear roles → review, and then neither
   symbiont nor sample symbiont of applies (review 09). The linked sample's accession is not needed for this flag
-  (owner decision 45A).
+  (a project decision).
 - **Collection identifiers of a linked item** (specimen_voucher, bio_material, proxy voucher, proxy biomaterial;
   protocol 1.6.1–1.7.2, reviews 08, 09, 11):
   - one non-empty identifier or alternateIdentifier value (PropertyValue.value or Text) of the linked item;
@@ -156,7 +156,7 @@ records in its own field). The text itself (protocol 1.6.2–1.7.4, reviews 09�
 ## Geometry: Start and End
 
 P11 keeps the key rule: only a GeoShape line feeds Latitude/Longitude Start and End, the point order must be
-confirmed as the sampling order (owner decision 43A), and all four come from one line. The rest:
+confirmed as the sampling order (a project decision), and all four come from one line. The rest:
 
 - **Parsing** (schema.org GeoShape): points separated by spaces, each "lat,long" or "lat long", at least two
   points. Start = the first point, End = the last point. Output decimal degrees (WGS84), latitude within ±90,
@@ -164,8 +164,8 @@ confirmed as the sampling order (owner decision 43A), and all four come from one
 - **Unconfirmed order**: a valid line whose order is not confirmed goes to the submitter, who confirms the order
   before any of the four values is written (protocol 1.7.2, review 11). Test record R07.
 - **Events first** (protocol 1.7.3–1.7.4, reviews 12–13): each line is classified by the P5 cases above. A line
-  identified as this sample's collection (Identified), or the only line with no event evidence (Default, owner
-  decision 32B), is a candidate. A line documented as an earlier collection or as another event never is; it goes
+  identified as this sample's collection (Identified), or the only line with no event evidence (Default, a
+  project decision), is a candidate. A line documented as an earlier collection or as another event never is; it goes
   nowhere. With no candidate, the four values follow P5 for the ordinary field: the submitter supplies them, or
   review decides (Earlier, not ex situ). Unclear event evidence, or an unlabelled line next to a documented earlier
   line, sends the lines to the submitter. Test record R33.
@@ -277,8 +277,8 @@ The precedence lists stay in P7 (which row comes first for a key). How a convert
 
 ## Open items
 
-These come from review round 14 ([triage](../review/mapping-review-14-triage.md)). The owner closed them as
-outside the mapping's scope (owner decision B, 2026-12-10). They are **not decided**: both readings are listed for
+These come from review round 14 ([triage](../review/mapping-review-14-triage.md)). The project closed them as
+outside the mapping's scope (rows hold keys, not values; 2026-12-10). They are **not decided**: both readings are listed for
 whoever writes a converter.
 
 1. **Default next to another event** (round 14, finding 1). A field has an unlabelled value and a value documented

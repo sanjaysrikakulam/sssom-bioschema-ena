@@ -5,7 +5,7 @@ In iteration 5 a blind run was scored on three things: which pairs it maps, whic
 whether its `value_transformation` moves the right value from the right place (the transfer test). `benchmark.py`
 counts the first two. The transfer test scores value conversion
 ([docs/converter-notes.md](../../../docs/converter-notes.md)). It needs test records: small, invented source records with the value each target field should get, or "no value". A
-judge (Codex, read-only) applies each run's rows to these records; the lead hand-checks the disagreements. These
+judge (Codex, read-only) applies each run's rows to these records; the disagreements are checked by hand. These
 files are benchmark inputs: changing them changes the test.
 
 Start with `erc000053/NOTES.md` (what each record tests), then a few lines of `erc000053/expected.tsv`.

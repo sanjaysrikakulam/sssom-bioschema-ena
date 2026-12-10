@@ -131,6 +131,6 @@ sit outside the checklist. Example: `ENASAMPLEXSD:SAMPLE/SAMPLE_NAME/TAXON_ID`, 
 | Promotion | After a person has checked every row, `--promote` sets `ManualMappingCuration`, `author_id` and `reviewer_id`. | Not done yet |
 | Snapshot | A frozen copy of one version. | `mapping/versions/1.6.4/` |
 | Event routing | Which field a date, place or habitat feeds (P5): this sample's collection → the ordinary field; a documented earlier collection of the same specimen, held ex situ (zoo, garden, culture collection) → only `original_*`; another event → no collection field (L27). How a converter sorts several values (default, review, the submitter): [converter-notes.md, "Events and several values"](converter-notes.md#events-and-several-values). | The botanic-garden plant in `mapping/worked_example.md` |
-| Strictness level | How strict the predicates are, chosen by the use-case owner: 1 (name + definition), 2 (+ value types), 3 (+ event, purpose, units, patterns). P9. | This set: level 2 |
+| Strictness level | How strict the predicates are, chosen by the project: 1 (name + definition), 2 (+ value types), 3 (+ event, purpose, units, patterns). P9. | This set: level 2 |
 | Version comparison | Old and new versions of a set side by side, with a report of every changed row (`compare_sets.py`). | `mapping/comparison/1.6.3_vs_1.6.4/` |
 | Learnings L1, L2, … | Recorded questions and decisions, numbered in order. | `docs/learnings.md` L16: strictness levels |

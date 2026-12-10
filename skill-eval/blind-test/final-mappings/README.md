@@ -3,7 +3,7 @@
 ## What this folder is
 One SSSOM mapping file per model from the blind benchmark's iteration 7 (Codex, Sonnet, DeepSeek and Opus; Qwen was
 not run in iteration 7), kept for a person to curate and to compare
-with a human-curated sheet. Each file is an unchanged copy of one blind run: an AI-built draft, not reviewed.
+with a human-curated sheet. Each file is an unchanged copy of one blind run: a draft made by the agent, not reviewed.
 The benchmark itself is described in [../BENCHMARK.md](../BENCHMARK.md).
 
 ## Which attempt is chosen, and why

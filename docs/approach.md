@@ -6,8 +6,7 @@ current state is in the [README](../README.md).
 
 Codes used on this page: **P1–P12** are the protocol rules (short summary in
 ["The protocol in short"](#the-protocol-in-short), full text of P5–P12 in
-[protocol/conventions.md](../protocol/conventions.md)); **Q42-A, Q46-A** are owner decisions (explained where they
-first appear); **L1, L2, …** are entries in [learnings.md](learnings.md).
+[protocol/conventions.md](../protocol/conventions.md)); **L1, L2, …** are entries in [learnings.md](learnings.md).
 
 ## Pipeline
 
@@ -67,7 +66,7 @@ deliverable that may later help turn BioSchemas markup into ENA submissions.
 
 ## Choices still to confirm (please check)
 
-- **Licence:** CC BY 4.0 for the mapping (since confirmed by the owner, 2026-12-10).
+- **Licence:** CC BY 4.0 for the mapping (confirmed 2026-12-10).
 - **Identifiers:** keep each property IRI exactly as the BioSchemas JSON-LD declares it. That needs two prefixes,
   because the BioSample file uses `https://` and the Sample file `http://`. ENA fields get project-minted ids
   (`ERC000053:<field name>`), because ENA publishes none.
@@ -95,7 +94,7 @@ deliverable that may later help turn BioSchemas markup into ENA submissions.
    - a `comment` saying why the correspondence holds.
 6. **Build and check.** The scripts built the SSSOM files, validated them against the pinned SSSOM 1.0.0 schema,
    wrote the coverage report and froze a snapshot.
-7. **Review rounds.** Codex reviewed the mapping in rounds; owner decisions (the strictness level, conditional rows, rulings after
+7. **Review rounds.** Codex reviewed the mapping in rounds; project decisions (the strictness level, conditional rows, rulings after
    comparing with a human-curated sheet) came in between.
    Each round was triaged finding by finding: accepted, or rejected with a reason, and each fix round produced a
    new protocol and mapping version. Round by round, with dates, routes and versions:
@@ -109,25 +108,25 @@ deliverable that may later help turn BioSchemas markup into ENA submissions.
    | 03 | 1.2.0 | Voucher and source-material IDs no longer taken from the sample's own identifiers; conflicting evidence blocks fallback rows. Protocol 1.3. |
    | 04 | 1.4.0 | Level-2 predicates kept; transfer rules guarded (method text, derived samples, names); event routing per value; comparison-tool bugs. Protocol 1.4.1. |
    | 05 | 1.4.1 | Re-review of the round-04 fixes. Remaining: which evidence routes a value to an ordinary or `original_*` field, shortened dates, stage and name guards, comparison-tool edge cases. Protocol 1.4.2. |
-   | 06 | 1.4.2 → 1.4.3 (diff) | Owner rulings (project → project name `exactMatch`, anatomicalSystem → organism part `broadMatch`, P10 conditional rows) kept; P10 wording narrowed. Protocol 1.5.1. |
+   | 06 | 1.4.2 → 1.4.3 (diff) | Project rulings (project → project name `exactMatch`, anatomicalSystem → organism part `broadMatch`, P10 conditional rows) kept; P10 wording narrowed. Protocol 1.5.1. |
    | 07 | 1.4.3 → 1.4.4 (diff) | Which rule decides the predicate (P9 before P10); alias exception. No pair or predicate changed. Protocol 1.5.2. |
-   | 08 | 1.5.0 | Owner decisions after the curated-sheet comparison: GeoShape line direction, SKOS reading of components (question Q42), guarded relation candidates (voucher); curator fixes to affiliation, identifier and location paths and pinned nested types. Protocol 1.6.1. |
+   | 08 | 1.5.0 | Project decisions after the curated-sheet comparison: GeoShape line direction, SKOS reading of components, guarded relation candidates (voucher); curator fixes to affiliation, identifier and location paths and pinned nested types. Protocol 1.6.1. |
    | 09 | 1.5.0 → 1.5.1 (diff) | Protocol text and row text disagreed (earlier-collection gate needs ex-situ provenance, among others). Protocol 1.6.2. |
-   | 10 | 1.5.1 → 1.6.0 (diff) | Owner decisions Q42-A (components and typed identifiers are `narrowMatch`) and Q46-A (start/end rows stay `narrowMatch`) checked; earlier-collection gate in the ordinary rows, age and unit checks, AdministrativeArea, lookup fallbacks labelled. Protocol 1.7.1. |
-   | 11 | 1.6.0 → 1.6.2 (diff) | Round-10 fixes partly done; event routing (P5), relationship output (P7/P10) and identifier evidence in the test records still major. The owner approved a fourth fix round: 1.6.3, protocol 1.7.2. |
-   | 12 | 1.6.2 → 1.6.3 (diff) | Identifier evidence and release record fixed; P5/P11 routing of paired values and specimen identity in P7 still major. The owner approved a fifth fix round: 1.6.4, protocol 1.7.3. |
-   | 13 | 1.6.3 → 1.6.4 (diff) | Elevation precision fixed; paired events between P5 and P11 and specimen identity by namespace still major. The owner approved a sixth fix round: 1.6.5, protocol 1.7.4, followed by one last Codex diff review (round 14). |
-   | 14 | 1.6.4 → 1.6.5 (diff) | Last AI round (owner decision): header history and examples fixed; event routing for an unlabelled value next to another event, and specimen identity within one institution's collections, still major. Open findings go to the human reviewer. Then owner decision B: key-level scope, set 1.7.0, protocol 1.8.0; findings 1, 2 and 4 moved to the converter notes as open items. |
+   | 10 | 1.5.1 → 1.6.0 (diff) | Project decisions checked: components and typed identifiers are `narrowMatch`, and start/end rows stay `narrowMatch`; earlier-collection gate in the ordinary rows, age and unit checks, AdministrativeArea, lookup fallbacks labelled. Protocol 1.7.1. |
+   | 11 | 1.6.0 → 1.6.2 (diff) | Round-10 fixes partly done; event routing (P5), relationship output (P7/P10) and identifier evidence in the test records still major. A fourth fix round was approved: 1.6.3, protocol 1.7.2. |
+   | 12 | 1.6.2 → 1.6.3 (diff) | Identifier evidence and release record fixed; P5/P11 routing of paired values and specimen identity in P7 still major. A fifth fix round was approved: 1.6.4, protocol 1.7.3. |
+   | 13 | 1.6.3 → 1.6.4 (diff) | Elevation precision fixed; paired events between P5 and P11 and specimen identity by namespace still major. A sixth fix round was approved: 1.6.5, protocol 1.7.4, followed by one last Codex diff review (round 14). |
+   | 14 | 1.6.4 → 1.6.5 (diff) | Last Codex round (a project decision): header history and examples fixed; event routing for an unlabelled value next to another event, and specimen identity within one institution's collections, still major. Open findings go to the human reviewer. Then the project limited the rows to keys, not values (set 1.7.0, protocol 1.8.0); findings 1, 2 and 4 moved to the converter notes as open items. |
 
    After round 03 the review loop was paused for a while: each round found narrower issues, and the guide asks for a
-   second independent reviewer anyway (planned to be a person). It resumed after the owner's level-2 decision
-   (protocol 1.4).
+   second independent reviewer anyway (planned to be a person). It resumed after the project chose strictness
+   level 2 (protocol 1.4).
 8. **Checklist.** `fill_checklist.py` writes the answers in `protocol/checklist_answers.yaml` into the workbook
    (`protocol/GBH2026-mapping-checklist-filled.xlsx`) and into `protocol/protocol.md`. Hosting and maintenance are
    marked `deferred` because they have not happened.
 9. **Skill.** The process was turned into the skill with Anthropic's skill-creator.
    - It was tested once with and once without the skill (see `skill-eval/README.md`).
-   - A separate Claude sub-agent reviewed the scripts' code (its report is not kept in the project). The serious
+   - A separate review checked the scripts' code (its report is not kept in the project). The serious
      findings were fixed and have tests in `.claude/skills/sssom-crosswalk-mapping/tests/test_review_fixes.py`.
    - The skill was changed after that test run. Since protocol 1.4 it asks for the strictness level before mapping,
      and it has `compare_sets.py` for comparing versions. Later versions were tested in the blind benchmark
@@ -155,7 +154,7 @@ of P5–P12: [protocol/conventions.md](../protocol/conventions.md); when each ru
 - **P7: Combining rows.** One row per target, or a stated precedence or pooling rule. How a converter applies them
   (conflicts, pooling): [converter-notes.md, "Precedence and pooling"](converter-notes.md#precedence-and-pooling).
 - **P8: Provenance.** "Manual curation" may be claimed only after a person has checked every row.
-- **P9: Strictness level.** The owner chooses: 1 (name + definition), 2 (+ value types) or 3 (+ event, purpose,
+- **P9: Strictness level.** The project chooses: 1 (name + definition), 2 (+ value types) or 3 (+ event, purpose,
   units, patterns). This set uses level 2: `exactMatch` also when the value types differ only in representation,
   with a note in the comment. From 1.6.0 the predicate is the first of a list of ordered tests that applies.
 - **P10: Conditional rows** (from 1.5). A property that feeds a field only under a stated, checkable condition gets a

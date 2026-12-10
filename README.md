@@ -41,13 +41,13 @@ Short answers to common questions: [docs/faq.md](docs/faq.md). How the pieces fi
 ## Status
 
 - Mapping set **1.7.2**, protocol **1.8.1**: a **draft**. 1.7.0 shortened each row's `value_transformation` and
-  changed no pair, predicate or score (owner decision B). 1.7.1 removes the row `identifier → tolid`: `tolid` now
-  comes only from `alternateIdentifier` (owner decision 3b). 1.7.2 sets that row's `combination` to `alone`, as
+  changed no pair, predicate or score: rows now say which property feeds which field, and value handling moved to the
+  converter notes. 1.7.1 removes the row `identifier → tolid`: `tolid` now comes only from `alternateIdentifier`. 1.7.2 sets that row's `combination` to `alone`, as
   it is now the only `tolid` row. All three are unreviewed.
-- Review: **provisional (1 of 2 independent reviews)**. Codex reviewed rounds 01–14 (the last AI round); the human review is pending
+- Review: **provisional (1 of 2 independent reviews)**. Codex reviewed rounds 01–14 (round 14 was the last Codex round); the human review is pending
   ([review/review_record.md](review/review_record.md)).
-- The rows' SSSOM provenance stays `semapv:UnspecifiedMatching`, with an empty author and reviewer ID, until a
-  person has checked every row. Creator name and ORCID are `TODO`.
+- The rows were drafted and reviewed with AI tools. Their SSSOM provenance stays `semapv:UnspecifiedMatching`, with
+  an empty author and reviewer ID, until a person has checked every row. Creator name and ORCID are `TODO`.
 - Not hosted or published; no record has been submitted to ENA with it.
 - Field level only: no value-level mapping (e.g. onto ENA's controlled values) and no executable converter. Rows
   say which property feeds which field and under which condition
@@ -69,10 +69,10 @@ Short answers to common questions: [docs/faq.md](docs/faq.md). How the pieces fi
 | Core-field file | [`mapping/bioschemas-biosample-0.2-draft_to_ena-sample-core.sssom.tsv`](mapping/bioschemas-biosample-0.2-draft_to_ena-sample-core.sssom.tsv), 10 rows (TAXON_ID, SCIENTIFIC_NAME, alias, …) |
 | Test records | Converter examples: 223 expected values from 36 invented records ([`mapping/test_records.tsv`](mapping/test_records.tsv)); checked by hand, no script runs them yet |
 
-- Strictness level 2 (how strict a predicate is; levels 1–3), chosen by the use-case owner: `exactMatch` is allowed
+- Strictness level 2 (how strict a predicate is; levels 1–3), chosen by the project: `exactMatch` is allowed
   when value types differ only in form (e.g. an object → its name). See
   [protocol/conventions.md, P9 (strictness level)](protocol/conventions.md#p9-strictness-level-from-protocol-14).
-- Inherited properties get `confidence = base_confidence × 0.75` (the owner's decision).
+- Inherited properties get `confidence = base_confidence × 0.75` (a project decision).
 
 ### The blind benchmark (iteration 7, the latest)
 
@@ -82,9 +82,9 @@ Short answers to common questions: [docs/faq.md](docs/faq.md). How the pieces fi
 
 Three agents (Codex, Sonnet, DeepSeek) each built the whole ERC000053 crosswalk from the skill, the raw sources and
 a brief, without seeing this project's mapping, three times each (2026-12-10). Opus, the model that wrote the skill,
-ran too and is shown apart. Qwen, in iterations 1–6, was not run in iteration 7 (owner decision). Every score is
-against this project's own reference set 1.7.1 (52 pairs; the same pairs and predicates as 1.7.2), an AI-drafted,
-AI-reviewed set that no person has reviewed yet: the scores show how well a model reproduces it, not expert
+ran too and is shown apart. Qwen, in iterations 1–6, was not run in iteration 7 (a project decision). Every score is
+against this project's own reference set 1.7.1 (52 pairs; the same pairs and predicates as 1.7.2), a draft set
+that no person has reviewed yet: the scores show how well a model reproduces it, not expert
 judgement. As a second view, the runs are also scored against a human-curated sheet by other
 curators (32 pairs; the sheet file is not public yet, the script and scores are).
 
@@ -124,7 +124,7 @@ pairs, so this is not an error count). Example: 20 of 32 found, 16 not in the sh
 
 Details: [skill-eval/blind-test/curated-comparison.md](skill-eval/blind-test/curated-comparison.md).
 - Caveats:
-  - the reference is this project's own AI draft, not a gold standard, and no person has reviewed it yet;
+  - the reference is this project's own draft, not a gold standard, and no person has reviewed it yet;
   - part of the agreement is the skill teaching the rules the reference follows;
   - three attempts per agent, so differences within an agent's range are noise;
   - the pass bar was fixed before the run; Sonnet meets it, Codex misses it on both precision figures and DeepSeek
@@ -225,7 +225,7 @@ Each folder has its own `README.md`.
 
 ## Licences
 
-- **Mapping files** (`*.sssom.tsv`): CC BY 4.0, declared in their headers and confirmed by the owner.
+- **Mapping files** (`*.sssom.tsv`): CC BY 4.0, declared in their headers and confirmed by the project.
 - **Code, skill, tests and docs**: MIT License ([LICENSE](LICENSE)), except the files below.
 - **Source definitions keep their own terms** (see [sources/manifest.tsv](sources/manifest.tsv)), also where they
   are copied under `skill-eval/` and `mapping/versions/`:

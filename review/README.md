@@ -8,8 +8,8 @@ independent reviewers, so the review decision is "provisional (1 of 2)".
 A **round** is one review of one version, or of the diff between two versions. **Triage** means answering each
 finding: accepted (and fixed), or rejected with a reason. Every round, with its version and whether it was a diff
 review, is listed in [review_record.md](review_record.md). Round 14 (a diff review of 1.6.5) was the last Codex
-round, by the owner's decision. Owner decision B then moved findings 1, 2 and 4 to the open items in [docs/converter-notes.md](../docs/converter-notes.md). Sets 1.7.0 (protocol
-1.8.0), 1.7.1 (protocol 1.8.1, owner decision 3b: `tolid` only from `alternateIdentifier`) and 1.7.2 (the `tolid`
+round, by project decision. When the rows were limited to keys, not values, findings 1, 2 and 4 moved to the open items in [docs/converter-notes.md](../docs/converter-notes.md). Sets 1.7.0 (protocol
+1.8.0), 1.7.1 (protocol 1.8.1, `tolid` only from `alternateIdentifier`) and 1.7.2 (the `tolid`
 row's `combination` set to `alone`) are unreviewed; the human reviewer is next (`mapping-review-14-triage.md`).
 
 ## What's inside

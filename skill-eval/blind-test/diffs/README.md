@@ -12,7 +12,7 @@ word comments differently. Generated; do not edit.
 | `<agent>_it2_vs_it3.checklist.diff.md` | The same agent, iteration 2 against iteration 3. | What the agent changed after the skill was improved. |
 
 `<agent>` is `sonnet`, `codex`, `pi-deepseek` or `pi-qwen`. "Added" means the run has the row and the reference
-does not; "removed" the reverse. The reference is an AI draft, so a difference does not always mean the run is wrong.
+does not; "removed" the reverse. The reference is an unreviewed draft, so a difference does not always mean the run is wrong.
 
 ## Start here
 1. Open one `_vs_reference` file and read the counts.

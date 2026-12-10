@@ -44,8 +44,8 @@ Sources: [review/review_record.md](../review/review_record.md), [README, "Status
 
 ## Why is `confidence` lower for some rows?
 
-Properties inherited from parent types (Sample, BioChemEntity, Thing) get `confidence = base_confidence × 0.75`, the
-use-case owner's decision. The builder computes it; nobody types it. Example: studyID has `base_confidence` 0.6 and
+Properties inherited from parent types (Sample, BioChemEntity, Thing) get `confidence = base_confidence × 0.75`, a
+project decision. The builder computes it; nobody types it. Example: studyID has `base_confidence` 0.6 and
 `confidence` 0.45. The 0.5 floor applies to `base_confidence`, before the weighting. Sources:
 [glossary.md](glossary.md#1-mapping-rows-mappingsssomtsv) (`confidence`, `base_confidence`), [learnings.md](learnings.md) L7.
 

@@ -33,21 +33,21 @@ same fields:
 | [L16](#l16-how-strict-should-a-mapping-be-strictness-levels) | How strict should a mapping be? | adopted, protocol 1.4 (set 1.4.0) |
 | [L17](#l17-does-with-the-intention-of-sequencing-make-enas-collection-date-a-different-concept) | Does "with the intention of sequencing" change the collection date concept? | adopted, protocol 1.4 (P5 revised) |
 | [L18](#l18-a-level-2-exactmatch-still-needs-guarded-values-review-round-04) | A level-2 `exactMatch` still needs guarded values | adopted 1.4.1, refined 1.4.2 |
-| [L19](#l19-is-a-value-picked-out-of-identifier-a-narrowmatch-of-a-typed-identifier-field-blind-test) | A value picked out of `identifier`: `narrowMatch` of a typed field? | superseded in 1.6.0 (Q42-A) |
-| [L20](#l20-do-anatomicalstructure--organism-part-and-project--project-name-hold-once-the-skill-stops-showing-them-blind-test-iteration-3) | Do `anatomicalStructure` and `project` rows hold without the skill's examples? | rubric changed; owner set 1.4.3; second-reviewer question |
+| [L19](#l19-is-a-value-picked-out-of-identifier-a-narrowmatch-of-a-typed-identifier-field-blind-test) | A value picked out of `identifier`: `narrowMatch` of a typed field? | superseded in 1.6.0 (typed identifiers are `narrowMatch`) |
+| [L20](#l20-do-anatomicalstructure--organism-part-and-project--project-name-hold-once-the-skill-stops-showing-them-blind-test-iteration-3) | Do `anatomicalStructure` and `project` rows hold without the skill's examples? | rubric changed; project decision in 1.4.3; second-reviewer question |
 | [L21](#l21-what-does-sssom-pys-sssom-validate-check-and-what-does-it-not-reference-validator-added) | What does sssom-py's `sssom validate` check? | adopted (`reproduce.sh` check 13) |
-| [L22](#l22-is-locationoforigin-the-original-location-or-the-collection-site-curated-sheet-comparison) | `locationOfOrigin`: original location or collection site? | settled by the owner (2026-12-09) |
-| [L23](#l23-which-predicate-when-a-value-is-selected-extracted-or-qualified-ordered-tests-protocol-160) | Predicate for a selected, extracted or qualified value? | applied in 1.5.0; settled for now (Q42-A, Q46-A) |
+| [L22](#l22-is-locationoforigin-the-original-location-or-the-collection-site-curated-sheet-comparison) | `locationOfOrigin`: original location or collection site? | settled by the project (2026-12-09) |
+| [L23](#l23-which-predicate-when-a-value-is-selected-extracted-or-qualified-ordered-tests-protocol-160) | Predicate for a selected, extracted or qualified value? | applied in 1.5.0; settled for now (1.6.0) |
 | [L24](#l24-can-a-generic-role-or-relation-feed-a-specific-role-or-relation-field-protocol-160) | Generic role or relation into a specific field? | applied in 1.5.0, refined 1.5.2 |
-| [L25](#l25-where-do-start-and-end-positions-come-from-protocol-160) | Where do start and end positions come from? | applied in 1.5.0; predicate `narrowMatch` (Q46-A) |
+| [L25](#l25-where-do-start-and-end-positions-come-from-protocol-160) | Where do start and end positions come from? | applied in 1.5.0; predicate `narrowMatch` (1.6.0) |
 | [L26](#l26-which-inputs-does-a-mapping-need-besides-the-two-schemas-protocol-160) | Which inputs besides the two schemas? | applied (sources, P12) |
 | [L27](#l27-a-value-documented-as-an-earlier-collection-but-with-no-ex-situ-holding-which-field-review-10-protocol-171) | Earlier collection, no ex-situ holding: which field? | adopted 1.7.1, refined 1.7.2 (L30) |
 | [L28](#l28-is-a-different-separator-in-a-joined-value-a-wrong-transfer-blind-test-transfer-judge) | Different separator in a joined value: wrong transfer? | adopted for the benchmark; no mapping change |
 | [L29](#l29-should-relationship-repeat-a-host-or-voucher-link-review-11-protocol-172) | Should `relationship` repeat a host or voucher link? | adopted 1.7.2, refined to 1.7.4; value-level remainder moved to the converter notes in 1.7.0 (L31) |
 | [L30](#l30-a-record-gives-this-samples-date-and-also-an-earlier-capture-date-review-or-not-review-11-protocol-172) | This sample's date and an earlier capture date: review or not? | adopted 1.7.2, refined to 1.7.4; moved to the converter notes in 1.7.0 (L31) |
-| [L31](#l31-keys-not-values-what-belongs-in-a-crosswalk-row-owner-decision-b-protocol-180) | What belongs in a crosswalk row? | adopted 1.7.0 (protocol 1.8.0) |
+| [L31](#l31-keys-not-values-what-belongs-in-a-crosswalk-row-protocol-180) | What belongs in a crosswalk row? | adopted 1.7.0 (protocol 1.8.0) |
 | [L32](#l32-a-definition-with-two-readings-which-one-when-nobody-can-be-asked-skill-review-08) | A definition with two readings: which one when nobody can be asked? | adopted in the skill; reviewed in skill review 08 (no finding) |
-| [L33](#l33-which-property-carries-a-tolid-owner-decision-3b-protocol-181) | Which property carries a ToLID? | owner decision 2026-12-10, set 1.7.1 |
+| [L33](#l33-which-property-carries-a-tolid-protocol-181) | Which property carries a ToLID? | project decision 2026-12-10, set 1.7.1 |
 
 ---
 
@@ -91,7 +91,7 @@ same fields:
      … because …".
 
   Affected rows: `sex`, probably `description`. `collector` and `scientificName` are undecided.
-- **Status:** adopted as protocol 1.4, P9 (level 2), set 1.4.0. The owner also counted object → name
+- **Status:** adopted as protocol 1.4, P9 (level 2), set 1.4.0. The project also counted object → name
   (`collector`) as a representation change (L16). The eval grader still checks the level-3 rule, which is the
   skill's default when nobody can be asked.
 - **Sources:** [SKOS Reference §10](https://www.w3.org/TR/skos-reference/#mapping); `protocol/conventions.md`.
@@ -157,9 +157,9 @@ same fields:
 
 - **Question:** An inherited row at base 0.6 becomes 0.45 after ×0.75. Should it be dropped?
 - **Example:** In the skill test, an agent removed the weighting because a mandatory row fell below 0.5.
-- **Reasoning:** The floor is about evidence. The weighting expresses the owner's preference for a property's
+- **Reasoning:** The floor is about evidence. The weighting expresses the project's preference for a property's
   own fields over inherited ones.
-- **Conclusion:** The 0.5 floor applies to `base_confidence` only. Use a weighting only when the owner asks
+- **Conclusion:** The 0.5 floor applies to `base_confidence` only. Use a weighting only when the project asks
   (`inherited_weight: 1` = none).
 - **Status:** adopted in the skill rubric and template.
 - **Sources:** skill `references/predicate_and_confidence_rubric.md`; `skill-eval/…/with_skill/run-1/outputs/NOTES.md`.
@@ -193,9 +193,9 @@ same fields:
   - Most meaningful: `skos:mappingRelation`.
   - Most interoperable: `skos:exactMatch`.
   - Recommended: keep `exactMatch`, and state in the set header that no-match rows mean "no counterpart under any
-    predicate". Switch to `mappingRelation` only if the owner prefers meaning over the example convention. That
+    predicate". Switch to `mappingRelation` only if the project prefers meaning over the example convention. That
     would need a protocol bump and a change to the two script checks.
-- **Decision (owner, 2026-12-08):** keep `skos:exactMatch` and document it in the files.
+- **Decision (project, 2026-12-08):** keep `skos:exactMatch` and document it in the files.
 - **Status:** adopted in mapping set 1.3.1. Header comment item (11) in both SSSOM files, also added to the
   skill's `set_config.template.yaml`. No rows changed.
 - **Sources:** [SKOS Reference §10, skos:mappingRelation](https://www.w3.org/TR/skos-reference/#mapping);
@@ -205,7 +205,7 @@ same fields:
 
 - **Question:** Does any standard vocabulary have a predicate meaning "not applicable" or "no match"?
 - **Example:** Target fields such as `ERC000053:depth` with no BioSchemas source.
-- **Reasoning:** I checked SSSOM 1.0.0, the current SSSOM development schema, the SEMAPV terms and SKOS:
+- **Reasoning:** Checked against SSSOM 1.0.0, the current SSSOM development schema, the SEMAPV terms and SKOS:
   - **No such predicate exists.** SEMAPV defines matching processes, not relations. SKOS has no negative
     mapping property.
   - What does exist:
@@ -398,7 +398,7 @@ same fields:
   and `broadMatch` can be argued is the reason to avoid them for component rows. Switching would need a rubric
   change: a new protocol version, applied to all component rows (latitude, longitude, country, elevation).
 - **Status:** superseded. `relatedMatch` until 1.4.5; `closeMatch` in 1.5.0 (ordered P9 tests, L23); `narrowMatch`
-  from 1.6.0, when the use-case owner read a component as the narrower concept (Q42-A, protocol 1.7.0, for now;
+  from 1.6.0, when the project read a component as the narrower concept (protocol 1.7.0, for now;
   L23). The ambiguity argued above is the reason that decision may be revisited.
 - **Sources:** `mapping/curation.main.tsv`; `inventory/*.tsv` (definitions); skill
   `references/predicate_and_confidence_rubric.md` lines 12–16; `protocol/conventions.md` P5;
@@ -406,7 +406,7 @@ same fields:
 
 ## L16. How strict should a mapping be? (strictness levels)
 
-- **Question:** Should the skill always use the strictest predicates, or should the owner choose, starting loose?
+- **Question:** Should the skill always use the strictest predicates, or should the project choose, starting loose?
 - **Example:** The same BioSchemas property, mapped at each level:
 
   | Row | Level 1 | Level 2 | Level 3 (1.0–1.3) |
@@ -482,7 +482,7 @@ same fields:
     `value_transformation`, and the predicate stays.
   - **P5, routing value by value:** default → ordinary field; another event indicated → the submitter first;
     documented earlier origin → only `original_*`.
-- **Status:** adopted in protocol 1.4.1, refined in 1.4.2 after round 05 (conservative options for the owner to
+- **Status:** adopted in protocol 1.4.1, refined in 1.4.2 after round 05 (conservative options for the project to
   confirm):
   - values the record identifies go to the ordinary field;
   - `original_*` needs an earlier collection of the same specimen;
@@ -510,8 +510,8 @@ same fields:
   with the selector in `value_transformation`. A project-written convention caps the base at 0.60; a published
   namespace (INSDC accessions) is scored as usual; no selector means no row. Rows with a documented caveat score
   at most 0.89.
-- **Status:** superseded in 1.6.0: the use-case owner read a typed identifier as the narrower concept (Q42-A,
-  protocol 1.7.0, for now; L23), so these carrier rows are `narrowMatch`, still conditional, base 0.50–0.60. Before
+- **Status:** superseded in 1.6.0: the project read a typed identifier as the narrower concept (protocol
+  1.7.0, for now; L23), so these carrier rows are `narrowMatch`, still conditional, base 0.50–0.60. Before
   that it was in the skill's rubric since the blind test (no change to 1.4.2, which already followed it). In the
   second blind round no run used `narrowMatch` or `exactMatch` on a carrier row, and no row scored above 0.89 except
   two of Qwen's.
@@ -541,7 +541,7 @@ same fields:
   coverage. `project → project name` is a judgement call between related and exact/narrow; 1.4.2 keeps
   relatedMatch until the human review, and its comment should lead with the referent reason. Agreement measured
   with leaked examples (iteration 2, 98 %) overstates what the skill teaches; iteration 3 (86 %) is the measure.
-- **Status:** rubric changed (coverage question). In 1.4.3 the use-case owner set `project → project name` to
+- **Status:** rubric changed (coverage question). In 1.4.3 the project set `project → project name` to
   `exactMatch` (Level 2: object → its name; the referent check is a guard in `value_transformation`, P10) and kept
   `anatomicalStructure → organism part` broadMatch. The changed skill ran in blind iterations 4–5 (see
   `skill-eval/blind-test/BENCHMARK-details.md`). Second-reviewer question.
@@ -557,8 +557,8 @@ same fields:
   the `#mapping_set_id` line removed, and with the `#license` line removed.
 - **Reasoning:**
   - Broken justification: `sssom validate` prints `Error: Your mapping set has 10 validation errors` and exits 1.
-    The command raises `click.ClickException` on failing results (`sssom/cli.py`, `validate`). An earlier claim in
-    this session that it exits 0 on errors was a measurement mistake: the shell's `$?` was read after a
+    The command raises `click.ClickException` on failing results (`sssom/cli.py`, `validate`). An earlier claim
+    that it exits 0 on errors was a measurement mistake: the shell's `$?` was read after a
     `$(basename …)` substitution had reset it. It was corrected before any commit.
   - Missing `mapping_set_id` or `license`: `sssom validate` exits 0. Its parser merges `get_default_metadata()`
     (`sssom/constants.py`) into the metadata before validating: a random `https://w3id.org/sssom/mappings/<uuid>`
@@ -605,9 +605,9 @@ same fields:
   asks for evidence before routing to `original_*`). Ask the curators and the BioSchemas community whether
   `locationOfOrigin` is meant as the collection site or the earlier origin, and whether `itemLocation` may carry the
   sampling site.
-- **Status:** settled by the use-case owner (2026-12-09): `itemLocation` is the item's current location and never
+- **Status:** settled by the project (2026-12-09): `itemLocation` is the item's current location and never
   feeds a collection-site field; `locationOfOrigin` keeps the P5 routing (protocol 1.6.0, mapping 1.5.0). The
-  curators have not been told yet (owner's choice); the curated sheet's three `itemLocation` pairs stay a known
+  curators have not been told yet (a project choice); the curated sheet's three `itemLocation` pairs stay a known
   difference.
 - **Sources:** `sources/bioschemas_BioSample_type_v0.2-DRAFT.html` (property table),
   `sources/bioschemas_Sample_type_v0.3-DRAFT.jsonld` (`itemLocation`, `locationOfOrigin`),
@@ -624,7 +624,7 @@ same fields:
 - **Reasoning:**
   - `relatedMatch` says only that two concepts are associated; it hides the difference between "the same kind of
     value, picked out" (a latitude from a location) and "the target means more" (an *original* date).
-  - The owner adopted the curated sheet's reading and asked for one consistent rule (decisions 22A, 30A, 31A, 40A).
+  - The project adopted the curated sheet's reading and asked for one consistent rule.
     Written as ordered tests in `protocol/conventions.md` P9: referent and path first; same concept → exact; the
     target adds a qualifier the source lacks (earlier event, start/end, derivation, specific role or relation) →
     narrow ("the qualifier wins"); a broader target → broad; the same kind of value selected or extracted → close;
@@ -638,7 +638,7 @@ same fields:
   4 `broadMatch`, 2 `relatedMatch` remain (the study rows). The curated sheet differs on a few pairs by the same
   rule (original location and original collection date `closeMatch` there; `sameAs` → sample same as `exactMatch`
   there).
-- **Status:** applied in 1.5.0; reviewed in rounds 08-09 (wording fixed in 1.5.1-1.5.2). Settled for now by the owner (Q42-A, Q46-A; 1.6.0, protocol 1.7.0): a component or a typed identifier, and a start or end point, are narrowMatch; the owner may revisit this.
+- **Status:** applied in 1.5.0; reviewed in rounds 08-09 (wording fixed in 1.5.1-1.5.2). Settled for now by the project (1.6.0, protocol 1.7.0): a component or a typed identifier, and a start or end point, are narrowMatch; this may be revisited.
 - **Sources:** `protocol/conventions.md` P9; `mapping/comparison/1.4.5_vs_1.5.0/`; `sources/ENA_ERC000053.xml`;
   `inventory/source_properties.tsv`; the curated sheet (local).
 
@@ -650,7 +650,7 @@ same fields:
   `isRelatedTo` ("Describe related items including other resources related to the samples"). Up to 1.4.5 these
   fields were `external` ("don't invent roles").
 - **Example:** a record names a maintainer; the submitter confirms that person coordinates the sample.
-- **Reasoning:** the owner chose (25A, 33A, 34bA) one general rule: a generic role or relation may feed a specific one
+- **Reasoning:** the project chose one general rule: a generic role or relation may feed a specific one
   when the record or the submitter confirms the role or relation for this sample, and only when no more specific
   source property exists (so `isRelatedTo` never replaces `isPartOf` or `sameAs`). The confirmation is evidence, not an
   invented convention. One agent per role: a name and its affiliation come from the same agent; ENA's role fields
@@ -671,11 +671,11 @@ same fields:
 - **Reasoning:** schema.org `Place.geo` may be a `GeoShape` ("The geo coordinates of the place"), and a `line` "is a
   point-to-point path consisting of two or more points … expressed as a series of two or more point objects separated
   by space"; it has an order, so its first point is the start and its last the end. A `box`, `circle` or `polygon` is
-  an area ("the area enclosed by …") and has no start or end; a single point cannot feed both. The owner chose
-  (21A, 32B) that a single line under `locationOfOrigin` describes the collection event by default (P5).
+  an area ("the area enclosed by …") and has no start or end; a single point cannot feed both. The project chose
+  that a single line under `locationOfOrigin` describes the collection event by default (P5).
 - **Conclusion:** four joint `narrowMatch` rows from one line (P11); everything else goes to the submitter. The
   schema.org pages are pinned (P12), so the definition can be checked offline.
-- **Status:** applied in 1.5.0; reviewed in rounds 08-09; point order must be confirmed (owner decision 43A, 1.5.1). The predicate stays narrowMatch (owner decision Q46-A, 1.6.0).
+- **Status:** applied in 1.5.0; reviewed in rounds 08-09; point order must be confirmed (project decision, 1.5.1). The predicate stays narrowMatch (project decision, 1.6.0).
 - **Sources:** `sources/schemaorg_GeoShape.html`, `sources/schemaorg_Place.html` (schema.org V30.1);
   `sources/ENA_ERC000053.xml`; `protocol/conventions.md` P11.
 
@@ -687,7 +687,7 @@ same fields:
 - **Example:** the Start/End rows read `geo` as a schema.org `GeoShape` `line` (L25); without the GeoShape page, the
   definition of `line` cannot be checked offline.
 - **Reasoning:** every definition a decision rests on should be a file with a URL, date, sha256 and licence. The
-  owner chose (27B, 29B, 26A) per-type pages, derived per project from the mapped paths. If a definition is missing
+  project chose per-type pages, derived per project from the mapped paths. If a definition is missing
   and nobody can be asked, the row is still decided from the published definition and says "definition not
   pinned". External value lists that a target only names by URL (e.g. INSDC institution codes) are needed only to
   check values.
@@ -717,7 +717,7 @@ same fields:
 - **Conclusion:** one routing rule in all rows and headers: an earlier value passing both parts → `original_*` only;
   an earlier value without ex-situ provenance → review, where the submitter says which value describes this
   sample's collection; that value goes to the ordinary field and `original_*` stays empty.
-- **Status:** adopted in protocol 1.7.1, set 1.6.1 (third fix round, approved by the owner); reviewed in round 11,
+- **Status:** adopted in protocol 1.7.1, set 1.6.1 (third fix round, approved by the project); reviewed in round 11,
   which kept the rule and asked for one routing text in all rows; refined in protocol 1.7.2 (L30).
 - **Sources:** `protocol/conventions.md` P5 (case table, "Documented earlier origin");
   `review/mapping-review-10-triage.md` finding 1; `sources/ENA_ERC000053.xml` lines 411 and 423.
@@ -764,14 +764,14 @@ same fields:
   specimen-to-specimen relation only in wording the submitter confirms. Roles with their own ERC000053 field are not
   repeated there. Two links are the same specimen only when their identifiers are equal; clauses are ordered by
   source property (`isPartOf`, `hasPart`, `isRelatedTo`), then record order.
-- **Status:** adopted in protocol 1.7.2, set 1.6.3 (fourth fix round, approved by the owner, 2026-12-10). Refined in protocol 1.7.3, set 1.6.4
+- **Status:** adopted in protocol 1.7.2, set 1.6.3 (fourth fix round, approved by the project, 2026-12-10). Refined in protocol 1.7.3, set 1.6.4
   (round 12): two links are one specimen only with the same identifier scheme or issuer and value, the same IRI or
   a confirmation, not bare equal values. Refined in protocol 1.7.4, set 1.6.5 (round 13, sixth fix
-  round approved by the owner): identity needs the same namespace (an issuer, institution or collection code stated
+  round approved by the project): identity needs the same namespace (an issuer, institution or collection code stated
   with the value, or an INSDC accession); an equal `propertyID` label such as `catalogNumber` names a kind of
   identifier, not a namespace; equal written identifiers for specimens not shown to be one go to the submitter
-  (test records R35, R36). Round 14 (major, the last AI round) found that an institution can still be too broad a
-  namespace when numbering is collection-local and that the collision check skips names; by the owner's decision no
+  (test records R35, R36). Round 14 (major, the last Codex round) found that an institution can still be too broad a
+  namespace when numbering is collection-local and that the collision check skips names; by project decision no
   fix round follows, and this goes to the human reviewer (`review/mapping-review-14-triage.md`).
 - **Sources:** `sources/ENA_ERC000053.xml` (relationship, sample symbiont of, specimen_voucher, proxy voucher, proxy
   biomaterial); `review/mapping-review-11-codex.md` finding 2; `protocol/conventions.md` P7.
@@ -796,16 +796,16 @@ same fields:
   second line a survey (not an earlier collection), and an unlabelled value next to a documented earlier value
   treated as default; 1.6.5 (protocol 1.7.4) adds P5's "Other event" case (goes nowhere, blocks nothing), takes
   such an unlabelled value out of Default, and points P11 to P5's cases. Test records R25 (ex
-  situ) and R26 (not ex situ) cover it. Round 14 (major, the last AI round) found P5's Default still at odds with
-  "Other event" for an unlabelled value beside a survey value; by the owner's decision no fix round follows, and this
-  goes to the human reviewer (`review/mapping-review-14-triage.md`). Since set 1.7.0 (owner decision B, L31) the
+  situ) and R26 (not ex situ) cover it. Round 14 (major, the last Codex round) found P5's Default still at odds with
+  "Other event" for an unlabelled value beside a survey value; by project decision no fix round follows, and this
+  goes to the human reviewer (`review/mapping-review-14-triage.md`). Since set 1.7.0 (keys, not values; L31) the
   routing of several values is converter guidance in `docs/converter-notes.md`, where the round-14 finding is an
   open item with both readings.
 - **Sources:** `protocol/conventions.md` P5; `review/mapping-review-11-codex.md` finding 1; L27.
 
 ---
 
-## L31. Keys, not values: what belongs in a crosswalk row? (owner decision B, protocol 1.8.0)
+## L31. Keys, not values: what belongs in a crosswalk row? (protocol 1.8.0)
 
 - **Question:** Over review rounds 08–14 the `value_transformation` texts grew rules for several values, merging
   links, clause order, rounding and formats. Do those belong in a crosswalk row?
@@ -830,10 +830,10 @@ same fields:
   target key, and a pointer. Value handling goes to `docs/converter-notes.md`: guidance for a converter, outside
   the mapping's scope, not reviewed. Nothing is lost: the rules moved with their citations, and the full 1.6.5 texts
   stay in `mapping/versions/1.6.5/`.
-- **Status:** adopted (owner decision B, 2026-12-10): set 1.7.0, protocol 1.8.0. No pair, predicate, score,
+- **Status:** adopted (project decision, 2026-12-10): set 1.7.0, protocol 1.8.0. No pair, predicate, score,
   disposition or combination changed (`mapping/comparison/1.6.5_vs_1.7.0/`). Round-14 findings 1, 2 and 4 are
   closed as out of scope and listed as open items in the converter notes. 1.7.0 is unreviewed. Whether the skill
-  should ask for short `value_transformation` texts is a separate owner question (open).
+  should ask for short `value_transformation` texts is a separate open question for the project.
 - **Sources:** `README.md` Status; `protocol/conventions.md` "Scope: keys, not values"; `docs/converter-notes.md`;
   `review/mapping-review-14-triage.md`; `.claude/skills/sssom-crosswalk-mapping/references/process.md` ("Optional
   extra checks before publishing").
@@ -841,29 +841,29 @@ same fields:
 ## L32. A definition with two readings: which one when nobody can be asked? (skill review 08)
 
 - **Question:** A source definition can sometimes be read two ways that send its value to different target fields.
-  The skill tells the curator to record both readings and ask the owner. Which reading should a run take when
+  The skill tells the curator to record both readings and ask for a decision. Which reading should a run take when
   nobody can be asked?
 - **Example:** `itemLocation` (L22). The BioSchemas BioSample 0.2-DRAFT page defines it as "Current location of
   the item."; the curated sheet reads it as the place the sample was taken and maps it to the ENA collection-site
-  fields (country, latitude, longitude). The owner ruled on 2026-12-09 that `itemLocation` is the item's current
+  fields (country, latitude, longitude). The project ruled on 2026-12-09 that `itemLocation` is the item's current
   location and never feeds a collection-site field: the literal reading.
 - **Reasoning:**
   - The literal reading is the one a reviewer can check against the definition's own words. A reading built on
     what is usual for typical records adds an assumption the definition does not state; for `itemLocation` it would
     fill the collection site with a freezer's address whenever a sample moved (L22).
   - A run where nobody can be asked still has to decide. Taking the literal reading and flagging it as the
-    curator's call keeps the choice visible, so the owner can overrule it later.
-  - The default applies only when nobody can be asked. When the owner answers, the answer decides: for
-    `locationOfOrigin` (also L22) the owner kept the P5 routing.
-- **Conclusion:** record both readings and ask the owner; if nobody can be asked, take the literal reading and
+    curator's call keeps the choice visible, so the project can overrule it later.
+  - The default applies only when nobody can be asked. When the project answers, the answer decides: for
+    `locationOfOrigin` (also L22) the project kept the P5 routing.
+- **Conclusion:** record both readings and ask for a decision; if nobody can be asked, take the literal reading and
   flag it as your call in the row comment and the protocol. A human-made crosswalk of the same two schemas is
-  compared row by row, and each difference becomes an owner question.
-- **Status:** adopted in the skill (owner decision, 2026-12-10); reviewed in skill review 08 (no finding). No mapping row changed.
+  compared row by row, and each difference becomes a question for the project.
+- **Status:** adopted in the skill (project decision, 2026-12-10); reviewed in skill review 08 (no finding). No mapping row changed.
 - **Sources:** L22; `sources/bioschemas_BioSample_type_v0.2-DRAFT.html` (property table, `itemLocation`);
   `.claude/skills/sssom-crosswalk-mapping/references/predicate_and_confidence_rubric.md` ("Referent check");
   `.claude/skills/sssom-crosswalk-mapping/SKILL.md` (phase 1, prior-art step).
 
-## L33. Which property carries a ToLID? (owner decision 3b, protocol 1.8.1)
+## L33. Which property carries a ToLID? (protocol 1.8.1)
 
 - **Question:** ENA's `tolid` field can be fed from BioSchemas `identifier`, from `alternateIdentifier`, or from
   both. Up to set 1.7.0 both had a conditional `narrowMatch` row under the P6 `propertyID` contract. Which property
@@ -887,8 +887,8 @@ same fields:
   - The cost: a record that puts its ToLID in `identifier` (R07) no longer fills `tolid`; the submitter supplies it.
 - **Conclusion:** `tolid` is read from `alternateIdentifier` only (`narrowMatch`, conditional, base 0.5, P6 label
   contract). The row `identifier → tolid` is removed. P6 names the carrier. The same question for `specimen_id`
-  (the curated sheet also maps it from `alternateIdentifier` only) is open for the owner.
-- **Status:** owner decision 2026-12-10, set 1.7.1 (protocol 1.8.1); unreviewed.
+  (the curated sheet also maps it from `alternateIdentifier` only) is open for the project.
+- **Status:** project decision 2026-12-10, set 1.7.1 (protocol 1.8.1); unreviewed.
 - **Sources:** the human-curated crosswalk sheet, sheet 1, rows `tolid` and `specimen_id` (local only, not in this
   repository); `sources/ENA_ERC000053.xml`
   (field `tolid`); `inventory/source_properties.tsv` (`identifier`, `alternateIdentifier`); `protocol/conventions.md`

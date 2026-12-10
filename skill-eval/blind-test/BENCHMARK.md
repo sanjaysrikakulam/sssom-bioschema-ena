@@ -6,10 +6,10 @@ them are in [BENCHMARK-details.md](BENCHMARK-details.md); all per-attempt number
 [docs/glossary.md](../../docs/glossary.md).
 
 **Status.** Iteration 7 ran on 2026-12-10 with the frozen skill, version 7.0 (skill hash
-`c7419bf19d2918dcd27495286604da4e1edd2a282d8a444bcd734b2753234ee2`). It is scored against this project's reference set 1.7.1 (an AI draft that no person has
+`c7419bf19d2918dcd27495286604da4e1edd2a282d8a444bcd734b2753234ee2`). It is scored against this project's reference set 1.7.1 (a draft that no person has
 reviewed yet) and, as a second view, against a human-curated sheet that is not yet public.
 Against the pass bar fixed before the run, Sonnet meets it; Codex misses it on precision and DeepSeek on recall.
-Qwen was not run in iteration 7 (owner decision).
+Qwen was not run in iteration 7 (a project decision).
 
 ## What the blind test is
 
@@ -27,8 +27,8 @@ Every run is scored twice, against two different yardsticks. Both sets of scores
 | | (A) Reference set 1.7.1 — the main scores | (B) Human-curated sheet — a second view |
 |---|---|---|
 | What it is | This project's own mapping set | A crosswalk made by hand by other curators (sheet 1 of their workbook) |
-| Made by | AI agents; an AI reviewer (Codex) checked it in 14 rounds, the last on set 1.6.5 (the later changes up to 1.7.1, shorter value texts and one row removed, are not AI-reviewed); the open calls were decided by the use-case owner | People, for their own purpose; "only mappings with a clear semantic justification are included" (its header) |
-| Reviewed by a person | Not yet: provisional, 1 of 2 independent reviews (the AI one), 0 human reviews | It is itself the curators' work; not checked against this project's rules |
+| Made by | AI agents; an AI reviewer (Codex) checked it in 14 rounds, the last on set 1.6.5 (the later changes up to 1.7.1, shorter value texts and one row removed, are not reviewed); the open calls were decided by the project | People, for their own purpose; "only mappings with a clear semantic justification are included" (its header) |
+| Reviewed by a person | Not yet: provisional, 1 of 2 independent reviews (Codex), 0 human reviews | It is itself the curators' work; not checked against this project's rules |
 | Pairs | 52 | 32 (42 ERC000053 fields: 32 mapped, 10 marked "no mapping") |
 | Direction | property → field, like the runs | field → property (the reverse); turned round before scoring |
 | Scores | precision (strict, with accepted extras), recall (all, without doubtful rows), fixed held-out recall, predicate agreement | curated pairs found, same predicate on those, run pairs not in the sheet |
@@ -52,8 +52,8 @@ If a reference pair is wrong, a run that copies it scores higher and a run that 
 
 **Why "pairs not in the sheet" is not simply "wrong".** The sheet is a narrower, cautious selection. A run pair it
 lacks may be a valid conditional row that the sheet chose to leave out, a pair the reference also has, or a pair on
-a field the sheet marks "no mapping". Some sheet rows the owner did not follow either (e.g. `itemLocation` read as
-the collection place; the owner reads it as the current location, learnings L22). The count says how far a run
+a field the sheet marks "no mapping". Some sheet rows the project did not follow either (e.g. `itemLocation` read as
+the collection place; the project reads it as the current location, learnings L22). The count says how far a run
 goes beyond the curators' selection, not how many errors it makes. The reference 1.7.1 is scored against the sheet
 too, for scale.
 
@@ -63,7 +63,7 @@ and it was not adopted.
 
 ## What each run gets
 
-- **Brief:** `BRIEF.md` (task, inputs, the owner's answers to the skill's questions, how to work, outputs). It gives
+- **Brief:** `BRIEF.md` (task, inputs, the project's answers to the skill's questions, how to work, outputs). It gives
   no mapping rule and no pair.
 - **Skill:** a copy of `.claude/skills/sssom-crosswalk-mapping/`, version 7.0.
 - **Sources:** the pinned source files the mapping needs (`sources/`, a fixed list in `run_blind.sh`) and the GBH2026
@@ -89,7 +89,7 @@ and it was not adopted.
 - Three attempts per agent; no temperature or seed is set.
 - Opus is the model that wrote the skill and the reference. Its row is shown for interest and is left out of every
   comparison and the pass bar.
-- Qwen (pi + Qwen 3.8 27B) ran in iterations 1–6 and in probes 1–3, but not in iteration 7: after probe 3 the owner
+- Qwen (pi + Qwen 3.8 27B) ran in iterations 1–6 and in probes 1–3, but not in iteration 7: after probe 3 the project
   dropped it. Its earlier rows are in [BENCHMARK-details.md](BENCHMARK-details.md).
 
 ## Results (A): iteration 7 against reference 1.7.1
@@ -110,12 +110,12 @@ and two rows for the same pair count once. Whether the predicate also matches is
 |---|---|---|
 | Pairs | How many pairs the run asserts as a match. | A run with 42 match rows on 42 different pairs: 42. |
 | Strict precision | Of the run's pairs, the share that the reference also has. Every pair the reference lacks counts as wrong, even a defensible one. | 42 pairs, 36 in the reference: 36/42 = 85.7 %. |
-| Precision with accepted extras | The same, but pairs listed in `accepted-extras-1.7.1.tsv` are left out of the count: they are neither right nor wrong. The list holds 17 pairs the skill's rules permit but the reference lacks (generic agent → role fields such as `contributor → sample coordinator`, and `identifier → tolid`); it was derived from the skill's rules before the run and approved by the owner; no person has reviewed it. | The run above has 6 pairs outside the reference; 3 of them are on the list. 36/(42 − 3) = 36/39 = 92.3 %. (Counting them as right would give 39/42 = 92.9 %; that is not what is computed.) |
+| Precision with accepted extras | The same, but pairs listed in `accepted-extras-1.7.1.tsv` are left out of the count: they are neither right nor wrong. The list holds 17 pairs the skill's rules permit but the reference lacks (generic agent → role fields such as `contributor → sample coordinator`, and `identifier → tolid`); it was derived from the skill's rules before the run and approved by the project; no person has reviewed it. | The run above has 6 pairs outside the reference; 3 of them are on the list. 36/(42 − 3) = 36/39 = 92.3 %. (Counting them as right would give 39/42 = 92.9 %; that is not what is computed.) |
 | Recall | Of the 52 reference pairs, the share the run found. Low recall can mean caution: the reference asserts weak conditional rows that a careful run may leave out. | 39 of 52 found: 75.0 %. |
 | Recall without doubtful rows | Recall with the 4 pairs of `doubtful-1.7.1.tsv` left out (reference pairs found in at most 1 of 24 earlier runs, e.g. `cellType → culture or strain id`). The human reviewer is asked to check them. | The same run found none of the 4: 39/48 = 81.3 %. |
 | Fixed held-out | Recall on 15 fixed reference pairs that neither the brief nor the skill text gives away (`fixed-heldout-1.7.1.tsv`, e.g. `dateCollected → original collection date`). The same 15 pairs are used for iterations 5–7, so the column compares across iterations. | 13 of 15 found: 86.7 %. |
 | Fixed held-out, strict | The same on the 4 pairs left after a stricter reading of what the skill gives away by shape (`fixed-heldout-1.7.1-strict.tsv`). Reported only: in iteration 5 every agent found 2 of 4 in every attempt, so it barely tells agents apart. | 2 of 4 found: 50 %. |
-| Predicate agreement | Of the pairs both have, the share with the same predicate. For 4 debatable pairs a second predicate also counts (`accepted-predicates-1.7.1.tsv`). | 36 shared pairs, 33 with the same or the accepted predicate: 91.7 %. `hasPart → relationship` as narrowMatch counts (accepted alternative to broadMatch); `project → project name` as narrowMatch does not (reference exactMatch, an owner ruling). |
+| Predicate agreement | Of the pairs both have, the share with the same predicate. For 4 debatable pairs a second predicate also counts (`accepted-predicates-1.7.1.tsv`). | 36 shared pairs, 33 with the same or the accepted predicate: 91.7 %. `hasPart → relationship` as narrowMatch counts (accepted alternative to broadMatch); `project → project name` as narrowMatch does not (reference exactMatch, a project ruling). |
 | Wall time | Minutes from start to end of the run, as recorded by `run_blind.sh`. Includes waiting for the model server, so it depends on the provider's load. | Codex averaged 7.9 min in iteration 6. |
 
 | Agent | Pairs | Strict precision | Precision with accepted extras | Recall | Recall without doubtful rows | Fixed held-out (15) | Fixed held-out, strict (4) | Predicate agreement | Wall time |
@@ -187,7 +187,7 @@ sheet itself is not in the repository, so these numbers cannot be re-run from it
 
 ## Pass bar
 
-Fixed before the run (owner answer B2b, 2026-12-10). It asks: is each agent at least as good as in iteration 5,
+Fixed before the run (2026-12-10). It asks: is each agent at least as good as in iteration 5,
 allowing for the run-to-run spread seen then? Opus is not judged.
 
 - Recall (all 52 pairs) and fixed held-out recall (15 pairs) each reach the agent's iteration-5 pooled figure minus
@@ -225,7 +225,7 @@ the short brief, so meeting the bar means "no worse with less help".
 - **Probes 1–3** (2026-12-10): one attempt each of Sonnet, DeepSeek and Qwen (remote, as in iterations 1–6), judged by a rule written before they
   ran. Probes 1 and 2 missed it (probe 1: Sonnet's precision and Qwen's recall; probe 2: Qwen's precision); small
   skill edits followed each.
-  Probe 3: on track (recall / strict precision: Sonnet 75.0 / 92.9 %, DeepSeek 48.1 / 92.6 %, Qwen 42.3 / 78.6 %; DeepSeek's and Qwen's recall exactly at their floors). After it the owner dropped Qwen from iteration 7 and the skill was frozen as version 7.0 (only `metadata.version` added).
+  Probe 3: on track (recall / strict precision: Sonnet 75.0 / 92.9 %, DeepSeek 48.1 / 92.6 %, Qwen 42.3 / 78.6 %; DeepSeek's and Qwen's recall exactly at their floors). After it the project dropped Qwen from iteration 7 and the skill was frozen as version 7.0 (only `metadata.version` added).
 - **Iteration 7** (2026-12-10): the skill frozen as version 7.0; 3 attempts each of Codex, Sonnet, DeepSeek and
   Opus (apart); Qwen not run. Sonnet meets the pass bar; Codex (precision) and DeepSeek (recall) miss it.
 
@@ -240,23 +240,23 @@ in iteration 5 means its three attempts together found 106 of 156 reference pair
 | Codex | 84 % | 83 % | 91.7 % |
 | Sonnet | 68 % | 54 % | 68.6 % |
 | DeepSeek | 51 % | 33 % | 44.2 % |
-| Qwen | 51 % | 35 % | not run (owner decision) |
+| Qwen | 51 % | 35 % | not run (a project decision) |
 | *Opus (author model, not comparable)* | – | 77 % | 79.5 % |
 
 ## Limits
 
-- **Two yardsticks, neither a gold standard.** The main figures are agreement with one AI-drafted set; the curated
+- **Two yardsticks, neither a gold standard.** The main figures are agreement with one unreviewed draft set; the curated
   sheet is one group's cautious selection, made for another purpose, and is not public yet. Every (A) figure is
   agreement with one mapping set. A run can be right where the reference is not;
   the accepted extras and accepted predicates soften this only for pairs listed before the run.
-- **The reference is an AI draft.** Set 1.7.1 was drafted and reviewed by AI agents. The lead that scores the runs
-  also built the reference, and part of the agreement is the skill teaching the rules the reference follows.
+- **The reference is an AI draft.** Set 1.7.1 was drafted and reviewed with AI agents. The runs are scored in the
+  same project that built the reference, and part of the agreement is the skill teaching the rules the reference follows.
 - **Review is provisional (1 of 2; 0 human reviews).** No person has checked the reference yet ([review/review_record.md](../../review/review_record.md)).
 - **Three attempts are few.** The ranges show how far one agent moves between runs; a difference smaller than the
   range is noise.
 - **Two of three compared agents miss the pass bar.** Codex misses it on both precision figures, DeepSeek on recall
   (see [Pass bar](#pass-bar)). Only Sonnet meets it. The skill was frozen as it was; no fix was made after the run.
-- **Qwen was not run in iteration 7** (owner decision), so the benchmark has no iteration-7 result for an open-weight
+- **Qwen was not run in iteration 7** (a project decision), so the benchmark has no iteration-7 result for an open-weight
   model served on its own hardware.
 - **Held-out is no longer clean.** The skill's author looked at the held-out pairs during the iteration-6 analysis.
   The fixed set still compares iterations; it no longer shows transfer to pairs the author never saw.
