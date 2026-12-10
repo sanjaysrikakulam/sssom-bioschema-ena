@@ -1,0 +1,12 @@
+# Model and effort evidence for the opus-high and codex-astra generalisation runs (2026-12-10). The archived stream logs stay outside the repository.
+# Claude Code's stream-json log (init event and result.modelUsage) names the model but has no effort field. The effort was read from the session transcript Claude Code wrote in the sandbox's scratch config folder (output_config.effort on each API request, perTurnEffort on each assistant entry), read on the host while the run was live, because that folder is deleted when the sandbox exits.
+# Codex's --json log has no model field; the model was read from the turn_context entry of Codex's session file in the same way. Codex reasoning effort was not set on the command line (turn_context effort: null, the model default), as for the codex agent.
+run	session	source	field	value
+opus-high ERC000011	a4cefd0b-0d27-493c-853c-15ee7b06293d	stream-json init event	model	claude-opus-5-5
+opus-high ERC000011	a4cefd0b-0d27-493c-853c-15ee7b06293d	stream-json result event	modelUsage keys	claude-opus-5-5
+opus-high ERC000011	a4cefd0b-0d27-493c-853c-15ee7b06293d	session transcript (52 API requests read)	output_config.effort; perTurnEffort	high (every request); high
+opus-high ERC000056	b8c13f6f-5201-4ee8-ba63-81cbf3d5ef94	stream-json init event	model	claude-opus-5-5
+opus-high ERC000056	b8c13f6f-5201-4ee8-ba63-81cbf3d5ef94	stream-json result event	modelUsage keys	claude-opus-5-5
+opus-high ERC000056	b8c13f6f-5201-4ee8-ba63-81cbf3d5ef94	session transcript (read while the run was live; the last read was shortly before it ended)	output_config.effort; perTurnEffort	high (every request); high
+codex-astra ERC000011	01a260be-4998-79e3-a9cb-3ba6c59f8299	session file turn_context	model; effort	gpt-6.2-astra; null
+codex-astra ERC000056	01a260be-4996-7252-ad6b-8366bd982c2a	session file turn_context	model; effort	gpt-6.2-astra; null

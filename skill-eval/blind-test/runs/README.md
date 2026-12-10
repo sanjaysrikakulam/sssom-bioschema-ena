@@ -15,7 +15,7 @@ repeats of one test (see the iteration table in `../BENCHMARK.md`).
 | `iteration-6/BRIEF.md` | The brief iteration 6 ran with (its sha256 is the `BRIEF.md` line of `FROZEN.tsv`). |
 | `iteration-7/FROZEN.tsv` | sha256 of the inputs prepared for iteration 7: skill, brief, manifest, reference 1.7.1, split, both exposure lists, both fixed sets, accepted predicates and extras, doubtful rows; the skill line is version 7.0, the one all 12 runs used. |
 | `iteration-7-probe/`, `-probe-2/`, `-probe-3/` | The three probes before iteration 7: one attempt each of sonnet, pi-deepseek and pi-qwen with the inputs of `iteration-7/FROZEN.tsv`, one folder per agent. A probe, not iteration results; judged by the probe rule in `../BENCHMARK.md`. |
-| `generalisation-ERC000011/`, `generalisation-ERC000056/` | The generalisation test (`../GENERALISATION.md`): `BRIEF.md` (the brief with the accession changed), `FROZEN.tsv`, and one folder per agent (`sonnet`, `codex`, `pi-deepseek`). One attempt each. |
+| `generalisation-ERC000011/`, `generalisation-ERC000056/` | The generalisation test (`../GENERALISATION.md`): `BRIEF.md` (the brief with the accession changed), `FROZEN.tsv`, and one folder per agent (`sonnet`, `codex`, `codex-astra`, `pi-deepseek`, `opus-high`). One attempt each. |
 | `iteration-5/judge/` | Transfer-judge output: `judge-<agent>-<attempt>.tsv`, one line per test record and field (see `../fixtures/README.md`). |
 
 ## What's inside (in each agent folder)
