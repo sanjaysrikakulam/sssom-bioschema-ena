@@ -1,12 +1,13 @@
 # Use case: BioSchemas BioSample → ENA Tree of Life sample checklist (ERC000053)
 
-Status: documented use case for the GBH2026 mapping exercise (pre-mapping output 1). Date 2026-12-08.
+The use case behind the mapping (GBH2026 pre-mapping output 1), written 2026-12-08. Read it first if you want to
+know why the crosswalk exists and what counts as done.
 
 ## Context
-Sample records are increasingly published on the web with BioSchemas markup (the `BioSample` type, 0.2-DRAFT,
-which inherits from the BioSchemas `Sample` type, schema.org `BioChemEntity` and `Thing`). Genome projects in
-the Tree of Life programme submit their samples to ENA with the checklist ERC000053, which requires ten
-mandatory attributes (organism part, lifestage, project name, collected_by, collection date, geographic
+Sample records can be published on the web with BioSchemas markup (the `BioSample` type, 0.2-DRAFT, which
+inherits from the BioSchemas `Sample` type, schema.org `BioChemEntity` and `Thing`). Genome projects in the Tree
+of Life programme submit their samples to ENA with the checklist ERC000053, which requires ten mandatory
+attributes (organism part, lifestage, project name, collected_by, collection date, geographic
 location (region and locality), habitat, sex, geographic location (country and/or sea), collecting institution)
 plus the sample object's TAXON_ID.
 
@@ -18,7 +19,7 @@ plus the sample object's TAXON_ID.
 ## Scenario
 1. A submitter has a sample page with BioSchemas BioSample JSON-LD (usually with `"@context": "https://schema.org"`).
 2. Using the crosswalk, they see for each ERC000053 field which BioSchemas property supplies it, how the value
-   has to be transformed (`curation_rule_text`), how reliable that is (`confidence`) and which mandatory fields
+   has to be transformed (`value_transformation`), how reliable that is (`confidence`) and which mandatory fields
    they still have to supply from elsewhere (coverage report).
 3. Tool builders can implement a converter from the SSSOM rows (out of scope here).
 

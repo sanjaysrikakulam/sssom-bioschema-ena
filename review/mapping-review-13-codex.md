@@ -1,0 +1,45 @@
+## Round 13 · 1.6.3 → 1.6.4 · Strictness level 2
+
+**Route: major.** Event routing can still produce different handoffs under P5 and P11, and P7 can still merge specimens from different collections. No critical findings.
+
+I reviewed all 14 changed checklist rows and all 10 changed or added fixture expectations. The core set has zero changed rows. Both SSSOM validators passed for both sets in both snapshots. The comparison copies matched the frozen files, both diff reports regenerated exactly, and the source hashes and checklist answers checked out. `bash reproduce.sh` could not complete because the read-only sandbox blocked its scratch directory. Transfer checks were manual. No files were edited.
+
+### Round-12 findings
+
+| Finding | Status | Evidence |
+|---|---|---|
+| 1. Event routing | **Partly fixed** | P11 and M86–M89 classify lines before counting candidates, so R33 has one eligible line under those rules. P5 still unconditionally sends an earlier path to the submitter. The paired-value wording also differs between the worked example and the rows. [P5](../mapping/versions/1.6.4/conventions.md#L24) · [P11](../mapping/versions/1.6.4/conventions.md#L262) · [Worked example](../mapping/versions/1.6.4/worked_example.md#L135) |
+| 2. Specimen identity and pooling | **Partly fixed** | P7 and M58–M60 add identity evidence and the `sibling and littermate of X` example. Both headers name the four excluded roles. Equal `propertyID` labels still count as a shared namespace, and the renderer can still give two distinct specimens the same displayed ID. [P7](../mapping/versions/1.6.4/conventions.md#L138) · [M58–M60](../mapping/versions/1.6.4/curation.main.tsv#L58) · [Header](../mapping/versions/1.6.4/set_config.main.yaml#L128) |
+| 3. Elevation precision | **Fixed** | M38 specifies the exact product, no rounding or trailing zeros, and the pinned regex check. R34 gives `3200 × 0.3048 = 975.36`. [M38](../mapping/versions/1.6.4/curation.main.tsv#L38) · [R34](../mapping/versions/1.6.4/test_records.tsv#L229) |
+| 4. Lookup evidence and header provenance | **Partly fixed** | All three evidence files are hash-pinned, and both `mapping_tool` values say rounds 01–12. Both long header comments still call 1.6.3 unreviewed, contrary to the review record. [Manifest](../mapping/versions/1.6.4/manifest.tsv#L25) · [Main header](../mapping/versions/1.6.4/set_config.main.yaml#L71) · [Core header](../mapping/versions/1.6.4/set_config.core.yaml#L72) · [Review record](../mapping/versions/1.6.4/review_record.md#L24) |
+
+### Changed rows and fixture trace
+
+All changed rows run BioSchemas subject → ENA object and retain `conditional` disposition. The comments and base scores support their predicates under the agreed P9 reading. The problems are in the transfer rules. `M` denotes a line in the frozen main curation table.
+
+| Rows | Predicate, base confidence, combination | Transfer check |
+|---|---|---|
+| M23 | `exactMatch` 0.80, `alone` | Same collection date. The comment explains Date/DateTime → ISO text. Calendar, precision, offset and regex guards remain explicit. The paired-event handoff remains ambiguous. |
+| M34–M35 | `narrowMatch` 0.80 each, `joint` | Latitude and longitude are components of one WGS84 point. The paths, bounds and eight-decimal limit are explicit. Both values must come from the same point. |
+| M36–M38 | `narrowMatch` 0.70 / 0.75 / 0.70, `alone` | The comments support region/locality, country/sea and elevation as location components. M36 requires both address parts, M37 validates the country or sea against the pinned list, and M38 requires sampling-site mean sea level, exact unit conversion and regex validation. |
+| M42 | `exactMatch` 0.85, `alone` | Same habitat. The comment explains the representation change. Text passes through and a DefinedTerm or URL requires a verified ENVO label. |
+| M58–M60 | `narrowMatch` 0.60, `broadMatch` 0.55 each, `alternative` | M58 adds a verified specimen and relationship kind. Under P9’s part-link reading, the ENA field is broader than each documented part link. The comments and P12 citations support the paths. The verified-claim filters, role exclusions and pooling are explicit, with the identity defect below. |
+| M86–M89 | `narrowMatch` 0.60 each, `joint` | The comments support the qualified endpoints under Q46-A. The rows take the first and last points from one eligible, order-confirmed `Place.geo → GeoShape.line`, validate all points and emit all four WGS84 coordinates together. P5 still disagrees on the earlier-line handoff. |
+
+The five revised expectations follow from the frozen evidence. R01 yields `forest biome`. R19 yields `NHMUK:010618234` through M91, and R20 yields `MNHN:ZA:2021-15`, `MNHN:ZA:2021-16` and `NHMUK:010618235` through M84, M85 and M92. The typed catalogue IDs or value-specific confirmations establish the identifier roles, and the pinned lists establish the codes. R34 yields `975.36`. R33’s `54.1001`, `3.2002`, `54.2003`, `3.3004` follow from M86–M89 and P11. Whether the earlier survey line also triggers a submitter handoff remains ambiguous. The changed fixture lines contain no `NONE` expectations. As a regression check, R27’s `NONE` with submitter handoff and R28’s single `child of SAMEA7650001` still follow from the shared BioSamples accession and their respective conflicting and duplicate claims. [Fixture expectations](../mapping/versions/1.6.4/test_records.tsv#L218) · [ENVO record](../sources/envo_ENVO_01000174_ols4.json#L13) · [Collection codes](../sources/ncbi_biocollections_Collection_codes.txt#L177) · [Institution codes](../sources/ncbi_biocollections_Institution_codes.txt#L939)
+
+### Ranked findings and fixes
+
+1. **Major — P5 and P11 still disagree on paired events.** P5 sends an earlier path to the submitter, while P11 drops it when a candidate exists. R33’s earlier survey sampled the station, so it also exposes the gap between P5’s same-specimen earlier-event cases and P11’s broader earlier-event rule. The worked example allows an unlabelled ordinary value beside a documented earlier value, while P5 and the rows require an identified ordinary value in that branch. **Fix:** Define the outcomes for an identified submission value, an unlabelled value beside a documented earlier value, and a known out-of-scope survey. Apply that rule before candidate counting and field validation. Align both headers, the worked example and the rows, and give R33 an explicit expected disposition for the earlier line. [P5](../mapping/versions/1.6.4/conventions.md#L19) · [P11](../mapping/versions/1.6.4/conventions.md#L262) · [R33](../mapping/versions/1.6.4/test_records.tsv#L225)
+2. **Major — P7 still permits false specimen matches and ambiguous output.** Two collections can both supply `propertyID: catalogNumber` and `value: 42`. P6 treats `catalogNumber` as an identifier type label, yet P7 and the rows accept equal labels as identity evidence. Even with distinct issuers, rendering the raw value can produce `child of 42; sibling of 42`. That ambiguity affects P10’s per-claim suppression too. **Fix:** Require a verified identifier namespace with scope and value, a stable specimen IRI or explicit identity confirmation. Use qualified display identifiers when labels collide, or send the field to the submitter. Add fixtures for equal local IDs from distinct collections and for compatible claims about one verified specimen. [P6](../mapping/versions/1.6.4/conventions.md#L86) · [P7](../mapping/versions/1.6.4/conventions.md#L138) · [P10](../mapping/versions/1.6.4/conventions.md#L231) · [Pinned `PropertyValue` definition](../sources/schemaorg_PropertyValue.html#L382)
+3. **Minor — Update the release and example text.** Correct both stale header histories and retain `semapv:UnspecifiedMatching`, blank author and reviewer IDs, and provisional **1 of 2** status. The worked example identifies its outputs as illustrative. Its point-only case should also record P11’s submitter handoff for Start/End, as R01 does. The example taxonomy name and common name agree with NCBI. [Review record](../mapping/versions/1.6.4/review_record.md#L6) · [Worked example](../mapping/versions/1.6.4/worked_example.md#L81) · [R01](../mapping/versions/1.6.4/test_records.tsv#L9) · [NCBI Taxonomy](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=30195&mode=Info)
+
+**Is the mapping in the agreed format? Yes.** Both sets validate as SSSOM with the four declared extensions.
+
+**Were all concepts mappable? No.** Thirty-seven source properties have no ERC000053 counterpart, and `depth` remains external.
+
+**Were all mappings accurate at level 2? No.** Event routing and specimen identity can still change the handoff or the transferred value.
+
+**Is the use case addressable? Yes.** All ten mandatory checklist fields have conditional routes, with submitter evidence and lookups where required.
+
+**Route: major.**

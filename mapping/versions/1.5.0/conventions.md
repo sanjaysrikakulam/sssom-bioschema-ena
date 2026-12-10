@@ -1,0 +1,220 @@
+# Conventions the crosswalk relies on (protocol 1.6.0)
+
+These conventions belong to this crosswalk. They are not BioSchemas or ENA rules. A converter applies a row only
+when the record follows the convention, or when the submitter confirms the fact the convention would carry.
+
+## P5 Collection events
+
+- **Submission collection event**: the event in which the sample (the material submitted) was collected. ENA's
+  "collection date" adds "with the intention of sequencing". That clause states a purpose. It does not change
+  which event is meant, so it is not checked (protocol 1.4, user decision; learnings L17). The ordinary collection
+  fields are collection date, geographic location (latitude, longitude, region and locality, country and/or
+  sea), elevation, habitat, and (from protocol 1.6.0) Latitude/Longitude Start and End (P11).
+- **`itemLocation` is the item's current location** (where it is kept now), not where it was collected. It never
+  feeds a collection-site field (owner ruling, 2026-12-09; learnings L22).
+- **Routing, value by value** (protocol 1.4.1, refined in 1.4.2 after reviews 04–05):
+
+  | Case | When | The value goes to |
+  |---|---|---|
+  | Identified | The record says the value describes the collection of this sample (e.g. "sampled in the garden on …") | the ordinary field, even when the record also documents an earlier origin |
+  | Default | No evidence either way | the ordinary field (BioSchemas defines `dateCollected`, `locationOfOrigin` and `environmentalSystem` for the collection of the sample) |
+  | Unclear | Evidence of another event (an ex-situ, banked or derived specimen; "native range" wording), or conflicting values | nowhere until the submitter says which event and which value; a single-valued field gets one resolved value |
+  | Earlier collection | The record or the submitter documents that the value describes an earlier collection of this same specimen, or of the material it came from (not the origin of a founder, parent or population) | only the matching `original_*` field; the ordinary value is asked for separately |
+
+  Ordinary and original coordinates each come from their own site and are never mixed. ERC000053 has no original
+  habitat, original elevation or original Start/End field, so such values go nowhere: a path documented as an
+  earlier collection goes to the submitter.
+- **Documented earlier origin**: for a specimen held ex situ (zoo, botanic garden, culture collection etc.), an
+  earlier collection or origin that is distinct from the submission event. It need not be wild.
+- **Dates**: keep the given precision (YYYY, YYYY-MM, YYYY-MM-DD, date-time). Values must be real calendar dates
+  (reject 2026-02-31) and must match the target field's regex. The pinned regexes accept `Z` or an hour-only offset
+  (`+01`), so convert `±hh:mm` offsets (either sign) to UTC with `Z`. They reject fractional seconds, so the submitter
+  confirms before a shortened value is written (P9; protocol 1.4.2). Times must be valid. Interval text (`start/end`)
+  is outside the declared Date/DateTime range and goes to review; an accepted interval's start must not be after its
+  end (the regexes accept `2026-03-01/2025-03-01`). Failures go to review.
+- **original collection date** is the documented date on which the original specimen was itself collected, not
+  just any earlier date.
+  A documented earlier date that is not that date (e.g. a date of arrival at the zoo) goes to neither field; it is
+  submitter input.
+
+## P6 Identifier evidence: `propertyID` contract
+
+`identifier` and `alternateIdentifier` identify the record's own resource. A typed identifier row applies only to a
+`PropertyValue` whose `propertyID` equals the value below (case-insensitive). The issuer must be stated in the
+`PropertyValue` (`name`, `description`) or in the record, or confirmed by the submitter. Untyped values are never
+routed, with one exception: a value the submitter designates for a target (e.g. as the sample alias) may be used for
+that target, because the designation is the evidence (protocol 1.5.2).
+
+| Target field | `propertyID` | Referent and extra evidence | Multiplicity rule |
+|---|---|---|---|
+| tolid | `ToLID` | the specimen; the ToLID is issued by the Tree of Life ID service | single: identifier and alternateIdentifier with the same value → one value; different values → review |
+| specimen_id | `specimen_id` | the recorded specimen; issuer = the project or collection that assigned it | single, as above |
+| GAL_sample_id | `GAL_sample_id` | the sample as named by its genome acquisition lab (the lab in GAL) | single, as above |
+| sample alias (core set) | `alias` | the submitter's own local name for the sample, unique within the Webin account; explicit designation (this propertyID, or submitter confirmation) is required | single |
+
+**specimen_voucher and bio_material are not routed from `identifier` or `alternateIdentifier`** (protocol 1.3).
+Those properties identify the sample itself, while a voucher or a source material is a different physical
+object. The fields are `external`: the submitter supplies them, or the record carries them through the opt-in
+`additionalProperty` convention below (PropertyValue `name` = `specimen_voucher` or `bio_material`). Format
+`institution_code:[collection_code:]id` (collection code optional); both fields are multiple, so each distinct value
+is given once.
+
+**Identifiers of a linked item** (protocol 1.6.0, P10 relation rows): `sample symbiont of`, `proxy voucher` and
+`proxy biomaterial` take an identifier of the item `isRelatedTo` points to, never the record's own. `sample symbiont
+of` needs the linked host sample's INSDC sample accession (an `identifier`/`alternateIdentifier` of the linked
+Sample whose `propertyID` names an INSDC sample accession, or a value matching the field's regex); the submitter
+confirms it is registered. The proxy fields need the linked specimen's or material's collection identifier in the
+form `institution_code:[collection_code:]id`, codes from the INSDC biocollections list; both fields are multiple, so
+each distinct value is given once.
+
+**Exclusions** (owner, 2026-12-09): `alternateIdentifier` → specimen_voucher, `alternateIdentifier` →
+culture_or_strain_id and `locationOfOrigin` → depth are not mapped (the first two name a different object than the
+sample; GeoCoordinates and GeoShape have no depth, and a negative elevation is not a depth). `cellType` →
+culture_or_strain_id is a separate row and stays.
+
+**sample same as**: only accessions of an already registered, equivalent INSDC/BioSamples sample. The record's own
+accession or URL is never used (no self-references). Values from `alternateIdentifier` and `sameAs` are pooled and
+deduplicated. The value must match one accession family of the field's regex (ERS/DRS/SRS, SAMEA/SAMN/SAMD, EGAN).
+Mixed families can't form one valid value and go to review.
+
+## P7 Combination of rows (`combination` extension slot)
+
+- `alone`: the only row that feeds its target.
+- `alternative`: several rows feed the same target. The `value_transformation` gives the precedence or the
+  pooling rule. Precedence: a lower row applies only when every higher row is absent or unusable. A higher row
+  with conflicting verified evidence blocks the fallback, and the conflict goes to the submitter. Pooling:
+  identical values are written once, and incompatible verified values go to the submitter.
+- `joint`: the row's value is valid only together with the rows named in its `value_transformation`, which may be
+  for another target. Example: latitude and longitude come from one `GeoCoordinates`, or neither is used. Start and
+  End (P11): Latitude and Longitude Start come from the first point and Latitude and Longitude End from the last
+  point of one and the same line, or none of the four is used.
+- **One agent per role** (protocol 1.6.0): when two fields describe the same role (a name and its affiliation), the
+  agent is chosen once and both fields come from that agent. Sample coordinator: a confirmed `maintainer`, else a
+  confirmed `contactPoint`. identified_by: a confirmed `contributor`. Several confirmed agents for a single-valued
+  field → the submitter picks one.
+
+Precedence lists in 1.2.0:
+- project name: `project` > `studyID` > `studyTitle`.
+- organism part: `anatomicalStructure` > `anatomicalSystem` > `sampleType`.
+- sample alias: `identifier` > `alternateIdentifier`.
+- TAXON_ID and COMMON_NAME: `scientificName` > `taxonomicRange`.
+- DESCRIPTION: `description` > `disambiguatingDescription`.
+- sample coordinator and sample coordinator affiliation (1.6.0): `maintainer` > `contactPoint` (one agent, above).
+
+Pooled: sample same as (`alternateIdentifier`, `sameAs`); relationship (`isRelatedTo`, `hasPart`, `isPartOf`), where
+verified relations are written as one text, one clause per related specimen, separated by `; `; identical relations once, incompatible claims (e.g. both "parent of X" and "child of X") to the submitter.
+
+## `additionalProperty` carrier (from protocol 1.1)
+
+A `PropertyValue` whose `name` is exactly an ERC000053 attribute tag may carry that attribute's value (the EBI
+BioSamples convention). This is opt-in transport, not a mapping, so the fields it can carry stay `external` in the
+coverage report.
+
+## P8 Provenance
+
+Rows are drafted by an AI agent and reviewed by AI reviewers, so they carry `semapv:UnspecifiedMatching` with an
+empty author_id and reviewer_id. `build_sssom.py --promote` (→ `semapv:ManualMappingCuration`) is allowed only after a
+human curator has checked every row and corrected it where needed. That curator is author_id; a second person who
+reviewed the set is reviewer_id. Reviewing alone is not curation.
+
+## P9 Strictness level (from protocol 1.4)
+
+Before mapping, the use-case owner chooses how strict the predicates are. The level is recorded here and in the
+set header comment. **This crosswalk uses level 2** (user decision, 2026-12-08).
+
+| Level | A row is judged on | `exactMatch` when | Otherwise |
+|---|---|---|---|
+| 1, loose | term name + definition | the concepts are the same | broad / narrow / related by concept |
+| 2, standard | level 1 + value types (ranges) | same concept, and the values carry over without losing what the target asks for: a shared value type (e.g. Text on both sides), or a representation-only conversion (object → its name or label, date/datetime → ISO text, unit conversion) | `closeMatch` when the conversion can lose meaning (free text → a controlled list); broad / narrow / related by concept |
+| 3, strict | level 2 + event, entity, scope qualifiers, units, patterns, value lists | definitions, value types and constraints all agree, and values transfer unchanged or with a syntactic change | close / broad / narrow / related (protocol 1.0–1.3 behaviour) |
+
+Rules at every level:
+- **Same concept** is judged on what the field records. A purpose clause ("with the intention of sequencing") or a
+  wording difference that does not change what is recorded ("conditions and methods" vs "method") is not a scope
+  difference at levels 1–2.
+- **Ordered tests** (protocol 1.6.0, owner decisions 22A and 30A, from the curated sheet's reading). For each pair,
+  take the first test that applies:
+  1. The referent and the source path are established: by the definitions, by a confirming guard the record or the
+     submitter can satisfy (P10), or by the published definition of a nested type that is not pinned (P12; the
+     comment says so). Otherwise there is no row.
+  2. Same concept, and values carry over (shared value type or a representation-only conversion) → `exactMatch`.
+  3. The target adds meaning the source lacks → `narrowMatch` ("the qualifier wins"): an earlier (original) event, a
+     start or end position, a derivation ("derived from"), a specific role or kind of relation that a generic source
+     property does not name.
+  4. The target covers a broader concept than the source (organ or substance vs organ; any relationship vs a part
+     link) → `broadMatch`.
+  5. The same kind of value, selected or extracted: a component the source structure names (a latitude, an
+     affiliation's name), an identifier picked by its type label (same referent, one scheme), value sets of the same
+     kind that overlap → `closeMatch`.
+  6. A different value reached through a lookup or a confirmed alias (a name looked up from an accession; a study
+     title confirmed to be the project's name) → `relatedMatch`.
+  Remember the direction: rows read source → target, so `narrowMatch` says the target is the narrower concept.
+- **`exactMatch` with a note:** when the value types differ, the `comment` says so ("Level 2 exactMatch: same
+  concept; ranges differ only in representation …"), and the `value_transformation` gives the conversion.
+- **Conditions do not change the predicate at levels 1–2.** They stay in `value_transformation` and make the row
+  `conditional`.
+- **Single values that do not fit** (protocol 1.4.1, after review 04). The predicate describes the fields. Some
+  values cannot carry over with their meaning: a method text that gives only conditions, a name not registered in
+  INSDC Taxonomy, a time with fractional seconds. The `value_transformation` sends those values to the submitter or
+  to review. It never transfers them silently, and they do not weaken the predicate.
+- **`base_confidence` scores the evidence for the chosen predicate**, as before. A level change re-scores only the
+  rows whose predicate changed.
+
+## P10 Conditional rows (from protocol 1.5; narrowed in 1.5.1 and 1.5.2 after reviews 06-07)
+
+The use-case owner chose to **assert conditional rows** (decision 2026-12-09) rather than leave such target fields
+`external`. When a source value can fill a target field only under a condition that can be stated and checked,
+the row is asserted with the predicate the P9 tests give (before 1.6.0: always `skos:relatedMatch`), disposition
+`conditional` (or `lookup` when the value is resolved through a lookup), with the condition in
+`value_transformation`.
+
+- This applies only when the condition **selects** something the source property itself does not establish: the
+  kind of value (a type label on an identifier, the P6 `propertyID` contract), its role or referent, or the event
+  (P5 original-collection routing), or the kind of relation (part, parent, same-as).
+- It does not apply to checks that keep the predicate (P9): a confirmation of a value of the same concept (the
+  submitter confirms which project the sample belongs to), the ordinary event guards of P5, the precedence and
+  joint rules of P7, and value validation (allowed values, regex, real dates). Those rows keep their predicate and
+  are `conditional` because of the check.
+- **Which rule decides (1.5.2):** P9 decides the predicate from the two definitions. P10 applies only when the
+  definitions alone give no counterpart: the source property is generic (an identifier, a relation) or its
+  definition fits the target only for some kinds, roles or events of value. When the definitions already give a
+  counterpart, a check that this record's value is that counterpart is a confirmation and the P9 predicate stays:
+  `developmentalStage` → lifestage stays `closeMatch` (the check ties the stage to the source organism at
+  collection), and `project` → project name stays `exactMatch` (the use-case owner's reading: once the submitter
+  confirms the sample's project is the sequencing project, it is the same concept).
+- **Generic roles and relations** (protocol 1.6.0, owner decisions 25A and 34bA): a generic role property
+  (`maintainer`, `contactPoint`, `contributor`) or relation property (`isRelatedTo`) may feed a field for a specific
+  role or kind of relation when the record or the submitter confirms that role or relation for this sample, and only
+  when no more specific source property exists for that field. So `isRelatedTo` is never a fallback for sample
+  derived from (`isPartOf` exists) or sample same as (`sameAs` exists). A value the submitter supplies separately is
+  submitter input, not a transfer. These rows are `narrowMatch` (P9 test 3) and conditional.
+- Opt-in transport through the `additionalProperty` carrier stays `external`: it is a convention for carrying a
+  value, not a mapping, and P10 does not turn it into one.
+- When the condition rests on a convention this project writes (P6, the `additionalProperty` carrier), the base
+  score is at most 0.60, and the convention is recorded in this file.
+- Without a condition that can be stated and checked, the field stays `external` and the comment names the
+  candidate.
+
+## P11 Geometry: start and end positions (from protocol 1.6.0)
+
+ERC000053's Latitude/Longitude Start and End record where one sampling event (a cast, a tow, a transect) started
+and ended. BioSchemas `locationOfOrigin` may be a `Place`, and a schema.org `Place.geo` may be a `GeoShape`
+(`sources/schemaorg_Place.html`, `sources/schemaorg_GeoShape.html`).
+
+- Only a GeoShape `line` feeds these fields. schema.org: "A line is a point-to-point path consisting of two or more
+  points … expressed as a series of two or more point objects separated by space"; a point is "lat,long" or
+  "lat long". Start = the first point, End = the last point; output decimal degrees (WGS84), latitude within ±90,
+  longitude within ±180.
+- Event routing follows P5: a single line under `locationOfOrigin` describes the submission collection event by
+  default (owner decision 32B); evidence of an earlier event sends it to the submitter.
+- Never from a `box`, `circle` or `polygon` (an area has no start or end), a single point (`GeoCoordinates` or a
+  one-point line), several lines, or a line with a malformed or out-of-range point: those go to the submitter.
+- Joint (P7): all four values come from the same line.
+
+## P12 Pinned definitions of nested types (from protocol 1.6.0)
+
+A row that reads a value inside a nested type (e.g. `locationOfOrigin` → `Place.geo` → `GeoShape.line`) cites that
+type's pinned definition in `sources/` (`manifest.tsv`; here the schema.org V30.1 pages for Place, GeoCoordinates,
+GeoShape, PostalAddress, Person, Organization, PropertyValue, DefinedTerm). When a definition is not pinned and
+nobody can be asked to supply it, the row is still decided from the published definition and its comment says
+"definition not pinned" (owner decision 26A).
