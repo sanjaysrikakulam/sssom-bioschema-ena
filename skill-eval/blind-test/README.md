@@ -52,7 +52,7 @@ results: `BENCHMARK.md` and `BENCHMARK-details.md`.
 **Scripts** (each has its usage in the header comment or docstring)
 | File | What it does |
 |---|---|
-| `run_blind.sh` | Starts one blind run of one agent in a fresh `/tmp` folder holding only the skill, the sources and the brief, inside `sandbox.sh`. `BLIND_TARGET` and `BLIND_BRIEF` swap the target checklist and the brief (generalisation test). |
+| `run_blind.sh` | Starts one blind run of one agent in a fresh `/tmp` folder holding only the skill, the sources and the brief, inside `sandbox.sh`. `BLIND_TARGET` and `BLIND_BRIEF` swap the target checklist and the brief (generalisation test). Agents: `sonnet`, `opus`, `opus-high` (`claude-opus-5-5`, effort high), `codex` (gpt-6.2-sol), `codex-astra` (gpt-6.2-astra), `pi-deepseek`, `pi-qwen`. |
 | `sandbox.sh` | Runs one agent command in a bubblewrap sandbox that sees only the run folder. |
 | `archive_run.sh` | Copies the outputs of one run into `runs/`. |
 | `audit_logs.py` | Lists tool calls in a run's log that touch paths outside the run folder, download things or search the whole disk. |

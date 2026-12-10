@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Blind run of the skill with one agent. Usage (from the repository root):
 #   bash skill-eval/blind-test/run_blind.sh <agent> <logdir>
-#   agent: pi-deepseek | pi-qwen | codex | sonnet | opus   (opus: the sonnet command with --model opus; the author model,
-#   reported separately as not comparable)
+#   agent: pi-deepseek | pi-qwen | codex | codex-astra | sonnet | opus | opus-high   (codex-astra: the codex command
+#   with -m gpt-6.2-astra; opus: the sonnet command with --model opus; the
+#   author model, reported separately as not comparable; opus-high: the sonnet command with --model claude-opus-5-5
+#   --effort high)
 # The run folder is a fresh, randomly named folder in /tmp with no siblings from this test. It holds only a copy
 # of the skill (.claude/skills and the .agents/skills link), the allowlisted source files with a URL list for exactly
 # those files (no manifest, no README), the GBH2026 workbook and BRIEF.md. Nothing from mapping/, review/, docs/ or earlier runs is copied.
@@ -68,15 +70,19 @@ case "$agent" in
                  "/skill:sssom-crosswalk-mapping $task" > "$log" 2> "$log.err" ;;
   codex)       timeout 4h bash "$SANDBOX" --cred codex "$D" -- codex exec -m gpt-6.2-sol -s workspace-write --skip-git-repo-check -C . --json \
                  -o "$D/.codex-final.md" "\$sssom-crosswalk-mapping $task" < /dev/null > "$log" 2> "$log.err" ;;
+  codex-astra) timeout 4h bash "$SANDBOX" --cred codex "$D" -- codex exec -m gpt-6.2-astra -s workspace-write --skip-git-repo-check -C . --json \
+                 -o "$D/.codex-final.md" "\$sssom-crosswalk-mapping $task" < /dev/null > "$log" 2> "$log.err" ;;
   sonnet)      timeout 4h bash "$SANDBOX" --cred claude "$D" -- claude -p --model sonnet --allowedTools "Bash,Read,Write,Edit,Glob,Grep,Skill" \
                  --output-format stream-json --verbose "/sssom-crosswalk-mapping $task" < /dev/null > "$log" 2> "$log.err" ;;
   opus)        timeout 4h bash "$SANDBOX" --cred claude "$D" -- claude -p --model opus --allowedTools "Bash,Read,Write,Edit,Glob,Grep,Skill" \
+                 --output-format stream-json --verbose "/sssom-crosswalk-mapping $task" < /dev/null > "$log" 2> "$log.err" ;;
+  opus-high)   timeout 4h bash "$SANDBOX" --cred claude "$D" -- claude -p --model claude-opus-5-5 --effort high --allowedTools "Bash,Read,Write,Edit,Glob,Grep,Skill" \
                  --output-format stream-json --verbose "/sssom-crosswalk-mapping $task" < /dev/null > "$log" 2> "$log.err" ;;
   *) echo "unknown agent $agent" >&2; exit 2 ;;
 esac
 rc=$?
 set -e
-[ "$agent" = codex ] && [ -f "$D/.codex-final.md" ] && cp "$D/.codex-final.md" "$logdir/codex-final.md"
+case $agent in codex|codex-astra) [ -f "$D/.codex-final.md" ] && cp "$D/.codex-final.md" "$logdir/$agent-final.md" ;; esac
 # ok = exit 0 and a built *.sssom.tsv (not a "core" set, not a frozen snapshot in versions/) in the run folder.
 built=$(find "$D" -name versions -prune -o -type f -name '*.sssom.tsv' ! -name '*core*' -print -quit)
 if [ "$rc" = 124 ]; then status=timeout; elif [ "$rc" = 0 ] && [ -n "$built" ]; then status=ok; else status=failed; fi

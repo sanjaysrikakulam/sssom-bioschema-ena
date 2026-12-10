@@ -63,7 +63,7 @@ unset_fake() { unset FAKE_EXIT FAKE_SSSOM FAKE_FINAL; }
 
 # cred_per_agent
 unset_fake; ok_all=1
-for pair in sonnet:claude codex:codex pi-qwen:pi pi-deepseek:pi opus:claude; do
+for pair in sonnet:claude codex:codex pi-qwen:pi pi-deepseek:pi opus:claude opus-high:claude codex-astra:codex; do
   a=${pair%%:*}; c=${pair##*:}; L="$(newlog)"; run_agent "$a" "$L"
   grep -qx "cred=$c" "$L/calls" 2>/dev/null || { ok_all=0; bad cred_per_agent "$a expected cred=$c, calls: $(cat "$L/calls" 2>/dev/null) out: $(head -3 "$L/out.txt")"; }
 done
@@ -73,6 +73,11 @@ done
 unset_fake; L1="$(newlog)"; run_agent sonnet "$L1"; L2="$(newlog)"; run_agent opus "$L2"
 c1="$(grep '^cmd=' "$L1/calls")"; c2="$(grep '^cmd=' "$L2/calls")"
 check opus_same_as_sonnet_but_model test -n "$c2" -a "${c1/--model sonnet/--model opus}" = "$c2"
+
+# opus_high_same_as_sonnet_but_model_effort: the opus-high case is the sonnet command line with only
+# --model sonnet replaced by --model claude-opus-5-5 --effort high
+L3="$(newlog)"; run_agent opus-high "$L3"; c3="$(grep '^cmd=' "$L3/calls")"
+check opus_high_same_as_sonnet_but_model_effort test -n "$c3" -a "${c1/--model sonnet/--model claude-opus-5-5 --effort high}" = "$c3"
 
 # archive_opus: archive_run.sh copies an opus run like any other agent
 unset_fake; export FAKE_SSSOM=set.sssom.tsv; L="$(newlog)"; run_agent opus "$L"; dest="$T/dest-opus"
@@ -116,6 +121,20 @@ check inputs_sha_stable test -n "$h1" -a "$h1" = "$h2" -a "$h1" != "$h3"
 unset_fake; export FAKE_FINAL="final words"; L="$(newlog)"; run_agent codex "$L"
 d="$(meta "$L" dir codex)"; o="$(grep '^cmd=' "$L/calls" | sed -n 's/.* -o \([^ ]*\).*/\1/p')"
 check codex_final_copied_out test "$(cat "$L/codex-final.md" 2>/dev/null)" = "final words" -a -n "$o" -a "${o#"$d"/}" != "$o"
+
+# codex_astra_same_as_codex_but_model: the codex-astra case is the codex command line with only -m changed
+# (run folders differ, so the -o path is compared after removing the run folder)
+unset_fake; L1="$(newlog)"; run_agent codex "$L1"; L2="$(newlog)"; run_agent codex-astra "$L2"
+c1="$(grep '^cmd=' "$L1/calls")"; c1="${c1//$(meta "$L1" dir codex)/RUN}"
+c2="$(grep '^cmd=' "$L2/calls")"; c2="${c2//$(meta "$L2" dir codex-astra)/RUN}"
+check codex_astra_same_as_codex_but_model test -n "$c2" -a "${c1/-m gpt-6.2-sol/-m gpt-6.2-astra}" = "$c2"
+
+# codex_astra_final_own_file: its final message goes to codex-astra-final.md (a shared log folder keeps the codex one),
+# and archive_run.sh copies it as final-message.md
+unset_fake; export FAKE_FINAL="astra words" FAKE_SSSOM=set.sssom.tsv; L="$(newlog)"; run_agent codex-astra "$L"; dest="$T/dest-astra"
+bash "$AR" codex-astra "$L" "$dest" > "$T/ar-astra.txt" 2>&1; arc=$?
+check codex_astra_final_own_file test "$(cat "$L/codex-astra-final.md" 2>/dev/null)" = "astra words" -a ! -e "$L/codex-final.md" \
+  -a "$arc" = 0 -a "$(cat "$dest/final-message.md" 2>/dev/null)" = "astra words"
 
 # archive_zero_files_exit4
 unset_fake; L="$(newlog)"; run_agent sonnet "$L"; dest="$T/dest0"
