@@ -30,10 +30,9 @@ L23 (ordered tests) and L19 (typed identifiers).
 ## Can I use the skill for MIxS, Darwin Core or another target?
 
 It is meant for any pair of field lists: write the target's fields as a TSV in the skill's inventory format and the
-builder, validator and report work on it. So far it has been used only for BioSchemas → ENA. This project maps to ERC000053. One blind run per agent also
-mapped to ERC000011 and to ERC000056, a MIxS checklist with 273 fields. Those runs are unscored: no reference
-exists ([GENERALISATION.md](../skill-eval/blind-test/GENERALISATION.md)). Other targets are untested. This project's ENA conventions are examples, and a new
-target needs its own. Sources: [new-mapping.md](new-mapping.md#3-new-kinds-of-sources-and-targets),
+builder, validator and report work on it. So far it has been used only for BioSchemas → ENA; this project maps to
+ERC000053, and other targets are untested. This project's ENA conventions are examples, and a new target needs its own.
+Blind runs with other ENA checklists (unscored): [GENERALISATION.md](../skill-eval/blind-test/GENERALISATION.md). Sources: [new-mapping.md](new-mapping.md#3-new-kinds-of-sources-and-targets),
 [approach.md, "Limitations"](approach.md#limitations).
 
 ## Is this mapping reviewed or official?

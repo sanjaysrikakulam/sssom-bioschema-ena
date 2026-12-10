@@ -193,7 +193,7 @@ allowing for the run-to-run spread seen then? Opus is not judged.
 - Recall (all 52 pairs) and fixed held-out recall (15 pairs) each reach the agent's iteration-5 pooled figure minus
   half its iteration-5 attempt range.
 - Strict precision and precision with accepted extras are each not below the agent's lowest iteration-5 attempt.
-- The strict fixed set is reported only. Generalisation to other ENA checklists is a separate gate, outside the bar (see [Generalisation test](#generalisation-test-two-other-ena-checklists)).
+- The strict fixed set is reported only. Generalisation to other ENA checklists is a separate gate, outside the bar (see [Generalisation test](#generalisation-test-separate-from-iteration-7)).
 
 ### How to read this table
 
@@ -243,30 +243,11 @@ in iteration 5 means its three attempts together found 106 of 156 reference pair
 | Qwen | 51 % | 35 % | not run (a project decision) |
 | *Opus (author model, not comparable)* | – | 77 % | 79.5 % |
 
-## Generalisation test: two other ENA checklists
+## Generalisation test (separate from iteration 7)
 
-Skill 7.0 was run unchanged, blind, with ENA ERC000011 (the default checklist, 30 fields) and ERC000056 (GSC MIxS
-Food and Production, 273 fields, the most of the 50 checklists ENA listed on 2026-12-10) as targets. It used the
-same source, sandbox and agent command lines as iteration 7, and the brief changed only in the accession. Each agent
-ran once per checklist (2026-12-10).
-
-- **Every run ended `ok`.** All six runs gave a file with 0 validator errors and an explicit row for every field and
-  every source property.
-- **No reference exists** for these checklists, so precision, recall and the transfer score are not computed. The
-  write-up counts what each run asserted and where the runs differ. Agreement between agents is not correctness.
-
-| Run | ERC000011: positive rows / fields with a row (of 30) | ERC000056: positive rows / fields with a row (of 273) |
-|---|---|---|
-| Sonnet | 21 / 18 | 42 / 40 |
-| Codex | 40 / 29 | 106 / 95 |
-| DeepSeek | 12 / 12 | 29 / 27 |
-
-- **Same pattern as on ERC000053.** Codex asserts the most pairs and DeepSeek the fewest, and the pairs mostly
-  nest.
-- **Agreement across all three runs.** All three agree, pair and predicate, on 11 of 40 distinct pairs
-  (ERC000011) and 17 of 113 (ERC000056).
-
-Details, the checklist counts and the pairs where runs differ: [GENERALISATION.md](GENERALISATION.md).
+A separate test ran the same skill blind with other ENA sample checklists as the target, to see whether it works
+beyond ERC000053. No reference set exists for those targets, so the runs are not scored and are not part of the
+iteration-7 results or the pass bar on this page. Method, runs and findings: [GENERALISATION.md](GENERALISATION.md).
 
 ## Limits
 
