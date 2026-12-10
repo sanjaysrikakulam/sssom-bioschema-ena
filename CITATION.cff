@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software or the mapping, please cite it using these metadata.
+  The code, skill, tests and docs are under the MIT License; the mapping files
+  (*.sssom.tsv) are under CC BY 4.0. Source definitions keep their own terms
+  (see sources/manifest.tsv). The mapping is a draft and its review is
+  provisional (1 of 2 independent reviews).
+title: "SSSOM crosswalk mapping: a reusable skill, and a first crosswalk (BioSchemas BioSample → ENA ERC000053)"
+type: software
+authors:
+  - name: "TODO: contributors"
+license: MIT
+repository-code: "https://github.com/sanjaysrikakulam/sssom-bioschema-ena"
+abstract: >-
+  A skill (instructions plus Python scripts for a coding agent) for building
+  SSSOM crosswalks between metadata schemas, following the GBH2026 mapping
+  framework; the first crosswalk built with it, BioSchemas BioSample
+  0.2-DRAFT → ENA sample checklist ERC000053 (mapping files under CC BY 4.0);
+  and a blind benchmark of the skill.
+keywords:
+  - SSSOM
+  - crosswalk
+  - BioSchemas
+  - ENA
+  - metadata mapping

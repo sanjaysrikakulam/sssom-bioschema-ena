@@ -31,7 +31,7 @@ phase. In short:
 1. Pin sources (`sources/manifest.tsv`: URL, date, sha256, licence) and settle the protocol before mapping.
 2. Extract inventories with the scripts. Every source property and every target field must be decided.
 3. Curate in `mapping/curation.*.tsv`, build with `build_sssom.py`, validate with `validate_sssom.py`, report
-   with `coverage_report.py`, freeze with `snapshot.py`.
+   with `coverage_report.py`, write the expected values in `mapping/test_records.tsv`, freeze with `snapshot.py`.
 4. Have an independent reviewer read the files, read-only. Triage every finding in `review/` (accept, or reject
    with a reason).
 5. Record only what really happened in `protocol/checklist_answers.yaml`, then regenerate the workbook and
@@ -58,7 +58,11 @@ phase. In short:
     At level 2, `exactMatch` needs the same concept and values that carry over without losing what the target
     asks for. When the value types differ, the comment starts "Level 2 exactMatch:" and names the difference.
     Don't change the level yourself; it is the use-case owner's decision.
-  - Pulling a component out of a structured value is `relatedMatch`.
+  - Take the first P9 test that applies (`protocol/conventions.md`, protocol 1.7.0): same concept → `exactMatch`;
+    the target adds meaning the source lacks (an earlier event, a start/end, a derivation, a specific role or kind
+    of relation) or is a part or kind of the source value (a component, a typed identifier) → `narrowMatch`; the
+    target is broader → `broadMatch`; value sets of the same kind that only overlap → `closeMatch`; a different value
+    through a lookup or confirmed alias → `relatedMatch`. `narrowMatch` means the target is the narrower concept.
   - Don't assert a row below `base_confidence` 0.5.
 - Every positive row needs a `value_transformation` (path, conversion, condition) and a `comment` (why the
   correspondence holds). Every unmapped entity needs an explicit `sssom:NoTermFound` row with a reason.
@@ -70,7 +74,12 @@ phase. In short:
   - the strictness level, and single values that do not fit (P9).
 
   If a rule changes, update that file and raise `protocol_version`.
-- Don't invent conventions or roles to make a field look covered. Leave it `external` and name the candidate.
+- Don't invent conventions or roles to make a field look covered. A row that depends on a selector convention this
+  project writes (e.g. a `propertyID` label that picks the kind of value) is asserted only if the use-case owner
+  chose that (here: yes, `protocol/conventions.md` P10); then it takes the P9 predicate, is conditional, base ≤ 0.60,
+  with the convention written in `protocol/conventions.md`. A generic role or relation (e.g. a maintainer, a
+  related item) may feed a specific role or relation field only with a confirming guard and only when no more
+  specific source property exists (P10). Otherwise leave the field `external` and name the candidate.
 
 **Versions and reproducibility**
 - `mapping/versions/<v>/` snapshots are frozen. Never edit them. To change anything:

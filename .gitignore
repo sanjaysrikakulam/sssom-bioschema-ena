@@ -19,3 +19,12 @@ __pycache__/
 
 # Local virtual environment for sssom-py (scripts/setup_sssom_py.sh)
 .venv/
+
+# Transfer-judge transcripts (large; the judge .tsv outputs are kept)
+skill-eval/blind-test/runs/*/judge/*.log
+
+# Human-curated sheet and its copies: never published (owner decision 18A; its scores and score_curated.py are)
+trimmed-curated-*.xlsx
+curated_sheet*.tsv
+curated_split*.tsv
+skill-eval/curated-derived/

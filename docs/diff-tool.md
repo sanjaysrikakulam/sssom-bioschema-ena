@@ -138,7 +138,7 @@ To write CSV for a spreadsheet, add `--out /tmp/diff.csv`. To list only what cha
 
 ## Tests
 
-`.claude/skills/sssom-crosswalk-mapping/tests/test_diff_sssom.py` (29 tests, run by `bash reproduce.sh` check 10)
+`.claude/skills/sssom-crosswalk-mapping/tests/test_diff_sssom.py` (run by `bash reproduce.sh` check 10)
 covers: identical files, row order, changed values, added and removed rows, a changed key, `--key`, added and
 removed columns, metadata changes with nested keys, `--ignore`, CSV and TSV output with tabs, newlines and quotes,
 `--format`, the stderr summary, the forgiving rules and `--strict` (numbers, lists, header lists, columns where they must not apply), a BOM, the error cases (unreadable file, duplicate key, missing key column, repeated key column, unwritable `--out`) and the command-line entry point. The tool was also run on
