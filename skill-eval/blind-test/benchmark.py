@@ -10,8 +10,9 @@ CLI (from the repository root):
                        [--refs 1.4.2,1.4.3 --split skill-eval/blind-test/split.tsv [--exposure V=FILE]]
   benchmark.py rescore --iteration N [--attempt K] --runs DIR --refs 1.4.2,1.4.3 --split FILE [--exposure V=FILE] [--json …]
   collect and rescore take --agents a,b to touch only those agents' entries (default: all).
-  Agents: sonnet, codex, pi-qwen, pi-qwen-local, pi-deepseek (compared), and opus (the author model, iterations 6 and 7, labelled
-  "not comparable"; an absent opus run is skipped, not marked missing).
+  Agents: sonnet, codex, pi-qwen, pi-qwen-local, pi-deepseek (compared), codex-astra (iteration 7 only, added later with
+  the same inputs) and opus (the author model, iterations 6 and 7, labelled "not comparable"); an absent opus or
+  codex-astra run is skipped, not marked missing.
   --split takes one file for every reference, or one per reference: "1.4.3=split.tsv,1.5.0=split-1.5.0.tsv".
   --exposure (optional, per reference "V=FILE,..."): TSV property, field, kind (pair|predicate|transfer), reason;
   every listed pair must be in that reference's split. Entries then also have "heldout_unexposed" and "exposed".
@@ -56,8 +57,13 @@ COMPARED = ["sonnet", "codex", "pi-qwen", "pi-qwen-local", "pi-deepseek"]   # th
 # local vLLM instead of the remote one; its own rows, never merged with pi-qwen, so comparisons with pi-qwen are approximate.
 # opus: Claude Code + Opus, the model that wrote the skill and drafted the reference. Reported in its own rows, never
 # in a cross-agent comparison, and never marked "missing" where it did not run (only iterations 6 and 7 have opus runs).
-AGENTS = COMPARED + ["opus"]
-LABEL = {"sonnet": "Claude Code + Sonnet", "codex": "Codex + gpt-6.2-sol", "pi-qwen": "pi + Qwen 3.8 27B",
+# codex-astra: Codex + gpt-6.2-astra, added to iteration 7 after the other agents had run (2026-12-10), with the same
+# frozen inputs. Not the author model, so comparable; but it ran in iteration 7 only, so like opus it is never marked
+# "missing" where it did not run. Rendered right after codex.
+AGENTS = COMPARED[:2] + ["codex-astra"] + COMPARED[2:] + ["opus"]
+CODEX_AGENTS = ("codex", "codex-astra")   # model requests come from the Codex session file (codex_session)
+LABEL = {"sonnet": "Claude Code + Sonnet", "codex": "Codex + gpt-6.2-sol",
+         "codex-astra": "Codex + gpt-6.2-astra (added after iteration 7, same inputs)", "pi-qwen": "pi + Qwen 3.8 27B",
          "pi-qwen-local": "pi + Qwen 3.8 27B FP8 (local vLLM, 120k context)",
          "pi-deepseek": "pi + DeepSeek v4.1 flash", "opus": "Claude Code + Opus (author model, not comparable)"}
 # The exposure list each iteration is scored with (--exposure): another iteration's list is refused, and from
@@ -92,7 +98,7 @@ ACCEPTED_EXTRAS = {"1.7.1": "accepted-extras-1.7.1.tsv"}
 DOUBTFUL = {"1.7.1": "doubtful-1.7.1.tsv"}
 # Planned attempts per agent (B9a): collect and rescore refuse a higher --attempt. A probe (--probe, owner rule) is one
 # attempt of each listed agent, stored under "<N>-probe" and rendered as a probe, never as iteration results.
-ATTEMPTS = {7: {"sonnet": 3, "codex": 3, "opus": 3, "pi-deepseek": 5, "pi-qwen": 5, "pi-qwen-local": 5}}
+ATTEMPTS = {7: {"sonnet": 3, "codex": 3, "codex-astra": 3, "opus": 3, "pi-deepseek": 5, "pi-qwen": 5, "pi-qwen-local": 5}}
 PROBE = {7: ["sonnet", "pi-deepseek", "pi-qwen", "pi-qwen-local"]}
 # Agents left out of an iteration by the owner (2026-12-10: final iteration 7 without Qwen, remote or local). render marks
 # their cells and rows "not run ... (owner decision)" instead of "–" or no row, so the gap never reads as a failure.
@@ -628,7 +634,7 @@ def collect(a):
             continue
         secs, rc = timing(a.logs, agent, a.meta)
         calls, outside, risks = audit(log)
-        src = codex_session(log) if agent == "codex" else log
+        src = codex_session(log) if agent in CODEX_AGENTS else log
         it[key] = {"seconds": secs, "exit": rc, "tool_calls": calls, "outside_paths": outside, "risky": risks,
                    "requests": requests(src) if src else None, "tokens": tokens(log), "quality": quality(run)}
         if refs:

@@ -871,8 +871,8 @@ class Strict171(unittest.TestCase):
 
     def test_probe_and_attempt_rules(self):
         self.assertEqual(B.PROBE[7], ["sonnet", "pi-deepseek", "pi-qwen", "pi-qwen-local"])
-        self.assertEqual(B.ATTEMPTS[7], {"sonnet": 3, "codex": 3, "opus": 3, "pi-deepseek": 5, "pi-qwen": 5,
-                                         "pi-qwen-local": 5})
+        self.assertEqual(B.ATTEMPTS[7], {"sonnet": 3, "codex": 3, "codex-astra": 3, "opus": 3, "pi-deepseek": 5,
+                                         "pi-qwen": 5, "pi-qwen-local": 5})
         ns = lambda **k: argparse.Namespace(**dict(dict(iteration=7, attempt=1, probe=False, agents=None), **k))
         B.check_plan(ns(attempt=5, agents="pi-qwen,pi-deepseek"))
         B.check_plan(ns(attempt=5, agents="pi-qwen-local,pi-deepseek"))
@@ -943,6 +943,57 @@ class Strict171(unittest.TestCase):
         old = open(os.path.join(HERE, "benchmark_tables.md"), encoding="utf-8").read()
         self.assertEqual(new.split(mark)[0], old.split(mark)[0])
         self.assertIn("overall precision and recall", new.split(mark)[1])
+
+
+class CodexAstra(unittest.TestCase):
+    """codex-astra (Codex + gpt-6.2-astra) was added to iteration 7 after the other agents, with the same inputs."""
+    def test_agent_label_and_order(self):
+        self.assertEqual(B.AGENTS.index("codex-astra"), B.AGENTS.index("codex") + 1)
+        self.assertNotIn("codex-astra", B.COMPARED)     # ran in iteration 7 only: an absent run is skipped, not missing
+        self.assertIn("gpt-6.2-astra", B.LABEL["codex-astra"])
+        self.assertIn("added after iteration 7", B.LABEL["codex-astra"])
+
+    def test_three_attempts_in_iteration_7(self):
+        self.assertEqual(B.ATTEMPTS[7]["codex-astra"], 3)
+        ns = lambda **k: argparse.Namespace(**dict(dict(iteration=7, attempt=1, probe=False, agents=None), **k))
+        B.check_plan(ns(attempt=3, agents="codex-astra"))
+        with self.assertRaises(ValueError):
+            B.check_plan(ns(attempt=4, agents="codex-astra"))
+
+    def _tree(self):
+        root = make_attempt_tree(self, ["ok"])
+        shutil.copytree(os.path.join(root, "runs", "attempt-1", "sonnet"), os.path.join(root, "runs", "attempt-1", "codex-astra"))
+        logd = os.path.join(root, "logs", "attempt-1")
+        with open(os.path.join(logd, "codex-astra.jsonl"), "w") as f:
+            f.write(json.dumps({"type": "thread.started", "thread_id": "tid-astra"}) + "\n")
+            f.write(json.dumps({"type": "turn.completed", "usage": {"input_tokens": 7, "output_tokens": 3}}) + "\n")
+        shutil.copy(os.path.join(logd, "sonnet.meta"), os.path.join(logd, "codex-astra.meta"))
+        home = os.path.join(root, "codex-home")
+        os.makedirs(os.path.join(home, "sessions", "2026", "12", "10"))
+        with open(os.path.join(home, "sessions", "2026", "12", "10", "rollout-tid-astra.jsonl"), "w") as f:
+            for n in (1, 2):
+                f.write(json.dumps({"type": "event_msg", "payload": {"type": "token_count", "info": {"n": n}}}) + "\n")
+        return root, home
+
+    def test_collect_counts_requests_from_the_codex_session_file(self):
+        root, home = self._tree()
+        js = os.path.join(root, "b.json")
+        p = subprocess.run([sys.executable, "-I", os.path.join(HERE, "benchmark.py"), *collect_args(root, 1, js),
+                            "--agents", "codex-astra"], capture_output=True, text=True, cwd=B.C.ROOT,
+                           env=dict(os.environ, CODEX_HOME=home))
+        self.assertEqual(p.returncode, 0, p.stderr)
+        e = json.load(open(js))["4"]["codex-astra"]
+        self.assertEqual((e["status"], e["requests"], e["tokens"]["input"]), ("ok", 2, 7))
+
+    def test_absent_codex_astra_is_not_missing(self):
+        root = make_attempt_tree(self, ["ok"])
+        js = os.path.join(root, "b.json")
+        self.assertEqual(run_main(*collect_args(root, 1, js)).returncode, 0)
+        self.assertNotIn("codex-astra", json.load(open(js))["4"])
+
+    def test_rendered_right_after_codex(self):
+        it = {"codex-astra": {"status": "ok"}, "sonnet": {"status": "ok"}, "codex": {"status": "ok"}, "opus": {}}
+        self.assertEqual([ag for ag, _, _ in B.entries(it)], ["sonnet", "codex", "codex-astra", "opus"])
 
 
 if __name__ == "__main__":
