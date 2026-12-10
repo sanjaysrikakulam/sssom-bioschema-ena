@@ -142,7 +142,20 @@ The runs assert 127 distinct pairs in all.
 - **Fields no run maps.** 174 of the 273 fields have no positive row in any of the five runs. They are mostly
   measurements and conditions (soil, water, air, fermentation, growth media, treatments, farm and food production,
   sequencing and assembly). BioSample has no dedicated property for these, only the generic `additionalProperty`,
-  which every run left as no-match.
+  which every run left as no-match. Fields with no positive row, per run, by the checklist's field groups (grouped
+  from the `FIELD_GROUP` names in `sources/ENA_ERC000056.xml`):
+
+  | Field groups | Fields | Codex | Codex Astra | Opus (high) | Sonnet | DeepSeek |
+  |---|---|---|---|---|---|---|
+  | Environment and measurements (local environment and its history, soil, internal environment, concentrations, growth medium, ecosystem) | 74 | 67 | 70 | 74 | 73 | 74 |
+  | Food and agriculture, incl. farm | 70 | 48 | 58 | 61 | 64 | 67 |
+  | Treatment and sample processing | 41 | 27 | 33 | 36 | 38 | 40 |
+  | Non-sample terms (study, investigation, experimental design) | 29 | 20 | 21 | 26 | 25 | 26 |
+  | Collection, host, organism, material, references | 59 | 16 | 29 | 31 | 33 | 39 |
+  | **Total unmapped** | **273** | **178** | **211** | **228** | **233** | **246** |
+
+  The fields that describe the sample itself (last row) are the ones most runs map; the measurement and process
+  groups stay almost entirely unmapped in every run.
 - **`external` or `gap`.** The runs classify their unmapped fields very differently: Opus 41 `external` and 187
   `gap`; Sonnet 232 and 1; DeepSeek 238 and 8; Codex 174 and 4; Codex Astra 211 and 0 (`disposition` column of each
   `curation.main.tsv`).
