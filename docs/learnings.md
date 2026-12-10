@@ -48,6 +48,10 @@ same fields:
 | [L31](#l31-keys-not-values-what-belongs-in-a-crosswalk-row-protocol-180) | What belongs in a crosswalk row? | adopted 1.7.0 (protocol 1.8.0) |
 | [L32](#l32-a-definition-with-two-readings-which-one-when-nobody-can-be-asked-skill-review-08) | A definition with two readings: which one when nobody can be asked? | adopted in the skill; reviewed in skill review 08 (no finding) |
 | [L33](#l33-which-property-carries-a-tolid-protocol-181) | Which property carries a ToLID? | project decision 2026-12-10, set 1.7.1 |
+| [L34](#l34-without-a-reference-set-what-can-a-generalisation-run-show-generalisation-test) | Without a reference set, what can a generalisation run show? | open |
+| [L35](#l35-is-low-field-coverage-on-a-large-mixs-checklist-a-failure-generalisation-test) | Is low field coverage on a large MIxS checklist a failure? | open |
+| [L36](#l36-which-points-of-the-skill-did-the-generalisation-runs-find-unclear-generalisation-test) | Which points of the skill did the generalisation runs find unclear? | open; skill unchanged |
+| [L37](#l37-do-codexs-extra-pairs-on-the-new-checklists-repeat-its-iteration-7-pattern-generalisation-test) | Do Codex's extra pairs on the new checklists repeat its iteration-7 pattern? | open (observation) |
 
 ---
 
@@ -893,3 +897,120 @@ same fields:
   repository); `sources/ENA_ERC000053.xml`
   (field `tolid`); `inventory/source_properties.tsv` (`identifier`, `alternateIdentifier`); `protocol/conventions.md`
   P6; `mapping/comparison/1.7.0_vs_1.7.1/`; `mapping/test_records.tsv` (R03, R07).
+
+## L34. Without a reference set, what can a generalisation run show? (generalisation test)
+
+- **Question:** The skill was run blind with two ENA checklists that have no reference set (ERC000011, ERC000056).
+  What can such runs establish, and what not?
+- **Example:** On ERC000011 all five agents assert `dateCollected → collection_date` as `exactMatch`. Codex,
+  Codex Astra and Opus also assert `taxonomicRange → lab_host`, while Sonnet and DeepSeek leave `lab_host` without a
+  source property. Nothing in the run files says which side is right.
+- **Reasoning:**
+  - What can be checked without a reference: the run finished (`status=ok` in `RUN.meta`), the file conforms
+    (`validate_sssom.py`: 0 errors in all ten runs), every field and source property has a row (positive or
+    `sssom:NoTermFound`), and how many fields have a positive row.
+  - What cannot: precision, recall and predicate agreement need a reference; the transfer score needs test records
+    and expected values for the target (`fixtures/` exists only for ERC000053).
+  - Agreement between agents is not correctness. The agents read the same skill, so a rule the skill states in a
+    misleading way would be followed by all of them. Opus is also the author model.
+  - The five agents agree on 11 of 58 distinct pairs (ERC000011) and 17 of 127 (ERC000056). The rest differ in
+    presence or predicate, and no run file can decide between them.
+- **Conclusion:** A run on a target with no reference is a check of validity and coverage, plus a map of where
+  agents differ. It is not a quality score. Turning the disagreement lists into a score needs a reference set, which
+  means writing answers for that checklist.
+- **Status:** open. `GENERALISATION.md` reports validity, coverage and disagreements only; no reference set for
+  another checklist is planned.
+- **Sources:** `skill-eval/blind-test/GENERALISATION.md`; `skill-eval/blind-test/reports/generalisation/summary-ERC000011.md`
+  and `summary-ERC000056.md`; `runs/generalisation-*/*/RUN.meta`.
+
+## L35. Is low field coverage on a large MIxS checklist a failure? (generalisation test)
+
+- **Question:** On ERC000056 (GSC MIxS Food and Production, 273 fields) the runs give a positive row to 27 to 95
+  fields (10 % to 35 %). Do the unmapped fields really lack a BioSample source property?
+- **Example:** `soil_ph`, `salinity`, `fermentation_temperature`, `farm_equipment_used`, `library_size`: no run
+  maps them.
+- **Reasoning:**
+  - Across all five runs, 99 of the 273 fields have a positive row in at least one run; 174 have none.
+  - By checklist group, those 174 are mostly measurements and conditions: food and agriculture 31 of 52 fields,
+    treatment 18 of 20, farm 17 of 18, non-sample terms 15 of 18, local environment conditions 12 of 12,
+    concentration measurement 12 of 12, growth medium 10 of 10, and the soil, internal environment and environment
+    history groups.
+  - BioSample 0.2-DRAFT has 60 properties (`inventory/source_properties.tsv`). None of them is a measurement of
+    soil, water, air, fermentation, a growth medium or a farm. The only carrier for such values is the generic
+    `additionalProperty` key/value list, and all ten runs leave it as a no-match row.
+  - The check was made per group, not field by field. A few unmapped fields have a loose candidate: for example
+    `observed_biotic_relationship` (`isRelatedTo`), `known_pathogenicity` (`associatedDisease`) and
+    `sampling_time_point` (`dateCollected`). For these the runs' decision was not checked here.
+- **Conclusion:** On a checklist made mostly of environmental and production measurements, low field coverage from
+  a BioSample source is expected and is not by itself a sign that the skill failed. Coverage of mandatory fields (2
+  of 2 in every run) and of the fields that have a source candidate say more than the overall share.
+- **Status:** open (observation from one checklist; nothing changed).
+- **Sources:** `sources/ENA_ERC000056.xml` (field groups); `inventory/source_properties.tsv`; the five
+  `runs/generalisation-ERC000056/*/*.sssom.tsv` files; `reports/generalisation/summary-ERC000056.md`.
+
+## L36. Which points of the skill did the generalisation runs find unclear? (generalisation test)
+
+- **Question:** The runs' `NOTES.md` files list points where the skill was unclear. Which of them hold when checked
+  against the skill and the sources?
+- **Example:** The DeepSeek run on ERC000056 left `subject_type` empty on every row; the other nine runs wrote
+  `rdf property` on every row with a real subject.
+- **Reasoning:**
+  - **ENA `label`: `<LABEL>` or `<NAME>`?** `generalisation-ERC000011/pi-deepseek/NOTES.md` lines 76–81. The skill
+    says `<LABEL>`, "the attribute tag used in submissions" (`references/inventory_format.md` line 9,
+    `scripts/extract_ena_checklist.py` line 5). `<LABEL>` and `<NAME>` differ for 4 of 30 fields in ERC000011
+    and 258 of 273 in ERC000056, so the choice matters more on MIxS checklists. Which form ENA accepts as the
+    attribute tag was not checked here against ENA documentation.
+  - **`subject_type` for RDF properties.** `generalisation-ERC000011/pi-deepseek/NOTES.md` lines 85–88 and
+    `generalisation-ERC000056/pi-deepseek/NOTES.md` lines 50–53 and 97–100. The second note says the pinned SSSOM
+    schema has no `rdf property` value; that is wrong: `sources/sssom_schema_v1.0.0.yaml` line 55 lists
+    `rdf property` (`rdf:Property`). The config key in `assets/set_config.template.yaml` line 14 is a row value
+    that the builder writes only on rows with a real subject (`scripts/build_sssom.py` line 191). `SKILL.md` line 222
+    warns against a *header* value. The skill is consistent, but the template comment does not say "row value", and
+    one run read the two as a conflict.
+  - **No example no-match row in the curation template.** `generalisation-ERC000011/pi-deepseek/NOTES.md` lines
+    101–103 and `generalisation-ERC000056/pi-deepseek/NOTES.md` lines 101–103. `assets/curation.template.tsv` is
+    one header line. The ERC000056 run says it wrote the two sentinel forms the wrong way round first and the builder caught it;
+    and the archived file has 0 validator errors.
+  - **Hundreds of unmapped fields: `external` or `gap`?** `generalisation-ERC000056/sonnet/NOTES.md` line 30,
+    `generalisation-ERC000011/pi-deepseek/NOTES.md` lines 97–100, `generalisation-ERC000056/pi-deepseek/NOTES.md`
+    lines 104–107, `generalisation-ERC000011/opus-high/NOTES.md` lines 82–84, `generalisation-ERC000056/opus-high/NOTES.md`
+    lines 78–81. The rubric ("Dispositions", `references/predicate_and_confidence_rubric.md` lines 383–390) says
+    `external` when "you can name where the value comes from (e.g. the submitter)". In a submission use case the
+    submitter can always be named. On ERC000056 the runs split: Opus 41 `external` and 187 `gap`; Sonnet 232 and 1;
+    DeepSeek 238 and 8; Codex 174 and 4; Codex Astra 211 and 0.
+- **Conclusion:** Two points are real gaps in the skill text: when "the submitter" counts as a named origin
+  (the runs' `external`/`gap` split shows it changes the result), and which ENA tag is the `label`. The
+  `subject_type` point is a wording issue; the run's stated reason was wrong. The missing no-match example cost one
+  run a rebuild but no error in the output.
+- **Status:** open. The skill was not changed (it is frozen at 7.0 for this test).
+- **Sources:** the `NOTES.md` lines above; `.claude/skills/sssom-crosswalk-mapping/` (files and lines above);
+  `sources/sssom_schema_v1.0.0.yaml`; `sources/ENA_ERC000011.xml`, `sources/ENA_ERC000056.xml`; the
+  `disposition` column of each `runs/generalisation-ERC000056/*/curation.main.tsv`.
+
+## L37. Do Codex's extra pairs on the new checklists repeat its iteration-7 pattern? (generalisation test)
+
+- **Question:** In iteration 7 Codex asserted the most pairs and missed the pass bar on precision. Do its extra
+  pairs on ERC000011 and ERC000056 look the same?
+- **Example:** `taxonomicRange → lab_host` and `taxonomicRange → host_scientific_name` on ERC000011; in iteration 7,
+  Codex asserted `taxonomicRange → culture_or_strain_id` in 2 of 3 attempts.
+- **Reasoning:**
+  - Iteration 7: Codex averaged 66.3 pairs per attempt against 52 in the reference, with 72.6 % strict precision
+    ([BENCHMARK.md](../skill-eval/blind-test/BENCHMARK.md)). Reference 1.7.1 maps `taxonomicRange` to no
+    checklist field, and `culture_or_strain_id` from it is not an accepted extra (`accepted-extras-1.7.1.tsv`).
+  - ERC000011: the `taxonomicRange` pairs to `strain`, `lab_host` and `host_scientific_name` are asserted by
+    Codex, Codex Astra and Opus, not only by Codex. Codex has no pair here that no other run asserts.
+  - ERC000056: Codex asserts 106 positive rows, the most of any run, and 44 pairs that no other run asserts
+    (Codex Astra 9, Opus 5, Sonnet 1, DeepSeek 0). Among them are 10 from `taxonomicRange` (host, starter, spike-in
+    and culture-result fields), 7 from `associatedPhenotype` (host measurements, trophic level, relation to oxygen)
+    and 7 from `sampleProcess`.
+  - Codex Astra, the other Codex model, shares 61 pairs with Codex, all with the same predicate, and asserts
+    fewer pairs (75 positive rows).
+- **Conclusion:** Observation, not a verdict: on the large checklist Codex again asserts many pairs no other agent
+  asserts, as in iteration 7, and several reuse a broad property (`taxonomicRange`, `associatedPhenotype`) for
+  specific fields. On the small checklist the doubtful-looking `taxonomicRange` pairs are shared with two other
+  agents. Without a reference, none of these pairs is shown wrong.
+- **Status:** open.
+- **Sources:** `skill-eval/blind-test/reports/generalisation/summary-ERC000011.md`, `summary-ERC000056.md`;
+  `runs/iteration-7/attempt-1/codex/` and `attempt-3/codex/` (`taxonomicRange` rows);
+  `mapping/versions/1.7.1/`; `skill-eval/blind-test/accepted-extras-1.7.1.tsv`; `skill-eval/blind-test/BENCHMARK.md`
+  (iteration 7).
