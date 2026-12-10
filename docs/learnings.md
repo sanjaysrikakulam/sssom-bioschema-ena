@@ -944,7 +944,8 @@ same fields:
 - **Conclusion:** On a checklist made mostly of environmental and production measurements, low field coverage from
   a BioSample source is expected and is not by itself a sign that the skill failed. Coverage of mandatory fields (2
   of 2 in every run) and of the fields that have a source candidate say more than the overall share.
-- **Status:** open (observation from one checklist; nothing changed).
+- **Status:** open (observation from one checklist; nothing changed). The per-run counts by field group are in `skill-eval/blind-test/GENERALISATION.md`
+  (ERC000056 results). Follow-ups are listed there under "Open follow-ups".
 - **Sources:** `sources/ENA_ERC000056.xml` (field groups); `inventory/source_properties.tsv`; the five
   `runs/generalisation-ERC000056/*/*.sssom.tsv` files; `reports/generalisation/summary-ERC000056.md`.
 

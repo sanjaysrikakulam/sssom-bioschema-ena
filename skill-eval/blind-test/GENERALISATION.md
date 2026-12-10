@@ -200,6 +200,18 @@ and [summary-ERC000056.md](reports/generalisation/summary-ERC000056.md). They ar
   curation, coverage and notes files are). The conformance result can be re-run from the archive.
 - Wall times depend on provider load; the Opus reruns ran in the evening, the other runs in the afternoon.
 
+## Open follow-ups
+
+Not started; recorded so they can be picked up later.
+
+1. **Score the runs.** Write a small reference mapping for ERC000011 (30 fields), have it checked by people, and
+   score the five runs against it. ERC000056 stays unscored unless a reference is written for it too.
+2. **Skill points the runs found unclear** ([learnings L36](../../docs/learnings.md)): when an unmapped field is
+   `gap` or `external`; whether to use the ENA field `LABEL` or `NAME`; an example no-match row in the curation
+   template. Changing them makes a new skill version, which then needs a probe run before any new benchmark.
+3. **Loose candidates not checked** ([learnings L35](../../docs/learnings.md)): for example
+   `observed_biotic_relationship`, `known_pathogenicity` and `sampling_time_point` on ERC000056.
+
 ## Files
 
 - `runs/generalisation-ERC000011/`, `runs/generalisation-ERC000056/`: `BRIEF.md`, `FROZEN.tsv`, and one folder per
