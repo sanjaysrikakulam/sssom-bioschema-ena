@@ -1,0 +1,16 @@
+{
+  "id": "R21",
+  "pattern": "lookup",
+  "note": "studyID as free text (not an accession, no lookup) and a studyTitle confirmed as the project name: the studyTitle fallback applies.",
+  "record": {
+    "@context": "https://schema.org/",
+    "@type": "BioSample",
+    "@id": "https://example.org/samples/R21",
+    "name": "Bumblebee, pollinator survey",
+    "studyID": "Pollinator survey 2024",
+    "studyTitle": "Pollinators of Bavaria"
+  },
+  "confirmed": {
+    "study_title_is_sequencing_project_name": true
+  }
+}

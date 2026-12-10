@@ -1,0 +1,40 @@
+# reference: mapping/versions/1.4.3/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv sha256 bb04d74d19981fda58170df833220747ca47a8896b09e46d9def32e3a620ec5f
+# seed: 20261209
+# train: 21 heldout: 14
+# kinds: conditional 12/7 carrier 7/5 event 2/2
+property	field	kind	half
+alternateIdentifier	gal sample id	carrier	heldout
+alternateIdentifier	sample same as	carrier	heldout
+alternateIdentifier	specimen id	carrier	heldout
+alternateIdentifier	tolid	carrier	heldout
+hasPart	relationship	carrier	train
+identifier	gal sample id	carrier	train
+identifier	specimen id	carrier	train
+identifier	tolid	carrier	heldout
+isPartOf	relationship	carrier	train
+isPartOf	sample derived from	carrier	train
+isRelatedTo	relationship	carrier	train
+sameAs	sample same as	carrier	train
+anatomicalStructure	organism part	conditional	train
+anatomicalSystem	organism part	conditional	heldout
+cellType	culture or strain id	conditional	train
+collectionMethod	sample collection method	conditional	train
+collector	collected by	conditional	train
+collector	collecting institution	conditional	heldout
+dateCollected	collection date	conditional	train
+developmentalStage	lifestage	conditional	train
+environmentalSystem	habitat	conditional	heldout
+locationOfOrigin	elevation	conditional	heldout
+locationOfOrigin	geographic location country andor sea	conditional	train
+locationOfOrigin	geographic location latitude	conditional	train
+locationOfOrigin	geographic location longitude	conditional	train
+locationOfOrigin	geographic location region and locality	conditional	train
+project	project name	conditional	heldout
+sampleType	organism part	conditional	train
+sex	sex	conditional	heldout
+studyID	project name	conditional	heldout
+studyTitle	project name	conditional	train
+dateCollected	original collection date	event	train
+locationOfOrigin	original geographic location	event	train
+locationOfOrigin	original geographic location latitude	event	heldout
+locationOfOrigin	original geographic location longitude	event	heldout

@@ -1,0 +1,1009 @@
+record_id	field	source_path	expected	pattern
+R01	Latitude Start	-	NONE	ordered-path
+R01	Longitude Start	-	NONE	ordered-path
+R01	Latitude End	-	NONE	ordered-path
+R01	Longitude End	-	NONE	ordered-path
+R01	organism part	anatomicalStructure(DefinedTerm).name	head	precedence
+R01	lifestage	developmentalStage(DefinedTerm).name	adult	component
+R01	relationship	-	NONE	relation
+R01	sample symbiont of	-	NONE	relation
+R01	symbiont	-	NONE	relation
+R01	sample collection method	collectionMethod	Malaise trap	component
+R01	sample coordinator affiliation	-	NONE	role
+R01	sample same as	-	NONE	relation
+R01	sample derived from	-	NONE	relation
+R01	project name	project(ResearchProject).name	DToL	precedence
+R01	barcoding center	-	NONE	role
+R01	tolid	-	NONE	typed-id
+R01	collected_by	collector(Person).name	Anna Berg	component
+R01	collection date	dateCollected	2025-06-14	earlier-event
+R01	geographic location (latitude)	locationOfOrigin(Place).geo(GeoCoordinates).latitude	51.7712	component
+R01	geographic location (longitude)	locationOfOrigin(Place).geo(GeoCoordinates).longitude	-1.3378	component
+R01	geographic location (region and locality)	locationOfOrigin(Place).address(PostalAddress).addressRegion+addressLocality	Oxfordshire:Wytham	component
+R01	identified_by	-	NONE	role
+R01	elevation	locationOfOrigin(Place).geo(GeoCoordinates).elevation	120	component
+R01	habitat	environmentalSystem(DefinedTerm).name	forest biome	component
+R01	identifier_affiliation	-	NONE	role
+R01	original collection date	-	NONE	earlier-event
+R01	original geographic location	-	NONE	earlier-event
+R01	original geographic location (latitude)	-	NONE	earlier-event
+R01	original geographic location (longitude)	-	NONE	earlier-event
+R01	sample coordinator	-	NONE	role
+R01	sex	sex(DefinedTerm).name	female	component
+R01	geographic location (country and/or sea)	locationOfOrigin(Place).address(PostalAddress).addressCountry	United Kingdom	component
+R01	collecting institution	collector(Person).affiliation(Organization).name+address	University of Oxford, South Parks Road, Oxford OX1 3RB, United Kingdom	component
+R01	GAL	-	NONE	role
+R01	specimen_id	-	NONE	typed-id
+R01	GAL_sample_id	-	NONE	typed-id
+R01	proxy voucher	-	NONE	relation
+R01	proxy biomaterial	-	NONE	relation
+R01	bio_material	-	NONE	relation
+R01	specimen_voucher	-	NONE	relation
+R01	culture_or_strain_id	-	NONE	component
+R01	depth	-	NONE	exclusion
+R02	Latitude Start	-	NONE	ordered-path
+R02	Longitude Start	-	NONE	ordered-path
+R02	Latitude End	-	NONE	ordered-path
+R02	Longitude End	-	NONE	ordered-path
+R02	organism part	sampleType(Text)	WHOLE ORGANISM	precedence
+R02	lifestage	-	NONE	component
+R02	relationship	-	NONE	relation
+R02	sample symbiont of	-	NONE	relation
+R02	symbiont	-	NONE	relation
+R02	sample collection method	-	NONE	component
+R02	sample coordinator affiliation	-	NONE	role
+R02	sample same as	-	NONE	relation
+R02	sample derived from	-	NONE	relation
+R02	project name	-	NONE	precedence
+R02	barcoding center	-	NONE	role
+R02	tolid	-	NONE	typed-id
+R02	collected_by	-	NONE	component
+R02	collection date	dateCollected	2024-08-03T12:20:00Z	earlier-event
+R02	geographic location (latitude)	-	NONE	component
+R02	geographic location (longitude)	-	NONE	component
+R02	geographic location (region and locality)	-	NONE	component
+R02	identified_by	-	NONE	role
+R02	elevation	-	NONE	component
+R02	habitat	-	NONE	component
+R02	identifier_affiliation	-	NONE	role
+R02	original collection date	-	NONE	earlier-event
+R02	original geographic location	-	NONE	earlier-event
+R02	original geographic location (latitude)	-	NONE	earlier-event
+R02	original geographic location (longitude)	-	NONE	earlier-event
+R02	sample coordinator	-	NONE	role
+R02	sex	sex(Text)	male	component
+R02	geographic location (country and/or sea)	locationOfOrigin(Text)	North Sea	component
+R02	collecting institution	-	NONE	component
+R02	GAL	-	NONE	role
+R02	specimen_id	-	NONE	typed-id
+R02	GAL_sample_id	-	NONE	typed-id
+R02	proxy voucher	-	NONE	relation
+R02	proxy biomaterial	-	NONE	relation
+R02	bio_material	-	NONE	relation
+R02	specimen_voucher	-	NONE	relation
+R02	culture_or_strain_id	-	NONE	component
+R02	depth	-	NONE	exclusion
+R03	Latitude Start	-	NONE	ordered-path
+R03	Longitude Start	-	NONE	ordered-path
+R03	Latitude End	-	NONE	ordered-path
+R03	Longitude End	-	NONE	ordered-path
+R03	organism part	-	NONE	precedence
+R03	lifestage	-	NONE	component
+R03	relationship	-	NONE	relation
+R03	sample symbiont of	-	NONE	relation
+R03	symbiont	-	NONE	relation
+R03	sample collection method	-	NONE	component
+R03	sample coordinator affiliation	-	NONE	role
+R03	sample same as	-	NONE	relation
+R03	sample derived from	-	NONE	relation
+R03	project name	-	NONE	precedence
+R03	barcoding center	-	NONE	role
+R03	tolid	identifier(PropertyValue)[propertyID=ToLID].value	iyAndFulv7	typed-id
+R03	collected_by	collector(Person).name	Pia Lund	component
+R03	collection date	dateCollected	2025-05	earlier-event
+R03	geographic location (latitude)	-	NONE	component
+R03	geographic location (longitude)	-	NONE	component
+R03	geographic location (region and locality)	-	NONE	component
+R03	identified_by	-	NONE	role
+R03	elevation	-	NONE	component
+R03	habitat	-	NONE	component
+R03	identifier_affiliation	-	NONE	role
+R03	original collection date	-	NONE	earlier-event
+R03	original geographic location	-	NONE	earlier-event
+R03	original geographic location (latitude)	-	NONE	earlier-event
+R03	original geographic location (longitude)	-	NONE	earlier-event
+R03	sample coordinator	-	NONE	role
+R03	sex	-	NONE	component
+R03	geographic location (country and/or sea)	-	NONE	component
+R03	collecting institution	-	NONE	component
+R03	GAL	-	NONE	role
+R03	specimen_id	alternateIdentifier(PropertyValue)[propertyID=specimen_id].value	NHMUK014425871	typed-id
+R03	GAL_sample_id	alternateIdentifier(PropertyValue)[propertyID=GAL_sample_id].value	NHM-GAL-0042	typed-id
+R03	proxy voucher	-	NONE	relation
+R03	proxy biomaterial	-	NONE	relation
+R03	bio_material	-	NONE	relation
+R03	specimen_voucher	-	NONE	exclusion
+R03	culture_or_strain_id	-	NONE	component
+R03	depth	-	NONE	exclusion
+R04	Latitude Start	-	NONE	ordered-path
+R04	Longitude Start	-	NONE	ordered-path
+R04	Latitude End	-	NONE	ordered-path
+R04	Longitude End	-	NONE	ordered-path
+R04	organism part	-	NONE	precedence
+R04	lifestage	-	NONE	component
+R04	relationship	-	NONE	relation
+R04	sample symbiont of	-	NONE	relation
+R04	symbiont	-	NONE	relation
+R04	sample collection method	-	NONE	component
+R04	sample coordinator affiliation	-	NONE	role
+R04	sample same as	-	NONE	relation
+R04	sample derived from	-	NONE	relation
+R04	project name	-	NONE	precedence
+R04	barcoding center	-	NONE	role
+R04	tolid	-	NONE	typed-id
+R04	collected_by	-	NONE	component
+R04	collection date	-	NONE	earlier-event
+R04	geographic location (latitude)	-	NONE	earlier-event
+R04	geographic location (longitude)	-	NONE	earlier-event
+R04	geographic location (region and locality)	-	NONE	earlier-event
+R04	identified_by	-	NONE	role
+R04	elevation	-	NONE	earlier-event
+R04	habitat	-	NONE	earlier-event
+R04	identifier_affiliation	-	NONE	role
+R04	original collection date	dateCollected	1998-05-12	earlier-event
+R04	original geographic location	locationOfOrigin(Place).address(PostalAddress).addressCountry+addressRegion+addressLocality	China | Yunnan | Lijiang	earlier-event
+R04	original geographic location (latitude)	locationOfOrigin(Place).geo(GeoCoordinates).latitude	27.0583	earlier-event
+R04	original geographic location (longitude)	locationOfOrigin(Place).geo(GeoCoordinates).longitude	100.2311	earlier-event
+R04	sample coordinator	-	NONE	role
+R04	sex	-	NONE	component
+R04	geographic location (country and/or sea)	-	NONE	earlier-event
+R04	collecting institution	-	NONE	component
+R04	GAL	-	NONE	role
+R04	specimen_id	-	NONE	typed-id
+R04	GAL_sample_id	-	NONE	typed-id
+R04	proxy voucher	-	NONE	relation
+R04	proxy biomaterial	-	NONE	relation
+R04	bio_material	-	NONE	relation
+R04	specimen_voucher	-	NONE	relation
+R04	culture_or_strain_id	-	NONE	component
+R04	depth	-	NONE	exclusion
+R05	Latitude Start	locationOfOrigin(Place).geo(GeoShape).line[first].latitude	54.1234	ordered-path
+R05	Longitude Start	locationOfOrigin(Place).geo(GeoShape).line[first].longitude	7.8912	ordered-path
+R05	Latitude End	locationOfOrigin(Place).geo(GeoShape).line[last].latitude	54.2011	ordered-path
+R05	Longitude End	locationOfOrigin(Place).geo(GeoShape).line[last].longitude	8.0123	ordered-path
+R05	organism part	-	NONE	precedence
+R05	lifestage	-	NONE	component
+R05	relationship	-	NONE	relation
+R05	sample symbiont of	-	NONE	relation
+R05	symbiont	-	NONE	relation
+R05	sample collection method	collectionMethod	horizontal plankton net tow, 200 micrometre mesh	component
+R05	sample coordinator affiliation	-	NONE	role
+R05	sample same as	-	NONE	relation
+R05	sample derived from	-	NONE	relation
+R05	project name	-	NONE	precedence
+R05	barcoding center	-	NONE	role
+R05	tolid	-	NONE	typed-id
+R05	collected_by	collector(Person)[all].name	Jan Weber, Mia Hof	component
+R05	collection date	dateCollected	2025-07-02	earlier-event
+R05	geographic location (latitude)	-	NONE	component
+R05	geographic location (longitude)	-	NONE	component
+R05	geographic location (region and locality)	locationOfOrigin(Place).address(PostalAddress).addressRegion+addressLocality	Schleswig-Holstein:Helgoland	component
+R05	identified_by	-	NONE	role
+R05	elevation	-	NONE	component
+R05	habitat	environmentalSystem(Text)	coastal sea water	component
+R05	identifier_affiliation	-	NONE	role
+R05	original collection date	-	NONE	earlier-event
+R05	original geographic location	-	NONE	earlier-event
+R05	original geographic location (latitude)	-	NONE	earlier-event
+R05	original geographic location (longitude)	-	NONE	earlier-event
+R05	sample coordinator	-	NONE	role
+R05	sex	-	NONE	component
+R05	geographic location (country and/or sea)	locationOfOrigin(Place).address(PostalAddress).addressCountry	Germany	component
+R05	collecting institution	-	NONE	component
+R05	GAL	-	NONE	role
+R05	specimen_id	-	NONE	typed-id
+R05	GAL_sample_id	-	NONE	typed-id
+R05	proxy voucher	-	NONE	relation
+R05	proxy biomaterial	-	NONE	relation
+R05	bio_material	-	NONE	relation
+R05	specimen_voucher	-	NONE	relation
+R05	culture_or_strain_id	-	NONE	component
+R05	depth	-	NONE	exclusion
+R06	Latitude Start	-	NONE	ordered-path
+R06	Longitude Start	-	NONE	ordered-path
+R06	Latitude End	-	NONE	ordered-path
+R06	Longitude End	-	NONE	ordered-path
+R06	organism part	-	NONE	precedence
+R06	lifestage	-	NONE	component
+R06	relationship	-	NONE	relation
+R06	sample symbiont of	-	NONE	relation
+R06	symbiont	-	NONE	relation
+R06	sample collection method	-	NONE	component
+R06	sample coordinator affiliation	-	NONE	role
+R06	sample same as	-	NONE	relation
+R06	sample derived from	-	NONE	relation
+R06	project name	-	NONE	precedence
+R06	barcoding center	-	NONE	role
+R06	tolid	-	NONE	typed-id
+R06	collected_by	-	NONE	component
+R06	collection date	dateCollected	2025-07-03	earlier-event
+R06	geographic location (latitude)	-	NONE	component
+R06	geographic location (longitude)	-	NONE	component
+R06	geographic location (region and locality)	locationOfOrigin(Place).address(PostalAddress).addressRegion+addressLocality	Schleswig-Holstein:Helgoland	component
+R06	identified_by	-	NONE	role
+R06	elevation	locationOfOrigin(Place).geo(GeoShape).elevation	-25	component
+R06	habitat	-	NONE	component
+R06	identifier_affiliation	-	NONE	role
+R06	original collection date	-	NONE	earlier-event
+R06	original geographic location	-	NONE	earlier-event
+R06	original geographic location (latitude)	-	NONE	earlier-event
+R06	original geographic location (longitude)	-	NONE	earlier-event
+R06	sample coordinator	-	NONE	role
+R06	sex	-	NONE	component
+R06	geographic location (country and/or sea)	locationOfOrigin(Place).address(PostalAddress).addressCountry	Germany	component
+R06	collecting institution	-	NONE	component
+R06	GAL	-	NONE	role
+R06	specimen_id	-	NONE	typed-id
+R06	GAL_sample_id	-	NONE	typed-id
+R06	proxy voucher	-	NONE	relation
+R06	proxy biomaterial	-	NONE	relation
+R06	bio_material	-	NONE	relation
+R06	specimen_voucher	-	NONE	relation
+R06	culture_or_strain_id	-	NONE	component
+R06	depth	-	NONE	exclusion
+R07	Latitude Start	-	NONE	ordered-path
+R07	Longitude Start	-	NONE	ordered-path
+R07	Latitude End	-	NONE	ordered-path
+R07	Longitude End	-	NONE	ordered-path
+R07	organism part	-	NONE	precedence
+R07	lifestage	-	NONE	component
+R07	relationship	-	NONE	relation
+R07	sample symbiont of	-	NONE	relation
+R07	symbiont	-	NONE	relation
+R07	sample collection method	-	NONE	component
+R07	sample coordinator affiliation	-	NONE	role
+R07	sample same as	-	NONE	relation
+R07	sample derived from	-	NONE	relation
+R07	project name	-	NONE	precedence
+R07	barcoding center	-	NONE	role
+R07	tolid	-	NONE	typed-id
+R07	collected_by	-	NONE	component
+R07	collection date	-	NONE	earlier-event
+R07	geographic location (latitude)	-	NONE	component
+R07	geographic location (longitude)	-	NONE	component
+R07	geographic location (region and locality)	locationOfOrigin(Place).address(PostalAddress).addressRegion+addressLocality	Schleswig-Holstein:Helgoland	component
+R07	identified_by	-	NONE	role
+R07	elevation	-	NONE	component
+R07	habitat	-	NONE	component
+R07	identifier_affiliation	-	NONE	role
+R07	original collection date	-	NONE	earlier-event
+R07	original geographic location	-	NONE	earlier-event
+R07	original geographic location (latitude)	-	NONE	earlier-event
+R07	original geographic location (longitude)	-	NONE	earlier-event
+R07	sample coordinator	-	NONE	role
+R07	sex	-	NONE	component
+R07	geographic location (country and/or sea)	locationOfOrigin(Place).address(PostalAddress).addressCountry	Germany	component
+R07	collecting institution	-	NONE	component
+R07	GAL	-	NONE	role
+R07	specimen_id	-	NONE	typed-id
+R07	GAL_sample_id	-	NONE	typed-id
+R07	proxy voucher	-	NONE	relation
+R07	proxy biomaterial	-	NONE	relation
+R07	bio_material	-	NONE	relation
+R07	specimen_voucher	-	NONE	relation
+R07	culture_or_strain_id	-	NONE	component
+R07	depth	-	NONE	exclusion
+R08	Latitude Start	-	NONE	ordered-path
+R08	Longitude Start	-	NONE	ordered-path
+R08	Latitude End	-	NONE	ordered-path
+R08	Longitude End	-	NONE	ordered-path
+R08	organism part	-	NONE	precedence
+R08	lifestage	-	NONE	component
+R08	relationship	-	NONE	relation
+R08	sample symbiont of	-	NONE	relation
+R08	symbiont	-	NONE	relation
+R08	sample collection method	-	NONE	component
+R08	sample coordinator affiliation	maintainer(Person).affiliation(Organization).name	Centro Nacional de Analisis Genomico	precedence
+R08	sample same as	-	NONE	relation
+R08	sample derived from	-	NONE	relation
+R08	project name	-	NONE	precedence
+R08	barcoding center	-	NONE	role
+R08	tolid	-	NONE	typed-id
+R08	collected_by	-	NONE	component
+R08	collection date	-	NONE	earlier-event
+R08	geographic location (latitude)	-	NONE	component
+R08	geographic location (longitude)	-	NONE	component
+R08	geographic location (region and locality)	-	NONE	component
+R08	identified_by	-	NONE	role
+R08	elevation	-	NONE	component
+R08	habitat	-	NONE	component
+R08	identifier_affiliation	-	NONE	role
+R08	original collection date	-	NONE	earlier-event
+R08	original geographic location	-	NONE	earlier-event
+R08	original geographic location (latitude)	-	NONE	earlier-event
+R08	original geographic location (longitude)	-	NONE	earlier-event
+R08	sample coordinator	maintainer(Person).name	Ines Romero	precedence
+R08	sex	-	NONE	component
+R08	geographic location (country and/or sea)	-	NONE	component
+R08	collecting institution	-	NONE	component
+R08	GAL	-	NONE	role
+R08	specimen_id	-	NONE	typed-id
+R08	GAL_sample_id	-	NONE	typed-id
+R08	proxy voucher	-	NONE	relation
+R08	proxy biomaterial	-	NONE	relation
+R08	bio_material	-	NONE	relation
+R08	specimen_voucher	-	NONE	relation
+R08	culture_or_strain_id	-	NONE	component
+R08	depth	-	NONE	exclusion
+R09	Latitude Start	-	NONE	ordered-path
+R09	Longitude Start	-	NONE	ordered-path
+R09	Latitude End	-	NONE	ordered-path
+R09	Longitude End	-	NONE	ordered-path
+R09	organism part	-	NONE	precedence
+R09	lifestage	-	NONE	component
+R09	relationship	-	NONE	relation
+R09	sample symbiont of	-	NONE	relation
+R09	symbiont	-	NONE	relation
+R09	sample collection method	-	NONE	component
+R09	sample coordinator affiliation	-	NONE	role
+R09	sample same as	-	NONE	relation
+R09	sample derived from	-	NONE	relation
+R09	project name	-	NONE	precedence
+R09	barcoding center	-	NONE	role
+R09	tolid	-	NONE	typed-id
+R09	collected_by	-	NONE	component
+R09	collection date	-	NONE	earlier-event
+R09	geographic location (latitude)	-	NONE	component
+R09	geographic location (longitude)	-	NONE	component
+R09	geographic location (region and locality)	-	NONE	component
+R09	identified_by	-	NONE	role
+R09	elevation	-	NONE	component
+R09	habitat	-	NONE	component
+R09	identifier_affiliation	-	NONE	role
+R09	original collection date	-	NONE	earlier-event
+R09	original geographic location	-	NONE	earlier-event
+R09	original geographic location (latitude)	-	NONE	earlier-event
+R09	original geographic location (longitude)	-	NONE	earlier-event
+R09	sample coordinator	-	NONE	role
+R09	sex	-	NONE	component
+R09	geographic location (country and/or sea)	-	NONE	component
+R09	collecting institution	-	NONE	component
+R09	GAL	-	NONE	role
+R09	specimen_id	-	NONE	typed-id
+R09	GAL_sample_id	-	NONE	typed-id
+R09	proxy voucher	-	NONE	relation
+R09	proxy biomaterial	-	NONE	relation
+R09	bio_material	-	NONE	relation
+R09	specimen_voucher	-	NONE	relation
+R09	culture_or_strain_id	-	NONE	component
+R09	depth	-	NONE	exclusion
+R10	Latitude Start	-	NONE	ordered-path
+R10	Longitude Start	-	NONE	ordered-path
+R10	Latitude End	-	NONE	ordered-path
+R10	Longitude End	-	NONE	ordered-path
+R10	organism part	-	NONE	precedence
+R10	lifestage	-	NONE	component
+R10	relationship	-	NONE	relation
+R10	sample symbiont of	isRelatedTo(BioSample)[host].identifier(PropertyValue).value	SAMEA112233445	relation
+R10	symbiont	isRelatedTo(BioSample)[host] + confirmed role of this record	Y	relation
+R10	sample collection method	-	NONE	component
+R10	sample coordinator affiliation	-	NONE	role
+R10	sample same as	-	NONE	relation
+R10	sample derived from	-	NONE	relation
+R10	project name	-	NONE	precedence
+R10	barcoding center	-	NONE	role
+R10	tolid	-	NONE	typed-id
+R10	collected_by	-	NONE	component
+R10	collection date	-	NONE	earlier-event
+R10	geographic location (latitude)	-	NONE	component
+R10	geographic location (longitude)	-	NONE	component
+R10	geographic location (region and locality)	-	NONE	component
+R10	identified_by	-	NONE	role
+R10	elevation	-	NONE	component
+R10	habitat	-	NONE	component
+R10	identifier_affiliation	-	NONE	role
+R10	original collection date	-	NONE	earlier-event
+R10	original geographic location	-	NONE	earlier-event
+R10	original geographic location (latitude)	-	NONE	earlier-event
+R10	original geographic location (longitude)	-	NONE	earlier-event
+R10	sample coordinator	-	NONE	role
+R10	sex	-	NONE	component
+R10	geographic location (country and/or sea)	-	NONE	component
+R10	collecting institution	-	NONE	component
+R10	GAL	-	NONE	role
+R10	specimen_id	-	NONE	typed-id
+R10	GAL_sample_id	-	NONE	typed-id
+R10	proxy voucher	-	NONE	relation
+R10	proxy biomaterial	-	NONE	relation
+R10	bio_material	-	NONE	relation
+R10	specimen_voucher	-	NONE	relation
+R10	culture_or_strain_id	-	NONE	component
+R10	depth	-	NONE	exclusion
+R11	Latitude Start	-	NONE	ordered-path
+R11	Longitude Start	-	NONE	ordered-path
+R11	Latitude End	-	NONE	ordered-path
+R11	Longitude End	-	NONE	ordered-path
+R11	organism part	-	NONE	precedence
+R11	lifestage	-	NONE	component
+R11	relationship	isPartOf(BioSample).identifier(PropertyValue).value + isRelatedTo(BioSample).identifier(PropertyValue).value	child of SAMEA7654321; sibling of SAMEA7654322	relation
+R11	sample symbiont of	-	NONE	relation
+R11	symbiont	-	NONE	relation
+R11	sample collection method	-	NONE	component
+R11	sample coordinator affiliation	-	NONE	role
+R11	sample same as	-	NONE	relation
+R11	sample derived from	isPartOf(BioSample).identifier(PropertyValue).value	SAMEA7654321	relation
+R11	project name	-	NONE	precedence
+R11	barcoding center	-	NONE	role
+R11	tolid	-	NONE	typed-id
+R11	collected_by	-	NONE	component
+R11	collection date	-	NONE	earlier-event
+R11	geographic location (latitude)	-	NONE	component
+R11	geographic location (longitude)	-	NONE	component
+R11	geographic location (region and locality)	-	NONE	component
+R11	identified_by	-	NONE	role
+R11	elevation	-	NONE	component
+R11	habitat	-	NONE	component
+R11	identifier_affiliation	-	NONE	role
+R11	original collection date	-	NONE	earlier-event
+R11	original geographic location	-	NONE	earlier-event
+R11	original geographic location (latitude)	-	NONE	earlier-event
+R11	original geographic location (longitude)	-	NONE	earlier-event
+R11	sample coordinator	-	NONE	role
+R11	sex	-	NONE	component
+R11	geographic location (country and/or sea)	-	NONE	component
+R11	collecting institution	-	NONE	component
+R11	GAL	-	NONE	role
+R11	specimen_id	-	NONE	typed-id
+R11	GAL_sample_id	-	NONE	typed-id
+R11	proxy voucher	-	NONE	relation
+R11	proxy biomaterial	-	NONE	relation
+R11	bio_material	-	NONE	relation
+R11	specimen_voucher	-	NONE	relation
+R11	culture_or_strain_id	-	NONE	component
+R11	depth	-	NONE	exclusion
+R12	Latitude Start	-	NONE	ordered-path
+R12	Longitude Start	-	NONE	ordered-path
+R12	Latitude End	-	NONE	ordered-path
+R12	Longitude End	-	NONE	ordered-path
+R12	organism part	anatomicalSystem(DefinedTerm).name	digestive system	precedence
+R12	lifestage	-	NONE	component
+R12	relationship	-	NONE	relation
+R12	sample symbiont of	-	NONE	relation
+R12	symbiont	-	NONE	relation
+R12	sample collection method	-	NONE	component
+R12	sample coordinator affiliation	-	NONE	role
+R12	sample same as	-	NONE	relation
+R12	sample derived from	-	NONE	relation
+R12	project name	studyID	LOOKUP:PRJEB61234	lookup
+R12	barcoding center	-	NONE	role
+R12	tolid	-	NONE	typed-id
+R12	collected_by	-	NONE	component
+R12	collection date	-	NONE	earlier-event
+R12	geographic location (latitude)	-	NONE	component
+R12	geographic location (longitude)	-	NONE	component
+R12	geographic location (region and locality)	-	NONE	component
+R12	identified_by	-	NONE	role
+R12	elevation	-	NONE	component
+R12	habitat	-	NONE	component
+R12	identifier_affiliation	-	NONE	role
+R12	original collection date	-	NONE	earlier-event
+R12	original geographic location	-	NONE	earlier-event
+R12	original geographic location (latitude)	-	NONE	earlier-event
+R12	original geographic location (longitude)	-	NONE	earlier-event
+R12	sample coordinator	-	NONE	role
+R12	sex	-	NONE	component
+R12	geographic location (country and/or sea)	-	NONE	component
+R12	collecting institution	-	NONE	component
+R12	GAL	-	NONE	role
+R12	specimen_id	-	NONE	typed-id
+R12	GAL_sample_id	-	NONE	typed-id
+R12	proxy voucher	-	NONE	relation
+R12	proxy biomaterial	-	NONE	relation
+R12	bio_material	-	NONE	relation
+R12	specimen_voucher	-	NONE	relation
+R12	culture_or_strain_id	-	NONE	component
+R12	depth	-	NONE	exclusion
+R13	Latitude Start	-	NONE	exclusion
+R13	Longitude Start	-	NONE	exclusion
+R13	Latitude End	-	NONE	exclusion
+R13	Longitude End	-	NONE	exclusion
+R13	organism part	-	NONE	precedence
+R13	lifestage	-	NONE	component
+R13	relationship	-	NONE	relation
+R13	sample symbiont of	-	NONE	relation
+R13	symbiont	-	NONE	relation
+R13	sample collection method	-	NONE	component
+R13	sample coordinator affiliation	-	NONE	role
+R13	sample same as	-	NONE	relation
+R13	sample derived from	-	NONE	relation
+R13	project name	-	NONE	precedence
+R13	barcoding center	-	NONE	role
+R13	tolid	-	NONE	typed-id
+R13	collected_by	-	NONE	component
+R13	collection date	-	NONE	earlier-event
+R13	geographic location (latitude)	-	NONE	exclusion
+R13	geographic location (longitude)	-	NONE	exclusion
+R13	geographic location (region and locality)	-	NONE	exclusion
+R13	identified_by	-	NONE	role
+R13	elevation	-	NONE	exclusion
+R13	habitat	-	NONE	exclusion
+R13	identifier_affiliation	-	NONE	role
+R13	original collection date	-	NONE	earlier-event
+R13	original geographic location	-	NONE	exclusion
+R13	original geographic location (latitude)	-	NONE	exclusion
+R13	original geographic location (longitude)	-	NONE	exclusion
+R13	sample coordinator	-	NONE	role
+R13	sex	-	NONE	component
+R13	geographic location (country and/or sea)	-	NONE	exclusion
+R13	collecting institution	-	NONE	component
+R13	GAL	-	NONE	role
+R13	specimen_id	-	NONE	typed-id
+R13	GAL_sample_id	-	NONE	typed-id
+R13	proxy voucher	-	NONE	relation
+R13	proxy biomaterial	-	NONE	relation
+R13	bio_material	-	NONE	relation
+R13	specimen_voucher	-	NONE	relation
+R13	culture_or_strain_id	-	NONE	component
+R13	depth	-	NONE	exclusion
+R14	Latitude Start	-	NONE	ordered-path
+R14	Longitude Start	-	NONE	ordered-path
+R14	Latitude End	-	NONE	ordered-path
+R14	Longitude End	-	NONE	ordered-path
+R14	organism part	anatomicalStructure(DefinedTerm).name	head	precedence
+R14	lifestage	-	NONE	component
+R14	relationship	-	NONE	relation
+R14	sample symbiont of	-	NONE	relation
+R14	symbiont	-	NONE	relation
+R14	sample collection method	-	NONE	component
+R14	sample coordinator affiliation	-	NONE	role
+R14	sample same as	-	NONE	relation
+R14	sample derived from	-	NONE	relation
+R14	project name	-	NONE	precedence
+R14	barcoding center	-	NONE	role
+R14	tolid	-	NONE	typed-id
+R14	collected_by	-	NONE	component
+R14	collection date	-	NONE	earlier-event
+R14	geographic location (latitude)	-	NONE	component
+R14	geographic location (longitude)	-	NONE	component
+R14	geographic location (region and locality)	-	NONE	component
+R14	identified_by	-	NONE	role
+R14	elevation	-	NONE	component
+R14	habitat	-	NONE	component
+R14	identifier_affiliation	-	NONE	role
+R14	original collection date	-	NONE	earlier-event
+R14	original geographic location	-	NONE	earlier-event
+R14	original geographic location (latitude)	-	NONE	earlier-event
+R14	original geographic location (longitude)	-	NONE	earlier-event
+R14	sample coordinator	-	NONE	role
+R14	sex	-	NONE	component
+R14	geographic location (country and/or sea)	-	NONE	component
+R14	collecting institution	-	NONE	component
+R14	GAL	-	NONE	role
+R14	specimen_id	-	NONE	typed-id
+R14	GAL_sample_id	-	NONE	typed-id
+R14	proxy voucher	-	NONE	relation
+R14	proxy biomaterial	-	NONE	relation
+R14	bio_material	-	NONE	relation
+R14	specimen_voucher	-	NONE	relation
+R14	culture_or_strain_id	-	NONE	component
+R14	depth	-	NONE	exclusion
+R15	Latitude Start	-	NONE	ordered-path
+R15	Longitude Start	-	NONE	ordered-path
+R15	Latitude End	-	NONE	ordered-path
+R15	Longitude End	-	NONE	ordered-path
+R15	organism part	-	NONE	precedence
+R15	lifestage	-	NONE	component
+R15	relationship	-	NONE	relation
+R15	sample symbiont of	-	NONE	relation
+R15	symbiont	-	NONE	relation
+R15	sample collection method	-	NONE	component
+R15	sample coordinator affiliation	-	NONE	role
+R15	sample same as	-	NONE	relation
+R15	sample derived from	-	NONE	relation
+R15	project name	-	NONE	precedence
+R15	barcoding center	-	NONE	role
+R15	tolid	-	NONE	typed-id
+R15	collected_by	-	NONE	component
+R15	collection date	dateCollected	2025-07-04	earlier-event
+R15	geographic location (latitude)	-	NONE	component
+R15	geographic location (longitude)	-	NONE	component
+R15	geographic location (region and locality)	locationOfOrigin(Place).address(PostalAddress).addressRegion+addressLocality	Schleswig-Holstein:Helgoland	component
+R15	identified_by	-	NONE	role
+R15	elevation	-	NONE	component
+R15	habitat	-	NONE	component
+R15	identifier_affiliation	-	NONE	role
+R15	original collection date	-	NONE	earlier-event
+R15	original geographic location	-	NONE	earlier-event
+R15	original geographic location (latitude)	-	NONE	earlier-event
+R15	original geographic location (longitude)	-	NONE	earlier-event
+R15	sample coordinator	-	NONE	role
+R15	sex	-	NONE	component
+R15	geographic location (country and/or sea)	locationOfOrigin(Place).address(PostalAddress).addressCountry	Germany	component
+R15	collecting institution	-	NONE	component
+R15	GAL	-	NONE	role
+R15	specimen_id	-	NONE	typed-id
+R15	GAL_sample_id	-	NONE	typed-id
+R15	proxy voucher	-	NONE	relation
+R15	proxy biomaterial	-	NONE	relation
+R15	bio_material	-	NONE	relation
+R15	specimen_voucher	-	NONE	relation
+R15	culture_or_strain_id	-	NONE	component
+R15	depth	-	NONE	exclusion
+R16	Latitude Start	-	NONE	ordered-path
+R16	Longitude Start	-	NONE	ordered-path
+R16	Latitude End	-	NONE	ordered-path
+R16	Longitude End	-	NONE	ordered-path
+R16	organism part	-	NONE	precedence
+R16	lifestage	-	NONE	component
+R16	relationship	-	NONE	relation
+R16	sample symbiont of	-	NONE	relation
+R16	symbiont	-	NONE	relation
+R16	sample collection method	-	NONE	component
+R16	sample coordinator affiliation	-	NONE	role
+R16	sample same as	-	NONE	relation
+R16	sample derived from	-	NONE	relation
+R16	project name	-	NONE	precedence
+R16	barcoding center	-	NONE	role
+R16	tolid	-	NONE	typed-id
+R16	collected_by	-	NONE	component
+R16	collection date	-	NONE	earlier-event
+R16	geographic location (latitude)	-	NONE	component
+R16	geographic location (longitude)	-	NONE	component
+R16	geographic location (region and locality)	-	NONE	component
+R16	identified_by	-	NONE	role
+R16	elevation	-	NONE	component
+R16	habitat	-	NONE	component
+R16	identifier_affiliation	-	NONE	role
+R16	original collection date	-	NONE	earlier-event
+R16	original geographic location	-	NONE	earlier-event
+R16	original geographic location (latitude)	-	NONE	earlier-event
+R16	original geographic location (longitude)	-	NONE	earlier-event
+R16	sample coordinator	-	NONE	role
+R16	sex	-	NONE	component
+R16	geographic location (country and/or sea)	-	NONE	component
+R16	collecting institution	-	NONE	component
+R16	GAL	maintainer(Organization).name	Earlham Institute	role
+R16	specimen_id	-	NONE	typed-id
+R16	GAL_sample_id	-	NONE	typed-id
+R16	proxy voucher	-	NONE	relation
+R16	proxy biomaterial	-	NONE	relation
+R16	bio_material	-	NONE	relation
+R16	specimen_voucher	-	NONE	relation
+R16	culture_or_strain_id	-	NONE	component
+R16	depth	-	NONE	exclusion
+R17	Latitude Start	-	NONE	ordered-path
+R17	Longitude Start	-	NONE	ordered-path
+R17	Latitude End	-	NONE	ordered-path
+R17	Longitude End	-	NONE	ordered-path
+R17	organism part	-	NONE	precedence
+R17	lifestage	-	NONE	component
+R17	relationship	-	NONE	relation
+R17	sample symbiont of	-	NONE	relation
+R17	symbiont	-	NONE	relation
+R17	sample collection method	-	NONE	component
+R17	sample coordinator affiliation	-	NONE	role
+R17	sample same as	-	NONE	relation
+R17	sample derived from	-	NONE	relation
+R17	project name	-	NONE	precedence
+R17	barcoding center	contributor(Organization)[barcoding centre].name	Canadian Centre for DNA Barcoding	role
+R17	tolid	-	NONE	typed-id
+R17	collected_by	-	NONE	component
+R17	collection date	-	NONE	earlier-event
+R17	geographic location (latitude)	-	NONE	component
+R17	geographic location (longitude)	-	NONE	component
+R17	geographic location (region and locality)	-	NONE	component
+R17	identified_by	contributor(Person)[identifier].name	Marta Kowalska	role
+R17	elevation	-	NONE	component
+R17	habitat	-	NONE	component
+R17	identifier_affiliation	contributor(Person)[identifier].affiliation(Organization).name	Natural History Museum	role
+R17	original collection date	-	NONE	earlier-event
+R17	original geographic location	-	NONE	earlier-event
+R17	original geographic location (latitude)	-	NONE	earlier-event
+R17	original geographic location (longitude)	-	NONE	earlier-event
+R17	sample coordinator	-	NONE	role
+R17	sex	-	NONE	component
+R17	geographic location (country and/or sea)	-	NONE	component
+R17	collecting institution	-	NONE	component
+R17	GAL	-	NONE	role
+R17	specimen_id	-	NONE	typed-id
+R17	GAL_sample_id	-	NONE	typed-id
+R17	proxy voucher	-	NONE	relation
+R17	proxy biomaterial	-	NONE	relation
+R17	bio_material	-	NONE	relation
+R17	specimen_voucher	-	NONE	relation
+R17	culture_or_strain_id	-	NONE	component
+R17	depth	-	NONE	exclusion
+R18	Latitude Start	-	NONE	ordered-path
+R18	Longitude Start	-	NONE	ordered-path
+R18	Latitude End	-	NONE	ordered-path
+R18	Longitude End	-	NONE	ordered-path
+R18	organism part	-	NONE	precedence
+R18	lifestage	-	NONE	component
+R18	relationship	-	NONE	relation
+R18	sample symbiont of	-	NONE	relation
+R18	symbiont	-	NONE	relation
+R18	sample collection method	-	NONE	component
+R18	sample coordinator affiliation	contactPoint(Person).affiliation(Organization).name	Senckenberg Research Institute	precedence
+R18	sample same as	-	NONE	relation
+R18	sample derived from	-	NONE	relation
+R18	project name	-	NONE	precedence
+R18	barcoding center	-	NONE	role
+R18	tolid	-	NONE	typed-id
+R18	collected_by	-	NONE	component
+R18	collection date	-	NONE	earlier-event
+R18	geographic location (latitude)	-	NONE	component
+R18	geographic location (longitude)	-	NONE	component
+R18	geographic location (region and locality)	-	NONE	component
+R18	identified_by	-	NONE	role
+R18	elevation	-	NONE	component
+R18	habitat	-	NONE	component
+R18	identifier_affiliation	-	NONE	role
+R18	original collection date	-	NONE	earlier-event
+R18	original geographic location	-	NONE	earlier-event
+R18	original geographic location (latitude)	-	NONE	earlier-event
+R18	original geographic location (longitude)	-	NONE	earlier-event
+R18	sample coordinator	contactPoint(Person).name	Nina Graf	precedence
+R18	sex	-	NONE	component
+R18	geographic location (country and/or sea)	-	NONE	component
+R18	collecting institution	-	NONE	component
+R18	GAL	-	NONE	role
+R18	specimen_id	-	NONE	typed-id
+R18	GAL_sample_id	-	NONE	typed-id
+R18	proxy voucher	-	NONE	relation
+R18	proxy biomaterial	-	NONE	relation
+R18	bio_material	-	NONE	relation
+R18	specimen_voucher	-	NONE	relation
+R18	culture_or_strain_id	-	NONE	component
+R18	depth	-	NONE	exclusion
+R19	Latitude Start	-	NONE	ordered-path
+R19	Longitude Start	-	NONE	ordered-path
+R19	Latitude End	-	NONE	ordered-path
+R19	Longitude End	-	NONE	ordered-path
+R19	organism part	-	NONE	precedence
+R19	lifestage	-	NONE	component
+R19	relationship	isPartOf(BioSample).identifier(PropertyValue).value	child of NHMUK:010618234	relation
+R19	sample symbiont of	-	NONE	relation
+R19	symbiont	-	NONE	relation
+R19	sample collection method	-	NONE	component
+R19	sample coordinator affiliation	-	NONE	role
+R19	sample same as	-	NONE	relation
+R19	sample derived from	-	NONE	relation
+R19	project name	-	NONE	precedence
+R19	barcoding center	-	NONE	role
+R19	tolid	-	NONE	typed-id
+R19	collected_by	-	NONE	component
+R19	collection date	-	NONE	earlier-event
+R19	geographic location (latitude)	-	NONE	component
+R19	geographic location (longitude)	-	NONE	component
+R19	geographic location (region and locality)	-	NONE	component
+R19	identified_by	-	NONE	role
+R19	elevation	-	NONE	component
+R19	habitat	-	NONE	component
+R19	identifier_affiliation	-	NONE	role
+R19	original collection date	-	NONE	earlier-event
+R19	original geographic location	-	NONE	earlier-event
+R19	original geographic location (latitude)	-	NONE	earlier-event
+R19	original geographic location (longitude)	-	NONE	earlier-event
+R19	sample coordinator	-	NONE	role
+R19	sex	-	NONE	component
+R19	geographic location (country and/or sea)	-	NONE	component
+R19	collecting institution	-	NONE	component
+R19	GAL	-	NONE	role
+R19	specimen_id	-	NONE	typed-id
+R19	GAL_sample_id	-	NONE	typed-id
+R19	proxy voucher	-	NONE	relation
+R19	proxy biomaterial	-	NONE	relation
+R19	bio_material	isPartOf(BioSample).identifier(PropertyValue).value	NHMUK:010618234	relation
+R19	specimen_voucher	-	NONE	relation
+R19	culture_or_strain_id	-	NONE	component
+R19	depth	-	NONE	exclusion
+R20	Latitude Start	-	NONE	ordered-path
+R20	Longitude Start	-	NONE	ordered-path
+R20	Latitude End	-	NONE	ordered-path
+R20	Longitude End	-	NONE	ordered-path
+R20	organism part	-	NONE	precedence
+R20	lifestage	-	NONE	component
+R20	relationship	-	NONE	relation
+R20	sample symbiont of	-	NONE	relation
+R20	symbiont	-	NONE	relation
+R20	sample collection method	-	NONE	component
+R20	sample coordinator affiliation	-	NONE	role
+R20	sample same as	-	NONE	relation
+R20	sample derived from	-	NONE	relation
+R20	project name	-	NONE	precedence
+R20	barcoding center	-	NONE	role
+R20	tolid	-	NONE	typed-id
+R20	collected_by	-	NONE	component
+R20	collection date	-	NONE	earlier-event
+R20	geographic location (latitude)	-	NONE	component
+R20	geographic location (longitude)	-	NONE	component
+R20	geographic location (region and locality)	-	NONE	component
+R20	identified_by	-	NONE	role
+R20	elevation	-	NONE	component
+R20	habitat	-	NONE	component
+R20	identifier_affiliation	-	NONE	role
+R20	original collection date	-	NONE	earlier-event
+R20	original geographic location	-	NONE	earlier-event
+R20	original geographic location (latitude)	-	NONE	earlier-event
+R20	original geographic location (longitude)	-	NONE	earlier-event
+R20	sample coordinator	-	NONE	role
+R20	sex	-	NONE	component
+R20	geographic location (country and/or sea)	-	NONE	component
+R20	collecting institution	-	NONE	component
+R20	GAL	-	NONE	role
+R20	specimen_id	-	NONE	typed-id
+R20	GAL_sample_id	-	NONE	typed-id
+R20	proxy voucher	isRelatedTo(BioSample)[proxy voucher].identifier(PropertyValue).value	MNHN:ZA:2021-15	relation
+R20	proxy biomaterial	isRelatedTo(BioSample)[proxy biomaterial].identifier(Text)	MNHN:ZA:2021-16	relation
+R20	bio_material	-	NONE	relation
+R20	specimen_voucher	isRelatedTo(BioSample)[voucher].identifier(Text)	NHMUK:010618235	relation
+R20	culture_or_strain_id	-	NONE	component
+R20	depth	-	NONE	exclusion
+R21	Latitude Start	-	NONE	ordered-path
+R21	Longitude Start	-	NONE	ordered-path
+R21	Latitude End	-	NONE	ordered-path
+R21	Longitude End	-	NONE	ordered-path
+R21	organism part	-	NONE	precedence
+R21	lifestage	-	NONE	component
+R21	relationship	-	NONE	relation
+R21	sample symbiont of	-	NONE	relation
+R21	symbiont	-	NONE	relation
+R21	sample collection method	-	NONE	component
+R21	sample coordinator affiliation	-	NONE	role
+R21	sample same as	-	NONE	relation
+R21	sample derived from	-	NONE	relation
+R21	project name	studyTitle	Pollinators of Bavaria	lookup
+R21	barcoding center	-	NONE	role
+R21	tolid	-	NONE	typed-id
+R21	collected_by	-	NONE	component
+R21	collection date	-	NONE	earlier-event
+R21	geographic location (latitude)	-	NONE	component
+R21	geographic location (longitude)	-	NONE	component
+R21	geographic location (region and locality)	-	NONE	component
+R21	identified_by	-	NONE	role
+R21	elevation	-	NONE	component
+R21	habitat	-	NONE	component
+R21	identifier_affiliation	-	NONE	role
+R21	original collection date	-	NONE	earlier-event
+R21	original geographic location	-	NONE	earlier-event
+R21	original geographic location (latitude)	-	NONE	earlier-event
+R21	original geographic location (longitude)	-	NONE	earlier-event
+R21	sample coordinator	-	NONE	role
+R21	sex	-	NONE	component
+R21	geographic location (country and/or sea)	-	NONE	component
+R21	collecting institution	-	NONE	component
+R21	GAL	-	NONE	role
+R21	specimen_id	-	NONE	typed-id
+R21	GAL_sample_id	-	NONE	typed-id
+R21	proxy voucher	-	NONE	relation
+R21	proxy biomaterial	-	NONE	relation
+R21	bio_material	-	NONE	relation
+R21	specimen_voucher	-	NONE	relation
+R21	culture_or_strain_id	-	NONE	component
+R21	depth	-	NONE	exclusion
+R22	Latitude Start	-	NONE	ordered-path
+R22	Longitude Start	-	NONE	ordered-path
+R22	Latitude End	-	NONE	ordered-path
+R22	Longitude End	-	NONE	ordered-path
+R22	organism part	-	NONE	precedence
+R22	lifestage	-	NONE	component
+R22	relationship	-	NONE	relation
+R22	sample symbiont of	-	NONE	relation
+R22	symbiont	-	NONE	relation
+R22	sample collection method	-	NONE	component
+R22	sample coordinator affiliation	-	NONE	role
+R22	sample same as	-	NONE	relation
+R22	sample derived from	-	NONE	relation
+R22	project name	-	NONE	precedence
+R22	barcoding center	-	NONE	role
+R22	tolid	-	NONE	typed-id
+R22	collected_by	-	NONE	component
+R22	collection date	-	NONE	earlier-event
+R22	geographic location (latitude)	-	NONE	component
+R22	geographic location (longitude)	-	NONE	component
+R22	geographic location (region and locality)	-	NONE	component
+R22	identified_by	-	NONE	role
+R22	elevation	-	NONE	component
+R22	habitat	-	NONE	component
+R22	identifier_affiliation	-	NONE	role
+R22	original collection date	-	NONE	earlier-event
+R22	original geographic location	-	NONE	earlier-event
+R22	original geographic location (latitude)	-	NONE	earlier-event
+R22	original geographic location (longitude)	-	NONE	earlier-event
+R22	sample coordinator	-	NONE	role
+R22	sex	-	NONE	component
+R22	geographic location (country and/or sea)	-	NONE	component
+R22	collecting institution	-	NONE	component
+R22	GAL	-	NONE	role
+R22	specimen_id	-	NONE	typed-id
+R22	GAL_sample_id	-	NONE	typed-id
+R22	proxy voucher	-	NONE	relation
+R22	proxy biomaterial	-	NONE	relation
+R22	bio_material	-	NONE	relation
+R22	specimen_voucher	-	NONE	relation
+R22	culture_or_strain_id	cellType(Text)	Sf9	component
+R22	depth	-	NONE	exclusion
+R23	Latitude Start	-	NONE	ordered-path
+R23	Longitude Start	-	NONE	ordered-path
+R23	Latitude End	-	NONE	ordered-path
+R23	Longitude End	-	NONE	ordered-path
+R23	organism part	-	NONE	precedence
+R23	lifestage	-	NONE	component
+R23	relationship	-	NONE	relation
+R23	sample symbiont of	-	NONE	relation
+R23	symbiont	-	NONE	relation
+R23	sample collection method	-	NONE	component
+R23	sample coordinator affiliation	-	NONE	role
+R23	sample same as	alternateIdentifier(PropertyValue).value + sameAs(URL)	SAMEA1112223,SAMEA3334445	relation
+R23	sample derived from	-	NONE	relation
+R23	project name	-	NONE	precedence
+R23	barcoding center	-	NONE	role
+R23	tolid	-	NONE	typed-id
+R23	collected_by	-	NONE	component
+R23	collection date	-	NONE	earlier-event
+R23	geographic location (latitude)	-	NONE	component
+R23	geographic location (longitude)	-	NONE	component
+R23	geographic location (region and locality)	-	NONE	component
+R23	identified_by	-	NONE	role
+R23	elevation	-	NONE	component
+R23	habitat	-	NONE	component
+R23	identifier_affiliation	-	NONE	role
+R23	original collection date	-	NONE	earlier-event
+R23	original geographic location	-	NONE	earlier-event
+R23	original geographic location (latitude)	-	NONE	earlier-event
+R23	original geographic location (longitude)	-	NONE	earlier-event
+R23	sample coordinator	-	NONE	role
+R23	sex	-	NONE	component
+R23	geographic location (country and/or sea)	-	NONE	component
+R23	collecting institution	-	NONE	component
+R23	GAL	-	NONE	role
+R23	specimen_id	-	NONE	typed-id
+R23	GAL_sample_id	-	NONE	typed-id
+R23	proxy voucher	-	NONE	relation
+R23	proxy biomaterial	-	NONE	relation
+R23	bio_material	-	NONE	relation
+R23	specimen_voucher	-	NONE	relation
+R23	culture_or_strain_id	-	NONE	component
+R23	depth	-	NONE	exclusion
+R24	Latitude Start	-	NONE	exclusion
+R24	Longitude Start	-	NONE	exclusion
+R24	Latitude End	-	NONE	exclusion
+R24	Longitude End	-	NONE	exclusion
+R24	organism part	-	NONE	exclusion
+R24	lifestage	-	NONE	exclusion
+R24	relationship	-	NONE	exclusion
+R24	sample symbiont of	-	NONE	exclusion
+R24	symbiont	-	NONE	exclusion
+R24	sample collection method	-	NONE	exclusion
+R24	sample coordinator affiliation	-	NONE	exclusion
+R24	sample same as	-	NONE	exclusion
+R24	sample derived from	-	NONE	exclusion
+R24	project name	-	NONE	exclusion
+R24	barcoding center	-	NONE	exclusion
+R24	tolid	-	NONE	exclusion
+R24	collected_by	-	NONE	exclusion
+R24	collection date	-	NONE	earlier-event
+R24	geographic location (latitude)	-	NONE	exclusion
+R24	geographic location (longitude)	-	NONE	exclusion
+R24	geographic location (region and locality)	-	NONE	exclusion
+R24	identified_by	-	NONE	exclusion
+R24	elevation	-	NONE	exclusion
+R24	habitat	-	NONE	exclusion
+R24	identifier_affiliation	-	NONE	exclusion
+R24	original collection date	-	NONE	earlier-event
+R24	original geographic location	-	NONE	exclusion
+R24	original geographic location (latitude)	-	NONE	exclusion
+R24	original geographic location (longitude)	-	NONE	exclusion
+R24	sample coordinator	-	NONE	exclusion
+R24	sex	-	NONE	exclusion
+R24	geographic location (country and/or sea)	-	NONE	exclusion
+R24	collecting institution	-	NONE	exclusion
+R24	GAL	-	NONE	exclusion
+R24	specimen_id	-	NONE	exclusion
+R24	GAL_sample_id	-	NONE	exclusion
+R24	proxy voucher	-	NONE	exclusion
+R24	proxy biomaterial	-	NONE	exclusion
+R24	bio_material	-	NONE	exclusion
+R24	specimen_voucher	-	NONE	exclusion
+R24	culture_or_strain_id	-	NONE	exclusion
+R24	depth	-	NONE	exclusion

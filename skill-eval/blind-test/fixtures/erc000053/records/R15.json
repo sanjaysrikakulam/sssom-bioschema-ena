@@ -1,0 +1,31 @@
+{
+  "id": "R15",
+  "pattern": "ordered-path",
+  "note": "Two GeoShape lines, order confirmed: Start/End not filled (several lines).",
+  "record": {
+    "@context": "https://schema.org/",
+    "@type": "BioSample",
+    "@id": "https://example.org/samples/R15",
+    "name": "Copepods, two tows pooled",
+    "dateCollected": "2025-07-04",
+    "locationOfOrigin": {
+      "@type": "Place",
+      "geo": {
+        "@type": "GeoShape",
+        "line": [
+          "54.1234,7.8912 54.1567,7.9345",
+          "54.3011,8.1123 54.3302,8.1544"
+        ]
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "Germany",
+        "addressRegion": "Schleswig-Holstein",
+        "addressLocality": "Helgoland"
+      }
+    }
+  },
+  "confirmed": {
+    "line_point_order_is_sampling_order": true
+  }
+}

@@ -1,0 +1,12 @@
+# Strict fixed never-exposed held-out set for like-for-like recall against reference 1.7.1 (B4c; owner approval 2026-12-10).
+# Derivation (benchmark.py derive_fixed_heldout): the held-out pairs of split-1.6.0.tsv minus every pair that
+# exposure-1.6.0.tsv (iterations 4-5), exposure-1.7.0.tsv (iterations 6-7) or the strict exposure-1.7.1.tsv marks with kind
+# "pair", kept only where reference 1.7.1 has the pair (the same as the held-out pairs of split-1.7.1.tsv minus
+# those pairs). Reported next to fixed-heldout-1.7.1.tsv (15 pairs). 4 pairs.
+# Changed 2026-12-10 (owner answer B3c): 21 entries added to exposure-1.7.1.tsv remove six pairs (typed identifiers,
+# ordinary location fields); 10 -> 4 pairs. Reported only, not part of the pass bar (BENCHMARK.md).
+property	field
+alternateIdentifier	sample same as
+anatomicalStructure	organism part
+cellType	culture or strain id
+collectionMethod	sample collection method

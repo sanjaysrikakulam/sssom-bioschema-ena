@@ -1,0 +1,353 @@
+diff -ruN '--exclude=__pycache__' a/SKILL.md b/SKILL.md
+--- a/SKILL.md	2026-12-10 11:35:05.494668804 +0100
++++ b/SKILL.md	2026-12-10 12:06:39.655239757 +0100
+@@ -210,7 +210,7 @@
+   confirmed.
+ - Value-level rules in rows (date and regex checks, "truncate as needed", fractional seconds): they belong in the
+   optional converter notes, not in `value_transformation`.
+-- Forgetting the paired target fields: an "original" / earlier-event variant, or start/end variants. Decide
++- Forgetting the paired target fields: an earlier-event variant, or start/end variants. Decide
+   each one: a positive row says when a value selects it, a no-match row says what evidence is missing.
+ - Inventing role conventions: asserting a role or relation that neither the record nor the submitter confirms
+   for this item. Keep such fields `external` or `gap` and name the candidate. A generic agent or link with a confirming
+@@ -221,5 +221,6 @@
+ - YAML turns bare `yes`/`no` into booleans. Quote dropdown answers.
+ - Real markup with `"@context": "https://schema.org"` expands every key to `http://schema.org/<name>`, even
+   for draft BioSchemas terms. Join through the inventory's `markup_iri` column.
+-- A generic key/value carrier (a shop's free "custom attributes" list) can transport anything. Don't map it to every
+-  field, because that makes gaps look covered. Document the key convention in a no-match row instead.
++- A generic key/value carrier (a shop's free "custom attributes" list) can transport anything, so it stays a
++  no-match row even with a written key convention (rubric, "Transport"). Don't map it to every field, because that
++  makes gaps look covered. Document the key convention in a no-match row instead.
+diff -ruN '--exclude=__pycache__' a/assets/set_config.template.yaml b/assets/set_config.template.yaml
+--- a/assets/set_config.template.yaml	2026-12-10 08:05:09.770868699 +0100
++++ b/assets/set_config.template.yaml	2026-12-10 11:50:37.950704761 +0100
+@@ -1,7 +1,7 @@
+ # Set config template. Paths are relative to this file. Keep the keys; replace every <...> placeholder.
+ # Nothing here is a decision: each value is either a fact about your sources or a choice your use-case owner makes
+ # (or, in a run where nobody can be asked, a call you record as yours in the notes and the protocol).
+-# "e.g." values come from a BioSchemas -> ENA checklist mapping and are only examples of the form.
++# "e.g." values come from a schema.org Dataset -> DataCite mapping and a library holdings form; they only show the form.
+ sssom_schema: ../sources/sssom_schema_v1.0.0.yaml   # pinned SSSOM schema (copy it from the skill's assets/)
+ subject_inventory: ../inventory/source_properties.tsv
+ object_inventory: ../inventory/target_fields.tsv
+@@ -65,7 +65,7 @@
+     path, conversion, the condition that selects the target field, the joint or precedence partner; separate from
+     the rationale in comment. (6) Scope: <what is in scope and which
+     document is the authority for it>. (7) Licence and set id: <licence scope; whether mapping_set_id is registered>.
+-    (8) Events, if the target has event-bound fields (leave this point out otherwise): <which collection event each
+-    field describes, and when a value goes to an "original"/earlier event field instead>. (11) No-match rows: sssom:NoTermFound in subject_id or object_id means no counterpart under any
+-    predicate; the reason is in disposition and comment. (12) Strictness level <1|2|3>, chosen by <the owner | the
++    (8) Events, if the target has event-bound fields (leave this point out otherwise): <which event each field
++    describes, and when a value goes to an earlier-event field instead>. (9) No-match rows: sssom:NoTermFound in subject_id or object_id means no counterpart under any
++    predicate; the reason is in disposition and comment. (10) Strictness level <1|2|3>, chosen by <the owner | the
+     curator, because nobody could be asked>.'
+diff -ruN '--exclude=__pycache__' a/references/adversarial_review_prompt.md b/references/adversarial_review_prompt.md
+--- a/references/adversarial_review_prompt.md	2026-12-10 08:11:30.354950167 +0100
++++ b/references/adversarial_review_prompt.md	2026-12-10 11:52:13.347214092 +0100
+@@ -35,7 +35,8 @@
+    cardinality, and a predicate that skips the ordered tests (e.g. `closeMatch` where the target adds a qualifier
+    the source lacks or takes a part or kind of the source value). Start and end positions need one ordered path,
+    never an area or a single point. A generic role or relation feeding a specific field needs a confirming guard
+-   and no more specific source property; a value read inside a nested type needs that type's definition.
++   and no more specific source property (per property for a single-purpose field, per claim for a pooled text
++   field); a value read inside a nested type needs that type's definition.
+ 4. Look for **missed mappings** between any source property and any target field.
+ 5. Check identities: do subject/object IDs denote the declared terms (namespace, scheme)?
+ 6. Check the set metadata and provenance claims (justification, author/reviewer, licence, versions) for honesty.
+diff -ruN '--exclude=__pycache__' a/references/predicate_and_confidence_rubric.md b/references/predicate_and_confidence_rubric.md
+--- a/references/predicate_and_confidence_rubric.md	2026-12-10 11:35:05.495668811 +0100
++++ b/references/predicate_and_confidence_rubric.md	2026-12-10 11:55:50.404419194 +0100
+@@ -9,8 +9,10 @@
+ 
+ Terms used below:
+ - **Referent**: the entity, role and event a field's value is about.
+-- **Carrier**: a generic property that can hold many kinds of value (a generic identifier, a relation, a key/value
+-  list).
++- **Carrier**: a generic property that can hold many kinds of value. Its definition either fixes the kind (an
++  identifier, a link, an agent, a measurement that declares its quantity kind) or admits anything (free key/value
++  notes, custom attributes). Only the first can feed a positive row; the second is transport ("Selected values
++  from generic carriers").
+ - **Selector**: a key, type, role, relation-kind or event condition that picks, from a carrier or a broader
+   property, the values the target asks for. It supplies meaning the source definition lacks; whether to assert
+   such a row is the owner's choice ("Decide each row", step 3), and its row label follows "Dispositions". It may
+@@ -39,6 +41,14 @@
+ - **Same concept** means the field records the same thing. At levels 1–2, a purpose clause in one definition ("the
+   language the text is written in *for this edition*") or a wording difference that does not change what is recorded
+   ("title or name" vs "title") is not a scope difference. At level 3 it is.
++- **Purpose clause or qualifier?** One test. If a record normally has one such thing and the target's extra
++  clause only says what it is used for, the clause is a purpose clause: decide the predicate without it (at levels
++  1–2). If the source holds several kinds and the target wants one of them, the clause is a qualifier → test 3,
++  `narrowMatch`. Tie example (shops): source `shopEmail` "the shop's e-mail address" → target "e-mail address for
++  order queries". A shop normally lists one address, and the clause says what it is for → purpose clause, level-2
++  `exactMatch`. Source `emailAddresses` "the shop's e-mail addresses, each tagged with its purpose (orders, press,
++  returns)" → the same target: the source holds several kinds and the target wants one → qualifier,
++  `narrowMatch`, with the purpose tag that picks the entry as the condition.
+ - **A real difference in kind decides the predicate at every level:** a component of a structured value, a
+   different event (an earlier loan, an earlier siting of a station), or a field that covers more or less. "Covers"
+   means the scope of the concept, not the value formats a field accepts: a field that accepts more formats for the
+@@ -46,7 +56,7 @@
+ - **An `exactMatch` whose value types differ carries a note.** The `comment` starts "Level N exactMatch:" and
+   names the difference, and the `value_transformation` gives the conversion.
+ - **Conditions** make the row `conditional` (or `lookup` when the main path needs an external service:
+-  "Dispositions"). Whether a condition confirms (the predicate stays at levels 1–2) or
++  "Dispositions"). Whether a condition confirms (the predicate from the definitions at the chosen level stays) or
+   selects (the ordered tests decide) is settled by "Definitions first" (next section).
+ - **Single values that do not fit** (a free-text value outside the allowed values, a time the target cannot
+   store) don't change the predicate.
+@@ -56,25 +66,30 @@
+ - **The definitions alone give a counterpart** (both define the same concept, or a component, a wider/narrower
+   field, by the level rules): the predicate comes from them. Any check that this record's value really is that
+   counterpart (it refers to the right object at the right time; the value is in the unit the target asks for;
+-  a single value fits) only **confirms**. The predicate stays; disposition per
+-  "Dispositions".
+-- **The definitions alone give no counterpart**: the source property is generic (an identifier list, a generic
+-  link to other records, a key/value pair), or its definition fits the target only for some kinds, roles,
+-  referents or events of value. A condition that picks those values **selects**; only then does the
+-  conditional-row rule apply (the predicate from the ordered tests below, asserted or left `external` per the
+-  owner's choice; "Conditional rows" below).
++  a single value fits) only **confirms**. The predicate from the definitions at the chosen level stays;
++  disposition per "Dispositions".
++- **The definitions alone give no counterpart**: the source property is a carrier whose definition fixes the kind
++  (an identifier list, a generic link to other records, a list of measurements that each declare their kind), or
++  its definition fits the target only for some kinds, roles, referents or events of value. A condition that picks
++  those values **selects**; only then does the conditional-row rule apply (the predicate from the ordered tests
++  below, asserted or left `external` per the owner's choice; "Conditional rows" below). A carrier whose
++  definition admits anything (free key/value notes) is transport, not selection: no positive row ("Selected
++  values from generic carriers").
+ Test: cover the condition with your hand. If the two definitions still say "same thing" (or "component of",
+ "wider than"), the condition confirms. If they no longer say anything, it selects.
+ Example (weather stations): source `sensorHeight` "height of the instrument above ground" → target "instrument
+ height". The definitions match; "only when the value refers to the instrument as installed at the time of the
+-reading, else the submitter says" confirms → the level-2 predicate stays. Source `stationNotes` (free key/value
+-notes) → target "instrument height": nothing in the definition says height; "only a note keyed `height_m`"
+-selects → a conditional row (here `narrowMatch`: the key picks one kind of note).
++reading, else the submitter says" confirms → the level-2 predicate stays. Source `measurements` "measurements
++taken at the station; each entry declares its quantity kind from the station network's published list" →
++target "instrument height": the definition says "a measurement", not which one; "only an entry whose declared
++kind is instrument height" selects → a conditional row (here `narrowMatch`: the declared kind picks one kind of
++measurement). A free `stationNotes` list (any key, any value) → the same target: no positive row, even with a
++written key convention; it is transport.
+ 
+ ## Predicate tests (apply in this order): the ordered tests
+-Test 1 is a gate: a pair that fails it gets no row. For a pair that passes, classify any condition first
+-("Definitions first": confirms or selects), then apply tests 2–6 once, in order, and take the **first** that
+-applies. The order matters: a pair that passes test 3 is `narrowMatch` even
++Test 1 is a gate: a pair that fails it gets no row. For a pair that passes, decide the predicate from the two
++definitions: apply tests 2–6 once, in order, and take the **first** that applies. Conditions come after that
++("Decide each row", step 3); a condition that selects sends the pair through tests 3–6 again. The order matters: a pair that passes test 3 is `narrowMatch` even
+ if its values also overlap. Terms: in test 3, a **kind** means every target value is a source value of one kind and
+ the target has nothing outside the source; a **derivation** means the target asks for a derived-from relation, not a
+ field whose description merely mentions where something came from. "Adds meaning" is semantic: a validation rule,
+@@ -89,7 +104,7 @@
+ |---|---|---|---|
+ | 1 | The referent and the source path are established: by the two definitions, by a guard the record or the submitter can satisfy ("Conditional rows"), or by the published definition of a nested type (pin it; if it cannot be pinned, say "definition not pinned" in the comment). Otherwise | no row | — |
+ | 2 | Same concept, and the level's value test passes (table above) | `skos:exactMatch` | `headline` → `title` (Text on both sides); at level 2 also `creator` (Person/Organization) → `creatorName` (the object written as its name) and `inLanguage` → `language` (written as its BCP 47 code) |
+-| 3 | The target adds meaning the source lacks, or is a part or a kind of the source value ("the qualifier wins"): an earlier event, a start or end position, a derivation, a specific role or kind of relation that a generic property does not name; a component the source structure names; an identifier picked by its type label | `skos:narrowMatch` | a generic date that may refer to any event → `date` with `dateType=Issued`; `distribution` (DataDownload) → `format` (the download's `encodingFormat`, a component); `version` → a minor-version field (a part of the version string); a generic "other number" list → an ISBN field (only values typed as an ISBN) |
++| 3 | The target adds meaning the source lacks, or is a part or a kind of the source value ("the qualifier wins"; a purpose clause is not a qualifier: "Purpose clause or qualifier?" above): an earlier event, a start or end position, a derivation, a specific role or kind of relation that a generic property does not name; a component the source structure names; an identifier picked by its type label | `skos:narrowMatch` | a generic date that may refer to any event → `date` with `dateType=Issued`; `distribution` (DataDownload) → `format` (the download's `encodingFormat`, a component); `version` → a minor-version field (a part of the version string); a generic "other number" list → an ISBN field (only values typed as an ISBN) |
+ | 4 | The target covers a broader concept that includes the source | `skos:broadMatch` | `license` → `rights` (which also covers other rights statements) |
+ | 5 | Value sets of the same kind that only overlap (neither contains the other), or the same concept where the conversion can lose meaning (level 2: free text → a controlled list) | `skos:closeMatch` | `license` (free text or URL) → `rightsIdentifier` (an SPDX identifier from a fixed list); `genre` → `resourceType` (overlapping vocabularies) |
+ | 6 | A different value reached through a lookup or a confirmed alias, or related but different things | `skos:relatedMatch` | `inLanguage` as a language name → a language-code field through a code list; a nickname the submitter confirms as an author's registered name |
+@@ -99,14 +114,22 @@
+ tells a consumer more than `relatedMatch` does. This is the default; record a different reading (e.g. parts as
+ `relatedMatch`) only if the use-case owner asks for one. Write the extraction path in `value_transformation`.
+ 
+-**Selected values from generic carriers.** A carrier property can hold many kinds of value: a generic identifier
+-list, a generic link to other records, a key/value pair. When a target field takes only one kind (a DOI, an ISBN),
+-the narrower meaning comes from the key, type or role that selects the value, not from the property: test 3,
++**Selected values from generic carriers.** A carrier property can hold many kinds of value. First test what its
++own definition admits:
++- **The definition fixes the kind** (an identifier, a link to another record, an agent, a measurement that
++  declares its quantity kind): the carrier may take a label contract. A type label, key or role picks the value,
++  as below.
++- **The definition admits anything** (free key/value notes, custom attributes): the carrier is **transport**. It
++  stays a no-match row, even with a written key convention and even under "assert", because nothing in the source
++  definition says what a value is; the convention would supply all of the meaning.
++
++For a carrier whose definition fixes the kind: when a target field takes only one kind (a DOI, an ISBN), the
++narrower meaning comes from the key, type or role that selects the value, not from the property: test 3,
+ `narrowMatch`, with the selector in `value_transformation`; the disposition follows "Dispositions". Never
+ `exactMatch`, even when every value seen so far was of that kind. **Whether you assert it depends on the owner's
+ recorded choice for conditional rows** ("Conditional rows" below): with "assert", write the row as described here;
+-with "external", the target stays `external` and the no-match comment names the carrier and the selector that would
+-pick the value. A selector is a key, type or role the source schema declares, a published identifier namespace (e.g.
++with "external", the target stays `external` (an owner-declined candidate, "Dispositions") and the no-match comment
++names the carrier and the selector that would pick the value. A selector is a key, type or role the source schema declares, a published identifier namespace (e.g.
+ `https://doi.org/`), a written project convention, or a kind, role, relation or event that the record or the
+ submitter confirms for the value. The base score follows the evidence for the selector:
+ - declared by the source schema, or a published namespace: score by the ordinary bands;
+@@ -116,8 +139,8 @@
+ - no selector at all (no condition that can be stated and checked: no label, no convention, no confirmation):
+   don't assert the row under either choice. The target gets a no-match row (`external` or `gap`, "Dispositions")
+   that names the candidate.
+-A project-written key contract is allowed when the owner chose to assert selectors and the contract states kind,
+-issuer and referent (which label value feeds which field, who issues it, what it identifies); an arbitrary agreed
++A project-written key contract is allowed when the owner chose to assert selectors, the carrier's definition fixes
++the kind, and the contract states kind, issuer and referent (which label value feeds which field, who issues it, what it identifies); an arbitrary agreed
+ key name alone is transport ("Conditional rows"). Extracting a verified identifier of a published namespace from
+ a URL or text is selection (test 3); resolving it to a different value is a lookup (test 6). An invented role or
+ link is one asserted with no per-record or submitter confirmation; such a target gets no positive row (`external` or
+@@ -199,15 +222,16 @@
+ - *No check needed*: the value is copied as it is or only re-formatted, and nothing can fail → the predicate
+   from steps 1–2, disposition `direct` ("Dispositions").
+ - *The check confirms*: steps 1–2 gave a counterpart, and the check makes sure this value is it → the predicate
+-  stays, asserted under either owner choice ("Definitions first"). A confirmation that selects the target field
+-  (a role, a relation or an event the record or the submitter confirms) is the row's field-selecting condition in
+-  `value_transformation`; a plain value check (a regex, a value list, a registration) goes to the converter notes.
+-  Event routing on an ordinary event-bound field is such a confirmation: a documented earlier event selects the
+-  earlier-event field ("Earlier-event variants").
++  from the definitions at the chosen level stays, asserted under either owner choice ("Definitions first"). The
++  one confirmation that goes into `value_transformation` is event routing on the ordinary field of an event pair
++  (the target has an ordinary and an earlier-event field): the value goes to the ordinary field unless a
++  documented earlier event sends it to the earlier-event row, which is a selector (next point). A plain value
++  check (a regex, a value list, a registration, the unit, a single value that fits) goes to the converter notes.
+ - *The check selects*: the source definition does not establish the target's kind, role, referent or event, and
+   the condition supplies it (a type label on a generic identifier, one reading of a mixed property, some values
+-  of a general category, a kind of relation, a role or referent that coincides only for some records, an
+-  earlier event, another explicitly eligible related object) → the predicate from the ordered tests (usually
++  of a general category, a role, a kind of relation or an earlier event that the record or the submitter
++  confirms per record, a referent that coincides only for some records, another explicitly eligible related
++  object) → the predicate from the ordered tests (usually
+   `narrowMatch`: the condition supplies the qualifier the target adds), the condition in `value_transformation`,
+   asserted or left `external` per the owner's choice ("Conditional rows"; earlier events: "Earlier-event
+   variants").
+@@ -222,7 +246,8 @@
+ Validation, routing and combination rules score by the ordinary bands. Record the convention in the protocol's
+ conventions file and cite it in the row. A selector published outside the project scores by the bands, typically 0.55–0.60 when
+ a per-value verification is still needed. Under "assert", a convention that is not written yet is not a reason
+-for `external`: write it ("Conditional rows").
++for `external` when the carrier's definition fixes the kind: write it ("Conditional rows"). A carrier whose
++definition admits anything stays a no-match row with or without a convention ("Transport").
+ 
+ **Step 5. Combination.** First: is the value valid only together with another row (which may feed another field)?
+ → `joint`, partner named (step 1), even when it is the only row for its field. Otherwise one row → `alone`; several →
+@@ -242,19 +267,21 @@
+   write the project conventions these rows need: derive each from the target field's definition, the source's
+   generic carrier (e.g. its type-label slot) and, if pinned, the issuer's scheme; record it in the protocol's
+   conventions file; cap base at 0.60; list it as your own call in the decisions to confirm (SKILL.md, "Before
+-  you report done"). A missing convention is never a reason for `external`; an agreed key name alone is still
+-  transport ("Transport").
+-- **External** (don't assert): such targets stay `external`; the no-match comment names the candidate and its
+-  condition.
+-Rows the definitions support (step 3, "confirms") keep their predicate under both choices. A target whose only
+-candidate is conditional gets that row under "assert", not `external`: a target is `external` only after all its
+-candidates were considered (the builder accepts several positive rows for one target, but no no-match row next to
+-a positive row; the coverage report rates the field by its best candidate, "combination"). Kinds of selector:
++  you report done"). For a carrier whose definition fixes the kind, a missing convention is never a reason for
++  `external`. A carrier whose definition admits anything is transport and stays a no-match row; an agreed key name
++  does not change that ("Transport").
++- **External** (don't assert): such targets stay `external` (an owner-declined candidate, "Dispositions"); the
++  no-match comment names the candidate and its condition.
++Rows the definitions support (step 3, "confirms") keep their predicate under both choices. Under "assert", a
++target whose only candidate is conditional gets that row, not `external`. A target is `external` only after all its
++candidates were considered. The builder accepts several positive rows for one target, but no no-match row next to
++a positive row. The coverage report rates the field by its best candidate ("combination"). Kinds of selector:
+ - **Typed values from generic carriers**: "Selected values from generic carriers" above.
+-- **Transport.** Opting in to a transport key convention alone leaves the target without a positive row. A
+-  positive row needs evidence that the selector establishes the target's meaning: a published or source-defined
+-  type, or an eligible project key contract that states kind, issuer and referent ("Selected values from generic
+-  carriers"); an agreed key name alone is not enough.
++- **Transport.** A carrier whose definition admits anything (free key/value notes, custom attributes) gives the
++  target no positive row, under either owner choice and even with a written key convention ("Selected values from
++  generic carriers"). For a carrier whose definition fixes the kind, a positive row needs evidence that the
++  selector establishes the target's meaning: a published or source-defined type, or an eligible project key
++  contract that states kind, issuer and referent; an agreed key name alone is not enough.
+ - **Earlier-event variants and start/end variants.** An earlier event (an object's earlier loan, a station's
+   earlier siting) gets its own `narrowMatch` row only when the owner chose to assert selectors and the target
+   defines a field for that kind of earlier event and object. Condition: the record or the submitter shows the
+@@ -266,17 +293,21 @@
+   A purpose clause is not a different event (it narrows only at level 3). Start and end fields come only from an
+   ordered path ("Referent check").
+ - **Generic roles and relations** (an agent property such as "curator", "editor" or "creditedTo"; a generic link
+-  such as "see also"). They feed a field for a specific role or kind of relation only when the record or the
+-  submitter confirms that role or relation for this item, the target's form can be met, and no more specific
+-  source property carries that claim, i.e. one that names the same role or kind of relation (the check is per
+-  claim: other claims still come from the generic property) (a dedicated
+-  "edition of" property comes before a generic link for an edition claim). If the link carries no relation kind,
+-  someone has to supply it: the record elsewhere, or the submitter. Example (museum objects): a generic "see
+-  also" link → target "exhibited alongside" (the other object's accession number, as text): only when the record
+-  or the submitter says the two objects were shown together in an exhibition of this object; a link of any other
+-  kind feeds nothing. Predicate:
+-  `narrowMatch` (test 3: the role or relation is the qualifier the source lacks). A value the submitter types in
+-  separately is submitter input, not a transfer.
++  such as "see also"). Such a property feeds a field for a specific role or kind of relation only when three
++  things hold. The record or the submitter confirms that role or relation for this item. The target's form can be
++  met. No more specific source property is defined for that role or relation (next point). If the link carries no
++  relation kind, someone has to supply it: the record elsewhere, or the submitter. Predicate: `narrowMatch`
++  (test 3: the role or relation is the qualifier the source lacks). A value the submitter types in separately is
++  submitter input, not a transfer.
++  - *Per property or per claim.* For a target field that has a single purpose, a generic link or role property
++    never stands in for a more specific source property that the source defines for that purpose. The check is per
++    property: if the source has the dedicated property, the generic one does not feed that field. For a pooled
++    free-text field, the check is per claim: a claim that has its dedicated property comes from it, and other
++    claims may still come from the generic property. Example (library): a record has `translator` and a generic
++    `creditedPerson`. Target "translator name" → only `translator` feeds it. A pooled "credits" field may take both.
++  - *Example (museum objects)*: a generic "see also" link → target "exhibited alongside" (the other object's
++    accession number, as text): only when the record or the submitter says the two objects were shown together in
++    an exhibition of this object; a link of any other kind feeds nothing.
+   - *One agent per role*: two target fields that describe one role (a name and its affiliation) take their
+     values from the same agent; an affiliation the target ties to the role needs evidence that the organisation
+     acted in that role.
+@@ -292,7 +323,8 @@
+   the nested types' properties, down to the values. Re-evaluate each candidate with the full rubric (questions
+   above). Keep `gap` while the origin of the value is unresolved. For each newly accepted candidate, remove the no-match rows its positive row
+   contradicts (the builder rejects a no-match row next to a positive row for the same entity) and recompute
+-  combination and precedence. A generic key/value carrier stays a no-match row ("Transport").
++  combination and precedence. A carrier whose definition admits anything (free key/value notes) stays a no-match
++  row ("Transport").
+ 
+ ## Check every positive exactMatch and closeMatch row before you finish
+ Answer these three questions for each such row (not the `sssom:NoTermFound` rows), and write the answers into the
+@@ -314,7 +346,7 @@
+    lose target-relevant meaning don't change the predicate.
+ A condition that only confirms a counterpart the definitions already give is not a different referent; whether
+ the row is asserted follows "Conditional rows".
+-Also decide paired target fields explicitly: when the target has an ordinary and an "original" or earlier-event
++Also decide paired target fields explicitly: when the target has an ordinary and an earlier-event
+ variant, or start and end variants (e.g. a loan's start and end dates), decide each in-scope variant separately. For a positive
+ row, state when a source value selects that variant; for a no-match row, explain in `comment` what evidence is
+ missing.
+@@ -346,7 +378,9 @@
+   where the value comes from). Decide a target field in this order: a source path after the external-pass
+   checklist ("Conditional rows") → a positive row; none, and you can name where the value comes from → `external`
+   (a holdings form's "date received": the library's acquisitions system); none, and you cannot → `gap` (a station
+-  form's "calibration certificate number" that no source or named system records).
++  form's "calibration certificate number" that no source or named system records). A target field with a named
++  source candidate that the owner chose not to assert (a conditional row under "external") is `external`, with the
++  candidate named in the comment.
+ - Disposition and predicate are independent: the predicate says how the meanings relate, the disposition what a
+   converter must do. A `closeMatch` can need a `lookup` (free text → a controlled list); an `exactMatch` can be
+   `conditional` (an event check).
+@@ -386,7 +420,7 @@
+ copy.
+ 
+ **"External" branch.** Same pair, but the owner chose "external". No positive row; `shelfmark` gets an
+-`external` no-match row whose comment reads "Candidate: otherNumber, a value typed 'shelfmark' (project
++`external` no-match row (an owner-declined candidate, "Dispositions") whose comment reads "Candidate: otherNumber, a value typed 'shelfmark' (project
+ convention, not asserted by the owner's choice)". The external pass leaves it so.
+ 
+ **A guard that only confirms (retail).** Source `netWeight` "weight of the product without its packaging"
+@@ -402,3 +436,23 @@
+ establish the target's role. The condition "only a credit line that states a gift; the giver's name taken from
+ it" selects → `narrowMatch` (the role is the qualifier), disposition per
+ "Dispositions", asserted only if the owner chose to assert selectors, otherwise `external` with `creditLine` named as candidate.
++
++**An earlier event (museum loans).** Source `loanDate` "the date the object was lent" → a loan form with "loan
++date" (this loan) and "previous loan date" (an earlier loan of the same object). Definitions first: `loanDate` and
++"loan date" record the same event, so the ordinary field gets the level-2 `exactMatch` (comment "Level 2
++exactMatch: Date → ISO text"). The default reading goes there: the record names this loan or says nothing about
++another one. Disposition `conditional` (event routing). "Previous loan date": the source definition does not say
++which loan, so the condition "the record or the submitter shows the date belongs to an earlier loan of this
++object" selects → `narrowMatch` (the earlier event is the qualifier), `conditional`, base about 0.60, asserted
++only if the owner chose to assert selectors, otherwise `external` with `loanDate` named as candidate. One date
++never feeds both fields; a date shown to belong to another event with no eligible row goes to review or the
++submitter ("Earlier-event variants").
++
++**An ordered path (ship's log).** Source `track` "the voyage's route as a line of points" → a voyage form with
++"start point" and "end point". Definitions first: the first and the last point of the line are components, but
++the definition does not say that the points run in the order sailed; a line drawn the other way would swap them.
++The condition "the record (a time on each point) or the submitter confirms the point order as the order sailed"
++selects which end is the start → `narrowMatch` for each row (test 3: a component, and the start or end the target
++adds), disposition `conditional`, combination `joint` (both rows from the same track, or neither). Asserted only
++if the owner chose to assert selectors, otherwise `external` with `track` named as candidate. An area, a single
++point or several tracks feed neither field ("Referent check").

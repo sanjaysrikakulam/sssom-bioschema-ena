@@ -1,0 +1,48 @@
+property	field	kind	reason
+locationOfOrigin	latitude start	pair	brief item 8 (start/end from one ordered line)
+locationOfOrigin	longitude start	pair	brief item 8 (start/end from one ordered line)
+locationOfOrigin	latitude end	pair	brief item 8 (start/end from one ordered line)
+locationOfOrigin	longitude end	pair	brief item 8 (start/end from one ordered line)
+locationOfOrigin	elevation	pair	exposed in iteration 4
+locationOfOrigin	original geographic location latitude	pair	exposed in iteration 4
+locationOfOrigin	original geographic location longitude	pair	exposed in iteration 4
+collector	collecting institution	pair	exposed in iteration 4
+alternateIdentifier	gal sample id	transfer	skill review 06: typed-identifier key contract (propertyID, issuer, referent)
+alternateIdentifier	specimen id	transfer	skill review 06: typed-identifier key contract (propertyID, issuer, referent)
+alternateIdentifier	tolid	transfer	skill review 06: typed-identifier key contract (propertyID, issuer, referent)
+hasPart	relationship	transfer	skill review 06: one clause per linked item, conflicts to the submitter
+identifier	gal sample id	transfer	skill review 06: typed-identifier key contract (propertyID, issuer, referent)
+identifier	specimen id	transfer	skill review 06: typed-identifier key contract (propertyID, issuer, referent)
+identifier	tolid	transfer	skill review 06: typed-identifier key contract (propertyID, issuer, referent)
+isPartOf	bio material	transfer	skill review 06: linked-item identifiers come from the linked item, verified
+isPartOf	relationship	transfer	skill review 06: one clause per linked item, conflicts to the submitter
+isRelatedTo	proxy biomaterial	transfer	skill review 06: linked-item identifiers come from the linked item, verified
+isRelatedTo	proxy voucher	transfer	skill review 06: linked-item identifiers come from the linked item, verified
+isRelatedTo	relationship	transfer	skill review 06: one clause per linked item, conflicts to the submitter
+isRelatedTo	sample symbiont of	transfer	skill review 06: linked-item identifiers come from the linked item, verified
+isRelatedTo	specimen voucher	transfer	skill review 06: linked-item identifiers come from the linked item, verified
+contactPoint	sample coordinator affiliation	transfer	skill review 06 + brief item 7: one agent per role, affiliation from the same agent
+contributor	identifier affiliation	transfer	skill review 06 + brief item 7: one agent per role, affiliation from the same agent
+dateCollected	collection date	transfer	skill review 06: date validation pitfalls and the purpose/earlier-event rules
+maintainer	sample coordinator affiliation	transfer	skill review 06 + brief item 7: one agent per role, affiliation from the same agent
+dateCollected	original collection date	transfer	skill review 06: date validation pitfalls and the purpose/earlier-event rules
+alternateIdentifier	sample same as	transfer	exposure audit: rubric 'extracting a verified identifier of that namespace from a URL or text'
+alternateIdentifier	specimen id	predicate	exposure audit: rubric worked check, typed number under a project contract = narrowMatch
+alternateIdentifier	tolid	predicate	exposure audit: rubric worked check, typed number under a project contract = narrowMatch
+identifier	specimen id	predicate	exposure audit: rubric worked check, typed number under a project contract = narrowMatch
+identifier	tolid	predicate	exposure audit: rubric worked check, typed number under a project contract = narrowMatch
+contributor	identified by	transfer	exposure audit: brief item 7 same agent + rubric 'a Person -> the person's name'
+dateCollected	collection date	pair	exposure audit: skill unit tests use 'date -> collection date' as sample data (also in iteration 4)
+dateCollected	collection date	predicate	exposure audit: SKILL purpose-clause pitfall + level-2 Date -> ISO text = exactMatch
+locationOfOrigin	latitude end	predicate	exposure audit: brief item 6 'a start or end' = narrowMatch
+locationOfOrigin	latitude end	transfer	exposure audit: rubric first/last point of one ordered path, joint
+locationOfOrigin	longitude start	predicate	exposure audit: brief item 6 'a start or end' = narrowMatch
+locationOfOrigin	longitude start	transfer	exposure audit: rubric first/last point of one ordered path, joint
+dateCollected	original collection date	predicate	exposure audit: rubric earlier-event row = narrowMatch
+locationOfOrigin	original geographic location latitude	predicate	exposure audit: rubric earlier-event row and component with earlier-event condition = narrowMatch
+alternateIdentifier	gal sample id	predicate	exposure audit: rubric worked check, typed number = narrowMatch
+identifier	gal sample id	predicate	exposure audit: rubric worked check, typed number = narrowMatch
+locationOfOrigin	latitude start	predicate	exposure audit: brief item 6 'a start or end' = narrowMatch
+locationOfOrigin	longitude end	predicate	exposure audit: brief item 6 'a start or end' = narrowMatch
+locationOfOrigin	original geographic location	predicate	exposure audit: rubric earlier-event row = narrowMatch
+locationOfOrigin	original geographic location longitude	predicate	exposure audit: rubric earlier-event row = narrowMatch

@@ -1,0 +1,22 @@
+# Fixed never-exposed held-out set for like-for-like recall against reference 1.7.1 (benchmark.py derive_fixed_heldout).
+# Derived 2026-12-10 by owner decision 3b: fixed-heldout-1.7.0.tsv minus identifier -> tolid, which reference 1.7.1 drops.
+# Same derivation: the held-out pairs of split-1.6.0.tsv minus every pair that a list of record marks with kind "pair"
+# (exposure-1.6.0.tsv for iterations 4-5, exposure-1.7.0.tsv for iterations 6-7; not the strict exposure-1.7.1.tsv,
+# whose set is fixed-heldout-1.7.1-strict.tsv), kept only where reference 1.7.1 has the pair. The held-out pairs of
+# split-1.7.1.tsv minus the same five pair-exposed pairs give the same set. 15 pairs.
+property	field
+alternateIdentifier	sample same as
+alternateIdentifier	specimen id
+alternateIdentifier	tolid
+identifier	specimen id
+isRelatedTo	proxy voucher
+isRelatedTo	specimen voucher
+anatomicalStructure	organism part
+cellType	culture or strain id
+collectionMethod	sample collection method
+contributor	identified by
+contributor	identifier affiliation
+locationOfOrigin	geographic location country andor sea
+locationOfOrigin	geographic location latitude
+locationOfOrigin	geographic location longitude
+dateCollected	original collection date

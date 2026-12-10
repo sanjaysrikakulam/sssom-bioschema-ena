@@ -1,0 +1,11 @@
+# Accepted alternative predicates, reference 1.7.1, used by benchmark.py from iteration 7 on (iterations 1-6 are scored
+# strictly). A run's predicate for one of these pairs agrees if it is the reference predicate or the one also accepted.
+# The three rows of accepted-predicates-1.7.0.tsv (owner approval 2026-12-10, item 3a; that file is unchanged) plus
+# studyTitle -> project name also accepting narrowMatch (B6b, owner approval 2026-12-10). project -> project name stays
+# strict: exactMatch is an owner ruling (learnings L20). IDs as in
+# mapping/versions/1.7.1/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv.
+subject_id	object_id	reference_predicate	also_accepted	reason
+bioschemastypesdraftshttp:hasPart	ERC000053:relationship	skos:broadMatch	skos:narrowMatch	reference predicate debatable (owner, 2026-12-10); most iteration-6 runs chose narrowMatch
+bioschemastypesdraftshttp:isPartOf	ERC000053:relationship	skos:broadMatch	skos:narrowMatch	reference predicate debatable (owner, 2026-12-10); most iteration-6 runs chose narrowMatch
+bioschemastypesdraftshttp:isRelatedTo	ERC000053:symbiont	skos:narrowMatch	skos:relatedMatch	reference predicate debatable (owner, 2026-12-10)
+bioschemastypesdraftshttp:studyTitle	ERC000053:project_name	skos:relatedMatch	skos:narrowMatch	reference predicate debatable (owner, 2026-12-10, B6b): a study title names one study within the project, so the target may be read as the narrower concept

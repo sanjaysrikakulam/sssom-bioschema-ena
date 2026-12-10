@@ -1,0 +1,10 @@
+# Doubtful rows of reference 1.7.1 (B8b; owner approval 2026-12-10): reference pairs found in at most 1 of the 24 ok runs of the
+# compared agents in iterations 5 and 6 (sonnet, codex, pi-qwen, pi-deepseek; 3 attempts each; opus left out), counted from
+# the run pairs in benchmark.json (iteration 5 read under 1.6.1, iteration 6 under 1.7.0). benchmark.py reports recall with
+# and without them (iterations 5-7, 1.7.1 like-for-like block). review/review_record.md asks the human reviewer to check
+# these rows as doubtful. Rarely found is not wrong: the rows stay in the reference.
+property	field	reason
+cellType	culture or strain id	found in 0 of 24 compared runs of iterations 5-6
+sampleType	organism part	found in 1 of 24 compared runs of iterations 5-6
+studyID	project name	found in 1 of 24 compared runs of iterations 5-6
+alternateIdentifier	sample same as	found in 1 of 24 compared runs of iterations 5-6

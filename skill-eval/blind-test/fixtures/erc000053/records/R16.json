@@ -1,0 +1,18 @@
+{
+  "id": "R16",
+  "pattern": "role",
+  "note": "Maintainer Organization confirmed as genome acquisition lab, name in other case than the GAL list; not confirmed as coordinator.",
+  "record": {
+    "@context": "https://schema.org/",
+    "@type": "BioSample",
+    "@id": "https://example.org/samples/R16",
+    "name": "Tissue sample, red squirrel",
+    "maintainer": {
+      "@type": "Organization",
+      "name": "earlham institute"
+    }
+  },
+  "confirmed": {
+    "genome_acquisition_lab": "maintainer earlham institute"
+  }
+}

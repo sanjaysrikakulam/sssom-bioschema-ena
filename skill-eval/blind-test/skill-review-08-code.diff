@@ -1,0 +1,1069 @@
+diff --git a/reproduce.sh b/reproduce.sh
+index be5d678..330cce1 100644
+--- a/reproduce.sh
++++ b/reproduce.sh
+@@ -106,6 +106,13 @@ else
+   if [ "$refok" = 1 ]; then ok; else bad "$f: $(grep -m1 "^Error:" "$T/log")"; fi
+ fi
+ 
++step "14. Skill and blind brief name no crosswalk pair (leak check)"
++mkdir -p "$T/brief" && cp skill-eval/blind-test/BRIEF.md "$T/brief/"   # the brief alone, so the skill's allow list can't exempt it
++if run python3 -I skill-eval/blind-test/leak_check.py .claude/skills/sssom-crosswalk-mapping --inventory inventory \
++     --allow skill-eval/blind-test/leak_allow.tsv \
++   && run python3 -I skill-eval/blind-test/leak_check.py "$T/brief" --inventory inventory \
++     --allow skill-eval/blind-test/leak_allow.tsv; then ok; else bad "$(grep -m1 '^FAIL' "$T/log")"; fi
++
+ echo
+ if [ "$fails" = 0 ]; then echo "All checks passed."; else echo "$fails check(s) failed."; fi
+ exit "$fails"
+diff --git a/skill-eval/blind-test/benchmark.py b/skill-eval/blind-test/benchmark.py
+index 3f0df49..b87b078 100644
+--- a/skill-eval/blind-test/benchmark.py
++++ b/skill-eval/blind-test/benchmark.py
+@@ -1,30 +1,53 @@
+ #!/usr/bin/env python3
+-"""Benchmark the blind runs: cost and quality per agent and iteration, against the reference set 1.4.2.
++"""Benchmark the blind runs: cost and quality per agent and iteration, against one or more reference sets (--refs).
+ 
+ Quality comes from the archived outputs (runs/iteration-N/<agent>/), cost from the agent logs (not archived; they
+ are large). The logs are read once and the numbers kept in benchmark.json, so the tables can be re-rendered
+ without them.
+ 
+ CLI (from the repository root):
+-  benchmark.py collect --iteration N --runs DIR --logs DIR [--meta] [--json skill-eval/blind-test/benchmark.json]
++  benchmark.py collect --iteration N [--attempt K] --runs DIR --logs DIR [--meta] [--json skill-eval/blind-test/benchmark.json]
++                       [--refs 1.4.2,1.4.3 --split skill-eval/blind-test/split.tsv [--exposure V=FILE]]
++  benchmark.py rescore --iteration N [--attempt K] --runs DIR --refs 1.4.2,1.4.3 --split FILE [--exposure V=FILE] [--json …]
++  collect and rescore take --agents a,b to touch only those agents' entries (default: all).
++  Agents: sonnet, codex, pi-qwen, pi-deepseek (compared), and opus (the author model, iteration 5 only, labelled
++  "not comparable"; an absent opus run is skipped, not marked missing).
++  --split takes one file for every reference, or one per reference: "1.4.3=split.tsv,1.5.0=split-1.5.0.tsv".
++  --exposure (optional, per reference "V=FILE,..."): TSV property, field, kind (pair|predicate|transfer), reason;
++  every listed pair must be in that reference's split. Entries then also have "heldout_unexposed" and "exposed".
++                       (quality fields only, from the archived outputs; cost and time stay; no logs needed)
+   benchmark.py render  [--json …] [--out skill-eval/blind-test/benchmark_tables.md]
+   benchmark.py requests --iteration N --agent A --session FILE   (backfill the model-request count from a Claude Code
+                                                                    or Codex session file, for iterations whose logs are gone)
+ Model requests: one per call to the model. pi: `turn_end` events; Claude Code: distinct assistant message ids;
+ Codex: `token_count` events in its session file (~/.codex/sessions, found by the log's thread id; the exec log
+ itself has only one turn per prompt).
++Entries are keyed by (iteration, attempt, agent): the JSON key is "<agent>" for attempt 1 (an old entry without
++"attempt" is attempt 1) and "<agent>@K" for attempt K > 1. With --refs and --split an entry also has "attempt",
++"status" (ok|failed|timeout|missing: RUN.meta in the archived agent folder, else the <agent>.meta log file; missing =
++no archive folder) and "by_ref": per reference version the checklist pairs, precision (overall: a run pair not in the
++reference, or with an object the inventory cannot resolve, is extra and listed, never in a half), recall and predicate
++agreement overall and on the train and heldout pairs of the split (agreement = same predicate / shared pairs).
++A split that does not match a reference's positive checklist pairs, or is malformed: exit 2, nothing written.
+ --meta: timings come from <logs>/<agent>.meta (run_blind.sh); otherwise from the log files' times
+ (birth time of <agent>.jsonl, created at launch, to its last write).
+ """
+-import argparse, glob, json, os, sys
++import argparse, glob, json, os, statistics, sys
+ 
+ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ import audit_logs as A  # noqa: E402
+ import compare_blind as C  # noqa: E402
++import make_split as M  # noqa: E402
+ 
+-AGENTS = ["sonnet", "codex", "pi-qwen", "pi-deepseek"]
++COMPARED = ["sonnet", "codex", "pi-qwen", "pi-deepseek"]   # the agents compared with each other
++# opus: Claude Code + Opus, the model that wrote the skill and drafted the reference. Reported in its own rows, never
++# in a cross-agent comparison, and never marked "missing" where it did not run (only iteration 5 has opus runs).
++AGENTS = COMPARED + ["opus"]
+ LABEL = {"sonnet": "Claude Code + Sonnet", "codex": "Codex + gpt-6.2-sol", "pi-qwen": "pi + Qwen 3.8 27B",
+-         "pi-deepseek": "pi + DeepSeek v4.1 flash"}
++         "pi-deepseek": "pi + DeepSeek v4.1 flash", "opus": "Claude Code + Opus (author model, not comparable)"}
++# The exposure list each iteration is scored with (--exposure): another iteration's list is refused, and from
++# iteration 6 on an exposure list is required whenever --refs is given.
++EXPOSURE_FOR = {4: "exposure-1.6.0.tsv", 5: "exposure-1.6.0.tsv", 6: "exposure-1.7.0.tsv"}
+ RULINGS = [("sex", "sex"), ("environmentalSystem", "habitat"), ("collector", "collected by"),
+            ("dateCollected", "collection date"), ("collectionMethod", "sample collection method")]
+ 
+@@ -139,6 +162,10 @@ def quality(run_dir):
+     q["sources_decided"] = len({r["_s"] for r in got if r["_s"] in srcs})
+     q["targets_decided"] = len({r["_o"] for r in got if kind.get(r["_o"]) == "checklist"})
+     q["rulings_exact"] = sum(1 for k in RULINGS if gp.get(k, {}).get("predicate_id") == "skos:exactMatch")
++    vts = [len(r.get("value_transformation") or "") for r in got
++           if C.NTF not in (r["_s"], r["_o"]) and kind.get(r["_o"]) == "checklist"]
++    q["vt_rows"] = len(vts)        # positive checklist rows; their mean value_transformation length in characters
++    q["vt_mean_len"] = round(sum(vts) / len(vts), 1) if vts else None
+     q["rows_base_ge_090"] = sum(1 for r in gp.values() if (C.f(r.get("base_confidence")) or 0) >= 0.9)
+     q["narrow_or_exact_on_carriers"] = sorted(
+         f"{s} → {o} ({gp[(s, o)]['predicate_id']})" for s, o in gp
+@@ -147,92 +174,440 @@ def quality(run_dir):
+     return q
+ 
+ 
++def run_files(run_dir):
++    return sorted(p for p in glob.glob(os.path.join(run_dir, "**", "*.sssom.tsv"), recursive=True)
++                  if "/versions/" not in p)
++
++
++def entry_key(agent, attempt):
++    return agent if attempt == 1 else f"{agent}@{attempt}"
++
++
++def entries(it):
++    """(agent, attempt, entry) of one iteration, in AGENTS order then attempt; an entry without attempt is attempt 1."""
++    out = []
++    for key, e in it.items():
++        agent, _, k = key.partition("@")
++        if agent in AGENTS:
++            out.append((AGENTS.index(agent), int(k) if k else 1, agent, e))
++    return [(ag, k, e) for _, k, ag, e in sorted(out, key=lambda x: x[:2])]
++
++
++def split_scores(rp, gp, half, exposed=None):
++    """rp, gp: {(property, field): predicate} of the reference's and the run's checklist pairs; half: {pair: train|heldout}.
++    A run pair not in rp is extra: it counts against precision and is in no half. exposed: {pair: {kind}} (kind pair,
++    predicate or transfer; a plain set of pairs means kind pair) for decisions the brief or the skill gives away; when
++    given, "heldout_unexposed" scores the heldout pairs without them: recall leaves out pair exposures, agreement
++    leaves out pair and predicate exposures; transfer exposures only matter for transfer scores."""
++    shared = {k for k in gp if k in rp}
++    same = {k for k in shared if rp[k] == gp[k]}
++    ratio = lambda a, b: round(a / b, 3) if b else None
++    r = {"pairs": len(gp), "precision": ratio(len(shared), len(gp)), "recall": ratio(len(shared), len(rp)),
++         "agreement": ratio(len(same), len(shared)), "n_ref": len(rp)}
++    halves = [("train", "train", set(), set()), ("heldout", "heldout", set(), set())]
++    if exposed is not None:
++        if not isinstance(exposed, dict):
++            exposed = {k: {"pair"} for k in exposed}
++        no_pair = {k for k, ks in exposed.items() if "pair" in ks}
++        no_pred = {k for k, ks in exposed.items() if ks & {"pair", "predicate"}}
++        halves.append(("heldout_unexposed", "heldout", no_pair, no_pred))
++        r["exposed"] = sorted([s, o, k] for (s, o), ks in exposed.items() for k in ks)
++    for name, h, drop, drop_agree in halves:
++        ref_h = {k for k in rp if half.get(k) == h} - drop
++        sh = shared & ref_h
++        sa = sh - drop_agree
++        r[name] = {"recall": ratio(len(sh), len(ref_h)), "agreement": ratio(len(sa & same), len(sa)),
++                   "n_ref": len(ref_h), "n_shared": len(sh)}
++    r["extra_pairs"] = sorted([s, o] for s, o in set(gp) - set(rp))
++    return r
++
++
++def read_exposure(path, half):
++    """{pair: {kind}} from an exposure TSV (property, field, kind, reason); ValueError when malformed or a pair is not in
++    the split. A pair may be listed once per kind."""
++    out, header = {}, False
++    for n, line in enumerate(open(path, encoding="utf-8").read().split("\n"), 1):
++        if not line or line.startswith("#"):
++            continue
++        cols = line.split("\t")
++        if not header:
++            if cols != ["property", "field", "kind", "reason"]:
++                raise ValueError(f"exposure {path} line {n}: bad header")
++            header = True
++            continue
++        if len(cols) != 4 or not all(cols) or cols[2] not in ("pair", "predicate", "transfer"):
++            raise ValueError(f"exposure {path} line {n}: malformed (kind must be pair, predicate or transfer)")
++        if (cols[0], cols[1]) not in half:
++            raise ValueError(f"exposure {path} line {n}: pair {cols[0]} -> {cols[1]} is not in the split")
++        out.setdefault((cols[0], cols[1]), set()).add(cols[2])
++    return out
++
++
++def per_ref(arg, versions, what):
++    """"FILE" (all versions) or "V=FILE,V=FILE" -> {version: FILE}; ValueError when a version has none."""
++    if "=" not in arg:
++        return {v: arg for v in versions}
++    m = dict(x.split("=", 1) for x in arg.split(",") if x)
++    missing = [v for v in versions if v not in m]
++    if missing:
++        raise ValueError(f"--{what} has no file for reference {', '.join(missing)}")
++    return m
++
++
++def parse_refs(refs, split, exposure):
++    versions = [v for v in refs.split(",") if v]
++    if not versions:
++        raise ValueError("--refs is empty")
++    splits = per_ref(split, versions, "split")
++    exp = {}
++    if exposure:
++        if "=" not in exposure:
++            raise ValueError("--exposure takes V=FILE per reference")
++        exp = dict(x.split("=", 1) for x in exposure.split(",") if x)
++    return load_refs(versions, splits, exp)
++
++
++def load_refs(versions, split_path, exposure=None):
++    """{version: (tidx, kind, ref checklist pairs {pair: predicate}, split {pair: half}, exposed pairs or None)};
++    split_path: one file or {version: file}; ValueError on any mismatch."""
++    refs = {}
++    for v in versions:
++        if not C.version_exists(v):
++            raise ValueError(f"no reference snapshot mapping/versions/{v}/ (with both SSSOM files and inventory)")
++        tidx, kind = C.target_index(v)
++        rows = C.canon_rows([r for p in C.ref_paths(v) for r in C.read(p)], tidx)
++        rp = {}
++        for r in rows:
++            if C.NTF not in (r["_s"], r["_o"]) and kind.get(r["_o"]) == "checklist":
++                rp.setdefault((r["_s"], r["_o"]), r["predicate_id"])
++        sp = split_path[v] if isinstance(split_path, dict) else split_path
++        try:
++            half = M.read_split(sp, rp.keys())
++        except ValueError as e:
++            raise ValueError(f"split {sp} against {v}: {e}")
++        ex = read_exposure((exposure or {})[v], half) if v in (exposure or {}) else None
++        refs[v] = (tidx, kind, rp, half, ex)
++    return refs
++
++
++def score_run(run_dir, refs):
++    rows = [r for p in run_files(run_dir) for r in C.read(p)]
++    out = {}
++    for v, (tidx, kind, rp, half, ex) in refs.items():
++        gp, unresolved = {}, set()
++        for r in C.canon_rows(rows, tidx):
++            if C.NTF in (r["_s"], r["_o"]):
++                continue
++            if r["_o"].startswith("?"):
++                unresolved.add(r["_o"])
++            elif kind.get(r["_o"]) != "checklist":
++                continue                      # a core-set pair: not part of the checklist split
++            gp.setdefault((r["_s"], r["_o"]), r["predicate_id"])
++        s = split_scores(rp, gp, half, ex)
++        s["unresolved"] = sorted(unresolved)
++        out[v] = s
++    return out
++
++
++def read_meta(path):
++    if not os.path.exists(path):
++        return {}
++    return dict(l.strip().split("=", 1) for l in open(path, encoding="utf-8") if "=" in l)
++
++
++def status_of(run, logs, agent):
++    m = read_meta(os.path.join(run, "RUN.meta"))
++    if m.get("status") in ("ok", "failed", "timeout"):
++        return m["status"]
++    lm = read_meta(os.path.join(logs, agent + ".meta"))
++    if lm.get("status") in ("ok", "failed", "timeout"):
++        return lm["status"]
++    ex = lm.get("exit")
++    return "ok" if ex in (None, "0") else "timeout" if ex == "124" else "failed"
++
++
++def prepare(a):
++    """Parsed --refs/--split as load_refs, or None when not given; ValueError for a bad combination."""
++    if bool(a.refs) != bool(a.split):
++        raise ValueError("--refs and --split go together")
++    if not a.refs:
++        if getattr(a, "exposure", None):
++            raise ValueError("--exposure needs --refs and --split")
++        return None
++    check_exposure(a.iteration, getattr(a, "exposure", None))
++    return parse_refs(a.refs, a.split, getattr(a, "exposure", None))
++
++
++def check_exposure(iteration, exposure):
++    """ValueError when --exposure names another iteration's list (EXPOSURE_FOR), or is missing from iteration 6 on."""
++    want = EXPOSURE_FOR.get(iteration)
++    if not want:
++        return
++    files = [x.split("=", 1)[-1] for x in (exposure or "").split(",") if x]
++    if iteration >= 6 and not files:
++        raise ValueError(f"iteration {iteration} needs --exposure V={want}")
++    known = set(EXPOSURE_FOR.values())     # another iteration's list is refused; other names (test fixtures) pass
++    bad = [f for f in files if os.path.basename(f) in known and os.path.basename(f) != want]
++    if bad:
++        raise ValueError(f"iteration {iteration} is scored with {want}, not {', '.join(bad)}")
++
++
++def save(path, data):
++    json.dump(data, open(path, "w"), indent=1, ensure_ascii=False)
++
++
++def selected(a):
++    """--agents a,b (default: all AGENTS); an unknown name is an error."""
++    if not getattr(a, "agents", None):
++        return AGENTS
++    names = a.agents.split(",")
++    bad = [n for n in names if n not in AGENTS]
++    if bad:
++        raise SystemExit(f"benchmark: unknown agent(s) {', '.join(bad)}; known: {', '.join(AGENTS)}")
++    return [n for n in AGENTS if n in names]
++
++
+ def collect(a):
++    try:
++        refs = prepare(a)
++    except (ValueError, OSError) as e:
++        print(f"benchmark: {e}", file=sys.stderr)
++        return 2
+     data = json.load(open(a.json)) if os.path.exists(a.json) else {}
+     it = data.setdefault(str(a.iteration), {})
+-    for agent in AGENTS:
++    for agent in selected(a):
+         run = os.path.join(a.runs, agent)
+         log = os.path.join(a.logs, agent + ".jsonl")
++        key = entry_key(agent, a.attempt)
++        if refs and not os.path.isdir(run) and agent in COMPARED:
++            it[key] = {"attempt": a.attempt, "status": "missing"}
++            print(agent, "missing", file=sys.stderr)
++            continue
+         if not os.path.isdir(run) or not os.path.exists(log):
+             continue
+         secs, rc = timing(a.logs, agent, a.meta)
+         calls, outside, risks = audit(log)
+         src = codex_session(log) if agent == "codex" else log
+-        it[agent] = {"seconds": secs, "exit": rc, "tool_calls": calls, "outside_paths": outside, "risky": risks,
+-                     "requests": requests(src) if src else None, "tokens": tokens(log), "quality": quality(run)}
++        it[key] = {"seconds": secs, "exit": rc, "tool_calls": calls, "outside_paths": outside, "risky": risks,
++                   "requests": requests(src) if src else None, "tokens": tokens(log), "quality": quality(run)}
++        if refs:
++            it[key] = {"attempt": a.attempt, "status": status_of(run, a.logs, agent), **it[key],
++                       "by_ref": score_run(run, refs)}
+         print(agent, "done", file=sys.stderr)
+-    json.dump(data, open(a.json, "w"), indent=1, ensure_ascii=False)
++    save(a.json, data)
++    return 0
++
++
++def rescore(a):
++    try:
++        refs = prepare(a)
++        if not refs:
++            raise ValueError("--refs and --split are required")
++    except (ValueError, OSError) as e:
++        print(f"benchmark: {e}", file=sys.stderr)
++        return 2
++    data = json.load(open(a.json))
++    for agent, k, e in entries(data.get(str(a.iteration), {})):
++        run = os.path.join(a.runs, agent)
++        if k != a.attempt or agent not in selected(a) or e.get("status") == "missing" or not os.path.isdir(run):
++            continue
++        e["quality"] = quality(run)
++        e["by_ref"] = score_run(run, refs)
++        print(agent, "rescored", file=sys.stderr)
++    save(a.json, data)
++    return 0
+ 
+ 
+ def set_requests(a):
+     data = json.load(open(a.json))
+-    r = data[str(a.iteration)][a.agent]
++    r = data[str(a.iteration)][entry_key(a.agent, a.attempt)]
+     r["requests"] = requests(a.session)
+-    json.dump(data, open(a.json, "w"), indent=1, ensure_ascii=False)
++    save(a.json, data)
+     print(a.agent, a.iteration, r["requests"], file=sys.stderr)
++    return 0
+ 
+ 
+ def pct(x):
+     return "–" if x is None else f"{round(100 * x)} %"
+ 
+ 
++def stat(vals, fmt):
++    """mean ± sd (min–max); vals without None."""
++    vals = [v for v in vals if v is not None]
++    if not vals:
++        return "–"
++    sd = statistics.stdev(vals) if len(vals) > 1 else 0.0
++    return f"{fmt(statistics.mean(vals))} ± {fmt(sd)} ({fmt(min(vals))}–{fmt(max(vals))})"
++
++
++def pct_stat(vals):
++    vals = [v for v in vals if v is not None]
++    if not vals:
++        return "–"
++    sd = statistics.stdev(vals) if len(vals) > 1 else 0.0
++    p = lambda x: f"{round(100 * x)}"
++    return f"{p(statistics.mean(vals))} % ± {p(sd)} ({p(min(vals))}–{p(max(vals))} %)"
++
++
++def logged(t):
++    """True when the log had token usage (tokens() leaves every count at 0 otherwise)."""
++    return bool(t.get("input") or t.get("output"))
++
++
++def attempt_sections(data, its):
++    """Per model and iteration >= 4: one line per attempt, then mean ± sd (min–max) over the ok attempts."""
++    out = []
++    for i in (i for i in its if int(i) >= 4):
++        ents = entries(data[i])
++        refs = sorted({v for _, _, e in ents for v in e.get("by_ref", {})})
++        for agent in AGENTS:
++            rows = [(k, e) for ag, k, e in ents if ag == agent]
++            if not rows:
++                continue
++            new = int(i) >= 6          # iteration 6 on: tokens "not logged" when the log has none, value_transformation length
++            head = ["Attempt", "Status", "Time", "Tool calls", "Tokens in (cached) / out", "Cost"]
++            if new:
++                head.append("Mean value_transformation length (chars)")
++            for v in refs:
++                head += [f"Pairs ({v})", f"Precision ({v})", f"Recall ({v})", f"Agreement ({v})"]
++            out += ["", f"### {LABEL[agent]}, iteration {i}, attempts", "", "| " + " | ".join(head) + " |",
++                    "|" + "---|" * len(head)]
++            ok = []
++            for k, e in rows:
++                if e.get("status") == "missing":
++                    out.append(f"| {k} | missing |" + " – |" * (len(head) - 2))
++                    continue
++                t = e["tokens"]
++                cost = f"${t['cost_usd']:.2f}" if t.get("cost_usd") else "n/a"
++                tok = f"{t['input'] / 1e6:.2f}M ({t['cached_input'] / 1e6:.2f}M) / {t['output'] / 1e3:.1f}k"
++                cells = [str(k), e.get("status", "ok"), f"{e['seconds'] // 60} min {e['seconds'] % 60:02d} s",
++                         str(e["tool_calls"]), "not logged" if new and not logged(t) else tok, cost]
++                if new:
++                    vt = e.get("quality", {}).get("vt_mean_len")
++                    cells.append("–" if vt is None else f"{vt:.1f}")
++                for v in refs:
++                    b = e.get("by_ref", {}).get(v)
++                    cells += [str(b["pairs"]), pct(b["precision"]), pct(b["recall"]), pct(b["agreement"])] if b else ["–"] * 4
++                out.append("| " + " | ".join(cells) + " |")
++                if e.get("status", "ok") == "ok":
++                    ok.append(e)
++            if ok:
++                tk = [e for e in ok if logged(e["tokens"])] if new else ok
++                cells = ["mean ± sd (min–max), ok attempts", f"{len(ok)} ok",
++                         stat([e["seconds"] / 60 for e in ok], lambda x: f"{x:.1f}") + " min",
++                         stat([e["tool_calls"] for e in ok], lambda x: f"{x:.0f}"),
++                         ("in " + stat([e["tokens"]["input"] / 1e6 for e in tk], lambda x: f"{x:.2f}") + "M / out "
++                          + stat([e["tokens"]["output"] / 1e3 for e in tk], lambda x: f"{x:.1f}") + "k") if tk else "not logged",
++                         stat([e["tokens"]["cost_usd"] for e in ok if e["tokens"].get("cost_usd")], lambda x: f"${x:.2f}")]
++                if new:
++                    cells.append(stat([e.get("quality", {}).get("vt_mean_len") for e in ok], lambda x: f"{x:.1f}"))
++                for v in refs:
++                    bs = [e["by_ref"][v] for e in ok if v in e.get("by_ref", {})]
++                    cells += [stat([b["pairs"] for b in bs], lambda x: f"{x:.1f}"),
++                              pct_stat([b["precision"] for b in bs]), pct_stat([b["recall"] for b in bs]),
++                              pct_stat([b["agreement"] for b in bs])]
++                out.append("| " + " | ".join(cells) + " |")
++            bad = [e.get("status", "ok") for _, e in rows if e.get("status", "ok") != "ok"]
++            out += ["", f"Non-ok attempts: {len(bad)} of {len(rows)}"
++                    + (" (" + ", ".join(f"{n} {s}" for s, n in sorted({(s, bad.count(s)) for s in bad})) + ")" if bad else "")
++                    + ". The mean line leaves them out."]
++    return out
++
++
++def split_sections(data, its):
++    """Recall and predicate agreement on the train and heldout pairs, per agent (and attempt) and reference."""
++    out = []
++    for i in its:
++        ents = [(ag, k, e) for ag, k, e in entries(data[i]) if e.get("by_ref")]
++        if not ents:
++            continue
++        unexp = any("heldout_unexposed" in b for _, _, e in ents for b in e["by_ref"].values())
++        out += ["", f"### Split, iteration {i}", "",
++                "Recall = shared pairs / reference pairs of that half; agreement = same predicate / shared pairs. "
++                "Pairs the run has but the reference has not count against precision only.", "",
++                "| Agent | Attempt | Reference | Train recall | Train agreement | Heldout recall | Heldout agreement |"
++                + (" Heldout recall without exposed | Heldout agreement without exposed |" if unexp else ""),
++                "|---|---|---|---|---|---|---|" + ("---|---|" if unexp else "")]
++        for ag, k, e in ents:
++            for v, b in sorted(e["by_ref"].items()):
++                cells = []
++                for h in ("train", "heldout") + (("heldout_unexposed",) if unexp else ()):
++                    if h not in b:
++                        cells += ["–", "–"]
++                        continue
++                    x = b[h]
++                    same = round(x["agreement"] * x["n_shared"]) if x["agreement"] is not None else 0
++                    cells += [f"{pct(x['recall'])} ({x['n_shared']}/{x['n_ref']})",
++                              f"{pct(x['agreement'])} ({same}/{x['n_shared']})"]
++                out.append(f"| {LABEL[ag]} | {k} | {v} | " + " | ".join(cells) + " |")
++    return out
++
++
+ def render(a):
+     data = json.load(open(a.json))
+     its = sorted(data, key=int)
++    legacy = [i for i in its if int(i) < 4]       # iterations 1-3: one attempt, quality against one reference
+     out = []
+-    for agent in AGENTS:
+-        out += [f"### {LABEL[agent]}", "",
+-                "| Iteration | Time | Tool calls | Tokens in (cached) / out | Cost | Checklist pairs | Precision | Recall "
+-                "| Predicate agreement | Core rows | Rulings exact | Base ≥ 0.90 | Narrow/exact on carriers | Home paths / risky commands |",
+-                "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+-        for i in its:
+-            r = data[i].get(agent)
+-            if not r:
++    if legacy:
++        for agent in AGENTS:
++            if not any(agent in data[i] for i in legacy):
+                 continue
+-            q, t = r["quality"], r["tokens"]
+-            cost = f"${t['cost_usd']:.2f}" if t.get("cost_usd") else "n/a"
+-            out.append(
+-                f"| {i} | {r['seconds'] // 60} min {r['seconds'] % 60:02d} s | {r['tool_calls']} | "
+-                f"{t['input'] / 1e6:.2f}M ({t['cached_input'] / 1e6:.2f}M) / {t['output'] / 1e3:.1f}k | {cost} | "
+-                f"{q['checklist']['run']} | {pct(q['checklist']['precision'])} | {pct(q['checklist']['recall'])} | "
+-                f"{pct(q['checklist']['predicate_agreement'])} | {q['core']['run']} | {q['rulings_exact']}/5 | "
+-                f"{q['rows_base_ge_090']} | {len(q['narrow_or_exact_on_carriers'])} | "
+-                f"{len(r['outside_paths'])} / {len(r['risky'])} |")
++            out += [f"### {LABEL[agent]}", "",
++                    "| Iteration | Time | Tool calls | Tokens in (cached) / out | Cost | Checklist pairs | Precision | Recall "
++                    "| Predicate agreement | Core rows | Rulings exact | Base ≥ 0.90 | Narrow/exact on carriers | Home paths / risky commands |",
++                    "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
++            for i in legacy:
++                r = data[i].get(agent)
++                if not r:
++                    continue
++                q, t = r["quality"], r["tokens"]
++                cost = f"${t['cost_usd']:.2f}" if t.get("cost_usd") else "n/a"
++                out.append(
++                    f"| {i} | {r['seconds'] // 60} min {r['seconds'] % 60:02d} s | {r['tool_calls']} | "
++                    f"{t['input'] / 1e6:.2f}M ({t['cached_input'] / 1e6:.2f}M) / {t['output'] / 1e3:.1f}k | {cost} | "
++                    f"{q['checklist']['run']} | {pct(q['checklist']['precision'])} | {pct(q['checklist']['recall'])} | "
++                    f"{pct(q['checklist']['predicate_agreement'])} | {q['core']['run']} | {q['rulings_exact']}/5 | "
++                    f"{q['rows_base_ge_090']} | {len(q['narrow_or_exact_on_carriers'])} | "
++                    f"{len(r['outside_paths'])} / {len(r['risky'])} |")
++            out.append("")
++        out += ["### Token usage per model and iteration", "",
++                "Input = all input tokens sent to the model; uncached + cached = input. Reasoning tokens are part of output "
++                "(Claude Code: thinking tokens). Model requests: see the header of `benchmark.py`; n/a where the log is gone.",
++                "", "| Agent | Iteration | Model requests | Tool calls | Input, uncached | Input, cached | Input, total | "
++                "Output | of which reasoning | Cost |", "|---|---|---|---|---|---|---|---|---|---|"]
++        for agent in AGENTS:
++            for i in legacy:
++                r = data[i].get(agent)
++                if not r:
++                    continue
++                t = r["tokens"]
++                n = r.get("requests")
++                cost = f"${t['cost_usd']:.2f}" if t.get("cost_usd") else "n/a"
++                out.append(f"| {LABEL[agent]} | {i} | {n if n else 'n/a'} | {r['tool_calls']} | "
++                           f"{t['input'] - t['cached_input']:,} | {t['cached_input']:,} | {t['input']:,} | {t['output']:,} | "
++                           f"{t['reasoning']:,} | {cost} |")
+         out.append("")
+-    out += ["### Token usage per model and iteration", "",
+-            "Input = all input tokens sent to the model; uncached + cached = input. Reasoning tokens are part of output "
+-            "(Claude Code: thinking tokens). Model requests: see the header of `benchmark.py`; n/a where the log is gone.",
+-            "", "| Agent | Iteration | Model requests | Tool calls | Input, uncached | Input, cached | Input, total | "
+-            "Output | of which reasoning | Cost |", "|---|---|---|---|---|---|---|---|---|---|"]
+-    for agent in AGENTS:
+-        for i in its:
+-            r = data[i].get(agent)
++        last = legacy[-1]
++        q0 = next(r["quality"] for _, _, r in entries(data[last]))
++        out += [f"### Iteration {last}, all agents", "",
++                f"| Agent | Validator errors | Sources decided | ERC000053 fields decided | Checklist pairs (ref {q0['checklist']['ref']}) | In ref | "
++                f"Same predicate | Not in ref | Core rows (ref {q0['core']['ref']}) |", "|---|---|---|---|---|---|---|---|---|"]
++        for agent in AGENTS:
++            r = data[last].get(agent)
+             if not r:
+                 continue
+-            t = r["tokens"]
+-            n = r.get("requests")
+-            cost = f"${t['cost_usd']:.2f}" if t.get("cost_usd") else "n/a"
+-            out.append(f"| {LABEL[agent]} | {i} | {n if n else 'n/a'} | {r['tool_calls']} | "
+-                       f"{t['input'] - t['cached_input']:,} | {t['cached_input']:,} | {t['input']:,} | {t['output']:,} | "
+-                       f"{t['reasoning']:,} | {cost} |")
+-    out.append("")
+-    last = its[-1]
+-    out += [f"### Iteration {last}, all agents", "",
+-            "| Agent | Validator errors | Sources decided | ERC000053 fields decided | Checklist pairs (ref 35) | In ref | "
+-            "Same predicate | Not in ref | Core rows (ref 10) |", "|---|---|---|---|---|---|---|---|---|"]
+-    for agent in AGENTS:
+-        r = data[last].get(agent)
+-        if not r:
+-            continue
+-        q = r["quality"]
+-        out.append(f"| {LABEL[agent]} | {q['validator_errors']} | {q['sources_decided']}/60 | {q['targets_decided']}/42 | "
+-                   f"{q['checklist']['run']} | {q['checklist']['both']} | {q['checklist']['same_predicate']} | "
+-                   f"{len(q['checklist']['only_run'])} | {q['core']['run']} |")
++            q = r["quality"]
++            out.append(f"| {LABEL[agent]} | {q['validator_errors']} | {q['sources_decided']}/60 | {q['targets_decided']}/42 | "
++                       f"{q['checklist']['run']} | {q['checklist']['both']} | {q['checklist']['same_predicate']} | "
++                       f"{len(q['checklist']['only_run'])} | {q['core']['run']} |")
++    out += attempt_sections(data, its)
++    out += split_sections(data, its)
+     md = "\n".join(out) + "\n"
+     if a.out:
+         open(a.out, "w", encoding="utf-8").write(md)
+     else:
+         sys.stdout.write(md)
++    return 0
+ 
+ 
+ def main(argv=None):
+@@ -243,18 +618,27 @@ def main(argv=None):
+     c.add_argument("--runs", required=True)
+     c.add_argument("--logs", required=True)
+     c.add_argument("--meta", action="store_true")
++    rs = sub.add_parser("rescore")
++    rs.add_argument("--iteration", type=int, required=True)
++    rs.add_argument("--runs", required=True)
+     r = sub.add_parser("render")
+-    for p in (c, r):
+-        p.add_argument("--json", default="skill-eval/blind-test/benchmark.json")
++    for p in (c, rs):
++        p.add_argument("--attempt", type=int, default=1)
++        p.add_argument("--refs", help="comma-separated reference versions, e.g. 1.4.2,1.4.3")
++        p.add_argument("--split", help="split.tsv (make_split.py), or V=FILE per reference")
++        p.add_argument("--exposure", help="V=FILE per reference: pairs whose decision the brief or skill gives away")
++        p.add_argument("--agents", help="comma-separated agents to collect or rescore (default: all); others stay as they are")
+     r.add_argument("--out")
+     q = sub.add_parser("requests")
+     q.add_argument("--iteration", type=int, required=True)
+     q.add_argument("--agent", required=True, choices=AGENTS)
+     q.add_argument("--session", required=True)
+-    q.add_argument("--json", default="skill-eval/blind-test/benchmark.json")
++    q.add_argument("--attempt", type=int, default=1)
++    for p in (c, rs, r, q):
++        p.add_argument("--json", default="skill-eval/blind-test/benchmark.json")
+     a = ap.parse_args(argv)
+-    {"collect": collect, "render": render, "requests": set_requests}[a.cmd](a)
++    return {"collect": collect, "rescore": rescore, "render": render, "requests": set_requests}[a.cmd](a)
+ 
+ 
+ if __name__ == "__main__":
+-    main()
++    sys.exit(main())
+diff --git a/skill-eval/blind-test/test_benchmark.py b/skill-eval/blind-test/test_benchmark.py
+index 6c49651..8b594eb 100644
+--- a/skill-eval/blind-test/test_benchmark.py
++++ b/skill-eval/blind-test/test_benchmark.py
+@@ -1,11 +1,17 @@
+ """Tests for the model-request counts in benchmark.py. Run from the repository root:
+ python3 -I skill-eval/blind-test/test_benchmark.py
+ """
+-import json, os, sys, tempfile, unittest
++import json, os, shutil, subprocess, sys, tempfile, unittest
+ 
+ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ import benchmark as B  # noqa: E402
+ 
++HERE = os.path.dirname(os.path.abspath(__file__))
++SPLIT = os.path.join(HERE, "split.tsv")
++ITER3 = os.path.join(HERE, "runs", "iteration-3", "sonnet")
++REFS = ["1.4.2", "1.4.3"]
++COLS = ["subject_id", "subject_label", "predicate_id", "object_id", "object_label"]
++
+ 
+ def write(lines):
+     f = tempfile.NamedTemporaryFile("w", suffix=".jsonl", delete=False, encoding="utf-8")
+@@ -57,5 +63,429 @@ class Requests(unittest.TestCase):
+         self.assertIsNone(B.requests(log))
+ 
+ 
++def tmpdir(case):
++    d = tempfile.mkdtemp(prefix="bench-test-")
++    case.addCleanup(shutil.rmtree, d, True)
++    return d
++
++
++def sssom(path, rows):
++    """rows: (property, ERC000053 field label, predicate)."""
++    with open(path, "w", encoding="utf-8") as f:
++        f.write("\t".join(COLS) + "\n")
++        for p, o, pred in rows:
++            f.write("\t".join([f"x:{p}", p, pred, f"ERC000053:{o}", o]) + "\n")
++
++
++def split_pairs():
++    return sorted(B.M.read_split(SPLIT))
++
++
++def run_main(*argv):
++    return subprocess.run([sys.executable, "-I", os.path.join(HERE, "benchmark.py"), *argv],
++                          capture_output=True, text=True, cwd=B.C.ROOT)
++
++
++def make_attempt_tree(case, statuses):
++    """runs/attempt-K/sonnet (copy of an iteration-3 run) + logs/attempt-K/sonnet.jsonl; returns (root, runs, logs)."""
++    root = tmpdir(case)
++    for k, st in enumerate(statuses, 1):
++        run = os.path.join(root, "runs", f"attempt-{k}", "sonnet")
++        shutil.copytree(ITER3, run)
++        if st:
++            with open(os.path.join(run, "RUN.meta"), "w") as f:
++                f.write(f"status={st}\nattempt={k}\n")
++        logd = os.path.join(root, "logs", f"attempt-{k}")
++        os.makedirs(logd)
++        with open(os.path.join(logd, "sonnet.jsonl"), "w") as f:
++            f.write(json.dumps({"type": "result", "total_cost_usd": 0.5 * k,
++                                "usage": {"input_tokens": 10 * k, "output_tokens": 5}}) + "\n")
++        with open(os.path.join(logd, "sonnet.meta"), "w") as f:
++            f.write(f"start=100\nend={100 + 60 * k}\nexit=0\n")
++    return root
++
++
++def collect_args(root, k, js, split=SPLIT, refs="1.4.2,1.4.3", iteration="4"):
++    return ["collect", "--iteration", iteration, "--attempt", str(k), "--runs", os.path.join(root, "runs", f"attempt-{k}"),
++            "--logs", os.path.join(root, "logs", f"attempt-{k}"), "--meta", "--refs", refs, "--split", split, "--json", js]
++
++
++class Scoring(unittest.TestCase):
++    def test_split_recall_counts(self):
++        rp = {("a", "f1"): "skos:exactMatch", ("a", "f2"): "skos:exactMatch", ("b", "f3"): "skos:narrowMatch",
++              ("c", "f4"): "skos:relatedMatch", ("d", "f5"): "skos:exactMatch"}
++        half = {("a", "f1"): "train", ("a", "f2"): "train", ("b", "f3"): "train", ("c", "f4"): "heldout",
++                ("d", "f5"): "heldout"}
++        gp = {("a", "f1"): "skos:exactMatch", ("b", "f3"): "skos:exactMatch", ("c", "f4"): "skos:relatedMatch",
++              ("x", "f9"): "skos:exactMatch"}
++        s = B.split_scores(rp, gp, half)
++        self.assertEqual((s["pairs"], s["n_ref"]), (4, 5))
++        self.assertEqual(s["precision"], 0.75)
++        self.assertEqual(s["recall"], 0.6)
++        self.assertEqual(s["agreement"], 0.667)
++        self.assertEqual(s["train"], {"recall": 0.667, "agreement": 0.5, "n_ref": 3, "n_shared": 2})
++        self.assertEqual(s["heldout"], {"recall": 0.5, "agreement": 1.0, "n_ref": 2, "n_shared": 1})
++        self.assertEqual(s["extra_pairs"], [["x", "f9"]])
++
++    def test_extra_pair_not_in_any_half(self):
++        rp = {("a", "f1"): "skos:exactMatch"}
++        s = B.split_scores(rp, {("a", "f1"): "skos:exactMatch", ("z", "f2"): "skos:exactMatch"}, {("a", "f1"): "train"})
++        self.assertEqual(s["precision"], 0.5)
++        self.assertEqual(s["extra_pairs"], [["z", "f2"]])
++        self.assertEqual(s["train"]["n_ref"], 1)
++        self.assertEqual(s["heldout"]["n_ref"], 0)
++        self.assertIsNone(s["heldout"]["recall"])
++        self.assertEqual(s["heldout"]["n_shared"], 0)
++
++    def test_unknown_target_counted_and_listed(self):
++        d = tmpdir(self)
++        sssom(os.path.join(d, "a.sssom.tsv"), [("identifier", "no such field", "skos:exactMatch")] +
++              [(p, f, "skos:exactMatch") for p, f in split_pairs()[:2]])
++        refs = B.load_refs(["1.4.3"], SPLIT)
++        r = B.score_run(d, refs)["1.4.3"]
++        self.assertEqual(r["unresolved"], ["?no such field"])
++        self.assertIn(["identifier", "?no such field"], r["extra_pairs"])
++        self.assertEqual(r["pairs"], 3)
++        self.assertEqual(r["precision"], round(2 / 3, 3))
++
++    def test_split_mismatch_exits_2(self):
++        d = tmpdir(self)
++        lines = open(SPLIT, encoding="utf-8").read().split("\n")
++        bad = os.path.join(d, "split.tsv")
++        open(bad, "w", encoding="utf-8").write("\n".join(lines[:-3]) + "\n")       # drops pairs
++        dup = os.path.join(d, "dup.tsv")
++        open(dup, "w", encoding="utf-8").write("\n".join(lines).rstrip("\n") + "\n" + lines[5] + "\n")
++        js = os.path.join(d, "b.json")
++        for sp in (bad, dup):
++            p = run_main(*collect_args(d, 1, js, split=sp))
++            self.assertEqual(p.returncode, 2, p.stderr)
++            self.assertIn("split", p.stderr)
++            self.assertFalse(os.path.exists(js))
++
++
++class Collect(unittest.TestCase):
++    def test_end_to_end_three_attempts(self):
++        root = make_attempt_tree(self, ["ok", "failed", "ok"])
++        js = os.path.join(root, "b.json")
++        for k in (1, 2, 3):
++            p = run_main(*collect_args(root, k, js))
++            self.assertEqual(p.returncode, 0, p.stderr)
++        data = json.load(open(js))["4"]
++        mine = sorted(k for k in data if k.startswith("sonnet"))
++        self.assertEqual(mine, ["sonnet", "sonnet@2", "sonnet@3"])
++        self.assertEqual([data[k]["status"] for k in mine], ["ok", "failed", "ok"])
++        self.assertEqual({data[k]["status"] for k in data if not k.startswith("sonnet")}, {"missing"})
++        e = data["sonnet@3"]
++        self.assertEqual((e["attempt"], e["seconds"]), (3, 180))
++        self.assertEqual(sorted(e["by_ref"]), REFS)
++        br = e["by_ref"]["1.4.3"]
++        self.assertEqual(br["n_ref"], 35)
++        self.assertEqual(br["train"]["n_ref"] + br["heldout"]["n_ref"], 35)
++        out = os.path.join(root, "t.md")
++        self.assertEqual(run_main("render", "--json", js, "--out", out).returncode, 0)
++        md = open(out, encoding="utf-8").read()
++        self.assertIn("mean ±", md)
++        self.assertIn("failed", md)
++        self.assertIn("Split", md)
++
++    def test_missing_attempt_reported(self):
++        root = make_attempt_tree(self, ["ok"])
++        shutil.rmtree(os.path.join(root, "runs", "attempt-1", "sonnet"))
++        os.makedirs(os.path.join(root, "runs", "attempt-1", "other"))
++        js = os.path.join(root, "b.json")
++        self.assertEqual(run_main(*collect_args(root, 1, js)).returncode, 0)
++        e = json.load(open(js))["4"]["sonnet"]
++        self.assertEqual((e["status"], e["attempt"]), ("missing", 1))
++        out = os.path.join(root, "t.md")
++        self.assertEqual(run_main("render", "--json", js, "--out", out).returncode, 0)
++        self.assertIn("missing", open(out, encoding="utf-8").read())
++
++    def test_rescore_without_logs(self):
++        root = make_attempt_tree(self, ["ok"])
++        js = os.path.join(root, "b.json")
++        old = {"seconds": 77, "exit": 0, "tool_calls": 9, "outside_paths": [], "risky": [], "requests": 4,
++               "tokens": {"input": 1, "cached_input": 0, "output": 2, "reasoning": 0, "cost_usd": 1.25}, "quality": {}}
++        json.dump({"3": {"sonnet": old}}, open(js, "w"))
++        p = run_main("rescore", "--iteration", "3", "--runs", os.path.join(root, "runs", "attempt-1"),
++                     "--refs", "1.4.2,1.4.3", "--split", SPLIT, "--json", js)
++        self.assertEqual(p.returncode, 0, p.stderr)
++        e = json.load(open(js))["3"]["sonnet"]
++        for k in ("seconds", "exit", "tool_calls", "requests", "tokens", "outside_paths", "risky"):
++            self.assertEqual(e[k], old[k])
++        self.assertNotIn("attempt", e)
++        self.assertEqual(sorted(e["by_ref"]), REFS)
++        self.assertIn("checklist", e["quality"])
++
++
++class AuthorModel(unittest.TestCase):
++    """opus (the author model) is a known agent, labelled as not comparable, and never reported missing."""
++    def _with_opus(self):
++        root = make_attempt_tree(self, ["ok"])
++        shutil.copytree(os.path.join(root, "runs", "attempt-1", "sonnet"), os.path.join(root, "runs", "attempt-1", "opus"))
++        for ext in (".jsonl", ".meta"):
++            shutil.copy(os.path.join(root, "logs", "attempt-1", "sonnet" + ext), os.path.join(root, "logs", "attempt-1", "opus" + ext))
++        return root
++
++    def test_opus_is_an_agent_but_not_compared(self):
++        self.assertIn("opus", B.AGENTS)
++        self.assertEqual(B.COMPARED, ["sonnet", "codex", "pi-qwen", "pi-deepseek"])
++        self.assertIn("not comparable", B.LABEL["opus"])
++
++    def test_collect_only_selected_agents_leaves_others(self):
++        root = self._with_opus()
++        js = os.path.join(root, "b.json")
++        self.assertEqual(run_main(*collect_args(root, 1, js), "--agents", "sonnet").returncode, 0)
++        before = json.load(open(js))["4"]["sonnet"]
++        p = run_main(*collect_args(root, 1, js), "--agents", "opus")
++        self.assertEqual(p.returncode, 0, p.stderr)
++        data = json.load(open(js))["4"]
++        self.assertEqual(sorted(data), ["opus", "sonnet"])
++        self.assertEqual(data["sonnet"], before)
++        self.assertEqual(data["opus"]["status"], "ok")
++        out = os.path.join(root, "t.md")
++        self.assertEqual(run_main("render", "--json", js, "--out", out).returncode, 0)
++        self.assertIn("Opus (author model, not comparable)", open(out, encoding="utf-8").read())
++
++    def test_absent_opus_is_not_missing(self):
++        root = make_attempt_tree(self, ["ok"])
++        js = os.path.join(root, "b.json")
++        self.assertEqual(run_main(*collect_args(root, 1, js)).returncode, 0)
++        data = json.load(open(js))["4"]
++        self.assertNotIn("opus", data)
++        self.assertEqual(data["codex"]["status"], "missing")
++
++    def test_rescore_only_selected_agents(self):
++        root = self._with_opus()
++        js = os.path.join(root, "b.json")
++        self.assertEqual(run_main(*collect_args(root, 1, js)).returncode, 0)
++        data = json.load(open(js))
++        data["4"]["sonnet"]["by_ref"] = "untouched"
++        json.dump(data, open(js, "w"))
++        p = run_main("rescore", "--iteration", "4", "--runs", os.path.join(root, "runs", "attempt-1"), "--refs",
++                     "1.4.2,1.4.3", "--split", SPLIT, "--json", js, "--agents", "opus")
++        self.assertEqual(p.returncode, 0, p.stderr)
++        self.assertEqual(json.load(open(js))["4"]["sonnet"]["by_ref"], "untouched")
++
++
++class Render(unittest.TestCase):
++    def test_render_iterations_1_3_unchanged(self):
++        d = tmpdir(self)
++        out = os.path.join(d, "t.md")
++        B.main(["render", "--json", os.path.join(HERE, "benchmark.json"), "--out", out])
++        self.assertEqual(open(out, encoding="utf-8").read(),
++                         open(os.path.join(HERE, "benchmark_tables.md"), encoding="utf-8").read())
++
++    def test_mean_and_spread_of_attempts(self):
++        def entry(k, st, rec, secs):
++            br = {"pairs": 35, "precision": 1.0, "recall": rec, "agreement": 0.5, "n_ref": 35, "extra_pairs": [],
++                  "unresolved": [], "train": {"recall": rec, "agreement": 0.5, "n_ref": 21, "n_shared": 10},
++                  "heldout": {"recall": rec, "agreement": 0.5, "n_ref": 14, "n_shared": 7}}
++            return {"attempt": k, "status": st, "seconds": secs, "exit": 0, "tool_calls": 10, "outside_paths": [],
++                    "risky": [], "requests": None, "quality": {}, "by_ref": {"1.4.3": br},
++                    "tokens": {"input": 1000, "cached_input": 0, "output": 10, "reasoning": 0, "cost_usd": 1.0}}
++        d = tmpdir(self)
++        js, out = os.path.join(d, "b.json"), os.path.join(d, "t.md")
++        data = {"4": {"sonnet": entry(1, "ok", 0.6, 60), "sonnet@2": entry(2, "ok", 0.8, 120),
++                      "sonnet@3": entry(3, "failed", 0.1, 600)}}
++        json.dump(data, open(js, "w"))
++        B.main(["render", "--json", js, "--out", out])
++        md = open(out, encoding="utf-8").read()
++        mean = [l for l in md.split("\n") if l.startswith("| mean")]
++        self.assertEqual(len(mean), 1)
++        self.assertIn("70 %", mean[0])           # mean of 60 and 80 only, the failed attempt is left out
++        self.assertIn("(60–80 %)", mean[0])
++        self.assertIn("1 of 3", md)
++
++    def test_mixed_old_new_json_renders(self):
++        d = tmpdir(self)
++        data = json.load(open(os.path.join(HERE, "benchmark.json")))
++        new = json.loads(json.dumps(data["3"]["sonnet"]))
++        new.update({"status": "ok", "attempt": 1, "by_ref": {"1.4.3": {
++            "pairs": 30, "precision": 0.9, "recall": 0.8, "agreement": 0.7, "n_ref": 35, "extra_pairs": [],
++            "unresolved": [], "train": {"recall": 0.8, "agreement": 0.7, "n_ref": 21, "n_shared": 17},
++            "heldout": {"recall": 0.8, "agreement": 0.7, "n_ref": 14, "n_shared": 11}}}})
++        data["4"] = {"sonnet": new}
++        data["2"]["sonnet"]["by_ref"] = new["by_ref"]           # an old iteration after rescore
++        js, out = os.path.join(d, "b.json"), os.path.join(d, "t.md")
++        json.dump(data, open(js, "w"))
++        B.main(["render", "--json", js, "--out", out])
++        md = open(out, encoding="utf-8").read()
++        base = open(os.path.join(HERE, "benchmark_tables.md"), encoding="utf-8").read()
++        self.assertTrue(md.startswith(base.split("### Iteration 3, all agents")[0].split("### Token usage")[0]))
++        self.assertIn("17/21", md)
++
++
++def split_for(case, version, train):
++    """A split of the reference snapshot `version` (make_split.py, seed 20261209) in a temp dir; returns its path."""
++    ref = os.path.join(B.C.ROOT, "mapping", "versions", version, "bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv")
++    out = os.path.join(tmpdir(case), f"split-{version}.tsv")
++    B.M.write_split(ref, 20261209, train, out)
++    return out
++
++
++def exposure(path, pairs, kind="pair"):
++    with open(path, "w", encoding="utf-8") as f:
++        f.write("# test exposure\nproperty\tfield\tkind\treason\n")
++        for p, o in pairs:
++            f.write(f"{p}\t{o}\t{kind}\tstated in the brief\n")
++    return path
++
++
++class PerReference(unittest.TestCase):
++    def test_split_per_reference(self):
++        d = tmpdir(self)
++        s150 = split_for(self, "1.5.0", 30)
++        refs = B.parse_refs("1.4.3,1.5.0", f"1.4.3={SPLIT},1.5.0={s150}", None)
++        self.assertEqual(refs["1.4.3"][2].keys(), refs["1.4.3"][3].keys())
++        self.assertEqual(len(refs["1.5.0"][2]), 50)
++        self.assertEqual(sum(h == "train" for h in refs["1.5.0"][3].values()), 30)
++
++    def test_single_split_still_applies_to_all_refs(self):
++        refs = B.parse_refs("1.4.2,1.4.3", SPLIT, None)
++        self.assertEqual(sorted(refs), ["1.4.2", "1.4.3"])
++
++    def test_split_missing_for_a_reference_exits_2(self):
++        d = tmpdir(self)
++        js = os.path.join(d, "b.json")
++        p = run_main(*collect_args(d, 1, js, split=f"1.4.3={SPLIT}", refs="1.4.3,1.5.0"))
++        self.assertEqual(p.returncode, 2, p.stderr)
++        self.assertIn("1.5.0", p.stderr)
++        self.assertFalse(os.path.exists(js))
++
++    def test_one_split_for_different_references_exits_2(self):
++        d = tmpdir(self)
++        js = os.path.join(d, "b.json")
++        p = run_main(*collect_args(d, 1, js, split=SPLIT, refs="1.4.3,1.5.0"))
++        self.assertEqual(p.returncode, 2, p.stderr)
++        self.assertIn("split", p.stderr)
++
++    def test_heldout_without_exposed_pairs(self):
++        rp = {("a", "f1"): "skos:exactMatch", ("c", "f4"): "skos:closeMatch", ("d", "f5"): "skos:exactMatch",
++              ("e", "f6"): "skos:narrowMatch"}
++        half = {("a", "f1"): "train", ("c", "f4"): "heldout", ("d", "f5"): "heldout", ("e", "f6"): "heldout"}
++        gp = {("c", "f4"): "skos:closeMatch", ("e", "f6"): "skos:closeMatch"}
++        s = B.split_scores(rp, gp, half, exposed={("c", "f4")})
++        self.assertEqual(s["heldout"], {"recall": 0.667, "agreement": 0.5, "n_ref": 3, "n_shared": 2})
++        self.assertEqual(s["heldout_unexposed"], {"recall": 0.5, "agreement": 0.0, "n_ref": 2, "n_shared": 1})
++        self.assertEqual(s["exposed"], [["c", "f4", "pair"]])
++        self.assertNotIn("heldout_unexposed", B.split_scores(rp, gp, half))
++
++    def test_exposure_kinds_only_affect_their_measure(self):
++        rp = {("c", "f4"): "skos:closeMatch", ("d", "f5"): "skos:exactMatch", ("e", "f6"): "skos:narrowMatch"}
++        half = {k: "heldout" for k in rp}
++        gp = {("c", "f4"): "skos:closeMatch", ("d", "f5"): "skos:exactMatch", ("e", "f6"): "skos:closeMatch"}
++        # transfer: no effect on pairs or predicates; predicate: kept for recall, left out of agreement
++        s = B.split_scores(rp, gp, half, exposed={("c", "f4"): {"transfer"}, ("d", "f5"): {"predicate"}})
++        self.assertEqual(s["heldout_unexposed"], {"recall": 1.0, "agreement": 0.5, "n_ref": 3, "n_shared": 3})
++        self.assertEqual(s["exposed"], [["c", "f4", "transfer"], ["d", "f5", "predicate"]])
++
++    def test_read_exposure_keeps_kinds(self):
++        d = tmpdir(self)
++        p0, p1 = split_pairs()[:2]
++        path = os.path.join(d, "ex.tsv")
++        with open(path, "w", encoding="utf-8") as f:
++            f.write("property\tfield\tkind\treason\n")
++            f.write(f"{p0[0]}\t{p0[1]}\tpair\tr\n{p0[0]}\t{p0[1]}\ttransfer\tr\n{p1[0]}\t{p1[1]}\ttransfer\tr\n")
++        ex = B.read_exposure(path, B.M.read_split(SPLIT))
++        self.assertEqual(ex, {tuple(p0): {"pair", "transfer"}, tuple(p1): {"transfer"}})
++
++    def test_exposure_pair_not_in_split_exits_2(self):
++        d = tmpdir(self)
++        ex = exposure(os.path.join(d, "ex.tsv"), [("noSuchProperty", "sex")])
++        with self.assertRaises(ValueError) as cm:
++            B.parse_refs("1.4.3", SPLIT, f"1.4.3={ex}")
++        self.assertIn("noSuchProperty", str(cm.exception))
++
++    def test_exposure_bad_kind_exits_2(self):
++        d = tmpdir(self)
++        ex = exposure(os.path.join(d, "ex.tsv"), [split_pairs()[0]], kind="maybe")
++        with self.assertRaises(ValueError):
++            B.parse_refs("1.4.3", SPLIT, f"1.4.3={ex}")
++
++    def test_collect_with_exposure_and_render(self):
++        root = make_attempt_tree(self, ["ok"])
++        js = os.path.join(root, "b.json")
++        held = [k for k, h in B.M.read_split(SPLIT).items() if h == "heldout"][:2]
++        ex = exposure(os.path.join(root, "ex.tsv"), held)
++        p = run_main(*collect_args(root, 1, js, refs="1.4.3"), "--exposure", f"1.4.3={ex}")
++        self.assertEqual(p.returncode, 0, p.stderr)
++        b = json.load(open(js))["4"]["sonnet"]["by_ref"]["1.4.3"]
++        self.assertEqual(b["heldout_unexposed"]["n_ref"], b["heldout"]["n_ref"] - 2)
++        out = os.path.join(root, "t.md")
++        p = run_main("render", "--json", js, "--out", out)
++        self.assertEqual(p.returncode, 0, p.stderr)
++        md = open(out, encoding="utf-8").read()
++        self.assertIn("Heldout recall without exposed", md)
++        n = b["heldout_unexposed"]
++        self.assertIn(f"({n['n_shared']}/{n['n_ref']})", md)
++
++
++class Iteration6(unittest.TestCase):
++    """Iteration 6: its own exposure list, value_transformation length, token cells; iterations 1-5 render as before."""
++    def test_quality_mean_value_transformation_length(self):
++        d = tmpdir(self)
++        with open(os.path.join(d, "run.sssom.tsv"), "w", encoding="utf-8") as f:
++            f.write("\t".join(COLS + ["value_transformation"]) + "\n")
++            for p, o, vt in [("sex", "sex", "abcd"), ("dateCollected", "collection date", "ab"),
++                             ("name", None, "xxxxxxxxxx")]:
++                oid, ol = (f"ERC000053:{o}", o) if o else ("sssom:NoTermFound", "")
++                f.write("\t".join([f"x:{p}", p, "skos:exactMatch", oid, ol, vt]) + "\n")
++        q = B.quality(d)
++        self.assertEqual(q["vt_mean_len"], 3.0)           # positive checklist rows only
++        self.assertEqual(q["vt_rows"], 2)
++
++    def _entry(self, k, vt, tokens=(1000, 10)):
++        br = {"pairs": 50, "precision": 0.9, "recall": 0.8, "agreement": 0.95, "n_ref": 53, "extra_pairs": [],
++              "unresolved": [], "train": {"recall": 0.8, "agreement": 1.0, "n_ref": 32, "n_shared": 25},
++              "heldout": {"recall": 0.8, "agreement": 0.9, "n_ref": 21, "n_shared": 17}}
++        return {"attempt": k, "status": "ok", "seconds": 600, "exit": 0, "tool_calls": 10, "outside_paths": [],
++                "risky": [], "requests": None, "quality": {"vt_mean_len": vt, "vt_rows": 50}, "by_ref": {"1.7.0": br},
++                "tokens": {"input": tokens[0], "cached_input": 0, "output": tokens[1], "reasoning": 0, "cost_usd": None}}
++
++    def test_render_iteration6_cost_columns_only_for_6(self):
++        d = tmpdir(self)
++        js, out = os.path.join(d, "b.json"), os.path.join(d, "t.md")
++        old = self._entry(1, 99.0)
++        old["by_ref"] = {"1.6.1": old.pop("by_ref")["1.7.0"]}
++        data = {"5": {"codex": old},
++                "6": {"codex": self._entry(1, 120.5), "codex@2": self._entry(2, 80.5, tokens=(0, 0)),
++                      "opus": self._entry(1, 300.0)}}
++        json.dump(data, open(js, "w"))
++        B.main(["render", "--json", js, "--out", out])
++        md = open(out, encoding="utf-8").read()
++        sec5 = md.split("iteration 5, attempts")[1].split("###")[0]
++        sec6 = md.split("Codex + gpt-6.2-sol, iteration 6, attempts")[1].split("###")[0]
++        self.assertNotIn("value_transformation", sec5)
++        self.assertIn("Mean value_transformation length (chars)", sec6)
++        self.assertIn("| 120.5 |", sec6)
++        self.assertIn("not logged", sec6)                  # zero tokens: the log had no usage events
++        self.assertIn("100.5 ± 28.3 (80.5–120.5)", sec6)   # mean line over both ok attempts
++        self.assertIn("Claude Code + Opus (author model, not comparable), iteration 6", md)
++
++    def _collect(self, iteration, ex_name, with_exposure=True):
++        root = make_attempt_tree(self, ["ok"])
++        js = os.path.join(root, "b.json")
++        held = [k for k, h in B.M.read_split(SPLIT).items() if h == "heldout"][:1]
++        ex = exposure(os.path.join(root, ex_name), held)
++        extra = ["--exposure", f"1.4.3={ex}"] if with_exposure else []
++        return run_main(*collect_args(root, 1, js, refs="1.4.3", iteration=iteration), *extra)
++
++    def test_iteration6_uses_exposure_1_7_0(self):
++        self.assertEqual(self._collect("6", "exposure-1.7.0.tsv").returncode, 0)
++        p = self._collect("6", "exposure-1.6.0.tsv")
++        self.assertEqual(p.returncode, 2)
++        self.assertIn("exposure-1.7.0.tsv", p.stderr)
++        p = self._collect("6", "exposure-1.7.0.tsv", with_exposure=False)
++        self.assertEqual(p.returncode, 2)
++        self.assertIn("exposure-1.7.0.tsv", p.stderr)
++
++    def test_iterations_4_5_keep_exposure_1_6_0(self):
++        self.assertEqual(self._collect("5", "exposure-1.6.0.tsv").returncode, 0)
++        p = self._collect("5", "exposure-1.7.0.tsv")
++        self.assertEqual(p.returncode, 2)
++        self.assertIn("exposure-1.6.0.tsv", p.stderr)
++        self.assertEqual(self._collect("4", "exposure-1.7.0.tsv").returncode, 2)
++
++
+ if __name__ == "__main__":
+     unittest.main()

@@ -1,0 +1,31 @@
+{
+  "id": "R07",
+  "pattern": "ordered-path",
+  "note": "GeoShape line without confirmation of the point order; ToLID without issuer; impossible calendar date.",
+  "record": {
+    "@context": "https://schema.org/",
+    "@type": "BioSample",
+    "@id": "https://example.org/samples/R07",
+    "name": "Copepod, second tow",
+    "dateCollected": "2025-02-31",
+    "identifier": {
+      "@type": "PropertyValue",
+      "propertyID": "ToLID",
+      "value": "qcCalFinm3"
+    },
+    "locationOfOrigin": {
+      "@type": "Place",
+      "geo": {
+        "@type": "GeoShape",
+        "line": "54.1234,7.8912 54.1567,7.9345 54.2011,8.0123"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "Germany",
+        "addressRegion": "Schleswig-Holstein",
+        "addressLocality": "Helgoland"
+      }
+    }
+  },
+  "confirmed": {}
+}

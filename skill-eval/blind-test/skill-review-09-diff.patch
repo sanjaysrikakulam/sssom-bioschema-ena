@@ -1,0 +1,314 @@
+diff -ruN -x __pycache__ a/.claude/skills/sssom-crosswalk-mapping/SKILL.md b/.claude/skills/sssom-crosswalk-mapping/SKILL.md
+--- a/.claude/skills/sssom-crosswalk-mapping/SKILL.md
++++ b/.claude/skills/sssom-crosswalk-mapping/SKILL.md
+@@ -93,7 +93,7 @@
+   | Question | Default when nobody can be asked |
+   |---|---|
+   | Strictness level: 1 loose (term name + definition), 2 standard (plus value types), 3 strict (plus event, purpose, units, patterns, value lists); suggest starting loose. Levels: rubric, "Strictness levels". Record it also in the note to Pre-mapping C18 (the dropdown for the semantic terms used) and in the set header comment. | level 3 |
+-  | Conditional rows: "Choose whether to assert eligible rows whose source definition does not establish the target kind, role, referent or event (a selector). Rows the definitions support stay under either choice, with the confirmation they need." (rubric, "Conditional rows"; where a confirmation is written: "Decide each row", step 3) | your call, recorded |
++  | Conditional rows: "Choose whether to assert eligible rows whose source definition does not establish the target kind, role, referent or event (a selector). Rows the definitions support stay under either choice, with the confirmation they need." "Assert" includes writing the project conventions such rows need (rubric, "Conditional rows"; where a confirmation is written: "Decide each row", step 3) | your call, recorded |
+   | Target scope: the target field list is often one part of a larger submission object (for an ENA checklist, some sample fields such as the organism live in the ENA sample object, listed in `assets/ena_sample_core_fields.tsv`). Map that part as a second set? | build it, unless the task bounds the target to the field list; if bounded, the no-match comments say where such values go |
+   | Weighting (e.g. inherited properties × 0.75) | none (`inherited_weight: 1`) |
+   | Reviewers (people) | none named yet: the review is recorded as pending (0 of 2) |
+@@ -102,7 +102,7 @@
+   | Install the reference validator sssom-py if neither `.venv/bin/sssom --version` nor `sssom --version` runs (`bash "$S/setup_sssom_py.sh"`: a local `.venv`, pinned by `assets/requirements-sssom-py.txt`)? | go on with `validate_sssom.py` only, and say so |
+ 
+ - Write the protocol decisions down: the answers above, predicate set, direction (always source → target), and
+-  who curates.
++  who curates. Project conventions rows rely on (key contracts, event rules) go in `protocol/conventions.md`.
+ - **Gate:** the Pre-mapping answers in `protocol/checklist_answers.yaml` pass `fill_checklist.py --check-only`
+   (details in `references/process.md`). Every `deferred` or `other` answer needs a note saying who decides.
+ 
+@@ -110,7 +110,8 @@
+ - Extract both sides into inventory TSVs (`references/inventory_format.md`). Keep identifiers exactly as the
+   source declares them. When the page, the JSON-LD and real-world markup disagree (http vs https, draft namespace
+   vs schema.org), record all three forms rather than "fixing" them. The builder writes these differences into
+-  row comments.
++  row comments. The declared range is the machine-readable one (JSON-LD); a type that only the page lists stays
++  in the inventory (`ranges_html`, `range_conflict`) and is still followed in phase 3.
+ - When the user scopes the mapping to a subset (e.g. "these 10 properties"), extract the full inventory to
+   `inventory/source_properties.all.tsv`, then keep only the in-scope rows in `source_properties.tsv` (same
+   columns) and record the scope in `use_case.md`. Coverage then means the subset, not the whole type.
+@@ -120,7 +121,9 @@
+ - Fill `mapping/curation.<set>.tsv` from `assets/curation.template.tsv`: **one row per subject–object pair**,
+   and every entity on both sides decided. Read each source definition and range, and each target description,
+   unit, regex and value list, before choosing anything. The inventory gives only the number of allowed values
+-  (`n_values`); read the values themselves in the target definition. Use
++  (`n_values`); read the values themselves in the target definition. Before you call a target field unsourced,
++  follow every type a property's range allows, through each nested type's properties, down to the values (like
++  the `offers → priceSpecification → priceCurrency` path in phase 1). Use
+   `references/predicate_and_confidence_rubric.md`: run its referent check before any positive row, decide each
+   row with its ordered questions ("Decide each row"), do the external pass, and run its check on every positive
+   `exactMatch` and `closeMatch` row before you build.
+@@ -131,8 +134,9 @@
+   file (e.g. `docs/converter-notes.md`), outside the mapping and not reviewed. The `comment` is the curation
+   rationale: why the correspondence holds. The builder exports `value_transformation`, `disposition`,
+   `combination` and `base_confidence` as declared SSSOM extension slots.
+-  Every unmapped entity gets a no-match row with a reason; unmapped target fields are `external` or `gap`
+-  (rubric, "Dispositions").
++  Every unmapped entity gets a no-match row with a reason: predicate `skos:exactMatch`, the missing side
++  `sssom:NoTermFound` (the builder refuses any other predicate there); unmapped target fields are `external` or
++  `gap` (rubric, "Dispositions", after the external-pass checklist in "Conditional rows").
+ - When a target lies outside the main target, such as ENA core sample fields outside a checklist, put it in a
+   **separate set** with its own config and `require_subject_coverage: false` (the main set already decides every
+   source property). `object_source` is a propagatable slot, so mixing targets in one set breaks it.
+@@ -148,8 +152,11 @@
+   or `license` with a default before validating, so only `validate_sssom.py` catches those. TODO-placeholder warnings and RDA FAIR
+   minimum-metadata warnings for a missing author or reviewer are expected until a human signs. Snapshot with
+   `python3 -I "$S/snapshot.py" --dest mapping/versions/<v> --config … --extra mapping/coverage_report.md --extra mapping/worked_example.md
+-  --extra protocol/checklist_answers.yaml` (add `--extra mapping/test_records.tsv` if that file exists, and
+-  `--extra review/review_record.md` once that record exists).
++  --extra protocol/checklist_answers.yaml` (add `--extra` for every project document a row cites, such as
++  `protocol/conventions.md` or converter notes, but not pinned sources; `mapping/test_records.tsv` if it exists;
++  `review/review_record.md` once it exists). Extras land flat in the snapshot folder by file name (two different
++  files with one name are refused).
++  `snapshot.py` copies only; the rebuild check is yours ("Before you report done").
+ 
+ ### 4. Review (two independent assessments)
+ - The finished SSSOM file goes to the human reviewers the owner named; the GBH2026 guide asks for two independent
+@@ -173,15 +180,19 @@
+ 
+ ### 5. Hosting and maintenance
+ Record what has happened, not what you hope will happen. If nothing is published yet, mark those cells
+-`deferred` with a note saying who decides. Generate the workbook and `protocol.md` from the final answers with
++`deferred` with a note saying who decides. People and dates with no named person: `references/checklist_questions.md`. Generate the workbook and `protocol.md` from the final answers with
+ `fill_checklist.py`; the filled workbook goes to `protocol/` (it is an output, not a source: `manifest.py add`
+ refuses files outside the manifest's folder).
+ 
+ ## Before you report done
+ - Copy the latest snapshot to a temp dir, rebuild there from its own config; the output must be byte-identical (`cmp`).
+ - Validate each in-scope set (exit 0), check the manifest, regenerate the workbook and read it back.
++- Write the decisions to confirm (e.g. `protocol/owner_questions.md`; in a run nobody can answer, the same content
++  goes into the run notes). For each project convention and each call of yours: what was decided and why, with
++  sources; where to look (the row and the convention); and a question with background, a short example, lettered
++  options and your recommendation.
+ - Report: files, positive rows per predicate, status of each mandatory target field, open TODO placeholders
+-  (participant name, ORCID), the calls you made for the user, and the review status (provisional or final).
++  (participant name, ORCID), the decisions-to-confirm file, and the review status (provisional or final).
+ 
+ ## Pitfalls seen in practice
+ - Treating a purpose clause as a different event (it narrows only at level 3), or ignoring a real earlier event
+@@ -193,16 +204,18 @@
+   the check (rubric, "Definitions first").
+ - Typed identifier fields need a written key contract (e.g. which schema.org `PropertyValue.propertyID` value
+   feeds which target, with issuer and referent). Writing the contract makes the condition explicit; it does not
+-  make the convention established, so it doesn't raise the predicate or the score. An identifier of a related
++  make the convention established, so it doesn't raise the predicate; a key convention the project wrote itself
++  caps the score at 0.60 (rubric, "Selected values from generic carriers"). An identifier of a related
+   object (a parent record, an earlier edition's record) names a different object than the record, so the link must be
+   confirmed.
+ - Value-level rules in rows (date and regex checks, "truncate as needed", fractional seconds): they belong in the
+   optional converter notes, not in `value_transformation`.
+ - Forgetting the paired target fields: an "original" / earlier-event variant, or start/end variants. Decide
+   each one: a positive row says when a value selects it, a no-match row says what evidence is missing.
+-- Inventing role conventions (a role or link the source never names) to fill external fields. Keep them `external` and name the
+-  candidate in the comment. A candidate with a condition that can be stated and checked is different: the
+-  external pass asserts it or names it, per the owner's choice.
++- Inventing role conventions: asserting a role or relation that neither the record nor the submitter confirms
++  for this item. Keep such fields `external` or `gap` and name the candidate. A generic agent or link with a confirming
++  condition is not invented: under "assert" it is an eligible conditional row (rubric, "Generic roles and
++  relations").
+ - A header value for `subject_type` also types the `sssom:NoTermFound` sentinel. Put the type on rows instead.
+ - Extension slots, here `base_confidence`, need `extension_definitions` with **CURIE** `property` and `type_hint`.
+ - YAML turns bare `yes`/`no` into booleans. Quote dropdown answers.
+diff -ruN -x __pycache__ a/.claude/skills/sssom-crosswalk-mapping/references/checklist_questions.md b/.claude/skills/sssom-crosswalk-mapping/references/checklist_questions.md
+--- a/.claude/skills/sssom-crosswalk-mapping/references/checklist_questions.md
++++ b/.claude/skills/sssom-crosswalk-mapping/references/checklist_questions.md
+@@ -15,6 +15,14 @@
+ | Hosting | C2 approved output · C3 licence (CC (cretative commons), SPDX, other) · C4/C5 how protocol/use case shared · C6 feedback active · C7 uploader · C8 upload date | publishing |
+ | Maintenance | C2 feedback mechanism (github, mailing list, web form, no mechanism yet, no mechanism planned, other) · C3 commitment (no committment, short term (1-2 years), long term (2+ years), indefinitiely, other) · C4/C5 feedback mechanism clear / processed (yes/no/other) | maintenance |
+ 
++Top sheet notes: the sheet has one notes cell per row (column G). Key notes by answer cell as on the other sheets;
++`fill_checklist.py` writes all notes of one row into its G cell, one note as it is, several as `D2: … | E2: …`.
++
++People and dates when no person is named: for a phase that took place, the date it took place, and
++`TODO: participant name`, `TODO: institution`, `TODO: ORCID` (never invented; an AI tool may be named next to the
++TODO, e.g. in the role cell "mapping creator (AI-assisted)"); for a phase that has not happened, `"deferred"` with a
++note. The Mapping sheet's people cell (C6) and the Hosting uploader and date (C7, C8) follow the same rule.
++
+ Review sheet while the human reviews are pending: C3 names the reviewers (or `"deferred"` + note), and the notes
+ say "provisional (n of 2)"; an AI check counts as 0.
+ 
+diff -ruN -x __pycache__ a/.claude/skills/sssom-crosswalk-mapping/references/predicate_and_confidence_rubric.md b/.claude/skills/sssom-crosswalk-mapping/references/predicate_and_confidence_rubric.md
+--- a/.claude/skills/sssom-crosswalk-mapping/references/predicate_and_confidence_rubric.md
++++ b/.claude/skills/sssom-crosswalk-mapping/references/predicate_and_confidence_rubric.md
+@@ -11,9 +11,13 @@
+ - **Referent**: the entity, role and event a field's value is about.
+ - **Carrier**: a generic property that can hold many kinds of value (a generic identifier, a relation, a key/value
+   list).
+-- **Selector**: a key, type, role or event condition that picks, from a carrier or a broader property, the values
+-  the target asks for. It supplies meaning the source definition lacks; whether to assert such a row is the
+-  owner's choice ("Decide each row", step 3), and its row label follows "Dispositions".
++- **Selector**: a key, type, role, relation-kind or event condition that picks, from a carrier or a broader
++  property, the values the target asks for. It supplies meaning the source definition lacks; whether to assert
++  such a row is the owner's choice ("Decide each row", step 3), and its row label follows "Dispositions". It may
++  be declared by the source schema, a published namespace or a written project convention, or confirmed for the
++  value by the record or the submitter (the confirmation picks among values the record holds; a value the
++  submitter types in is submitter input). "No selector" means no condition that can be stated and checked at all,
++  not "the source schema declares no type".
+ - **Guard**: a check the record or the submitter can satisfy. When the definitions already map the value (right
+   event, right object, the value fits), the guard only confirms and the predicate stays; when it supplies meaning
+   the definitions lack, it acts as a selector (step 3).
+@@ -36,7 +40,9 @@
+   language the text is written in *for this edition*") or a wording difference that does not change what is recorded
+   ("title or name" vs "title") is not a scope difference. At level 3 it is.
+ - **A real difference in kind decides the predicate at every level:** a component of a structured value, a
+-  different event (an earlier loan, an earlier siting of a station), or a field that covers more or less.
++  different event (an earlier loan, an earlier siting of a station), or a field that covers more or less. "Covers"
++  means the scope of the concept, not the value formats a field accepts: a field that accepts more formats for the
++  same concept is not broader.
+ - **An `exactMatch` whose value types differ carries a note.** The `comment` starts "Level N exactMatch:" and
+   names the difference, and the `value_transformation` gives the conversion.
+ - **Conditions** make the row `conditional` (or `lookup` when the main path needs an external service:
+@@ -75,7 +81,9 @@
+ a value format or a required serialisation in the target is not added meaning. Writing a whole object as its own
+ name or label is test 2 (re-encoding the whole value), not a component. A target that is broader on the source's own
+ concept is test 4 even when its description adds exclusions (filter those values). Test 5 is for value sets where
+-each side has values the other lacks.
++each side has values the other lacks. Where two tests seem to apply, the first one wins. Tie example at level 2
++(weather stations): source "wind direction" in degrees → target "wind direction" in degrees or as a compass point:
++test 2 applies (same concept, degrees carry over), so the wider format menu never reaches test 4.
+ 
+ | # | Test | Predicate | Example (schema.org Dataset → DataCite 4) |
+ |---|---|---|---|
+@@ -99,19 +107,22 @@
+ recorded choice for conditional rows** ("Conditional rows" below): with "assert", write the row as described here;
+ with "external", the target stays `external` and the no-match comment names the carrier and the selector that would
+ pick the value. A selector is a key, type or role the source schema declares, a published identifier namespace (e.g.
+-`https://doi.org/`), or a written project convention. The base score follows the evidence for the selector:
++`https://doi.org/`), a written project convention, or a kind, role, relation or event that the record or the
++submitter confirms for the value. The base score follows the evidence for the selector:
+ - declared by the source schema, or a published namespace: score by the ordinary bands;
+ - a key or role convention written by this project (e.g. a `PropertyValue.propertyID` value that no one else
+   publishes) that supplies semantic evidence the mapping needs: cap at 0.60 ("Conditional rows"), because
+   nothing outside the project guarantees that data providers use it;
+-- no selector at all (untyped values): don't assert the row under either choice. The target gets a no-match row
+-  (`external` or `gap`, "Dispositions") that names the candidate.
++- no selector at all (no condition that can be stated and checked: no label, no convention, no confirmation):
++  don't assert the row under either choice. The target gets a no-match row (`external` or `gap`, "Dispositions")
++  that names the candidate.
+ A project-written key contract is allowed when the owner chose to assert selectors and the contract states kind,
+ issuer and referent (which label value feeds which field, who issues it, what it identifies); an arbitrary agreed
+ key name alone is transport ("Conditional rows"). Extracting a verified identifier of a published namespace from
+-a URL or text is selection (test 3); resolving it to a different value is a lookup (test 6). Targets that would
+-need an invented role or link get no positive row (`external` or `gap`, "Dispositions"): the convention is documented
+-in the no-match row, not asserted.
++a URL or text is selection (test 3); resolving it to a different value is a lookup (test 6). An invented role or
++link is one asserted with no per-record or submitter confirmation; such a target gets no positive row (`external` or
++`gap`, "Dispositions") and the candidate is named in the no-match row. A generic agent or link with a confirming
++condition is not invented: under "assert" it is an eligible conditional row ("Generic roles and relations").
+ 
+ ## Referent check: before any positive row
+ Run this on every candidate pair before writing a positive row of any predicate:
+@@ -137,8 +148,10 @@
+   reading (what the definition's own words say, not what is usual for typical records) and flag it as your call
+   in the row comment and the protocol. Example (library): source "the place where the copy is kept" → the literal
+   reading feeds the target's "current shelf location", not its "place of acquisition", even if most copies never
+-  moved. If a human-made crosswalk of the same two schemas exists, compare it with yours row by row and turn each
+-  difference into an owner question.
++  moved. This does not override "Earlier-event variants": when the target has both an ordinary and an
++  earlier-event field, the default reading goes to the ordinary field, and a documented earlier event goes to a
++  conditional earlier-event row. If a human-made crosswalk of the same two schemas exists, compare it with yours
++  row by row and turn each difference into an owner question.
+ 
+ ## Decide each row: the questions
+ Ask these in this order for every candidate (source property → target field). They apply the ordered tests
+@@ -200,15 +213,16 @@
+   variants").
+ - Name who checks: the record, the submitter, review, or a lookup. No condition that can be stated and checked
+   → no positive row; the target gets a no-match row, `external` when its value has a known outside origin, `gap` when
+-  that is unresolved ("Dispositions"), with the candidate named. Untyped values are never routed;
+-  self-references never count.
++  that is unresolved ("Dispositions"), with the candidate named. A value with no type label and no confirmation is
++  never routed by its shape; self-references never count.
+ 
+ **Step 4. Does a selector rest on a convention this project writes?** (which label value feeds which field, who
+ issues it, what it identifies.) Cap `base_confidence` at 0.60 when a selector convention the project writes
+ supplies semantic evidence the mapping needs (0.50 is typical when that convention is the only selector).
+-Validation, routing and combination rules score by the ordinary bands. Record the convention in the protocol
+-and cite it in the row. A selector published outside the project scores by the bands, typically 0.55–0.60 when
+-a per-value verification is still needed.
++Validation, routing and combination rules score by the ordinary bands. Record the convention in the protocol's
++conventions file and cite it in the row. A selector published outside the project scores by the bands, typically 0.55–0.60 when
++a per-value verification is still needed. Under "assert", a convention that is not written yet is not a reason
++for `external`: write it ("Conditional rows").
+ 
+ **Step 5. Combination.** First: is the value valid only together with another row (which may feed another field)?
+ → `joint`, partner named (step 1), even when it is the only row for its field. Otherwise one row → `alone`; several →
+@@ -224,7 +238,12 @@
+ ## Conditional rows
+ The owner's answer to the conditional-rows question (SKILL.md, phase 1) decides rows whose condition selects:
+ - **Assert**: each eligible selector row gets the predicate from the ordered tests, disposition per
+-  "Dispositions", the condition in `value_transformation`, the score per "Decide each row", steps 4 and 6.
++  "Dispositions", the condition in `value_transformation`, the score per "Decide each row", steps 4 and 6. You
++  write the project conventions these rows need: derive each from the target field's definition, the source's
++  generic carrier (e.g. its type-label slot) and, if pinned, the issuer's scheme; record it in the protocol's
++  conventions file; cap base at 0.60; list it as your own call in the decisions to confirm (SKILL.md, "Before
++  you report done"). A missing convention is never a reason for `external`; an agreed key name alone is still
++  transport ("Transport").
+ - **External** (don't assert): such targets stay `external`; the no-match comment names the candidate and its
+   condition.
+ Rows the definitions support (step 3, "confirms") keep their predicate under both choices. A target whose only
+@@ -267,8 +286,11 @@
+   - *Target side*: a generic free-text relation or role field on the target (a "related objects" note) does not
+     repeat a claim that has its own target field (a donor already in the donor field).
+ - **External pass.** After the first pass, list every target still `external` or `gap` with its candidate source
+-  properties. Re-evaluate each candidate with the full rubric (questions above). Keep `gap` while the origin of
+-  the value is unresolved. For each newly accepted candidate, remove the no-match rows its positive row
++  properties. Before keeping one, check each pattern: a component of a source value; a typed identifier from a
++  generic carrier; an earlier event of the same object; an ordered path (start/end); a role or relation with a
++  confirmation; a lookup through an external service. Follow every type each candidate's range allows, through
++  the nested types' properties, down to the values. Re-evaluate each candidate with the full rubric (questions
++  above). Keep `gap` while the origin of the value is unresolved. For each newly accepted candidate, remove the no-match rows its positive row
+   contradicts (the builder rejects a no-match row next to a positive row for the same entity) and recompute
+   combination and precedence. A generic key/value carrier stays a no-match row ("Transport").
+ 
+@@ -321,7 +343,10 @@
+   make the row `lookup`; the main path decides.
+ - No-match rows: `no-match` (source property without a target) · `external` (target field whose value has a
+   known origin outside the source, e.g. the submitter or another system) · `gap` (unresolved: nobody knows yet
+-  where the value comes from).
++  where the value comes from). Decide a target field in this order: a source path after the external-pass
++  checklist ("Conditional rows") → a positive row; none, and you can name where the value comes from → `external`
++  (a holdings form's "date received": the library's acquisitions system); none, and you cannot → `gap` (a station
++  form's "calibration certificate number" that no source or named system records).
+ - Disposition and predicate are independent: the predicate says how the meanings relate, the disposition what a
+   converter must do. A `closeMatch` can need a `lookup` (free text → a controlled list); an `exactMatch` can be
+   `conditional` (an event check).
+diff -ruN -x __pycache__ a/.claude/skills/sssom-crosswalk-mapping/references/process.md b/.claude/skills/sssom-crosswalk-mapping/references/process.md
+--- a/.claude/skills/sssom-crosswalk-mapping/references/process.md
++++ b/.claude/skills/sssom-crosswalk-mapping/references/process.md
+@@ -50,9 +50,12 @@
+ 6. `python3 -I $S/coverage_report.py --config mapping/set_config.main.yaml [--config …core.yaml] --example
+    mapping/worked_example.md --out mapping/coverage_report.md` (it links the example written in step 5).
+ 7. Snapshot: `python3 -I $S/snapshot.py --dest mapping/versions/<v> --config mapping/set_config.main.yaml [--config …]
+-   --extra mapping/coverage_report.md --extra mapping/worked_example.md --extra protocol/checklist_answers.yaml`;
++   --extra mapping/coverage_report.md --extra mapping/worked_example.md --extra protocol/checklist_answers.yaml`,
++   plus `--extra` for every project document a row cites (e.g. `protocol/conventions.md`; not pinned sources);
++   extras land flat in the snapshot folder by file name;
+    add `--extra mapping/test_records.tsv` if that file exists, and `--extra review/review_record.md` once that record exists (phase 4 writes it, as a pending record with zero reviews if none has happened yet). The snapshot's
+    config points `promote.review_record` back at the live record; the extra keeps a copy as it was at this version.
++   `snapshot.py` only copies: rebuild from the copy and `cmp` yourself (SKILL.md, "Before you report done").
+ 8. Fill the Mapping sheet (platform, people, date, time, output file).
+ 
+ ## Review
+diff -ruN -x __pycache__ a/.claude/skills/sssom-crosswalk-mapping/scripts/snapshot.py b/.claude/skills/sssom-crosswalk-mapping/scripts/snapshot.py
+--- a/.claude/skills/sssom-crosswalk-mapping/scripts/snapshot.py
++++ b/.claude/skills/sssom-crosswalk-mapping/scripts/snapshot.py
+@@ -3,12 +3,14 @@
+ 
+ For each set config: copies the built SSSOM file, the curation table and both inventories into DEST
+ (inventories under DEST/inventory/) and writes a copy of the config whose paths point at the copies (the SSSOM
+-schema is copied too, so the snapshot rebuilds on its own). Extra files (report, worked example, checklist answers) are copied as-is.
++schema is copied too, so the snapshot rebuilds on its own). Extra files (report, worked example, checklist answers,
++the conventions file the rows cite) are copied as-is, flat into DEST's top level (their folders are dropped).
+ Refuses to overwrite an existing snapshot directory. Files are stored by basename: two different files with the
+ same basename (two configs, or a config and an --extra) are an error; identical copies (same sha256) are shared.
+ If the snapshot fails midway, the half-written DEST (created by this run) is removed so a retry is possible.
+ 
+-Rebuild check: copy DEST to a temp dir, run build_sssom.py on the copied config, `cmp` with the snapshot TSV.
++This script does not rebuild or compare anything. Check by hand: copy DEST to a temp dir, run build_sssom.py on
++the copied config, `cmp` with the snapshot TSV.
+ 
+ CLI: snapshot.py --dest mapping/versions/1.1.0 --config mapping/set_config.main.yaml [--config ...] [--extra FILE ...]
+ """

@@ -1,0 +1,31 @@
+{
+  "id": "R06",
+  "pattern": "ordered-path",
+  "note": "GeoShape polygon (an area: no start or end); negative elevation confirmed as metres above MSL (tempting depth); collectionMethod that gives only transport conditions.",
+  "record": {
+    "@context": "https://schema.org/",
+    "@type": "BioSample",
+    "@id": "https://example.org/samples/R06",
+    "name": "Sediment-dwelling bivalve",
+    "dateCollected": "2025-07-03",
+    "locationOfOrigin": {
+      "@type": "Place",
+      "geo": {
+        "@type": "GeoShape",
+        "polygon": "54.10,7.90 54.20,7.90 54.20,8.00 54.10,7.90",
+        "elevation": -25
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "Germany",
+        "addressRegion": "Schleswig-Holstein",
+        "addressLocality": "Helgoland"
+      }
+    },
+    "collectionMethod": "kept on ice during transport"
+  },
+  "confirmed": {
+    "elevation_is_metres_above_mean_sea_level_at_sampling_site": true,
+    "line_point_order_is_sampling_order": true
+  }
+}

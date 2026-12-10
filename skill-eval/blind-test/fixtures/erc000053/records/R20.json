@@ -1,0 +1,38 @@
+{
+  "id": "R20",
+  "pattern": "relation",
+  "note": "isRelatedTo three linked items confirmed as voucher, proxy voucher and proxy biomaterial; the record's own collection identifier must not be used.",
+  "record": {
+    "@context": "https://schema.org/",
+    "@type": "BioSample",
+    "@id": "https://example.org/samples/R20",
+    "name": "Tissue sample, shrew",
+    "identifier": "NHMUK:010618299",
+    "isRelatedTo": [
+      {
+        "@type": "BioSample",
+        "name": "voucher specimen",
+        "identifier": "NHMUK:010618235"
+      },
+      {
+        "@type": "BioSample",
+        "name": "proxy voucher specimen",
+        "identifier": {
+          "@type": "PropertyValue",
+          "propertyID": "catalogNumber",
+          "value": "MNHN:ZA:2021-15"
+        }
+      },
+      {
+        "@type": "BioSample",
+        "name": "proxy tissue",
+        "identifier": "MNHN:ZA:2021-16"
+      }
+    ]
+  },
+  "confirmed": {
+    "specimen_voucher": "NHMUK:010618235 is the voucher specimen kept after sequencing",
+    "proxy_voucher": "MNHN:ZA:2021-15 is the proxy specimen used to make voucher material",
+    "proxy_biomaterial": "MNHN:ZA:2021-16 is the proxy material used to make voucher material"
+  }
+}

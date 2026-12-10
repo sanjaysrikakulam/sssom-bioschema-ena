@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Row-level diff of a blind run against the reference set 1.4.2, or of two runs, with the skill's compare_sets.py.
+"""Row-level diff of a blind run against the reference set (1.4.2 by default), or of two runs, with the skill's compare_sets.py.
 
 Agents mint their own identifiers, so both sides are first rewritten to the reference identifiers (matched by
 property name and ENA field name, as in compare_blind.py) and reduced to the decision columns: predicate,
@@ -9,7 +9,9 @@ keep their own object id.
 
 CLI (from the repository root):
   diff_runs.py OLD_DIR NEW_DIR --set checklist|core --out report.md [--old-name N] [--new-name N]
-  OLD_DIR / NEW_DIR: a run folder with *.sssom.tsv files, or the word "reference" for set 1.4.2.
+  OLD_DIR / NEW_DIR: a run folder with *.sssom.tsv files, the word "reference" (set 1.4.2) or
+  "reference@VERSION" (another snapshot in mapping/versions/). Identifiers are rewritten with the inventory of the
+  reference version named (the old side first); two run folders use 1.4.2.
 """
 import argparse, csv, glob, os, sys, tempfile
 
@@ -23,26 +25,37 @@ COLS = ["subject_id", "subject_label", "predicate_id", "object_id", "object_labe
         "disposition", "combination"]
 
 
-def id_maps():
-    src = {r["label"]: r["id"] for r in csv.DictReader(open(os.path.join(C.INV, "source_properties.tsv"),
+def ref_version(where):
+    """Version named by a side ('reference' -> 1.4.2, 'reference@V' -> V), or None for a run folder."""
+    if where == "reference":
+        return "1.4.2"
+    if where.startswith("reference@"):
+        return where[len("reference@"):]
+    return None
+
+
+def id_maps(version="1.4.2"):
+    INV = C.inv_dir(version)
+    src = {r["label"]: r["id"] for r in csv.DictReader(open(os.path.join(INV, "source_properties.tsv"),
                                                             encoding="utf-8"), delimiter="\t")}
     tgt = {}
     for fn, k in (("target_fields.tsv", "checklist"), ("ena_sample_core_fields.tsv", "core")):
-        for r in csv.DictReader(open(os.path.join(C.INV, fn), encoding="utf-8"), delimiter="\t"):
+        for r in csv.DictReader(open(os.path.join(INV, fn), encoding="utf-8"), delimiter="\t"):
             canon = r["label"] if k == "core" else C.local(r["id"]).replace("_", " ")
             tgt[canon] = (r["id"], r["label"], k)
     return src, tgt
 
 
 def rows_of(where):
-    files = C.REF if where == "reference" else sorted(
+    v = ref_version(where)
+    files = C.ref_paths(v) if v else sorted(
         p for p in glob.glob(os.path.join(where, "**", "*.sssom.tsv"), recursive=True) if "/versions/" not in p)
     return [r for p in files for r in C.read(p)]
 
 
-def normalise(where, setname, out_path, version):
-    tidx, kind = C.target_index()
-    src, tgt = id_maps()
+def normalise(where, setname, out_path, version, inv="1.4.2"):
+    tidx, kind = C.target_index(inv)
+    src, tgt = id_maps(inv)
     out = []
     for r in C.canon_rows(rows_of(where), tidx):
         s, o = r["_s"], r["_o"]
@@ -61,11 +74,16 @@ def normalise(where, setname, out_path, version):
             row["object_id"], row["object_label"] = tgt[o][0], tgt[o][1]
         out.append(row)
     seen, uniq = set(), []
+    dups = []
     for row in out:                 # a run may repeat a pair across its own files; keep the first
         k = (row["subject_id"], row["object_id"])
         if k not in seen:
             seen.add(k)
             uniq.append(row)
+        elif k not in dups:
+            dups.append(k)
+            print(f"- Warning: duplicate pair {row['subject_label'] or row['subject_id']} → "
+                  f"{row['object_label'] or row['object_id']} (first row kept)", file=sys.stderr)
     with open(out_path, "w", encoding="utf-8", newline="") as f:
         f.write(f"#mapping_set_id: https://example.org/blind-test/{setname}\n#mapping_set_version: {version}\n")
         w = csv.DictWriter(f, fieldnames=COLS, delimiter="\t", lineterminator="\n")
@@ -82,11 +100,22 @@ def main(argv=None):
     ap.add_argument("--new-name", default=None)
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
-    on, nn = a.old_name or os.path.basename(a.old.rstrip("/")), a.new_name or os.path.basename(a.new.rstrip("/"))
+    vs = [ref_version(x) for x in (a.old, a.new)]
+    for v in vs:
+        if v is not None and not C.version_exists(v):
+            print(f"error: no reference snapshot mapping/versions/{v}/ (with both SSSOM files and inventory)",
+                  file=sys.stderr)
+            return 2
+    inv = next((v for v in vs if v), "1.4.2")
+
+    def default_name(x):
+        return f"reference-{ref_version(x)}" if x.startswith("reference@") else os.path.basename(x.rstrip("/"))
+
+    on, nn = a.old_name or default_name(a.old), a.new_name or default_name(a.new)
     with tempfile.TemporaryDirectory() as d:
         op, np_ = os.path.join(d, f"{on}.{a.set}.tsv"), os.path.join(d, f"{nn}.{a.set}.tsv")
-        normalise(a.old, a.set, op, on)
-        normalise(a.new, a.set, np_, nn)
+        normalise(a.old, a.set, op, on, inv)
+        normalise(a.new, a.set, np_, nn, inv)
         md = compare_sets.compare(op, np_)
     md = md.replace(f"`{op}`", f"`{on}` ({a.set} set, decision columns)").replace(
         f"`{np_}`", f"`{nn}` ({a.set} set, decision columns)")

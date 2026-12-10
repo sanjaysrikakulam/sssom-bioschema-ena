@@ -106,6 +106,13 @@ else
   if [ "$refok" = 1 ]; then ok; else bad "$f: $(grep -m1 "^Error:" "$T/log")"; fi
 fi
 
+step "14. Skill and blind brief name no crosswalk pair (lexical leak scan; it finds names, not paraphrases)"
+# the brief is scanned as one file (path "BRIEF.md"), so no skill passage in the allow list can exempt it
+if run python3 -I skill-eval/blind-test/leak_check.py .claude/skills/sssom-crosswalk-mapping --inventory inventory \
+     --allow skill-eval/blind-test/leak_allow.tsv \
+   && run python3 -I skill-eval/blind-test/leak_check.py skill-eval/blind-test/BRIEF.md --inventory inventory \
+     --allow skill-eval/blind-test/leak_allow.tsv; then ok; else bad "$(grep -m1 '^FAIL' "$T/log")"; fi
+
 echo
 if [ "$fails" = 0 ]; then echo "All checks passed."; else echo "$fails check(s) failed."; fi
 exit "$fails"

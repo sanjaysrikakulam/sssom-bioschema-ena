@@ -1,0 +1,38 @@
+{
+  "id": "R23",
+  "pattern": "relation",
+  "note": "sample same as: alternateIdentifier and sameAs pooled, a duplicate removed, the record's own accession excluded; two accessions, one comma-separated value.",
+  "record": {
+    "@context": "https://schema.org/",
+    "@type": "BioSample",
+    "@id": "https://example.org/samples/R23",
+    "name": "Re-submitted tissue sample",
+    "identifier": {
+      "@type": "PropertyValue",
+      "propertyID": "BioSamples accession",
+      "value": "SAMEA9990001"
+    },
+    "alternateIdentifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "BioSamples accession",
+        "value": "SAMEA1112223"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "BioSamples accession",
+        "value": "SAMEA3334445"
+      }
+    ],
+    "sameAs": [
+      "https://www.ebi.ac.uk/biosamples/samples/SAMEA1112223",
+      "https://www.ebi.ac.uk/biosamples/samples/SAMEA9990001"
+    ]
+  },
+  "confirmed": {
+    "equivalent_registered_samples": [
+      "SAMEA1112223",
+      "SAMEA3334445"
+    ]
+  }
+}

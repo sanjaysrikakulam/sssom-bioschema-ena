@@ -1,0 +1,54 @@
+{
+  "id": "R03",
+  "pattern": "typed-id",
+  "note": "Typed identifiers: ToLID in identifier and alternateIdentifier (same value), specimen_id, GAL_sample_id with issuers; an untyped value, another type, and a tempting specimen_voucher propertyID.",
+  "record": {
+    "@context": "https://schema.org/",
+    "@type": "BioSample",
+    "@id": "https://example.org/samples/R03",
+    "name": "Andrena fulva specimen",
+    "dateCollected": "2025-05",
+    "identifier": {
+      "@type": "PropertyValue",
+      "propertyID": "ToLID",
+      "value": "iyAndFulv7",
+      "name": "Tree of Life ID service"
+    },
+    "alternateIdentifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "tolid",
+        "value": "iyAndFulv7",
+        "description": "issued by the Tree of Life ID service"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "specimen_id",
+        "value": "NHMUK014425871",
+        "description": "specimen ID assigned by the Natural History Museum, London"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "GAL_sample_id",
+        "value": "NHM-GAL-0042",
+        "description": "sample ID assigned by the genome acquisition lab Natural History Museum"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "catalogNumber",
+        "value": "OXF-552"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "specimen_voucher",
+        "value": "OUMNH:ENT:2025-118"
+      },
+      "SPEC-778"
+    ],
+    "collector": {
+      "@type": "Person",
+      "name": "Pia Lund"
+    }
+  },
+  "confirmed": {}
+}

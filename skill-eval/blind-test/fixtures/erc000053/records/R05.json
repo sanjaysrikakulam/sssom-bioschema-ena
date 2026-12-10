@@ -1,0 +1,43 @@
+{
+  "id": "R05",
+  "pattern": "ordered-path",
+  "note": "GeoShape line of three points, point order confirmed as sampling order; two collectors; stage not on the ENA list; habitat as Text.",
+  "record": {
+    "@context": "https://schema.org/",
+    "@type": "BioSample",
+    "@id": "https://example.org/samples/R05",
+    "name": "Copepod, plankton net tow off Helgoland",
+    "description": "Copepod collected in a horizontal plankton net tow off Helgoland.",
+    "dateCollected": "2025-07-02",
+    "locationOfOrigin": {
+      "@type": "Place",
+      "geo": {
+        "@type": "GeoShape",
+        "line": "54.1234,7.8912 54.1567,7.9345 54.2011,8.0123"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "Germany",
+        "addressRegion": "Schleswig-Holstein",
+        "addressLocality": "Helgoland"
+      }
+    },
+    "collector": [
+      {
+        "@type": "Person",
+        "name": "Jan Weber"
+      },
+      {
+        "@type": "Person",
+        "name": "Mia Hof"
+      }
+    ],
+    "collectionMethod": "horizontal plankton net tow, 200 micrometre mesh",
+    "developmentalStage": "nauplius",
+    "environmentalSystem": "coastal sea water"
+  },
+  "confirmed": {
+    "line_point_order_is_sampling_order": true,
+    "developmental_stage_recorded_at_collection_of_this_organism": true
+  }
+}

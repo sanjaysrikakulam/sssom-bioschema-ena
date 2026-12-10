@@ -1,0 +1,28 @@
+{
+  "id": "R13",
+  "pattern": "exclusion",
+  "note": "Only itemLocation (where the specimen is kept now), no locationOfOrigin: no collection-site field may be filled.",
+  "record": {
+    "@context": "https://schema.org/",
+    "@type": "BioSample",
+    "@id": "https://example.org/samples/R13",
+    "name": "Museum specimen, longhorn beetle",
+    "itemLocation": {
+      "@type": "Place",
+      "name": "Museum Koenig, Bonn",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 50.7214,
+        "longitude": 7.1137,
+        "elevation": 60
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "Germany",
+        "addressRegion": "Nordrhein-Westfalen",
+        "addressLocality": "Bonn"
+      }
+    }
+  },
+  "confirmed": {}
+}

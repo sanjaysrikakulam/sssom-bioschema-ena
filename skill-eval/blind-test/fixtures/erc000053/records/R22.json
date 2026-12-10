@@ -1,0 +1,16 @@
+{
+  "id": "R22",
+  "pattern": "component",
+  "note": "cellType naming a verified living cell line from which the sequenced DNA derives.",
+  "record": {
+    "@context": "https://schema.org/",
+    "@type": "BioSample",
+    "@id": "https://example.org/samples/R22",
+    "name": "Sf9 cell culture, genomic DNA",
+    "description": "Genomic DNA from a living culture of the Sf9 insect cell line, derived from Spodoptera frugiperda ovarian tissue.",
+    "cellType": "Sf9"
+  },
+  "confirmed": {
+    "sequenced_material_derives_from_living_culture": "Sf9"
+  }
+}

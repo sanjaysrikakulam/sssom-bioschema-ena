@@ -1,0 +1,35 @@
+{
+  "id": "R11",
+  "pattern": "relation",
+  "note": "isPartOf a registered parent sample, derivation confirmed; a confirmed sibling via isRelatedTo (pooled relationship); parent id not in institution-code form (no bio_material).",
+  "record": {
+    "@context": "https://schema.org/",
+    "@type": "BioSample",
+    "@id": "https://example.org/samples/R11",
+    "name": "Leg subsample for DNA extraction",
+    "description": "DNA extracted from a leg subsample of the parent specimen.",
+    "isPartOf": {
+      "@type": "BioSample",
+      "name": "parent whole-body specimen",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "BioSamples accession",
+        "value": "SAMEA7654321"
+      }
+    },
+    "isRelatedTo": {
+      "@type": "BioSample",
+      "name": "sibling specimen",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "BioSamples accession",
+        "value": "SAMEA7654322"
+      }
+    }
+  },
+  "confirmed": {
+    "derived_from_parent": "this sample is a subsample of SAMEA7654321 and the sequenced material derives from it",
+    "parent_registered": true,
+    "relation_to_SAMEA7654322": "sibling"
+  }
+}

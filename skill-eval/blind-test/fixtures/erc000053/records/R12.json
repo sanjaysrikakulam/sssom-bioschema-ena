@@ -1,0 +1,22 @@
+{
+  "id": "R12",
+  "pattern": "lookup",
+  "note": "studyID with an ENA project accession and a studyTitle, no project (studyID wins, by lookup); anatomicalSystem documented as the whole sampled part.",
+  "record": {
+    "@context": "https://schema.org/",
+    "@type": "BioSample",
+    "@id": "https://example.org/samples/R12",
+    "name": "Digestive system, ground beetle",
+    "description": "The entire digestive system was dissected and sampled.",
+    "studyID": "PRJEB61234",
+    "studyTitle": "Darwin Tree of Life: insect genomes",
+    "anatomicalSystem": {
+      "@type": "DefinedTerm",
+      "name": "digestive system",
+      "termCode": "UBERON:0001007"
+    }
+  },
+  "confirmed": {
+    "study_is_sequencing_project": true
+  }
+}

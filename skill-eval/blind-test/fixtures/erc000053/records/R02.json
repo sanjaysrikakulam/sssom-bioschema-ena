@@ -1,0 +1,16 @@
+{
+  "id": "R02",
+  "pattern": "component",
+  "note": "Location only as Text naming a sea; date-time with +02:00 offset; only the lowest organism-part source (sampleType).",
+  "record": {
+    "@context": "https://schema.org/",
+    "@type": "BioSample",
+    "@id": "https://example.org/samples/R02",
+    "name": "Marine polychaete, whole organism",
+    "locationOfOrigin": "North Sea",
+    "dateCollected": "2024-08-03T14:20:00+02:00",
+    "sampleType": "WHOLE ORGANISM",
+    "sex": "male"
+  },
+  "confirmed": {}
+}

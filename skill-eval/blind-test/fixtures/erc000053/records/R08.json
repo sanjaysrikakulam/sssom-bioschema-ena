@@ -1,0 +1,30 @@
+{
+  "id": "R08",
+  "pattern": "role",
+  "note": "Maintainer (Person, one affiliation) confirmed as sample coordinator, plus a contactPoint that must not be used.",
+  "record": {
+    "@context": "https://schema.org/",
+    "@type": "BioSample",
+    "@id": "https://example.org/samples/R08",
+    "name": "Tissue sample, Iberian lizard",
+    "maintainer": {
+      "@type": "Person",
+      "name": "Ines Romero",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Centro Nacional de Analisis Genomico"
+      }
+    },
+    "contactPoint": {
+      "@type": "Person",
+      "name": "Lars Vogel",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Senckenberg Research Institute"
+      }
+    }
+  },
+  "confirmed": {
+    "sample_coordinator": "maintainer Ines Romero"
+  }
+}

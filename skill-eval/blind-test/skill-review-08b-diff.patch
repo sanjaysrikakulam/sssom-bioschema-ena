@@ -1,0 +1,37 @@
+diff -ruN -x __pycache__ skill-before-08b/scripts/compare_sets.py .claude/skills/sssom-crosswalk-mapping/scripts/compare_sets.py
+--- skill-before-08b/scripts/compare_sets.py
++++ .claude/skills/sssom-crosswalk-mapping/scripts/compare_sets.py
+@@ -74,7 +74,7 @@
+ 
+ 
+ def _name(r):
+-    """Label pair plus the ids, e.g. 'sex → sex (s:sex → o:sex)'; ids only when there are no labels."""
++    """Label pair plus the ids, e.g. 'gamma → gamma field (s:gamma → o:gamma)'; ids only when there are no labels."""
+     sid, oid = r.get("subject_id", ""), r.get("object_id", "")
+     s, o = r.get("subject_label") or sid, r.get("object_label") or oid
+     ids = f"{sid} → {oid}"
+diff -ruN -x __pycache__ skill-before-08b/tests/test_diff_sssom.py .claude/skills/sssom-crosswalk-mapping/tests/test_diff_sssom.py
+--- skill-before-08b/tests/test_diff_sssom.py
++++ .claude/skills/sssom-crosswalk-mapping/tests/test_diff_sssom.py
+@@ -13,9 +13,9 @@
+ TITLE = {"subject_id": "s:title", "subject_label": "title", "predicate_id": "skos:closeMatch",
+          "object_id": "o:title", "object_label": "title", "mapping_justification": "semapv:UnspecifiedMatching",
+          "confidence": "0.85", "comment": "Same meaning."}
+-DATE = {"subject_id": "s:date", "subject_label": "date", "predicate_id": "skos:narrowMatch", "object_id": "o:date",
+-        "object_label": "collection date", "mapping_justification": "semapv:UnspecifiedMatching",
+-        "confidence": "0.8", "comment": "Dates."}
++DATE = {"subject_id": "s:alpha", "subject_label": "alpha", "predicate_id": "skos:narrowMatch", "object_id": "o:beta",
++        "object_label": "beta field", "mapping_justification": "semapv:UnspecifiedMatching",
++        "confidence": "0.8", "comment": "Alpha values."}
+ NAME = {"subject_id": "s:name", "subject_label": "name", "predicate_id": "skos:exactMatch",
+         "object_id": "sssom:NoTermFound", "mapping_justification": "semapv:UnspecifiedMatching",
+         "comment": "No field."}
+@@ -92,7 +92,7 @@
+             _line("row_removed", NAME, "comment", "No field.", ""),
+             _line("row_added", DATE, "mapping_justification", "", "semapv:UnspecifiedMatching"),
+             _line("row_added", DATE, "confidence", "", "0.8"),
+-            _line("row_added", DATE, "comment", "", "Dates."),
++            _line("row_added", DATE, "comment", "", "Alpha values."),
+         ])
+ 
+     def test_added_row_with_only_id_fields_still_gets_one_line(self):

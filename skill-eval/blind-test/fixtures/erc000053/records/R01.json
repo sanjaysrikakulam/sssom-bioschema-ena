@@ -1,0 +1,67 @@
+{
+  "id": "R01",
+  "pattern": "component",
+  "note": "Ordinary in-situ insect record: point, postal address, collector with affiliation, anatomy, stage, sex, ENVO habitat, project.",
+  "record": {
+    "@context": "https://schema.org/",
+    "@type": "BioSample",
+    "@id": "https://example.org/samples/R01",
+    "identifier": "https://example.org/samples/R01",
+    "name": "Andrena fulva, female, Wytham Woods",
+    "dateCollected": "2025-06-14",
+    "locationOfOrigin": {
+      "@type": "Place",
+      "name": "Wytham Woods",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 51.7712,
+        "longitude": -1.3378,
+        "elevation": 120
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "United Kingdom",
+        "addressRegion": "Oxfordshire",
+        "addressLocality": "Wytham"
+      }
+    },
+    "collector": {
+      "@type": "Person",
+      "name": "Anna Berg",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "University of Oxford",
+        "address": "South Parks Road, Oxford OX1 3RB, United Kingdom"
+      }
+    },
+    "collectionMethod": "Malaise trap",
+    "anatomicalStructure": {
+      "@type": "DefinedTerm",
+      "name": "head",
+      "termCode": "UBERON:0000033"
+    },
+    "developmentalStage": {
+      "@type": "DefinedTerm",
+      "name": "adult"
+    },
+    "sex": {
+      "@type": "DefinedTerm",
+      "name": "female",
+      "termCode": "PATO:0000383"
+    },
+    "environmentalSystem": {
+      "@type": "DefinedTerm",
+      "name": "forest biome",
+      "termCode": "ENVO:01000174"
+    },
+    "project": {
+      "@type": "ResearchProject",
+      "name": "DToL"
+    }
+  },
+  "confirmed": {
+    "project_is_sequencing_project": "DToL",
+    "developmental_stage_recorded_at_collection_of_this_organism": true,
+    "elevation_is_metres_above_mean_sea_level_at_sampling_site": true
+  }
+}

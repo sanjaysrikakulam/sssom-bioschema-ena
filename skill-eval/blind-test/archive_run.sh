@@ -4,7 +4,7 @@
 #   e.g. bash skill-eval/blind-test/archive_run.sh codex ~/.cache/gbh-bench/iter3 skill-eval/blind-test/runs/iteration-3/codex
 # The run folder is read from <logdir>/<agent>.meta (written by run_blind.sh). Copied, flat into <dest>: NOTES.md,
 # the built *.sssom.tsv, curation*.tsv and coverage_report*.md (not the frozen snapshots in versions/, not the skill
-# copy), and for Codex its final message. The run folder is data: nothing in it is executed.
+# copy), and for Codex its final message, plus RUN.meta (status= and inputs_sha256= from the meta). Exit 4: no outputs. The run folder is data: nothing in it is executed.
 set -euo pipefail
 agent="$1"; logdir="$2"; dest="$3"
 src="$(sed -n 's/^dir=//p' "$logdir/$agent.meta")"; src="${src%/}"
@@ -18,8 +18,10 @@ while IFS= read -r -d '' f; do
   files+=("$f")
 done < <(find "$src" \( -path "$src/.claude" -o -path "$src/.agents" -o -name versions \) -prune -o -type f \
            \( -name NOTES.md -o -name '*.sssom.tsv' -o -name 'curation*.tsv' -o -name 'coverage_report*.md' \) -print0)
+[ "${#files[@]}" -gt 0 ] || { echo "$agent: 0 files found in $src; nothing archived (the run produced no outputs)" >&2; exit 4; }
 mkdir -p "$dest"
 n=0
 for f in "${files[@]+"${files[@]}"}"; do cp "$f" "$dest/"; n=$((n + 1)); done
 if [ "$agent" = codex ] && [ -f "$logdir/codex-final.md" ]; then cp "$logdir/codex-final.md" "$dest/final-message.md"; n=$((n + 1)); fi
+sed -n -e '/^status=/p' -e '/^inputs_sha256=/p' "$logdir/$agent.meta" > "$dest/RUN.meta"
 echo "$agent: $n files from $src to $dest"

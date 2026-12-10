@@ -1,0 +1,34 @@
+{
+  "id": "R17",
+  "pattern": "role",
+  "note": "Contributors: one confirmed taxonomic identifier with a confirmed responsible affiliation, one Organization confirmed as barcoding centre, one unconfirmed person.",
+  "record": {
+    "@context": "https://schema.org/",
+    "@type": "BioSample",
+    "@id": "https://example.org/samples/R17",
+    "name": "Moth specimen",
+    "contributor": [
+      {
+        "@type": "Person",
+        "name": "Marta Kowalska",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Natural History Museum"
+        }
+      },
+      {
+        "@type": "Organization",
+        "name": "Canadian Centre for DNA Barcoding"
+      },
+      {
+        "@type": "Person",
+        "name": "Tom Reed"
+      }
+    ]
+  },
+  "confirmed": {
+    "taxonomic_identification_by": "Marta Kowalska",
+    "identification_responsible_organisation": "Natural History Museum",
+    "barcoding_centre": "Canadian Centre for DNA Barcoding"
+  }
+}

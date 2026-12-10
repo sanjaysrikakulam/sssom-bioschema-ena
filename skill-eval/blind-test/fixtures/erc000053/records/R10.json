@@ -1,0 +1,31 @@
+{
+  "id": "R10",
+  "pattern": "relation",
+  "note": "isRelatedTo a host sample with an INSDC accession, host relation confirmed (this record is the symbiont); a second, unconfirmed link with a collection identifier.",
+  "record": {
+    "@context": "https://schema.org/",
+    "@type": "BioSample",
+    "@id": "https://example.org/samples/R10",
+    "name": "Endosymbiont from the gut of the host beetle",
+    "isRelatedTo": [
+      {
+        "@type": "BioSample",
+        "name": "host beetle specimen",
+        "identifier": {
+          "@type": "PropertyValue",
+          "propertyID": "BioSamples accession",
+          "value": "SAMEA112233445"
+        }
+      },
+      {
+        "@type": "BioSample",
+        "name": "related museum specimen",
+        "identifier": "NHMUK:010618300"
+      }
+    ]
+  },
+  "confirmed": {
+    "host_sample": "the linked sample SAMEA112233445 is the host; this sample is the symbiont",
+    "host_sample_registered": true
+  }
+}

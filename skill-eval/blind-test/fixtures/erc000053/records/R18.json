@@ -1,0 +1,54 @@
+{
+  "id": "R18",
+  "pattern": "role",
+  "note": "Two confirmed identifiers (single field), a Person confirmed as barcoding centre, a GAL not on the list; contactPoint confirmed as coordinator while the maintainer is not.",
+  "record": {
+    "@context": "https://schema.org/",
+    "@type": "BioSample",
+    "@id": "https://example.org/samples/R18",
+    "name": "Beetle specimen",
+    "contributor": [
+      {
+        "@type": "Person",
+        "name": "Eva Lind",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Lund University"
+        }
+      },
+      {
+        "@type": "Person",
+        "name": "Rui Costa",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "University of Lisbon"
+        }
+      },
+      {
+        "@type": "Person",
+        "name": "Sam Okafor"
+      }
+    ],
+    "maintainer": {
+      "@type": "Organization",
+      "name": "Bavarian Sequencing Lab"
+    },
+    "contactPoint": {
+      "@type": "Person",
+      "name": "Nina Graf",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Senckenberg Research Institute"
+      }
+    }
+  },
+  "confirmed": {
+    "taxonomic_identification_by": [
+      "Eva Lind",
+      "Rui Costa"
+    ],
+    "barcoding_centre": "Sam Okafor",
+    "genome_acquisition_lab": "maintainer Bavarian Sequencing Lab",
+    "sample_coordinator": "contactPoint Nina Graf"
+  }
+}

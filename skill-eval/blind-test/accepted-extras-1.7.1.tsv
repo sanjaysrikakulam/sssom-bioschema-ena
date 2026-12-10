@@ -1,0 +1,33 @@
+# Accepted extras for reference 1.7.1 (B2a; owner approval 2026-12-10), used by benchmark.py from iteration 7 on and in the
+# 1.7.1 like-for-like block. Pairs the skill's rules permit but reference 1.7.1 does not have. A run pair listed here counts as
+# neither a hit nor a miss in the "accepted-extras precision" (shared / (run pairs - listed pairs the run has)), reported
+# next to strict precision; recall is unchanged. Derived from the rules and the definitions (inventory/), then cross-checked
+# against the extra_pairs of iterations 5 and 6 (benchmark.json): (1) generic agent -> role field where no dedicated source
+# property exists (rubric 'Generic roles and relations'): the agent properties contributor, contactPoint, maintainer and
+# submitter (inventory: range Person|Organization; collector is left out, its role has its own fields) x the role fields
+# without a dedicated source property (sample coordinator and its affiliation, identified by and its affiliation, gal,
+# barcoding center), minus the reference's own pairs; (2) per-claim pooled fields: the only pooled relation field,
+# relationship, already has every relation property in the reference, so none added; (3) identifier -> tolid (see its reason).
+# Not accepted, because a rule forbids them: a generic agent -> collected by / collecting institution (collector is the
+# dedicated property); isRelatedTo -> sample derived from / bio material (isPartOf) and -> sample same as (sameAs);
+# identifier or alternateIdentifier -> a linked item's field (specimen voucher, bio material, culture or strain id: rubric
+# 'Linked items'); name -> an identifier field (a name is not a typed identifier); itemLocation -> original geographic
+# location (current location, literal reading); sampleProcess / instrument / additionalProperty -> sample collection method.
+property	field	reason
+contributor	sample coordinator	generic-roles rule: contributor is an agent property; the record or submitter can confirm the role; no dedicated source property exists for 'sample coordinator' (per-property check)
+contributor	sample coordinator affiliation	generic-roles rule: contributor is an agent property; the record or submitter can confirm the role; no dedicated source property exists for 'sample coordinator affiliation' (per-property check)
+contributor	gal	generic-roles rule: contributor is an agent property; the record or submitter can confirm the role; no dedicated source property exists for 'gal' (per-property check)
+contactPoint	identified by	generic-roles rule: contactPoint is an agent property; the record or submitter can confirm the role; no dedicated source property exists for 'identified by' (per-property check)
+contactPoint	identifier affiliation	generic-roles rule: contactPoint is an agent property; the record or submitter can confirm the role; no dedicated source property exists for 'identifier affiliation' (per-property check)
+contactPoint	gal	generic-roles rule: contactPoint is an agent property; the record or submitter can confirm the role; no dedicated source property exists for 'gal' (per-property check)
+contactPoint	barcoding center	generic-roles rule: contactPoint is an agent property; the record or submitter can confirm the role; no dedicated source property exists for 'barcoding center' (per-property check)
+maintainer	identified by	generic-roles rule: maintainer is an agent property; the record or submitter can confirm the role; no dedicated source property exists for 'identified by' (per-property check)
+maintainer	identifier affiliation	generic-roles rule: maintainer is an agent property; the record or submitter can confirm the role; no dedicated source property exists for 'identifier affiliation' (per-property check)
+maintainer	barcoding center	generic-roles rule: maintainer is an agent property; the record or submitter can confirm the role; no dedicated source property exists for 'barcoding center' (per-property check)
+submitter	sample coordinator	generic-roles rule: submitter is an agent property; the record or submitter can confirm the role; no dedicated source property exists for 'sample coordinator' (per-property check)
+submitter	sample coordinator affiliation	generic-roles rule: submitter is an agent property; the record or submitter can confirm the role; no dedicated source property exists for 'sample coordinator affiliation' (per-property check)
+submitter	identified by	generic-roles rule: submitter is an agent property; the record or submitter can confirm the role; no dedicated source property exists for 'identified by' (per-property check)
+submitter	identifier affiliation	generic-roles rule: submitter is an agent property; the record or submitter can confirm the role; no dedicated source property exists for 'identifier affiliation' (per-property check)
+submitter	gal	generic-roles rule: submitter is an agent property; the record or submitter can confirm the role; no dedicated source property exists for 'gal' (per-property check)
+submitter	barcoding center	generic-roles rule: submitter is an agent property; the record or submitter can confirm the role; no dedicated source property exists for 'barcoding center' (per-property check)
+identifier	tolid	typed identifier from a generic carrier (rubric test 3, 'Selected values from generic carriers'), as identifier -> specimen id / gal sample id in the reference; 1.7.1 dropped it by the owner's choice of carrier (L33, decision 3b), a project rule the skill does not state

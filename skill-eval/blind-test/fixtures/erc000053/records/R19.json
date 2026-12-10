@@ -1,0 +1,24 @@
+{
+  "id": "R19",
+  "pattern": "relation",
+  "note": "isPartOf a museum specimen with a collection identifier; physical derivation confirmed: bio_material; no INSDC accession so no sample derived from.",
+  "record": {
+    "@context": "https://schema.org/",
+    "@type": "BioSample",
+    "@id": "https://example.org/samples/R19",
+    "name": "Leg tissue from pinned specimen",
+    "description": "Leg tissue taken from the pinned specimen NHMUK:010618234.",
+    "isPartOf": {
+      "@type": "BioSample",
+      "name": "pinned whole specimen",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "catalogNumber",
+        "value": "NHMUK:010618234"
+      }
+    }
+  },
+  "confirmed": {
+    "physically_obtained_from": "NHMUK:010618234"
+  }
+}

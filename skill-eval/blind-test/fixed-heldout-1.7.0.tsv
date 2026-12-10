@@ -1,0 +1,22 @@
+# Fixed never-exposed held-out set for like-for-like recall, iterations 5 on (benchmark.py derive_fixed_heldout).
+# Derived once, 2026-12-10: the 21 held-out pairs of split-1.6.0.tsv (reference 1.6.0 = 1.6.1 = 1.7.0 pairs) minus every
+# pair that an iteration-5, -6 or -7 exposure list marks with kind "pair" (exposure-1.6.0.tsv for 5, exposure-1.7.0.tsv
+# for 6 and 7): elevation, original geographic location latitude, latitude end, longitude start (locationOfOrigin) and
+# dateCollected -> collection date. 16 pairs. Predicate and transfer exposures do not touch recall, so they stay in.
+property	field
+alternateIdentifier	sample same as
+alternateIdentifier	specimen id
+alternateIdentifier	tolid
+identifier	specimen id
+identifier	tolid
+isRelatedTo	proxy voucher
+isRelatedTo	specimen voucher
+anatomicalStructure	organism part
+cellType	culture or strain id
+collectionMethod	sample collection method
+contributor	identified by
+contributor	identifier affiliation
+locationOfOrigin	geographic location country andor sea
+locationOfOrigin	geographic location latitude
+locationOfOrigin	geographic location longitude
+dateCollected	original collection date

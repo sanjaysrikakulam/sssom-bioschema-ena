@@ -1,0 +1,36 @@
+{
+  "id": "R04",
+  "pattern": "earlier-event",
+  "note": "Ex-situ botanic-garden plant; date, place and habitat documented as the earlier wild collection of this same plant.",
+  "record": {
+    "@context": "https://schema.org/",
+    "@type": "BioSample",
+    "@id": "https://example.org/samples/R04",
+    "name": "Rhododendron sp., living collection accession 19990412, leaf",
+    "description": "Plant in the living collection of the Royal Botanic Garden Edinburgh (accession 19990412). The dateCollected, locationOfOrigin and environmentalSystem values describe the wild collection of this same plant in 1998, before it came to the garden.",
+    "dateCollected": "1998-05-12",
+    "locationOfOrigin": {
+      "@type": "Place",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 27.0583,
+        "longitude": 100.2311,
+        "elevation": 3100
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "China",
+        "addressRegion": "Yunnan",
+        "addressLocality": "Lijiang"
+      }
+    },
+    "environmentalSystem": {
+      "@type": "DefinedTerm",
+      "name": "forest biome",
+      "termCode": "ENVO:01000174"
+    }
+  },
+  "confirmed": {
+    "earlier_collection": "dateCollected, locationOfOrigin and environmentalSystem describe the 1998 wild collection of this same plant, not the sampling for sequencing"
+  }
+}

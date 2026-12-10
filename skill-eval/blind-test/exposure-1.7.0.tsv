@@ -1,0 +1,18 @@
+# Iteration 6: brief of 2026-12-10, final skill, reference 1.7.0 (same pairs and predicates as 1.6.0/1.6.1, so split-1.6.0.tsv
+# applies). Criteria: exposure-criteria.md; no transfer entries (no transfer score in iteration 6). Audited in skill review 08
+# (every draft entry and every entry dropped from exposure-1.6.0.tsv); its findings applied, see skill-review-08-triage.md.
+# Fixture entries (dateCollected/collection date, sex/sex) removed 2026-12-10 after the skill examples were renamed to
+# neutral names (owner approval); re-audited in skill review 08b, see skill-review-08b-triage.md. 12 entries: 8 pair, 4 predicate.
+property	field	kind	reason
+locationOfOrigin	elevation	pair	exposed in iteration 4
+locationOfOrigin	original geographic location latitude	pair	exposed in iteration 4
+locationOfOrigin	original geographic location longitude	pair	exposed in iteration 4
+collector	collecting institution	pair	exposed in iteration 4
+locationOfOrigin	latitude start	pair	skill text: rubric 'Start and end positions need an ordered path' (first/last point of one ordered path, joint) carries the old brief's endpoint ruling (exposure-1.6.0 pair)
+locationOfOrigin	longitude start	pair	skill text: rubric 'Start and end positions need an ordered path' (first/last point of one ordered path, joint) carries the old brief's endpoint ruling (exposure-1.6.0 pair)
+locationOfOrigin	latitude end	pair	skill text: rubric 'Start and end positions need an ordered path' (first/last point of one ordered path, joint) carries the old brief's endpoint ruling (exposure-1.6.0 pair)
+locationOfOrigin	longitude end	pair	skill text: rubric 'Start and end positions need an ordered path' (first/last point of one ordered path, joint) carries the old brief's endpoint ruling (exposure-1.6.0 pair)
+locationOfOrigin	latitude start	predicate	rubric ordered test 3 'a start or end position' = narrowMatch
+locationOfOrigin	longitude start	predicate	rubric ordered test 3 'a start or end position' = narrowMatch
+locationOfOrigin	latitude end	predicate	rubric ordered test 3 'a start or end position' = narrowMatch
+locationOfOrigin	longitude end	predicate	rubric ordered test 3 'a start or end position' = narrowMatch

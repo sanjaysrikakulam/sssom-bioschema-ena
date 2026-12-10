@@ -1,0 +1,58 @@
+# reference: mapping/versions/1.7.1/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv sha256 99fb0f468291fdb302a35a1e346adfb273a92b4d511c1feb01131c325db6f2ee
+# derived 2026-12-10 from split-1.6.0.tsv (seed 20261209) by owner decision 3b: reference 1.7.1 drops identifier -> tolid, so that one heldout carrier pair is removed; every other pair keeps its half
+# seed: 20261209
+# train: 32 heldout: 20
+# kinds: conditional 19/12 carrier 11/6 event 2/2
+property	field	kind	half
+alternateIdentifier	gal sample id	carrier	train
+alternateIdentifier	sample same as	carrier	heldout
+alternateIdentifier	specimen id	carrier	heldout
+alternateIdentifier	tolid	carrier	heldout
+hasPart	relationship	carrier	train
+identifier	gal sample id	carrier	train
+identifier	specimen id	carrier	heldout
+isPartOf	bio material	carrier	train
+isPartOf	relationship	carrier	train
+isPartOf	sample derived from	carrier	train
+isRelatedTo	proxy biomaterial	carrier	train
+isRelatedTo	proxy voucher	carrier	heldout
+isRelatedTo	relationship	carrier	train
+isRelatedTo	sample symbiont of	carrier	train
+isRelatedTo	specimen voucher	carrier	heldout
+isRelatedTo	symbiont	carrier	train
+sameAs	sample same as	carrier	train
+anatomicalStructure	organism part	conditional	heldout
+anatomicalSystem	organism part	conditional	train
+cellType	culture or strain id	conditional	heldout
+collectionMethod	sample collection method	conditional	heldout
+collector	collected by	conditional	train
+collector	collecting institution	conditional	train
+contactPoint	sample coordinator	conditional	train
+contactPoint	sample coordinator affiliation	conditional	train
+contributor	barcoding center	conditional	train
+contributor	identified by	conditional	heldout
+contributor	identifier affiliation	conditional	heldout
+dateCollected	collection date	conditional	heldout
+developmentalStage	lifestage	conditional	train
+environmentalSystem	habitat	conditional	train
+locationOfOrigin	elevation	conditional	heldout
+locationOfOrigin	geographic location country andor sea	conditional	heldout
+locationOfOrigin	geographic location latitude	conditional	heldout
+locationOfOrigin	geographic location longitude	conditional	heldout
+locationOfOrigin	geographic location region and locality	conditional	train
+locationOfOrigin	latitude end	conditional	heldout
+locationOfOrigin	latitude start	conditional	train
+locationOfOrigin	longitude end	conditional	train
+locationOfOrigin	longitude start	conditional	heldout
+maintainer	gal	conditional	train
+maintainer	sample coordinator	conditional	train
+maintainer	sample coordinator affiliation	conditional	train
+project	project name	conditional	train
+sampleType	organism part	conditional	train
+sex	sex	conditional	train
+studyID	project name	conditional	train
+studyTitle	project name	conditional	train
+dateCollected	original collection date	event	heldout
+locationOfOrigin	original geographic location	event	train
+locationOfOrigin	original geographic location latitude	event	heldout
+locationOfOrigin	original geographic location longitude	event	train

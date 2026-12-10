@@ -1,0 +1,24 @@
+{
+  "id": "R14",
+  "pattern": "precedence",
+  "note": "anatomicalStructure, anatomicalSystem (not documented as the sampled part) and an agreeing sampleType: anatomicalStructure wins; a cell type that is not a culture.",
+  "record": {
+    "@context": "https://schema.org/",
+    "@type": "BioSample",
+    "@id": "https://example.org/samples/R14",
+    "name": "Head tissue, bumblebee",
+    "anatomicalStructure": {
+      "@type": "DefinedTerm",
+      "name": "head",
+      "termCode": "UBERON:0000033"
+    },
+    "anatomicalSystem": {
+      "@type": "DefinedTerm",
+      "name": "nervous system",
+      "termCode": "UBERON:0001016"
+    },
+    "sampleType": "head",
+    "cellType": "neuron"
+  },
+  "confirmed": {}
+}

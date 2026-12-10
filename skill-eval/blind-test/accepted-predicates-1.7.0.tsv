@@ -1,0 +1,9 @@
+# Accepted alternative predicates, reference 1.7.0, used by benchmark.py from iteration 7 on (iterations 1-6 are scored
+# strictly). A run's predicate for one of these pairs agrees if it is the reference predicate or the one also accepted.
+# Approved by the use-case owner 2026-12-10 (iteration-6 root-cause analysis, item 3a). project -> project name stays
+# strict: exactMatch is an owner ruling (learnings L20). IDs as in
+# mapping/versions/1.7.0/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv.
+subject_id	object_id	reference_predicate	also_accepted	reason
+bioschemastypesdraftshttp:hasPart	ERC000053:relationship	skos:broadMatch	skos:narrowMatch	reference predicate debatable (owner, 2026-12-10); most iteration-6 runs chose narrowMatch
+bioschemastypesdraftshttp:isPartOf	ERC000053:relationship	skos:broadMatch	skos:narrowMatch	reference predicate debatable (owner, 2026-12-10); most iteration-6 runs chose narrowMatch
+bioschemastypesdraftshttp:isRelatedTo	ERC000053:symbiont	skos:narrowMatch	skos:relatedMatch	reference predicate debatable (owner, 2026-12-10)

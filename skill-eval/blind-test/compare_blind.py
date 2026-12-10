@@ -1,21 +1,37 @@
 #!/usr/bin/env python3
-"""Compare a blind run's SSSOM output with the reference mapping (set 1.4.2) and write a Markdown report.
+"""Compare a blind run's SSSOM output with the reference mapping (set 1.4.2 by default, --ref VERSION for another snapshot) and write a Markdown report.
 
 Agents choose their own identifiers, so rows are matched on normalised names: the subject on the property name
 (local part of subject_id, or subject_label), the object on the ENA field (its label or the local part of
 object_id, lower-cased, '_' and '-' read as spaces), resolved against the reference inventories.
 
-CLI: compare_blind.py RUN_DIR NAME --out report.md   (run from the repository root; RUN_DIR is data, never executed)
+CLI: compare_blind.py RUN_DIR NAME --out report.md [--ref VERSION]   (run from the repository root; RUN_DIR is data, never executed)
 """
 import argparse, csv, glob, io, os, re, subprocess, sys
 from collections import Counter
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 SK = os.path.join(ROOT, ".claude", "skills", "sssom-crosswalk-mapping", "scripts")
-REF = [os.path.join(ROOT, "mapping", "versions", "1.4.2", f) for f in
-       ("bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv",
-        "bioschemas-biosample-0.2-draft_to_ena-sample-core.sssom.tsv")]
-INV = os.path.join(ROOT, "mapping", "versions", "1.4.2", "inventory")
+SSSOM_FILES = ("bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv",
+               "bioschemas-biosample-0.2-draft_to_ena-sample-core.sssom.tsv")
+
+
+def ref_paths(version="1.4.2"):
+    return [os.path.join(ROOT, "mapping", "versions", version, f) for f in SSSOM_FILES]
+
+
+def inv_dir(version="1.4.2"):
+    return os.path.join(ROOT, "mapping", "versions", version, "inventory")
+
+
+def version_exists(version):
+    return re.fullmatch(r"[0-9A-Za-z][\w.\-]*", version or "") is not None and \
+        os.path.isdir(os.path.join(ROOT, "mapping", "versions", version)) and \
+        all(os.path.isfile(p) for p in ref_paths(version)) and os.path.isdir(inv_dir(version))
+
+
+REF = ref_paths()
+INV = inv_dir()
 NTF = "sssom:NoTermFound"
 
 
@@ -36,7 +52,8 @@ def norm(x):
     return re.sub(r"\s+", " ", re.sub(r"[_\-]", " ", (x or "").strip().lower()))
 
 
-def target_index():
+def target_index(version="1.4.2"):
+    INV = inv_dir(version)
     idx, kind = {}, {}
     for fn, k in (("target_fields.tsv", "checklist"), ("ena_sample_core_fields.tsv", "core")):
         for r in csv.DictReader(open(os.path.join(INV, fn), encoding="utf-8"), delimiter="\t"):
@@ -47,7 +64,8 @@ def target_index():
     return idx, kind
 
 
-def source_names():
+def source_names(version="1.4.2"):
+    INV = inv_dir(version)
     return [r["label"] for r in csv.DictReader(open(os.path.join(INV, "source_properties.tsv"), encoding="utf-8"),
                                                 delimiter="\t")]
 
@@ -82,10 +100,11 @@ def f(x):
         return None
 
 
-def report(run_dir, name):
-    tidx, kind = target_index()
-    srcs = source_names()
-    ref = canon_rows([r for p in REF for r in read(p)], tidx)
+def report(run_dir, name, version="1.4.2"):
+    INV = inv_dir(version)
+    tidx, kind = target_index(version)
+    srcs = source_names(version)
+    ref = canon_rows([r for p in ref_paths(version) for r in read(p)], tidx)
     files = sorted(p for p in glob.glob(os.path.join(run_dir, "**", "*.sssom.tsv"), recursive=True)
                    if "/versions/" not in p and "/.claude/" not in p and "/.agents/" not in p)
     out = [f"# Blind run: {name}", "", f"Run folder: `{os.path.basename(run_dir.rstrip('/'))}`", ""]
@@ -107,7 +126,19 @@ def report(run_dir, name):
     out.append("")
 
     def pos(rs):
-        return {(r["_s"], r["_o"]): r for r in rs if NTF not in (r["_s"], r["_o"])}
+        d = {}
+        for r in rs:
+            if NTF not in (r["_s"], r["_o"]):
+                d.setdefault((r["_s"], r["_o"]), r)      # a repeated pair keeps its first row
+        return d
+
+    seen_p, dups = set(), []
+    for r in got:
+        if NTF not in (r["_s"], r["_o"]):
+            k = (r["_s"], r["_o"])
+            if k in seen_p and k not in dups:
+                dups.append(k)
+            seen_p.add(k)
 
     rp, gp = pos(ref), pos(got)
     unresolved = sorted({r["_o"] for r in got if r["_o"].startswith("?")})
@@ -127,8 +158,10 @@ def report(run_dir, name):
             + (f"; missing: {', '.join(miss_s)}" if miss_s else ""),
             f"- ERC000053 fields with at least one row: {len(chk) - len(miss_t)} of {len(chk)}"
             + (f"; missing: {', '.join(miss_t)}" if miss_t else ""),
-            f"- Objects that match no reference field: {', '.join(unresolved) if unresolved else 'none'}", ""]
-    out += ["## Positive rows", "", f"| Predicate | reference 1.4.2 | {name} |", "|---|---|---|"]
+            f"- Objects that match no reference field: {', '.join(unresolved) if unresolved else 'none'}"]
+    out += [f"- Warning: duplicate pair {s_} → {o_} (first row kept)" for s_, o_ in dups]
+    out.append("")
+    out += ["## Positive rows", "", f"| Predicate | reference {version} | {name} |", "|---|---|---|"]
     for p in sorted(set(pc_ref) | set(pc_got)):
         out.append(f"| {p} | {pc_ref[p]} | {pc_got[p]} |")
     split = []
@@ -188,8 +221,13 @@ def main(argv=None):
     ap.add_argument("run_dir")
     ap.add_argument("name")
     ap.add_argument("--out")
+    ap.add_argument("--ref", default="1.4.2", metavar="VERSION", help="reference snapshot in mapping/versions/")
     a = ap.parse_args(argv)
-    md, summ = report(a.run_dir, a.name)
+    if not version_exists(a.ref):
+        print(f"error: no reference snapshot mapping/versions/{a.ref}/ (with both SSSOM files and inventory)",
+              file=sys.stderr)
+        return 2
+    md, summ = report(a.run_dir, a.name, a.ref)
     if a.out:
         open(a.out, "w", encoding="utf-8").write(md)
     else:

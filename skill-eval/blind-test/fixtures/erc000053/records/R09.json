@@ -1,0 +1,30 @@
+{
+  "id": "R09",
+  "pattern": "role",
+  "note": "Two maintainers, neither confirmed in any role: all role fields stay empty.",
+  "record": {
+    "@context": "https://schema.org/",
+    "@type": "BioSample",
+    "@id": "https://example.org/samples/R09",
+    "name": "Tissue sample, Arctic char",
+    "maintainer": [
+      {
+        "@type": "Person",
+        "name": "Ola Nordmann",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "University of Oslo"
+        }
+      },
+      {
+        "@type": "Person",
+        "name": "Kari Hansen",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Norwegian Sequencing Centre"
+        }
+      }
+    ]
+  },
+  "confirmed": {}
+}

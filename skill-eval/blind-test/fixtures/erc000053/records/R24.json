@@ -1,0 +1,13 @@
+{
+  "id": "R24",
+  "pattern": "earlier-event",
+  "note": "Wild-caught specimen re-sampled, no ex-situ provenance: the only date is documented as the earlier capture, so it goes to review (P5 'Earlier, not ex situ'): neither collection date nor original collection date is filled.",
+  "record": {
+    "@context": "https://schema.org",
+    "@type": "BioSample",
+    "name": "leg tissue of beetle BX-7",
+    "description": "Leg tissue subsampled in the lab on 2026-04-10 from a beetle caught in the wild; dateCollected is the date of that capture.",
+    "dateCollected": "2025-08-02"
+  },
+  "confirmed": {}
+}
