@@ -7,7 +7,7 @@ follows to build a mapping). The question: does an agent that has only the skill
 ## What's inside
 | Folder | What it is | How to read it |
 |---|---|---|
-| `blind-test/` | The main benchmark. Up to four agents each rebuild the ERC000053 mapping blind (iteration 7: Codex, Sonnet and DeepSeek, plus the author model Opus in its own row) (from the skill and a brief, without seeing ours), in rounds called "iterations"; the skill changed between them. Each result is compared with one of this project's mapping sets (which one per iteration: `BENCHMARK.md`). A reference set is a yardstick, not a gold standard. | Start with `BENCHMARK.md`. Iterations 1–7 ran; the iteration-7 results (skill 7.0) and the pass-bar outcome were reported to the project on 2026-12-10. |
+| `blind-test/` | The main benchmark. Up to four agents each rebuild the ERC000053 mapping blind (iteration 7: Codex, Sonnet and DeepSeek, plus the author model Opus in its own row; Codex Astra added later with the same inputs) (from the skill and a brief, without seeing ours), in rounds called "iterations"; the skill changed between them. Each result is compared with one of this project's mapping sets (which one per iteration: `BENCHMARK.md`). A reference set is a yardstick, not a gold standard. | Start with `BENCHMARK.md`. Iterations 1–7 ran; the iteration-7 results (skill 7.0) and the pass-bar outcome were reported to the project on 2026-12-10. |
 | `sssom-crosswalk-mapping-workspace/` | An earlier, smaller test: 10 BioSchemas properties mapped to a different checklist (ERC000011), once with the skill and once without. | History of one early test, not a result about the current skill. |
 | `grading/` | The script that graded that earlier test. | Not used for the blind benchmark. |
 

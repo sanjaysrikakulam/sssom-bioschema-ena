@@ -14,20 +14,22 @@ The main scores, against this project's reference 1.7.1, are in [BENCHMARK.md](B
 - **The halves.** The per-half columns use a seeded split of the sheet's pairs (19 "train", 13 "held-out", seed
   20261209), made for an earlier test in which half of the sheet was shown to a model. Here they only split the
   count; the split file is local like the sheet.
-- **The runs.** All 12 iteration-7 runs (3 each of Codex, Sonnet, DeepSeek and Opus; Qwen was not run) and the one final file per model in
+- **The runs.** All 12 iteration-7 runs (3 each of Codex, Sonnet, DeepSeek and Opus; Qwen was not run), the 3 Codex
+  Astra runs added later with the same inputs, and the one final file per model in
   [final-mappings/](final-mappings/README.md). Reference 1.7.1 is scored too, for scale.
 
 ## How it was run
 
-Run on 2026-12-10, skill version 7.0, from the repository root, with the sheet and split as local
+Run on 2026-12-10 (the Codex Astra lines later the same day; the 12 earlier lines came out unchanged), skill
+version 7.0, from the repository root, with the sheet and split as local
 files (paths not shown; set them for your machine):
 
 ```bash
 export CURATED_SHEET=/path/to/curated_sheet1.tsv CURATED_SPLIT=/path/to/curated_split.tsv
 B=skill-eval/blind-test
 find $B/runs/iteration-7 -name '*.sssom.tsv' ! -iname '*core*' | sort \
-  | xargs python3 -I $B/score_curated.py                                  # every attempt: 12 lines + header
-python3 -I $B/score_curated.py $B/final-mappings/{codex,sonnet,pi-deepseek,opus}.sssom.tsv
+  | xargs python3 -I $B/score_curated.py                                  # every attempt: 15 lines + header
+python3 -I $B/score_curated.py $B/final-mappings/{codex,sonnet,pi-deepseek,opus,codex-astra}.sssom.tsv
 python3 -I $B/score_curated.py mapping/versions/1.7.1/bioschemas-biosample-0.2-draft_to_ena-erc000053.sssom.tsv
 ```
 
@@ -49,6 +51,7 @@ python3 -I $B/score_curated.py mapping/versions/1.7.1/bioschemas-biosample-0.2-d
 | Codex | 2 | 22/32 | 12/19 | 10/13 | 6/22 | 44 |
 | Sonnet | 1 | 19/32 | 11/19 | 8/13 | 8/19 | 20 |
 | DeepSeek | 3 | 16/32 | 10/19 | 6/13 | 8/16 | 8 |
+| Codex Astra (added after iteration 7) | 3 | 22/32 | 13/19 | 9/13 | 8/22 | 56 |
 | *Opus (author model, not comparable)* | 2 | 21/32 | 12/19 | 9/13 | 7/21 | 30 |
 | *Reference 1.7.1 (for scale)* | – | 22/32 | 12/19 | 10/13 | 8/22 | 30 |
 
@@ -59,6 +62,7 @@ python3 -I $B/score_curated.py mapping/versions/1.7.1/bioschemas-biosample-0.2-d
 | Codex | 23/32 / 22/32 / 21/32 | 5/23 / 6/22 / 7/21 | 53 / 44 / 36 |
 | Sonnet | 19/32 / 20/32 / 20/32 | 8/19 / 8/20 / 7/20 | 20 / 23 / 19 |
 | DeepSeek | 14/32 / 19/32 / 16/32 | 6/14 / 7/19 / 8/16 | 7 / 11 / 8 |
+| Codex Astra (added after iteration 7) | 23/32 / 22/32 / 22/32 | 7/23 / 7/22 / 8/22 | 69 / 32 / 56 |
 | *Opus (author model, not comparable)* | 22/32 / 21/32 / 18/32 | 7/22 / 7/21 / 7/18 | 34 / 30 / 29 |
 
 The means and ranges of these lines are the (B) table in [BENCHMARK.md](BENCHMARK.md).
@@ -78,6 +82,8 @@ iteration-7 runs and reference 1.7.1.
   against run narrowMatch (101), then sheet exactMatch against run narrowMatch (19) and sheet closeMatch against run
   exactMatch (18). The reference has the sheet's predicate on 8 of its 22 shared pairs; 10 of the 14 differences are
   closeMatch against narrowMatch.
+- **Codex Astra.** The counts above are over the 12 runs. With the 3 Codex Astra runs added, the first two figures
+  stay the same: 9 sheet pairs are in no run and not in the reference, and 10 are found by all 15 runs.
 ## Limits
 
 - One sheet, made by other curators for their own purpose; 32 pairs against the reference's 52, so "not in sheet"

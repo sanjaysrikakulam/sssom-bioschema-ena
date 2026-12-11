@@ -9,7 +9,9 @@ them are in [BENCHMARK-details.md](BENCHMARK-details.md); all per-attempt number
 `c7419bf19d2918dcd27495286604da4e1edd2a282d8a444bcd734b2753234ee2`). It is scored against this project's reference set 1.7.1 (a draft that no person has
 reviewed yet) and, as a second view, against a human-curated sheet that is not yet public.
 Against the pass bar fixed before the run, Sonnet meets it; Codex misses it on precision and DeepSeek on recall.
-Qwen was not run in iteration 7 (a project decision).
+Qwen was not run in iteration 7 (a project decision). Codex with the model `gpt-6.2-astra` (Codex Astra) was added
+after iteration 7, later the same day, with the same frozen inputs (3 attempts). It has no iteration-5 run, so no bar
+of its own; against Codex's bar it misses on both precision figures.
 
 ## What the blind test is
 
@@ -85,8 +87,12 @@ and it was not adopted.
 | Sonnet | Claude Code 2.1.334 | `claude-sonnet-5-5` | Anthropic API | no flag set | as in [Agents](BENCHMARK-details.md#agents) |
 | DeepSeek | pi 1.6.0 | `blablador/deepseek-v4.1-flash-at-hzdr` | Helmholtz Blablador (HZDR) | `--thinking high` | as in [Agents](BENCHMARK-details.md#agents) |
 | Opus (author model, not comparable) | Claude Code 2.1.334 | `claude-opus-5-5` | Anthropic API | no flag set | as in [Agents](BENCHMARK-details.md#agents) |
+| Codex Astra (added after iteration 7) | Codex CLI 0.170.0 | `gpt-6.2-astra` (from Codex's session file) | OpenAI | not set (model default) | as Codex |
 
 - Three attempts per agent; no temperature or seed is set.
+- Codex Astra was added after the 12 iteration-7 runs (2026-12-10, the same day): the same skill, brief, sources,
+  sandbox and run command except `-m gpt-6.2-astra`; every attempt started from the same inputs hash as the 12 runs
+  (`runs/iteration-7/FROZEN.tsv`). Its three attempts ran one after another, not in a wave with the others.
 - Opus is the model that wrote the skill and the reference. Its row is shown for interest and is left out of every
   comparison and the pass bar.
 - Qwen (pi + Qwen 3.8 27B) ran in iterations 1–6 and in probes 1–3, but not in iteration 7: after probe 3 the project
@@ -94,8 +100,8 @@ and it was not adopted.
 
 ## Results (A): iteration 7 against reference 1.7.1
 
-12 of 12 runs finished `ok`; none were retried. Scored against reference 1.7.1
-(52 checklist pairs). Per-attempt numbers: [benchmark_tables.md](benchmark_tables.md).
+12 of 12 runs finished `ok`; none were retried. The 3 Codex Astra runs added later also finished `ok`. Scored
+against reference 1.7.1 (52 checklist pairs). Per-attempt numbers: [benchmark_tables.md](benchmark_tables.md).
 
 ### How to read this table
 
@@ -123,6 +129,7 @@ and two rows for the same pair count once. Whether the predicate also matches is
 | Codex | 66.3 (57–76) | 72.6 % (64.5–80.7) | 80.7 % (68.1–87.3) | 91.7 % (88.5–94.2) | 98.6 % (95.8–100.0) | 86.7 % (86.7–86.7) | 50.0 % (50.0–50.0) | 91.6 % (89.8–93.5) | 8.4 min (8.2–8.5) |
 | Sonnet | 40.3 (39–43) | 88.5 % (86.0–92.3) | 93.9 % (92.5–94.7) | 68.6 % (65.4–71.2) | 74.3 % (70.8–77.1) | 73.3 % (60.0–86.7) | 50.0 % (50.0–50.0) | 99.0 % (97.1–100.0) | 5.1 min (4.5–5.6) |
 | DeepSeek | 25.0 (21–30) | 91.5 % (87.5–96.7) | 96.0 % (91.3–100.0) | 44.2 % (36.5–55.8) | 47.9 % (39.6–60.4) | 51.1 % (40.0–66.7) | 50.0 % (50.0–50.0) | 88.4 % (81.0–94.7) | 6.6 min (6.0–7.7) |
+| Codex Astra (added after iteration 7) | 74.7 (54–92) | 66.2 % (53.3–85.2) | 78.1 % (65.3–92.0) | 91.0 % (88.5–94.2) | 97.2 % (93.8–100.0) | 86.7 % (86.7–86.7) | 50.0 % (50.0–50.0) | 97.9 % (95.9–100.0) | 3.9 min (3.7–4.0) |
 | *Opus (author model, not comparable)* | 51.3 (47–56) | 80.6 % (78.6–83.0) | 85.7 % (83.0–88.6) | 79.5 % (75.0–84.6) | 81.2 % (77.1–87.5) | 86.7 % (80.0–93.3) | 91.7 % (75.0–100.0) | 94.4 % (92.7–97.4) | 10.2 min (8.5–12.6) |
 
 **In plain words.**
@@ -135,12 +142,17 @@ and two rows for the same pair count once. Whether the predicate also matches is
   with 88.4 % strict precision and 99 % predicate agreement. It is the only compared agent that meets the pass bar.
 - **DeepSeek** is precise (92.0 % strict) but cautious: 44.2 % recall, up from 33 % in iteration 6 but below its bar
   of 47.4 %. Its attempts range from 36.5 % to 55.8 %, so one attempt more or less moves the pooled figure a lot.
+- **Codex Astra** (added later) has Codex's recall (91.0 % pooled) with the widest spread in pairs: 54, 92 and 78
+  pairs in its three attempts. Its strict precision is the lowest (63.4 % pooled, 142/224); attempts 1 and 3 assert
+  all 17 accepted extras, attempt 2 only 4. On shared pairs it agrees with the reference's predicate more often than
+  Codex (97.9 % against 91.6 %), and it is the fastest (3.9 min on average). Against Codex's bar it misses on both
+  precision figures.
 - **Opus**, the author model, reaches 79.5 % recall and 80.5 % strict precision; it is not compared.
 - On the strict fixed set (4 pairs) every compared agent found 2 of 4 in every attempt, as in iteration 5.
 
 ## Results (B): iteration 7 against the human-curated sheet
 
-The same 12 runs, scored with `score_curated.py` against the 32 mapped pairs of the curated sheet.
+The same 12 runs and the 3 Codex Astra runs, scored with `score_curated.py` against the 32 mapped pairs of the curated sheet.
 
 ### How to read this table
 
@@ -159,6 +171,7 @@ property → field.
 | Codex | 22.0 (21–23) | 27.4 % (21.7–33.3) | 44.3 (36–53) |
 | Sonnet | 19.7 (19–20) | 39.0 % (35.0–42.1) | 20.7 (19–23) |
 | DeepSeek | 16.3 (14–19) | 43.2 % (36.8–50.0) | 8.7 (7–11) |
+| Codex Astra (added after iteration 7) | 22.3 (22–23) | 32.9 % (30.4–36.4) | 52.3 (32–69) |
 | *Opus (author model, not comparable)* | 20.3 (18–22) | 34.7 % (31.8–38.9) | 31.0 (29–34) |
 | *Reference 1.7.1, for scale (one file)* | 22 | 8 of 22 (36.4 %) | 30 |
 
@@ -168,10 +181,11 @@ sheet itself is not in the repository, so these numbers cannot be re-run from it
 **In plain words.**
 
 - On average the agents find 16 to 22 of the sheet's 32 pairs; the reference itself has 22. Codex matches the
-  reference's count (22.0), Opus 20.3, Sonnet 19.7, DeepSeek 16.3.
-- 9 of the sheet's 32 pairs are in neither the reference nor any iteration-7 run. Part of the gap is between the two
+  reference's count (22.0), Codex Astra 22.3, Opus 20.3, Sonnet 19.7, DeepSeek 16.3.
+- 9 of the sheet's 32 pairs are in neither the reference nor any iteration-7 run (Codex Astra's included). Part of the gap is between the two
   yardsticks, not between the runs and the sheet.
-- "Not in the sheet" follows how many pairs a run asserts: Codex 44.3 on average, DeepSeek 8.7, the reference 30.
+- "Not in the sheet" follows how many pairs a run asserts: Codex Astra 52.3 on average, Codex 44.3, DeepSeek 8.7,
+  the reference 30.
 - Same predicate is low for everyone (27–43 % of found pairs; the reference 8 of 22): the sheet uses closeMatch for
   19 of its 32 pairs, the runs and the reference mostly narrowMatch.
 
@@ -213,6 +227,10 @@ The bars come from iteration 5, read against 1.7.1 (derivation in
 | Codex | 91.7 % / 79.2 % | 86.7 % / 86.7 % | 71.9 % / 75.8 % | 79.4 % / 91.3 % | no (strict precision 71.9 % < 75.8 %; precision with accepted extras 79.4 % < 91.3 %) |
 | Sonnet | 68.6 % / 64.1 % | 73.3 % / 55.6 % | 88.4 % / 84.1 % | 93.9 % / 92.5 % | yes |
 | DeepSeek | 44.2 % / 47.4 % | 51.1 % / 40.0 % | 92.0 % / 83.3 % | 95.8 % / 89.7 % | no (recall 44.2 % < 47.4 %) |
+| Codex Astra (added after iteration 7; Codex's bar) | 91.0 % / 79.2 % | 86.7 % / 86.7 % | 63.4 % / 75.8 % | 76.3 % / 91.3 % | no (strict precision 63.4 % < 75.8 %; precision with accepted extras 76.3 % < 91.3 %) |
+
+Codex Astra has no iteration-5 run, so the rule gives it no bar of its own. Its row borrows Codex's bar (same
+harness, another model); that bar was fixed before the iteration-7 runs, not for Astra.
 
 Compare unrounded figures. Iteration 5 ran with a longer brief that still carried some rulings; iteration 7 uses
 the short brief, so meeting the bar means "no worse with less help".
@@ -227,7 +245,9 @@ the short brief, so meeting the bar means "no worse with less help".
   skill edits followed each.
   Probe 3: on track (recall / strict precision: Sonnet 75.0 / 92.9 %, DeepSeek 48.1 / 92.6 %, Qwen 42.3 / 78.6 %; DeepSeek's and Qwen's recall exactly at their floors). After it the project dropped Qwen from iteration 7 and the skill was frozen as version 7.0 (only `metadata.version` added).
 - **Iteration 7** (2026-12-10): the skill frozen as version 7.0; 3 attempts each of Codex, Sonnet, DeepSeek and
-  Opus (apart); Qwen not run. Sonnet meets the pass bar; Codex (precision) and DeepSeek (recall) miss it.
+  Opus (apart); Qwen not run. Sonnet meets the pass bar; Codex (precision) and DeepSeek (recall) miss it. Codex
+  Astra (`gpt-6.2-astra`) was added later the same day with the same inputs; against Codex's bar it misses on
+  precision.
 
 ### How to read this table
 
@@ -241,6 +261,7 @@ in iteration 5 means its three attempts together found 106 of 156 reference pair
 | Sonnet | 68 % | 54 % | 68.6 % |
 | DeepSeek | 51 % | 33 % | 44.2 % |
 | Qwen | 51 % | 35 % | not run (a project decision) |
+| Codex Astra (added after iteration 7) | – | – | 91.0 % |
 | *Opus (author model, not comparable)* | – | 77 % | 79.5 % |
 
 ## Generalisation test (separate from iteration 7)
@@ -261,7 +282,8 @@ iteration-7 results or the pass bar on this page. Method, runs and findings: [GE
 - **Three attempts are few.** The ranges show how far one agent moves between runs; a difference smaller than the
   range is noise.
 - **Two of three compared agents miss the pass bar.** Codex misses it on both precision figures, DeepSeek on recall
-  (see [Pass bar](#pass-bar)). Only Sonnet meets it. The skill was frozen as it was; no fix was made after the run.
+  (see [Pass bar](#pass-bar)). Only Sonnet meets it. Codex Astra, added later, has no bar of its own and misses
+  Codex's bar on precision. The skill was frozen as it was; no fix was made after the run.
 - **Qwen was not run in iteration 7** (a project decision), so the benchmark has no iteration-7 result for an open-weight
   model served on its own hardware.
 - **Held-out is no longer clean.** The skill's author looked at the held-out pairs during the iteration-6 analysis.

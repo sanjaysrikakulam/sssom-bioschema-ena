@@ -82,7 +82,8 @@ Short answers to common questions: [docs/faq.md](docs/faq.md). How the pieces fi
 
 Three agents (Codex, Sonnet, DeepSeek) each built the whole ERC000053 crosswalk from the skill, the raw sources and
 a brief, without seeing this project's mapping, three times each (2026-12-10). Opus, the model that wrote the skill,
-ran too and is shown apart. Qwen, in iterations 1–6, was not run in iteration 7 (a project decision). Every score is
+ran too and is shown apart. Qwen, in iterations 1–6, was not run in iteration 7 (a project decision). Codex with the
+model `gpt-6.2-astra` was added later the same day, with the same inputs and three attempts. Every score is
 against this project's own reference set 1.7.1 (52 pairs; the same pairs and predicates as 1.7.2), a draft set
 that no person has reviewed yet: the scores show how well a model reproduces it, not expert
 judgement. As a second view, the runs are also scored against a human-curated sheet by other
@@ -106,6 +107,7 @@ up the three attempts first, then divides (pooled).
 | Codex + gpt-6.2-sol | 91.7 % | 71.9 % | 79.4 % | 91.6 % | no (strict precision 71.9 % < 75.8 %; precision with accepted extras 79.4 % < 91.3 %) | 84 % / 83 % |
 | Claude Code + Sonnet | 68.6 % | 88.4 % | 93.9 % | 99.1 % | yes | 68 % / 54 % |
 | pi + DeepSeek v4.1 flash | 44.2 % | 92.0 % | 95.8 % | 88.4 % | no (recall 44.2 % < 47.4 %) | 51 % / 33 % |
+| Codex + gpt-6.2-astra (added after iteration 7, same inputs) | 91.0 % | 63.4 % | 76.3 % | 97.9 % | no, against Codex's bar (it has no iteration-5 run): strict precision 63.4 % < 75.8 %; precision with accepted extras 76.3 % < 91.3 % | – / – |
 | *Claude Code + Opus (author model, not comparable)* | 79.5 % | 80.5 % | 85.5 % | 94.4 % | not judged | – / 77 % |
 
 - Iterations 5 and 6 are read against 1.7.1 too, so the last column uses the same yardstick.
@@ -119,6 +121,7 @@ pairs, so this is not an error count). Example: 20 of 32 found, 16 not in the sh
 | Codex | 22.0 (21–23) | 44.3 (36–53) |
 | Sonnet | 19.7 (19–20) | 20.7 (19–23) |
 | DeepSeek | 16.3 (14–19) | 8.7 (7–11) |
+| Codex Astra (added after iteration 7) | 22.3 (22–23) | 52.3 (32–69) |
 | *Opus (author model, not comparable)* | 20.3 (18–22) | 31.0 (29–34) |
 | *Reference 1.7.1, for scale* | 22 | 30 |
 
@@ -128,7 +131,7 @@ Details: [skill-eval/blind-test/curated-comparison.md](skill-eval/blind-test/cur
   - part of the agreement is the skill teaching the rules the reference follows;
   - three attempts per agent, so differences within an agent's range are noise;
   - the pass bar was fixed before the run; Sonnet meets it, Codex misses it on both precision figures and DeepSeek
-    on recall. No fix to the skill followed.
+    on recall. Codex Astra, added later, misses Codex's bar on both precision figures. No fix to the skill followed.
 - One file per model, picked for human curation (the median-recall attempt):
   [skill-eval/blind-test/final-mappings/](skill-eval/blind-test/final-mappings/README.md).
 - Generalisation to other ENA checklists (a separate, unscored test): [GENERALISATION.md](skill-eval/blind-test/GENERALISATION.md).

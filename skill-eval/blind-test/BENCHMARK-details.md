@@ -28,7 +28,7 @@ the open items and how to reproduce them.
 | 4 | 2026-12-09 | revised skill ("old skill"), after skill reviews 02–04 | 3 | `sandbox.sh` (bubblewrap) | 1.4.2, 1.4.3, 1.6.1 |
 | 5 | 2026-12-09 | skill updated to protocol 1.7.x ("new skill"), after skill reviews 05–06 | 3 | `sandbox.sh`; inputs frozen and hashed | 1.4.3, 1.6.1 |
 | 6 | 2026-12-10 | after skill reviews 07, 08 and 08b; brief cut to the project's answers; Opus added as a separate, not comparable row | 3 | `sandbox.sh`; inputs frozen and hashed | 1.7.0 |
-| 7 | 2026-12-10 | version 7.0: after skill reviews 09 and 10 and the edits after probes 1 and 2; one neutral brief line added; Qwen not run (a project decision) | 3 | `sandbox.sh`; inputs frozen and hashed | 1.7.1 (and the human-curated sheet) |
+| 7 | 2026-12-10 | version 7.0: after skill reviews 09 and 10 and the edits after probes 1 and 2; one neutral brief line added; Qwen not run (a project decision); Codex Astra added later the same day with the same inputs | 3 | `sandbox.sh`; inputs frozen and hashed | 1.7.1 (and the human-curated sheet) |
 
 The brief also gained project decisions before iterations 4 and 5, so brief and skill changed together. After
 iteration 5 the skill got readability fixes only (skill review 07, 2026-12-10: terms defined, command paths, one
@@ -58,6 +58,7 @@ In iteration 3 the skill held no rows of 1.4.2 as examples, so it is the fair me
 | Qwen | pi 1.6.0, `pi --print --mode json` | `vllm/Qwen/Qwen3.8-27B` | vLLM, through a local bifrost gateway (OpenAI completions API) | `--thinking high` | 262k, 65k | `--approve` (no tool prompts), `--no-session`, skill passed with `--skill` |
 | DeepSeek | pi 1.6.0, `pi --print --mode json` | `blablador/deepseek-v4.1-flash-at-hzdr` | Helmholtz Blablador (HZDR), through the same gateway | `--thinking high` | 1M, 65k | as Qwen |
 | Opus (from iteration 6; author model, not comparable) | Claude Code 2.1.334, `claude -p --model opus` | `claude-opus-5-5` | Anthropic API | no effort flag | as Sonnet | as Sonnet |
+| Codex Astra (iteration 7 only, added after the other runs) | Codex CLI 0.170.0, `codex exec -m gpt-6.2-astra` | `gpt-6.2-astra` (from the `turn_context` of Codex's session file) | OpenAI | reasoning effort not set (`turn_context` effort null, the model default) | not recorded | as Codex |
 
 The settings come from the iteration-3 logs and each agent's model catalogue. Iterations 1 and 2 used the same
 command lines; their logs are gone, so only Codex's effort is confirmed for them (from its session files). No run
@@ -734,6 +735,18 @@ Opus is the author model: reported, not comparable, outside every cross-agent me
 run (a project decision after probe 3). Versions: Claude Code 2.1.334 (`claude-sonnet-5-5`, `claude-opus-5-5`, from
 the run logs), Codex CLI 0.170.0 and pi 1.6.0 (installed before the run and unchanged since).
 
+**Added after the 12 runs: Codex Astra.** Later on 2026-12-10, three attempts of agent `codex-astra` (`codex exec -m
+gpt-6.2-astra`, otherwise the Codex command) ran one after another with the committed `sandbox.sh` (hash as in
+`FROZEN.tsv`) and `run_blind.sh` at `be09029`, which adds that agent and builds the same default ERC000053 run
+folder. Each `RUN.meta` has the iteration-7 `inputs_sha256` (`49505a50…`); the note in `runs/iteration-7/FROZEN.tsv`
+records the addition. 3 of 3 `ok`, none retried; 4.0, 3.9 and 3.7 min; 13, 16 and 11 tool calls. The model was read
+from the `turn_context` entry of Codex's session file, copied out of the sandbox while each run was live
+(`reports/iteration-7/model-evidence-codex-astra.tsv`). `audit_logs.py` found no tool call outside the run folder,
+and no log names the repository or a home folder. The leak check (`reproduce.sh` check 14) covers the same skill
+and brief. Archived in `runs/iteration-7/attempt-K/codex-astra/`: adding a new agent folder changes no archived file,
+and `benchmark.py` and `pick_final_mappings.py` read that layout. It has no iteration-5 run and so no pass bar of
+its own; its pass-bar row borrows Codex's bar.
+
 What changed from iteration 6: the skill (reviews 09 and 10, then the edits after probes 1 and 2, then only
 `metadata.version: "7.0"`), one neutral brief line naming the nested-type files, accepted alternatives and extras
 in the scoring.
@@ -851,8 +864,10 @@ Pooled over the 3 ok attempts, against 1.7.1 (unrounded figures in brackets wher
 | Sonnet | 68.6 % (107/156) | 73.3 % (33/45) | 88.4 % (107/121) | 93.9 % (107/114) | yes |
 | DeepSeek | 44.2 % (69/156) | 51.1 % (23/45) | 92.0 % (69/75) | 95.8 % (69/72) | no: recall below the bar (47.4 %) |
 | Opus (not comparable) | 79.5 % (124/156) | 86.7 % (39/45) | 80.5 % (124/154) | 85.5 % (124/145) | not judged |
+| Codex Astra (added later; Codex's bar) | 91.0 % (142/156) | 86.7 % (39/45; bar 86.7 %, equal) | 63.4 % (142/224) | 76.3 % (142/186) | no: both precision figures below Codex's bar (75.8 %, 91.3 %) |
 
-The skill was not changed after the run; the result stands as measured.
+The skill was not changed after the run; the result stands as measured. Codex Astra has no iteration-5 run, so the
+pass-bar rule gives it no bar; its row borrows Codex's bar (same harness), which was not fixed with Astra in mind.
 
 ### Per attempt, pairs
 
@@ -873,6 +888,9 @@ attempt are in `benchmark_tables.md`, "Like-for-like (1.7.1): fixed never-expose
 | Opus (not comparable) | 1 | 56 | 78.6 % | 83.0 % | 84.6 % | 87.5 % | 93.2 % |
 | Opus (not comparable) | 2 | 51 | 80.4 % | 85.4 % | 78.8 % | 79.2 % | 92.7 % |
 | Opus (not comparable) | 3 | 47 | 83.0 % | 88.6 % | 75.0 % | 77.1 % | 97.4 % |
+| Codex Astra (added later) | 1 | 92 | 53.3 % | 65.3 % | 94.2 % | 100.0 % | 95.9 % |
+| Codex Astra (added later) | 2 | 54 | 85.2 % | 92.0 % | 88.5 % | 93.8 % | 97.8 % |
+| Codex Astra (added later) | 3 | 78 | 60.3 % | 77.0 % | 90.4 % | 97.9 % | 100.0 % |
 
 ### Against the human-curated sheet
 
@@ -894,6 +912,8 @@ written by `pick_final_mappings.py`.
   shows transfer.
 - The pass bar compares with iteration 5, which had the longer brief.
 - Qwen was not run, so iteration 7 has no open-weight model served on its own hardware.
+- Codex Astra ran later than the other agents, one attempt after another, not in the same waves; hosted models
+  and their load may differ between the two times.
 
 ### Limits (iterations 1–6, from the earlier summary page)
 
@@ -957,7 +977,7 @@ files need `stat -c %W`.
 attempts, archive to `runs/iteration-N/attempt-K/<agent>` and add `--attempt K` to `benchmark.py`.
 
 ```bash
-L=~/.cache/gbh-bench/iterN; B=skill-eval/blind-test; AGENTS="sonnet codex pi-qwen pi-deepseek"   # iteration 7: "sonnet codex pi-deepseek opus"
+L=~/.cache/gbh-bench/iterN; B=skill-eval/blind-test; AGENTS="sonnet codex pi-qwen pi-deepseek"   # iteration 7: "sonnet codex pi-deepseek opus", later "codex-astra"
 
 # 1. Run each agent in its own fresh /tmp/work-XXXXXXXX folder, inside sandbox.sh (5-35 min each).
 for a in $AGENTS; do bash $B/run_blind.sh "$a" "$L" & done; wait
@@ -1015,7 +1035,7 @@ no `.meta` files, so their times come from the log files' birth and last-write t
 
 ## Tests and reviews of this benchmark
 
-Tests (none calls a real agent): `python3 -I -m unittest discover -s skill-eval/blind-test -p 'test_*.py'` (107
+Tests (none calls a real agent): `python3 -I -m unittest discover -s skill-eval/blind-test -p 'test_*.py'` (116
 tests, passed 2026-12-10), plus `bash` on `test_run_scripts.sh` and `test_judge_run.sh` (fakes) and
 `test_sandbox.sh` (real `bwrap` probes); all three passed 2026-12-10.
 

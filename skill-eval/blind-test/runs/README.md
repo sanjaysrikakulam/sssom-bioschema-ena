@@ -8,12 +8,12 @@ repeats of one test (see the iteration table in `../BENCHMARK.md`).
 | Folder | Layout |
 |---|---|
 | `iteration-1/` to `iteration-3/` | One folder per agent (`sonnet`, `codex`, `pi-deepseek`, `pi-qwen`); one attempt each. |
-| `iteration-4/` to `iteration-7/` | `attempt-1/` to `attempt-3/`, each with one folder per agent (from iteration 6 also `opus`; iteration 7 without `pi-qwen`). |
+| `iteration-4/` to `iteration-7/` | `attempt-1/` to `attempt-3/`, each with one folder per agent (from iteration 6 also `opus`; iteration 7 without `pi-qwen`, and with `codex-astra`, added later with the same inputs). |
 | `iteration-5/FROZEN.tsv` | sha256 of every input iteration 5 ran with (scripts, brief, skill files). |
 | `iteration-5/BRIEF.md` | The brief iteration 5 ran with (its sha256 is the `BRIEF.md` line of `FROZEN.tsv`). |
 | `iteration-6/FROZEN.tsv` | sha256 of every input iteration 6 ran with. |
 | `iteration-6/BRIEF.md` | The brief iteration 6 ran with (its sha256 is the `BRIEF.md` line of `FROZEN.tsv`). |
-| `iteration-7/FROZEN.tsv` | sha256 of the inputs prepared for iteration 7: skill, brief, manifest, reference 1.7.1, split, both exposure lists, both fixed sets, accepted predicates and extras, doubtful rows; the skill line is version 7.0, the one all 12 runs used. |
+| `iteration-7/FROZEN.tsv` | sha256 of the inputs prepared for iteration 7: skill, brief, manifest, reference 1.7.1, split, both exposure lists, both fixed sets, accepted predicates and extras, doubtful rows; the skill line is version 7.0, the one all 12 runs used; a comment line records the 3 `codex-astra` runs added later with the same inputs hash. |
 | `iteration-7-probe/`, `-probe-2/`, `-probe-3/` | The three probes before iteration 7: one attempt each of sonnet, pi-deepseek and pi-qwen with the inputs of `iteration-7/FROZEN.tsv`, one folder per agent. A probe, not iteration results; judged by the probe rule in `../BENCHMARK.md`. |
 | `generalisation-ERC000011/`, `generalisation-ERC000056/` | The generalisation test (`../GENERALISATION.md`): `BRIEF.md` (the brief with the accession changed), `FROZEN.tsv`, and one folder per agent (`sonnet`, `codex`, `codex-astra`, `pi-deepseek`, `opus-high`). One attempt each. |
 | `iteration-5/judge/` | Transfer-judge output: `judge-<agent>-<attempt>.tsv`, one line per test record and field (see `../fixtures/README.md`). |

@@ -2,7 +2,7 @@
 
 ## What this folder is
 One SSSOM mapping file per model from the blind benchmark's iteration 7 (Codex, Sonnet, DeepSeek and Opus; Qwen was
-not run in iteration 7), kept for a person to curate and to compare
+not run in iteration 7; Codex Astra was added later with the same inputs), kept for a person to curate and to compare
 with a human-curated sheet. Each file is an unchanged copy of one blind run: a draft made by the agent, not reviewed.
 The benchmark itself is described in [../BENCHMARK.md](../BENCHMARK.md).
 
@@ -29,11 +29,12 @@ three attempts, so you can see where the chosen one sits.
 | `sonnet.sssom.tsv` | Claude Code + Sonnet | 1 | `../runs/iteration-7/attempt-1/sonnet/` | 69.2 % | 92.3 % |
 | `pi-deepseek.sssom.tsv` | pi + DeepSeek v4.1 flash | 3 | `../runs/iteration-7/attempt-3/pi-deepseek/` | 40.4 % | 87.5 % |
 | `opus.sssom.tsv` | Claude Code + Opus (author model, not comparable) | 2 | `../runs/iteration-7/attempt-2/opus/` | 78.8 % | 80.4 % |
+| `codex-astra.sssom.tsv` | Codex + gpt-6.2-astra (added after iteration 7, same inputs) | 3 | `../runs/iteration-7/attempt-3/codex-astra/` | 90.4 % | 60.3 % |
 | `SELECTION.tsv` | how each file was chosen (one line per file), written by `../pick_final_mappings.py` | | | | |
 | `SOURCES.tsv` | the same choice, with the recall of every attempt | | | | |
 
 - Each `.sssom.tsv` is the run's ERC000053 file. A run that also built an ENA core-field set has a second copy,
-  `<model>.core.sssom.tsv`. None of the four chosen runs built one, so there is no such copy here.
+  `<model>.core.sssom.tsv`. None of the five chosen runs built one, so there is no such copy here.
 - Recall and strict precision are against reference 1.7.1 (52 pairs); what they mean:
   [../BENCHMARK.md](../BENCHMARK.md#how-to-read-this-table).
 - The run's own notes, curation table and coverage report stay in the source run folder.
@@ -45,7 +46,9 @@ To check the choice from the repository root, without touching this folder (it w
 python3 -I skill-eval/blind-test/pick_final_mappings.py --iteration 7 --ref 1.7.1 --out /tmp/final-mappings-check
 ```
 
-The copies it writes are byte-identical to the files here (checked 2026-12-10). `SOURCES.tsv` is not written by the
+The copies it writes are byte-identical to the files here (checked 2026-12-10; after Codex Astra was added, the
+script was run once more into this folder with `--force`: the four earlier files and their `SELECTION.tsv` lines
+came out unchanged). `SOURCES.tsv` is not written by the
 script.
 
 ## How to compare a file
@@ -66,7 +69,7 @@ environment variable `CURATED_SHEET`; `--split` (or `CURATED_SPLIT`) adds the co
 ```bash
 python3 -I $B/score_curated.py --sheet /path/to/curated_sheet1.tsv \
   $B/final-mappings/codex.sssom.tsv $B/final-mappings/sonnet.sssom.tsv $B/final-mappings/pi-deepseek.sssom.tsv \
-  $B/final-mappings/opus.sssom.tsv
+  $B/final-mappings/opus.sssom.tsv $B/final-mappings/codex-astra.sssom.tsv
 ```
 
 It prints a TSV table to the screen, one line per file: `found` (the sheet's mapped pairs the file also has, of

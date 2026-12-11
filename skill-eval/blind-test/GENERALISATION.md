@@ -206,6 +206,8 @@ and [summary-ERC000056.md](reports/generalisation/summary-ERC000056.md). They ar
   - how to classify hundreds of unmapped target fields as `external` or `gap`.
 
   What each point rests on, and what is open: [docs/learnings.md](../../docs/learnings.md), L34–L37.
+- **Codex Astra on ERC000053.** It was later also run on the main target with the iteration-7 inputs (3 attempts):
+  [BENCHMARK.md](BENCHMARK.md#results-a-iteration-7-against-reference-171).
 
 ## Not scored, and why
 

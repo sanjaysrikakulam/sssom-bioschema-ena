@@ -52,6 +52,7 @@ same fields:
 | [L35](#l35-is-low-field-coverage-on-a-large-mixs-checklist-a-failure-generalisation-test) | Is low field coverage on a large MIxS checklist a failure? | open |
 | [L36](#l36-which-points-of-the-skill-did-the-generalisation-runs-find-unclear-generalisation-test) | Which points of the skill did the generalisation runs find unclear? | open; skill unchanged |
 | [L37](#l37-do-codexs-extra-pairs-on-the-new-checklists-repeat-its-iteration-7-pattern-generalisation-test) | Do Codex's extra pairs on the new checklists repeat its iteration-7 pattern? | open (observation) |
+| [L38](#l38-does-a-second-codex-model-change-the-precision-recall-picture-on-erc000053-iteration-7-codex-astra) | Does a second Codex model change the precision/recall picture on ERC000053? | open (observation) |
 
 ---
 
@@ -1015,3 +1016,27 @@ same fields:
   `runs/iteration-7/attempt-1/codex/` and `attempt-3/codex/` (`taxonomicRange` rows);
   `mapping/versions/1.7.1/`; `skill-eval/blind-test/accepted-extras-1.7.1.tsv`; `skill-eval/blind-test/BENCHMARK.md`
   (iteration 7).
+
+## L38. Does a second Codex model change the precision/recall picture on ERC000053? (iteration 7, Codex Astra)
+
+- **Question:** In iteration 7 Codex (`gpt-6.2-sol`) found the most reference pairs but missed the pass bar on
+  precision. Is that the harness, or the model? Codex with `gpt-6.2-astra`, added later with the same inputs, is a
+  second data point.
+- **Example:** `isRelatedTo → bio material`, `isRelatedTo → culture or strain id` and `isRelatedTo → sample derived
+  from` are in every attempt of both Codex models and not in reference 1.7.1 or `accepted-extras-1.7.1.tsv`.
+- **Reasoning:**
+  - Pooled against 1.7.1: Astra recall 91.0 % (142/156), Codex 91.7 % (143/156); strict precision Astra 63.4 %
+    (142/224), Codex 71.9 % (143/199); precision with accepted extras 76.3 % against 79.4 %; predicate agreement on
+    shared pairs 97.9 % (139/142) against 91.6 % (131/143).
+  - Astra's pair count varies most of all agents: 92, 54 and 78. Attempts 1 and 3 assert all 17 accepted extras
+    (generic agent → role fields), attempt 2 only 4; its remaining extra pairs come mostly from `collector`,
+    `hasPart`, `isRelatedTo` and `isPartOf`.
+  - Both Codex models miss the precision bar; Sonnet, in another harness, meets it with the same skill and brief.
+- **Conclusion:** Observation, not a verdict: the wide-recall, low-precision pattern holds for both Codex models, so
+  it is not one model's quirk; it may come from the harness, the model family or both, which three attempts per
+  model cannot separate. Astra picks the reference's predicate more often on the pairs it shares. Whether its extra
+  pairs are wrong or the reference too narrow needs the human review.
+- **Status:** open.
+- **Sources:** `skill-eval/blind-test/benchmark.json` (iteration 7, `codex`, `codex-astra` entries, `by_ref["1.7.1"]`);
+  `skill-eval/blind-test/BENCHMARK.md` (results A, pass bar); `skill-eval/blind-test/runs/iteration-7/attempt-*/codex-astra/`;
+  `skill-eval/blind-test/accepted-extras-1.7.1.tsv`.
