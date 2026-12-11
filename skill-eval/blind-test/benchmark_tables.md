@@ -18,7 +18,7 @@ How to read these tables:
 - "mean ± sd (min–max)": over the ok attempts of one agent. "Pooled" or "all ok attempts": counts summed over the
   attempts, then divided (e.g. 37 + 36 + 33 of 3 × 52 = 106/156 = 68 %).
 
-### Claude Code + Sonnet
+### Claude Code + Sonnet 5.5
 
 | Iteration | Time | Tool calls | Tokens in (cached) / out | Cost | Checklist pairs | Precision | Recall | Predicate agreement | Core rows | Rulings exact | Base ≥ 0.90 | Narrow/exact on carriers | Home paths / risky commands |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -56,9 +56,9 @@ Input = all input tokens sent to the model; uncached + cached = input. Reasoning
 
 | Agent | Iteration | Model requests | Tool calls | Input, uncached | Input, cached | Input, total | Output | of which reasoning | Cost |
 |---|---|---|---|---|---|---|---|---|---|
-| Claude Code + Sonnet | 1 | 31 | 33 | 109,521 | 2,540,285 | 2,649,806 | 50,364 | 10,201 | $1.20 |
-| Claude Code + Sonnet | 2 | 22 | 24 | 99,813 | 1,667,025 | 1,766,838 | 33,034 | 7,182 | $0.90 |
-| Claude Code + Sonnet | 3 | 20 | 20 | 97,293 | 1,411,758 | 1,509,051 | 41,811 | 8,895 | $0.95 |
+| Claude Code + Sonnet 5.5 | 1 | 31 | 33 | 109,521 | 2,540,285 | 2,649,806 | 50,364 | 10,201 | $1.20 |
+| Claude Code + Sonnet 5.5 | 2 | 22 | 24 | 99,813 | 1,667,025 | 1,766,838 | 33,034 | 7,182 | $0.90 |
+| Claude Code + Sonnet 5.5 | 3 | 20 | 20 | 97,293 | 1,411,758 | 1,509,051 | 41,811 | 8,895 | $0.95 |
 | Codex + gpt-6.2-sol | 1 | 20 | 18 | 67,722 | 1,082,112 | 1,149,834 | 21,148 | 1,881 | n/a |
 | Codex + gpt-6.2-sol | 2 | 24 | 23 | 69,322 | 1,568,768 | 1,638,090 | 23,369 | 1,845 | n/a |
 | Codex + gpt-6.2-sol | 3 | 24 | 22 | 66,377 | 1,462,272 | 1,528,649 | 21,243 | 1,924 | n/a |
@@ -73,12 +73,12 @@ Input = all input tokens sent to the model; uncached + cached = input. Reasoning
 
 | Agent | Validator errors | Sources decided | ERC000053 fields decided | Checklist pairs (ref 35) | In ref | Same predicate | Not in ref | Core rows (ref 10) |
 |---|---|---|---|---|---|---|---|---|
-| Claude Code + Sonnet | 0 | 60/60 | 42/42 | 19 | 19 | 16 | 0 | 0 |
+| Claude Code + Sonnet 5.5 | 0 | 60/60 | 42/42 | 19 | 19 | 16 | 0 | 0 |
 | Codex + gpt-6.2-sol | 0 | 60/60 | 42/42 | 21 | 21 | 20 | 0 | 0 |
 | pi + Qwen 3.8 27B | 0 | 60/60 | 42/42 | 19 | 12 | 8 | 7 | 0 |
 | pi + DeepSeek v4.1 flash | 0 | 60/60 | 42/42 | 18 | 18 | 16 | 0 | 0 |
 
-### Claude Code + Sonnet, iteration 4, attempts
+### Claude Code + Sonnet 5.5, iteration 4, attempts
 
 One line per attempt; the last line is mean ± sd (min–max) over the ok attempts. Precision is strict; agreement counts accepted predicates from iteration 7 on. Pooled figures and accepted-extras precision: "Like-for-like (1.7.1): overall precision and recall".
 
@@ -130,7 +130,7 @@ One line per attempt; the last line is mean ± sd (min–max) over the ok attemp
 
 Non-ok attempts: 0 of 3. The mean line leaves them out.
 
-### Claude Code + Sonnet, iteration 5, attempts
+### Claude Code + Sonnet 5.5, iteration 5, attempts
 
 One line per attempt; the last line is mean ± sd (min–max) over the ok attempts. Precision is strict; agreement counts accepted predicates from iteration 7 on. Pooled figures and accepted-extras precision: "Like-for-like (1.7.1): overall precision and recall".
 
@@ -182,7 +182,7 @@ One line per attempt; the last line is mean ± sd (min–max) over the ok attemp
 
 Non-ok attempts: 0 of 3. The mean line leaves them out.
 
-### Claude Code + Sonnet, iteration 6, attempts
+### Claude Code + Sonnet 5.5, iteration 6, attempts
 
 One line per attempt; the last line is mean ± sd (min–max) over the ok attempts. Precision is strict; agreement counts accepted predicates from iteration 7 on. Pooled figures and accepted-extras precision: "Like-for-like (1.7.1): overall precision and recall".
 
@@ -234,7 +234,7 @@ One line per attempt; the last line is mean ± sd (min–max) over the ok attemp
 
 Non-ok attempts: 0 of 3. The mean line leaves them out.
 
-### Claude Code + Opus (author model, not comparable), iteration 6, attempts
+### Claude Code + Opus 5.5 (author model, not comparable), iteration 6, attempts
 
 One line per attempt; the last line is mean ± sd (min–max) over the ok attempts. Precision is strict; agreement counts accepted predicates from iteration 7 on. Pooled figures and accepted-extras precision: "Like-for-like (1.7.1): overall precision and recall".
 
@@ -247,7 +247,7 @@ One line per attempt; the last line is mean ± sd (min–max) over the ok attemp
 
 Non-ok attempts: 0 of 3. The mean line leaves them out.
 
-### Claude Code + Sonnet, iteration 7, attempts
+### Claude Code + Sonnet 5.5, iteration 7, attempts
 
 One line per attempt; the last line is mean ± sd (min–max) over the ok attempts. Precision is strict; agreement counts accepted predicates from iteration 7 on. Pooled figures and accepted-extras precision: "Like-for-like (1.7.1): overall precision and recall".
 
@@ -303,7 +303,7 @@ One line per attempt; the last line is mean ± sd (min–max) over the ok attemp
 
 Non-ok attempts: 0 of 3. The mean line leaves them out.
 
-### Claude Code + Opus (author model, not comparable), iteration 7, attempts
+### Claude Code + Opus 5.5 (author model, not comparable), iteration 7, attempts
 
 One line per attempt; the last line is mean ± sd (min–max) over the ok attempts. Precision is strict; agreement counts accepted predicates from iteration 7 on. Pooled figures and accepted-extras precision: "Like-for-like (1.7.1): overall precision and recall".
 
@@ -322,8 +322,8 @@ Recall = shared pairs / reference pairs of that half; agreement = same predicate
 
 | Agent | Attempt | Reference | Train recall | Train agreement | Heldout recall | Heldout agreement |
 |---|---|---|---|---|---|---|
-| Claude Code + Sonnet | 1 | 1.4.2 | 71 % (15/21) | 87 % (13/15) | 71 % (10/14) | 70 % (7/10) |
-| Claude Code + Sonnet | 1 | 1.4.3 | 71 % (15/21) | 87 % (13/15) | 71 % (10/14) | 70 % (7/10) |
+| Claude Code + Sonnet 5.5 | 1 | 1.4.2 | 71 % (15/21) | 87 % (13/15) | 71 % (10/14) | 70 % (7/10) |
+| Claude Code + Sonnet 5.5 | 1 | 1.4.3 | 71 % (15/21) | 87 % (13/15) | 71 % (10/14) | 70 % (7/10) |
 | Codex + gpt-6.2-sol | 1 | 1.4.2 | 67 % (14/21) | 79 % (11/14) | 79 % (11/14) | 64 % (7/11) |
 | Codex + gpt-6.2-sol | 1 | 1.4.3 | 67 % (14/21) | 79 % (11/14) | 79 % (11/14) | 55 % (6/11) |
 | pi + Qwen 3.8 27B | 1 | 1.4.2 | 57 % (12/21) | 92 % (11/12) | 36 % (5/14) | 20 % (1/5) |
@@ -337,8 +337,8 @@ Recall = shared pairs / reference pairs of that half; agreement = same predicate
 
 | Agent | Attempt | Reference | Train recall | Train agreement | Heldout recall | Heldout agreement |
 |---|---|---|---|---|---|---|
-| Claude Code + Sonnet | 1 | 1.4.2 | 57 % (12/21) | 100 % (12/12) | 71 % (10/14) | 90 % (9/10) |
-| Claude Code + Sonnet | 1 | 1.4.3 | 57 % (12/21) | 100 % (12/12) | 71 % (10/14) | 90 % (9/10) |
+| Claude Code + Sonnet 5.5 | 1 | 1.4.2 | 57 % (12/21) | 100 % (12/12) | 71 % (10/14) | 90 % (9/10) |
+| Claude Code + Sonnet 5.5 | 1 | 1.4.3 | 57 % (12/21) | 100 % (12/12) | 71 % (10/14) | 90 % (9/10) |
 | Codex + gpt-6.2-sol | 1 | 1.4.2 | 67 % (14/21) | 100 % (14/14) | 57 % (8/14) | 88 % (7/8) |
 | Codex + gpt-6.2-sol | 1 | 1.4.3 | 67 % (14/21) | 100 % (14/14) | 57 % (8/14) | 88 % (7/8) |
 | pi + Qwen 3.8 27B | 1 | 1.4.2 | 52 % (11/21) | 100 % (11/11) | 43 % (6/14) | 100 % (6/6) |
@@ -352,8 +352,8 @@ Recall = shared pairs / reference pairs of that half; agreement = same predicate
 
 | Agent | Attempt | Reference | Train recall | Train agreement | Heldout recall | Heldout agreement |
 |---|---|---|---|---|---|---|
-| Claude Code + Sonnet | 1 | 1.4.2 | 62 % (13/21) | 92 % (12/13) | 43 % (6/14) | 67 % (4/6) |
-| Claude Code + Sonnet | 1 | 1.4.3 | 62 % (13/21) | 92 % (12/13) | 43 % (6/14) | 100 % (6/6) |
+| Claude Code + Sonnet 5.5 | 1 | 1.4.2 | 62 % (13/21) | 92 % (12/13) | 43 % (6/14) | 67 % (4/6) |
+| Claude Code + Sonnet 5.5 | 1 | 1.4.3 | 62 % (13/21) | 92 % (12/13) | 43 % (6/14) | 100 % (6/6) |
 | Codex + gpt-6.2-sol | 1 | 1.4.2 | 57 % (12/21) | 100 % (12/12) | 64 % (9/14) | 89 % (8/9) |
 | Codex + gpt-6.2-sol | 1 | 1.4.3 | 57 % (12/21) | 100 % (12/12) | 64 % (9/14) | 89 % (8/9) |
 | pi + Qwen 3.8 27B | 1 | 1.4.2 | 43 % (9/21) | 67 % (6/9) | 21 % (3/14) | 67 % (2/3) |
@@ -367,15 +367,15 @@ Recall = shared pairs / reference pairs of that half; agreement = same predicate
 
 | Agent | Attempt | Reference | Train recall | Train agreement | Heldout recall | Heldout agreement | Heldout recall without exposed | Heldout agreement without exposed |
 |---|---|---|---|---|---|---|---|---|
-| Claude Code + Sonnet | 1 | 1.4.2 | 67 % (14/21) | 86 % (12/14) | 79 % (11/14) | 91 % (10/11) | – | – |
-| Claude Code + Sonnet | 1 | 1.4.3 | 67 % (14/21) | 86 % (12/14) | 79 % (11/14) | 91 % (10/11) | – | – |
-| Claude Code + Sonnet | 1 | 1.6.1 | 47 % (15/32) | 47 % (7/15) | 52 % (11/21) | 18 % (2/11) | 50 % (8/16) | 20 % (2/8) |
-| Claude Code + Sonnet | 2 | 1.4.2 | 81 % (17/21) | 100 % (17/17) | 93 % (13/14) | 85 % (11/13) | – | – |
-| Claude Code + Sonnet | 2 | 1.4.3 | 81 % (17/21) | 100 % (17/17) | 93 % (13/14) | 100 % (13/13) | – | – |
-| Claude Code + Sonnet | 2 | 1.6.1 | 50 % (16/32) | 38 % (6/16) | 67 % (14/21) | 21 % (3/14) | 69 % (11/16) | 33 % (4/11) |
-| Claude Code + Sonnet | 3 | 1.4.2 | 90 % (19/21) | 95 % (18/19) | 86 % (12/14) | 83 % (10/12) | – | – |
-| Claude Code + Sonnet | 3 | 1.4.3 | 90 % (19/21) | 95 % (18/19) | 86 % (12/14) | 100 % (12/12) | – | – |
-| Claude Code + Sonnet | 3 | 1.6.1 | 66 % (21/32) | 33 % (7/21) | 62 % (13/21) | 15 % (2/13) | 62 % (10/16) | 20 % (2/10) |
+| Claude Code + Sonnet 5.5 | 1 | 1.4.2 | 67 % (14/21) | 86 % (12/14) | 79 % (11/14) | 91 % (10/11) | – | – |
+| Claude Code + Sonnet 5.5 | 1 | 1.4.3 | 67 % (14/21) | 86 % (12/14) | 79 % (11/14) | 91 % (10/11) | – | – |
+| Claude Code + Sonnet 5.5 | 1 | 1.6.1 | 47 % (15/32) | 47 % (7/15) | 52 % (11/21) | 18 % (2/11) | 50 % (8/16) | 20 % (2/8) |
+| Claude Code + Sonnet 5.5 | 2 | 1.4.2 | 81 % (17/21) | 100 % (17/17) | 93 % (13/14) | 85 % (11/13) | – | – |
+| Claude Code + Sonnet 5.5 | 2 | 1.4.3 | 81 % (17/21) | 100 % (17/17) | 93 % (13/14) | 100 % (13/13) | – | – |
+| Claude Code + Sonnet 5.5 | 2 | 1.6.1 | 50 % (16/32) | 38 % (6/16) | 67 % (14/21) | 21 % (3/14) | 69 % (11/16) | 33 % (4/11) |
+| Claude Code + Sonnet 5.5 | 3 | 1.4.2 | 90 % (19/21) | 95 % (18/19) | 86 % (12/14) | 83 % (10/12) | – | – |
+| Claude Code + Sonnet 5.5 | 3 | 1.4.3 | 90 % (19/21) | 95 % (18/19) | 86 % (12/14) | 100 % (12/12) | – | – |
+| Claude Code + Sonnet 5.5 | 3 | 1.6.1 | 66 % (21/32) | 33 % (7/21) | 62 % (13/21) | 15 % (2/13) | 62 % (10/16) | 20 % (2/10) |
 | Codex + gpt-6.2-sol | 1 | 1.4.2 | 90 % (19/21) | 95 % (18/19) | 79 % (11/14) | 100 % (11/11) | – | – |
 | Codex + gpt-6.2-sol | 1 | 1.4.3 | 90 % (19/21) | 95 % (18/19) | 79 % (11/14) | 91 % (10/11) | – | – |
 | Codex + gpt-6.2-sol | 1 | 1.6.1 | 75 % (24/32) | 21 % (5/24) | 81 % (17/21) | 12 % (2/17) | 75 % (12/16) | 14 % (2/12) |
@@ -410,12 +410,12 @@ Recall = shared pairs / reference pairs of that half; agreement = same predicate
 
 | Agent | Attempt | Reference | Train recall | Train agreement | Heldout recall | Heldout agreement | Heldout recall without exposed | Heldout agreement without exposed |
 |---|---|---|---|---|---|---|---|---|
-| Claude Code + Sonnet | 1 | 1.4.3 | 71 % (15/21) | 33 % (5/15) | 86 % (12/14) | 33 % (4/12) | – | – |
-| Claude Code + Sonnet | 1 | 1.6.1 | 59 % (19/32) | 100 % (19/19) | 90 % (19/21) | 100 % (19/19) | 88 % (14/16) | 100 % (14/14) |
-| Claude Code + Sonnet | 2 | 1.4.3 | 76 % (16/21) | 25 % (4/16) | 79 % (11/14) | 36 % (4/11) | – | – |
-| Claude Code + Sonnet | 2 | 1.6.1 | 69 % (22/32) | 100 % (22/22) | 71 % (15/21) | 93 % (14/15) | 62 % (10/16) | 86 % (9/10) |
-| Claude Code + Sonnet | 3 | 1.4.3 | 76 % (16/21) | 25 % (4/16) | 79 % (11/14) | 36 % (4/11) | – | – |
-| Claude Code + Sonnet | 3 | 1.6.1 | 59 % (19/32) | 100 % (19/19) | 71 % (15/21) | 93 % (14/15) | 62 % (10/16) | 86 % (9/10) |
+| Claude Code + Sonnet 5.5 | 1 | 1.4.3 | 71 % (15/21) | 33 % (5/15) | 86 % (12/14) | 33 % (4/12) | – | – |
+| Claude Code + Sonnet 5.5 | 1 | 1.6.1 | 59 % (19/32) | 100 % (19/19) | 90 % (19/21) | 100 % (19/19) | 88 % (14/16) | 100 % (14/14) |
+| Claude Code + Sonnet 5.5 | 2 | 1.4.3 | 76 % (16/21) | 25 % (4/16) | 79 % (11/14) | 36 % (4/11) | – | – |
+| Claude Code + Sonnet 5.5 | 2 | 1.6.1 | 69 % (22/32) | 100 % (22/22) | 71 % (15/21) | 93 % (14/15) | 62 % (10/16) | 86 % (9/10) |
+| Claude Code + Sonnet 5.5 | 3 | 1.4.3 | 76 % (16/21) | 25 % (4/16) | 79 % (11/14) | 36 % (4/11) | – | – |
+| Claude Code + Sonnet 5.5 | 3 | 1.6.1 | 59 % (19/32) | 100 % (19/19) | 71 % (15/21) | 93 % (14/15) | 62 % (10/16) | 86 % (9/10) |
 | Codex + gpt-6.2-sol | 1 | 1.4.3 | 81 % (17/21) | 29 % (5/17) | 86 % (12/14) | 25 % (3/12) | – | – |
 | Codex + gpt-6.2-sol | 1 | 1.6.1 | 75 % (24/32) | 96 % (23/24) | 90 % (19/21) | 95 % (18/19) | 88 % (14/16) | 89 % (12/14) |
 | Codex + gpt-6.2-sol | 2 | 1.4.3 | 81 % (17/21) | 29 % (5/17) | 86 % (12/14) | 33 % (4/12) | – | – |
@@ -441,9 +441,9 @@ Recall = shared pairs / reference pairs of that half; agreement = same predicate
 
 | Agent | Attempt | Reference | Train recall | Train agreement | Heldout recall | Heldout agreement | Heldout recall without exposed | Heldout agreement without exposed |
 |---|---|---|---|---|---|---|---|---|
-| Claude Code + Sonnet | 1 | 1.7.0 | 47 % (15/32) | 93 % (14/15) | 67 % (14/21) | 93 % (13/14) | 59 % (10/17) | 90 % (9/10) |
-| Claude Code + Sonnet | 2 | 1.7.0 | 50 % (16/32) | 100 % (16/16) | 76 % (16/21) | 100 % (16/16) | 71 % (12/17) | 100 % (12/12) |
-| Claude Code + Sonnet | 3 | 1.7.0 | 47 % (15/32) | 80 % (12/15) | 52 % (11/21) | 91 % (10/11) | 47 % (8/17) | 88 % (7/8) |
+| Claude Code + Sonnet 5.5 | 1 | 1.7.0 | 47 % (15/32) | 93 % (14/15) | 67 % (14/21) | 93 % (13/14) | 59 % (10/17) | 90 % (9/10) |
+| Claude Code + Sonnet 5.5 | 2 | 1.7.0 | 50 % (16/32) | 100 % (16/16) | 76 % (16/21) | 100 % (16/16) | 71 % (12/17) | 100 % (12/12) |
+| Claude Code + Sonnet 5.5 | 3 | 1.7.0 | 47 % (15/32) | 80 % (12/15) | 52 % (11/21) | 91 % (10/11) | 47 % (8/17) | 88 % (7/8) |
 | Codex + gpt-6.2-sol | 1 | 1.7.0 | 81 % (26/32) | 73 % (19/26) | 90 % (19/21) | 90 % (17/19) | 88 % (15/17) | 87 % (13/15) |
 | Codex + gpt-6.2-sol | 2 | 1.7.0 | 78 % (25/32) | 76 % (19/25) | 90 % (19/21) | 95 % (18/19) | 88 % (15/17) | 93 % (14/15) |
 | Codex + gpt-6.2-sol | 3 | 1.7.0 | 81 % (26/32) | 77 % (20/26) | 81 % (17/21) | 88 % (15/17) | 76 % (13/17) | 85 % (11/13) |
@@ -453,9 +453,9 @@ Recall = shared pairs / reference pairs of that half; agreement = same predicate
 | pi + DeepSeek v4.1 flash | 1 | 1.7.0 | 34 % (11/32) | 91 % (10/11) | 33 % (7/21) | 100 % (7/7) | 35 % (6/17) | 100 % (6/6) |
 | pi + DeepSeek v4.1 flash | 2 | 1.7.0 | 25 % (8/32) | 75 % (6/8) | 33 % (7/21) | 86 % (6/7) | 35 % (6/17) | 83 % (5/6) |
 | pi + DeepSeek v4.1 flash | 3 | 1.7.0 | 28 % (9/32) | 67 % (6/9) | 43 % (9/21) | 78 % (7/9) | 47 % (8/17) | 75 % (6/8) |
-| Claude Code + Opus (author model, not comparable) | 1 | 1.7.0 | 72 % (23/32) | 91 % (21/23) | 81 % (17/21) | 94 % (16/17) | 76 % (13/17) | 92 % (12/13) |
-| Claude Code + Opus (author model, not comparable) | 2 | 1.7.0 | 72 % (23/32) | 83 % (19/23) | 90 % (19/21) | 95 % (18/19) | 88 % (15/17) | 93 % (14/15) |
-| Claude Code + Opus (author model, not comparable) | 3 | 1.7.0 | 72 % (23/32) | 87 % (20/23) | 86 % (18/21) | 94 % (17/18) | 82 % (14/17) | 93 % (13/14) |
+| Claude Code + Opus 5.5 (author model, not comparable) | 1 | 1.7.0 | 72 % (23/32) | 91 % (21/23) | 81 % (17/21) | 94 % (16/17) | 76 % (13/17) | 92 % (12/13) |
+| Claude Code + Opus 5.5 (author model, not comparable) | 2 | 1.7.0 | 72 % (23/32) | 83 % (19/23) | 90 % (19/21) | 95 % (18/19) | 88 % (15/17) | 93 % (14/15) |
+| Claude Code + Opus 5.5 (author model, not comparable) | 3 | 1.7.0 | 72 % (23/32) | 87 % (20/23) | 86 % (18/21) | 94 % (17/18) | 82 % (14/17) | 93 % (13/14) |
 
 ### Split, iteration 7
 
@@ -463,9 +463,9 @@ Recall = shared pairs / reference pairs of that half; agreement = same predicate
 
 | Agent | Attempt | Reference | Train recall | Train agreement | Heldout recall | Heldout agreement | Heldout recall without exposed | Heldout agreement without exposed | Heldout recall without exposed (strict) | Heldout agreement without exposed (strict) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Claude Code + Sonnet | 1 | 1.7.1 | 69 % (22/32) | 100 % (22/22) | 70 % (14/20) | 100 % (14/14) | 62 % (10/16) | 100 % (10/10) | 50 % (2/4) | 100 % (2/2) |
-| Claude Code + Sonnet | 2 | 1.7.1 | 59 % (19/32) | 100 % (19/19) | 90 % (18/20) | 100 % (18/18) | 88 % (14/16) | 100 % (14/14) | 50 % (2/4) | 100 % (2/2) |
-| Claude Code + Sonnet | 3 | 1.7.1 | 56 % (18/32) | 100 % (18/18) | 80 % (16/20) | 94 % (15/16) | 75 % (12/16) | 92 % (11/12) | 50 % (2/4) | 50 % (1/2) |
+| Claude Code + Sonnet 5.5 | 1 | 1.7.1 | 69 % (22/32) | 100 % (22/22) | 70 % (14/20) | 100 % (14/14) | 62 % (10/16) | 100 % (10/10) | 50 % (2/4) | 100 % (2/2) |
+| Claude Code + Sonnet 5.5 | 2 | 1.7.1 | 59 % (19/32) | 100 % (19/19) | 90 % (18/20) | 100 % (18/18) | 88 % (14/16) | 100 % (14/14) | 50 % (2/4) | 100 % (2/2) |
+| Claude Code + Sonnet 5.5 | 3 | 1.7.1 | 56 % (18/32) | 100 % (18/18) | 80 % (16/20) | 94 % (15/16) | 75 % (12/16) | 92 % (11/12) | 50 % (2/4) | 50 % (1/2) |
 | Codex + gpt-6.2-sol | 1 | 1.7.1 | 97 % (31/32) | 90 % (28/31) | 90 % (18/20) | 89 % (16/18) | 88 % (14/16) | 86 % (12/14) | 50 % (2/4) | 50 % (1/2) |
 | Codex + gpt-6.2-sol | 2 | 1.7.1 | 94 % (30/32) | 90 % (27/30) | 90 % (18/20) | 94 % (17/18) | 88 % (14/16) | 93 % (13/14) | 50 % (2/4) | 50 % (1/2) |
 | Codex + gpt-6.2-sol | 3 | 1.7.1 | 88 % (28/32) | 93 % (26/28) | 90 % (18/20) | 94 % (17/18) | 88 % (14/16) | 93 % (13/14) | 50 % (2/4) | 50 % (1/2) |
@@ -475,9 +475,9 @@ Recall = shared pairs / reference pairs of that half; agreement = same predicate
 | pi + DeepSeek v4.1 flash | 1 | 1.7.1 | 31 % (10/32) | 90 % (9/10) | 45 % (9/20) | 100 % (9/9) | 50 % (8/16) | 100 % (8/8) | 50 % (2/4) | 100 % (2/2) |
 | pi + DeepSeek v4.1 flash | 2 | 1.7.1 | 50 % (16/32) | 94 % (15/16) | 65 % (13/20) | 85 % (11/13) | 69 % (11/16) | 82 % (9/11) | 50 % (2/4) | 0 % (0/2) |
 | pi + DeepSeek v4.1 flash | 3 | 1.7.1 | 38 % (12/32) | 75 % (9/12) | 45 % (9/20) | 89 % (8/9) | 44 % (7/16) | 86 % (6/7) | 50 % (2/4) | 50 % (1/2) |
-| Claude Code + Opus (author model, not comparable) | 1 | 1.7.1 | 81 % (26/32) | 92 % (24/26) | 90 % (18/20) | 94 % (17/18) | 88 % (14/16) | 93 % (13/14) | 75 % (3/4) | 67 % (2/3) |
-| Claude Code + Opus (author model, not comparable) | 2 | 1.7.1 | 69 % (22/32) | 91 % (20/22) | 95 % (19/20) | 95 % (18/19) | 94 % (15/16) | 93 % (14/15) | 100 % (4/4) | 75 % (3/4) |
-| Claude Code + Opus (author model, not comparable) | 3 | 1.7.1 | 69 % (22/32) | 100 % (22/22) | 85 % (17/20) | 94 % (16/17) | 81 % (13/16) | 92 % (12/13) | 100 % (4/4) | 75 % (3/4) |
+| Claude Code + Opus 5.5 (author model, not comparable) | 1 | 1.7.1 | 81 % (26/32) | 92 % (24/26) | 90 % (18/20) | 94 % (17/18) | 88 % (14/16) | 93 % (13/14) | 75 % (3/4) | 67 % (2/3) |
+| Claude Code + Opus 5.5 (author model, not comparable) | 2 | 1.7.1 | 69 % (22/32) | 91 % (20/22) | 95 % (19/20) | 95 % (18/19) | 94 % (15/16) | 93 % (14/15) | 100 % (4/4) | 75 % (3/4) |
+| Claude Code + Opus 5.5 (author model, not comparable) | 3 | 1.7.1 | 69 % (22/32) | 100 % (22/22) | 85 % (17/20) | 94 % (16/17) | 81 % (13/16) | 92 % (12/13) | 100 % (4/4) | 75 % (3/4) |
 
 ### Like-for-like measures (added for iteration 7)
 
@@ -489,10 +489,10 @@ Predicate agreement on all shared checklist pairs, strict (as in the tables abov
 
 | Agent | Attempt | Agreement, strict | Agreement, it6, rescored with accepted alternatives |
 |---|---|---|---|
-| Claude Code + Sonnet | 1 | 93 % (27/29) | 93 % (27/29) |
-| Claude Code + Sonnet | 2 | 100 % (32/32) | 100 % (32/32) |
-| Claude Code + Sonnet | 3 | 85 % (22/26) | 92 % (24/26) |
-| Claude Code + Sonnet | all ok attempts | 93 % (81/87) | 95 % (83/87) |
+| Claude Code + Sonnet 5.5 | 1 | 93 % (27/29) | 93 % (27/29) |
+| Claude Code + Sonnet 5.5 | 2 | 100 % (32/32) | 100 % (32/32) |
+| Claude Code + Sonnet 5.5 | 3 | 85 % (22/26) | 92 % (24/26) |
+| Claude Code + Sonnet 5.5 | all ok attempts | 93 % (81/87) | 95 % (83/87) |
 | Codex + gpt-6.2-sol | 1 | 80 % (36/45) | 87 % (39/45) |
 | Codex + gpt-6.2-sol | 2 | 84 % (37/44) | 91 % (40/44) |
 | Codex + gpt-6.2-sol | 3 | 81 % (35/43) | 86 % (37/43) |
@@ -505,10 +505,10 @@ Predicate agreement on all shared checklist pairs, strict (as in the tables abov
 | pi + DeepSeek v4.1 flash | 2 | 80 % (12/15) | 80 % (12/15) |
 | pi + DeepSeek v4.1 flash | 3 | 72 % (13/18) | 72 % (13/18) |
 | pi + DeepSeek v4.1 flash | all ok attempts | 82 % (42/51) | 82 % (42/51) |
-| Claude Code + Opus (author model, not comparable) | 1 | 92 % (37/40) | 92 % (37/40) |
-| Claude Code + Opus (author model, not comparable) | 2 | 88 % (37/42) | 93 % (39/42) |
-| Claude Code + Opus (author model, not comparable) | 3 | 90 % (37/41) | 93 % (38/41) |
-| Claude Code + Opus (author model, not comparable) | all ok attempts | 90 % (111/123) | 93 % (114/123) |
+| Claude Code + Opus 5.5 (author model, not comparable) | 1 | 92 % (37/40) | 92 % (37/40) |
+| Claude Code + Opus 5.5 (author model, not comparable) | 2 | 88 % (37/42) | 93 % (39/42) |
+| Claude Code + Opus 5.5 (author model, not comparable) | 3 | 90 % (37/41) | 93 % (38/41) |
+| Claude Code + Opus 5.5 (author model, not comparable) | all ok attempts | 90 % (111/123) | 93 % (114/123) |
 
 ### Like-for-like: fixed never-exposed held-out recall
 
@@ -516,10 +516,10 @@ Recall on the 16 held-out pairs of `fixed-heldout-1.7.0.tsv` (neither list of re
 
 | Agent | Attempt | it5 | it6 |
 |---|---|---|---|
-| Claude Code + Sonnet | 1 | 14/16 | 9/16 |
-| Claude Code + Sonnet | 2 | 10/16 | 11/16 |
-| Claude Code + Sonnet | 3 | 10/16 | 7/16 |
-| Claude Code + Sonnet | all ok attempts | 71 % (34/48) | 56 % (27/48) |
+| Claude Code + Sonnet 5.5 | 1 | 14/16 | 9/16 |
+| Claude Code + Sonnet 5.5 | 2 | 10/16 | 11/16 |
+| Claude Code + Sonnet 5.5 | 3 | 10/16 | 7/16 |
+| Claude Code + Sonnet 5.5 | all ok attempts | 71 % (34/48) | 56 % (27/48) |
 | Codex + gpt-6.2-sol | 1 | 14/16 | 14/16 |
 | Codex + gpt-6.2-sol | 2 | 14/16 | 14/16 |
 | Codex + gpt-6.2-sol | 3 | 14/16 | 12/16 |
@@ -532,10 +532,10 @@ Recall on the 16 held-out pairs of `fixed-heldout-1.7.0.tsv` (neither list of re
 | pi + DeepSeek v4.1 flash | 2 | 8/16 | 5/16 |
 | pi + DeepSeek v4.1 flash | 3 | 9/16 | 7/16 |
 | pi + DeepSeek v4.1 flash | all ok attempts | 50 % (24/48) | 35 % (17/48) |
-| Claude Code + Opus (author model, not comparable) | 1 | – | 12/16 |
-| Claude Code + Opus (author model, not comparable) | 2 | – | 14/16 |
-| Claude Code + Opus (author model, not comparable) | 3 | – | 13/16 |
-| Claude Code + Opus (author model, not comparable) | all ok attempts | – | 81 % (39/48) |
+| Claude Code + Opus 5.5 (author model, not comparable) | 1 | – | 12/16 |
+| Claude Code + Opus 5.5 (author model, not comparable) | 2 | – | 14/16 |
+| Claude Code + Opus 5.5 (author model, not comparable) | 3 | – | 13/16 |
+| Claude Code + Opus 5.5 (author model, not comparable) | all ok attempts | – | 81 % (39/48) |
 
 ### Like-for-like: predicate agreement on common pairs, iterations 5 and 6
 
@@ -543,7 +543,7 @@ Common pairs: reference pairs the agent found in at least one ok attempt of each
 
 | Agent | Common pairs | Agreement it5 | Agreement it6 |
 |---|---|---|---|
-| Claude Code + Sonnet | 34 | 98 % (96/98) | 93 % (79/85) |
+| Claude Code + Sonnet 5.5 | 34 | 98 % (96/98) | 93 % (79/85) |
 | Codex + gpt-6.2-sol | 46 | 96 % (126/131) | 82 % (108/132) |
 | pi + Qwen 3.8 27B | 20 | 65 % (34/52) | 78 % (35/45) |
 | pi + DeepSeek v4.1 flash | 19 | 86 % (44/51) | 82 % (40/49) |
@@ -558,10 +558,10 @@ Predicate agreement on all shared checklist pairs, strict (as in the tables abov
 
 | Agent | Attempt | Agreement, strict | Agreement, it6, rescored with accepted alternatives |
 |---|---|---|---|
-| Claude Code + Sonnet | 1 | 93 % (26/28) | 93 % (26/28) |
-| Claude Code + Sonnet | 2 | 100 % (31/31) | 100 % (31/31) |
-| Claude Code + Sonnet | 3 | 84 % (21/25) | 92 % (23/25) |
-| Claude Code + Sonnet | all ok attempts | 93 % (78/84) | 95 % (80/84) |
+| Claude Code + Sonnet 5.5 | 1 | 93 % (26/28) | 93 % (26/28) |
+| Claude Code + Sonnet 5.5 | 2 | 100 % (31/31) | 100 % (31/31) |
+| Claude Code + Sonnet 5.5 | 3 | 84 % (21/25) | 92 % (23/25) |
+| Claude Code + Sonnet 5.5 | all ok attempts | 93 % (78/84) | 95 % (80/84) |
 | Codex + gpt-6.2-sol | 1 | 80 % (35/44) | 89 % (39/44) |
 | Codex + gpt-6.2-sol | 2 | 84 % (36/43) | 93 % (40/43) |
 | Codex + gpt-6.2-sol | 3 | 81 % (34/42) | 88 % (37/42) |
@@ -574,10 +574,10 @@ Predicate agreement on all shared checklist pairs, strict (as in the tables abov
 | pi + DeepSeek v4.1 flash | 2 | 80 % (12/15) | 80 % (12/15) |
 | pi + DeepSeek v4.1 flash | 3 | 72 % (13/18) | 72 % (13/18) |
 | pi + DeepSeek v4.1 flash | all ok attempts | 82 % (42/51) | 82 % (42/51) |
-| Claude Code + Opus (author model, not comparable) | 1 | 92 % (36/39) | 95 % (37/39) |
-| Claude Code + Opus (author model, not comparable) | 2 | 88 % (36/41) | 95 % (39/41) |
-| Claude Code + Opus (author model, not comparable) | 3 | 90 % (36/40) | 95 % (38/40) |
-| Claude Code + Opus (author model, not comparable) | all ok attempts | 90 % (108/120) | 95 % (114/120) |
+| Claude Code + Opus 5.5 (author model, not comparable) | 1 | 92 % (36/39) | 95 % (37/39) |
+| Claude Code + Opus 5.5 (author model, not comparable) | 2 | 88 % (36/41) | 95 % (39/41) |
+| Claude Code + Opus 5.5 (author model, not comparable) | 3 | 90 % (36/40) | 95 % (38/40) |
+| Claude Code + Opus 5.5 (author model, not comparable) | all ok attempts | 90 % (108/120) | 95 % (114/120) |
 
 ### Like-for-like (1.7.1): fixed never-exposed held-out recall
 
@@ -585,10 +585,10 @@ Recall on the 15 held-out pairs of `fixed-heldout-1.7.1.tsv` (neither list of re
 
 | Agent | Attempt | it5 | it6 | it7 |
 |---|---|---|---|---|
-| Claude Code + Sonnet | 1 | 13/15 | 8/15 | 9/15 |
-| Claude Code + Sonnet | 2 | 9/15 | 10/15 | 13/15 |
-| Claude Code + Sonnet | 3 | 9/15 | 6/15 | 11/15 |
-| Claude Code + Sonnet | all ok attempts | 69 % (31/45) | 53 % (24/45) | 73 % (33/45) |
+| Claude Code + Sonnet 5.5 | 1 | 13/15 | 8/15 | 9/15 |
+| Claude Code + Sonnet 5.5 | 2 | 9/15 | 10/15 | 13/15 |
+| Claude Code + Sonnet 5.5 | 3 | 9/15 | 6/15 | 11/15 |
+| Claude Code + Sonnet 5.5 | all ok attempts | 69 % (31/45) | 53 % (24/45) | 73 % (33/45) |
 | Codex + gpt-6.2-sol | 1 | 13/15 | 13/15 | 13/15 |
 | Codex + gpt-6.2-sol | 2 | 13/15 | 13/15 | 13/15 |
 | Codex + gpt-6.2-sol | 3 | 13/15 | 11/15 | 13/15 |
@@ -605,10 +605,10 @@ Recall on the 15 held-out pairs of `fixed-heldout-1.7.1.tsv` (neither list of re
 | pi + DeepSeek v4.1 flash | 2 | 7/15 | 5/15 | 10/15 |
 | pi + DeepSeek v4.1 flash | 3 | 8/15 | 7/15 | 6/15 |
 | pi + DeepSeek v4.1 flash | all ok attempts | 47 % (21/45) | 38 % (17/45) | 51 % (23/45) |
-| Claude Code + Opus (author model, not comparable) | 1 | – | 11/15 | 13/15 |
-| Claude Code + Opus (author model, not comparable) | 2 | – | 13/15 | 14/15 |
-| Claude Code + Opus (author model, not comparable) | 3 | – | 12/15 | 12/15 |
-| Claude Code + Opus (author model, not comparable) | all ok attempts | – | 80 % (36/45) | 87 % (39/45) |
+| Claude Code + Opus 5.5 (author model, not comparable) | 1 | – | 11/15 | 13/15 |
+| Claude Code + Opus 5.5 (author model, not comparable) | 2 | – | 13/15 | 14/15 |
+| Claude Code + Opus 5.5 (author model, not comparable) | 3 | – | 12/15 | 12/15 |
+| Claude Code + Opus 5.5 (author model, not comparable) | all ok attempts | – | 80 % (36/45) | 87 % (39/45) |
 
 ### Like-for-like (1.7.1): fixed never-exposed held-out recall, strict set
 
@@ -616,10 +616,10 @@ Recall on the 4 held-out pairs of `fixed-heldout-1.7.1-strict.tsv`: the set abov
 
 | Agent | Attempt | it5 | it6 | it7 |
 |---|---|---|---|---|
-| Claude Code + Sonnet | 1 | 2/4 | 2/4 | 2/4 |
-| Claude Code + Sonnet | 2 | 2/4 | 3/4 | 2/4 |
-| Claude Code + Sonnet | 3 | 2/4 | 2/4 | 2/4 |
-| Claude Code + Sonnet | all ok attempts | 50 % (6/12) | 58 % (7/12) | 50 % (6/12) |
+| Claude Code + Sonnet 5.5 | 1 | 2/4 | 2/4 | 2/4 |
+| Claude Code + Sonnet 5.5 | 2 | 2/4 | 3/4 | 2/4 |
+| Claude Code + Sonnet 5.5 | 3 | 2/4 | 2/4 | 2/4 |
+| Claude Code + Sonnet 5.5 | all ok attempts | 50 % (6/12) | 58 % (7/12) | 50 % (6/12) |
 | Codex + gpt-6.2-sol | 1 | 2/4 | 2/4 | 2/4 |
 | Codex + gpt-6.2-sol | 2 | 2/4 | 2/4 | 2/4 |
 | Codex + gpt-6.2-sol | 3 | 2/4 | 2/4 | 2/4 |
@@ -636,10 +636,10 @@ Recall on the 4 held-out pairs of `fixed-heldout-1.7.1-strict.tsv`: the set abov
 | pi + DeepSeek v4.1 flash | 2 | 2/4 | 2/4 | 2/4 |
 | pi + DeepSeek v4.1 flash | 3 | 2/4 | 2/4 | 2/4 |
 | pi + DeepSeek v4.1 flash | all ok attempts | 50 % (6/12) | 50 % (6/12) | 50 % (6/12) |
-| Claude Code + Opus (author model, not comparable) | 1 | – | 4/4 | 3/4 |
-| Claude Code + Opus (author model, not comparable) | 2 | – | 4/4 | 4/4 |
-| Claude Code + Opus (author model, not comparable) | 3 | – | 4/4 | 4/4 |
-| Claude Code + Opus (author model, not comparable) | all ok attempts | – | 100 % (12/12) | 92 % (11/12) |
+| Claude Code + Opus 5.5 (author model, not comparable) | 1 | – | 4/4 | 3/4 |
+| Claude Code + Opus 5.5 (author model, not comparable) | 2 | – | 4/4 | 4/4 |
+| Claude Code + Opus 5.5 (author model, not comparable) | 3 | – | 4/4 | 4/4 |
+| Claude Code + Opus 5.5 (author model, not comparable) | all ok attempts | – | 100 % (12/12) | 92 % (11/12) |
 
 ### Like-for-like (1.7.1): overall precision and recall
 
@@ -647,9 +647,9 @@ How to read this table: each figure is pooled over the ok attempts (counts summe
 
 | Agent | Iteration | Ok attempts | Precision, strict | Precision, accepted extras | Recall | Recall without doubtful rows | Fixed held-out | Fixed held-out, strict |
 |---|---|---|---|---|---|---|---|---|
-| Claude Code + Sonnet | 5 | 3 | 87 % (106/122) | 95 % (106/111) | 68 % (106/156) | 74 % (106/144) | 69 % (31/45) | 50 % (6/12) |
-| Claude Code + Sonnet | 6 | 3 | 88 % (84/95) | 95 % (84/88) | 54 % (84/156) | 58 % (83/144) | 53 % (24/45) | 58 % (7/12) |
-| Claude Code + Sonnet | 7 | 3 | 88 % (107/121) | 94 % (107/114) | 69 % (107/156) | 74 % (107/144) | 73 % (33/45) | 50 % (6/12) |
+| Claude Code + Sonnet 5.5 | 5 | 3 | 87 % (106/122) | 95 % (106/111) | 68 % (106/156) | 74 % (106/144) | 69 % (31/45) | 50 % (6/12) |
+| Claude Code + Sonnet 5.5 | 6 | 3 | 88 % (84/95) | 95 % (84/88) | 54 % (84/156) | 58 % (83/144) | 53 % (24/45) | 58 % (7/12) |
+| Claude Code + Sonnet 5.5 | 7 | 3 | 88 % (107/121) | 94 % (107/114) | 69 % (107/156) | 74 % (107/144) | 73 % (33/45) | 50 % (6/12) |
 | Codex + gpt-6.2-sol | 5 | 3 | 81 % (131/161) | 92 % (131/142) | 84 % (131/156) | 91 % (131/144) | 87 % (39/45) | 50 % (6/12) |
 | Codex + gpt-6.2-sol | 6 | 3 | 84 % (129/154) | 91 % (129/141) | 83 % (129/156) | 90 % (129/144) | 82 % (37/45) | 50 % (6/12) |
 | Codex + gpt-6.2-sol | 7 | 3 | 72 % (143/199) | 79 % (143/180) | 92 % (143/156) | 99 % (142/144) | 87 % (39/45) | 50 % (6/12) |
@@ -660,8 +660,8 @@ How to read this table: each figure is pooled over the ok attempts (counts summe
 | pi + DeepSeek v4.1 flash | 5 | 3 | 84 % (80/95) | 92 % (80/87) | 51 % (80/156) | 56 % (80/144) | 47 % (21/45) | 50 % (6/12) |
 | pi + DeepSeek v4.1 flash | 6 | 3 | 100 % (51/51) | 100 % (51/51) | 33 % (51/156) | 35 % (51/144) | 38 % (17/45) | 50 % (6/12) |
 | pi + DeepSeek v4.1 flash | 7 | 3 | 92 % (69/75) | 96 % (69/72) | 44 % (69/156) | 48 % (69/144) | 51 % (23/45) | 50 % (6/12) |
-| Claude Code + Opus (author model, not comparable) | 6 | 3 | 83 % (120/144) | 90 % (120/133) | 77 % (120/156) | 78 % (113/144) | 80 % (36/45) | 100 % (12/12) |
-| Claude Code + Opus (author model, not comparable) | 7 | 3 | 81 % (124/154) | 86 % (124/145) | 79 % (124/156) | 81 % (117/144) | 87 % (39/45) | 92 % (11/12) |
+| Claude Code + Opus 5.5 (author model, not comparable) | 6 | 3 | 83 % (120/144) | 90 % (120/133) | 77 % (120/156) | 78 % (113/144) | 80 % (36/45) | 100 % (12/12) |
+| Claude Code + Opus 5.5 (author model, not comparable) | 7 | 3 | 81 % (124/154) | 86 % (124/145) | 79 % (124/156) | 81 % (117/144) | 87 % (39/45) | 92 % (11/12) |
 
 ### Like-for-like (1.7.1): predicate agreement on common pairs, iterations 5 and 6
 
@@ -669,7 +669,7 @@ Common pairs: reference pairs the agent found in at least one ok attempt of each
 
 | Agent | Common pairs | Agreement it5 | Agreement it6 |
 |---|---|---|---|
-| Claude Code + Sonnet | 33 | 98 % (93/95) | 93 % (76/82) |
+| Claude Code + Sonnet 5.5 | 33 | 98 % (93/95) | 93 % (76/82) |
 | Codex + gpt-6.2-sol | 45 | 96 % (123/128) | 81 % (105/129) |
 | pi + Qwen 3.8 27B | 20 | 65 % (34/52) | 78 % (35/45) |
 | pi + DeepSeek v4.1 flash | 19 | 86 % (44/51) | 82 % (40/49) |
@@ -680,10 +680,10 @@ Common pairs: reference pairs the agent found in at least one ok attempt of each
 
 | Agent | Common pairs | Agreement it6 | Agreement it7 |
 |---|---|---|---|
-| Claude Code + Sonnet | 34 | 95 % (79/83) | 99 % (96/97) |
+| Claude Code + Sonnet 5.5 | 34 | 95 % (79/83) | 99 % (96/97) |
 | Codex + gpt-6.2-sol | 45 | 90 % (116/129) | 92 % (123/134) |
 | pi + DeepSeek v4.1 flash | 19 | 86 % (42/49) | 85 % (44/52) |
-| Claude Code + Opus (author model, not comparable) | 45 | 95 % (111/117) | 94 % (117/124) |
+| Claude Code + Opus 5.5 (author model, not comparable) | 45 | 95 % (111/117) | 94 % (117/124) |
 
 ### Probe, iteration 7 (not iteration results)
 
@@ -691,7 +691,7 @@ One attempt each of sonnet, pi-deepseek, pi-qwen with the frozen iteration-7 inp
 
 | Agent | Status | Time | Reference | Pairs | Precision | Precision, accepted extras | Recall | Recall without doubtful rows | Agreement | Heldout recall without exposed | Heldout recall without exposed (strict) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Claude Code + Sonnet | ok | 6 min 55 s | 1.7.1 | 52 | 77 % | 82 % | 77 % | 81 % | 98 % | 81 % (13/16) | 75 % (3/4) |
+| Claude Code + Sonnet 5.5 | ok | 6 min 55 s | 1.7.1 | 52 | 77 % | 82 % | 77 % | 81 % | 98 % | 81 % (13/16) | 75 % (3/4) |
 | pi + Qwen 3.8 27B | ok | 31 min 22 s | 1.7.1 | 24 | 88 % | 88 % | 40 % | 44 % | 81 % | 38 % (6/16) | 50 % (2/4) |
 | pi + DeepSeek v4.1 flash | ok | 6 min 12 s | 1.7.1 | 30 | 90 % | 93 % | 52 % | 56 % | 89 % | 62 % (10/16) | 50 % (2/4) |
 
@@ -701,7 +701,7 @@ One attempt each of sonnet, pi-deepseek, pi-qwen with the frozen iteration-7 inp
 
 | Agent | Status | Time | Reference | Pairs | Precision | Precision, accepted extras | Recall | Recall without doubtful rows | Agreement | Heldout recall without exposed | Heldout recall without exposed (strict) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Claude Code + Sonnet | ok | 6 min 18 s | 1.7.1 | 42 | 86 % | 95 % | 69 % | 75 % | 97 % | 75 % (12/16) | 50 % (2/4) |
+| Claude Code + Sonnet 5.5 | ok | 6 min 18 s | 1.7.1 | 42 | 86 % | 95 % | 69 % | 75 % | 97 % | 75 % (12/16) | 50 % (2/4) |
 | pi + Qwen 3.8 27B | ok | 28 min 06 s | 1.7.1 | 35 | 66 % | 68 % | 44 % | 48 % | 74 % | 44 % (7/16) | 50 % (2/4) |
 | pi + DeepSeek v4.1 flash | ok | 5 min 14 s | 1.7.1 | 22 | 100 % | 100 % | 42 % | 46 % | 77 % | 44 % (7/16) | 50 % (2/4) |
 
@@ -711,6 +711,6 @@ One attempt each of sonnet, pi-deepseek, pi-qwen with the frozen iteration-7 inp
 
 | Agent | Status | Time | Reference | Pairs | Precision | Precision, accepted extras | Recall | Recall without doubtful rows | Agreement | Heldout recall without exposed | Heldout recall without exposed (strict) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Claude Code + Sonnet | ok | 5 min 41 s | 1.7.1 | 42 | 93 % | 95 % | 75 % | 81 % | 100 % | 88 % (14/16) | 50 % (2/4) |
+| Claude Code + Sonnet 5.5 | ok | 5 min 41 s | 1.7.1 | 42 | 93 % | 95 % | 75 % | 81 % | 100 % | 88 % (14/16) | 50 % (2/4) |
 | pi + Qwen 3.8 27B | ok | 19 min 53 s | 1.7.1 | 28 | 79 % | 88 % | 42 % | 46 % | 86 % | 50 % (8/16) | 50 % (2/4) |
 | pi + DeepSeek v4.1 flash | ok | 8 min 26 s | 1.7.1 | 27 | 93 % | 96 % | 48 % | 52 % | 92 % | 44 % (7/16) | 50 % (2/4) |

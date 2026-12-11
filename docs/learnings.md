@@ -52,7 +52,7 @@ same fields:
 | [L35](#l35-is-low-field-coverage-on-a-large-mixs-checklist-a-failure-generalisation-test) | Is low field coverage on a large MIxS checklist a failure? | open |
 | [L36](#l36-which-points-of-the-skill-did-the-generalisation-runs-find-unclear-generalisation-test) | Which points of the skill did the generalisation runs find unclear? | open; skill unchanged |
 | [L37](#l37-do-codexs-extra-pairs-on-the-new-checklists-repeat-its-iteration-7-pattern-generalisation-test) | Do Codex's extra pairs on the new checklists repeat its iteration-7 pattern? | open (observation) |
-| [L38](#l38-does-a-second-codex-model-change-the-precision-recall-picture-on-erc000053-iteration-7-codex-astra) | Does a second Codex model change the precision/recall picture on ERC000053? | open (observation) |
+| [L38](#l38-does-a-second-codex-model-change-the-precision-recall-picture-on-erc000053-iteration-7-codex--gpt-62-astra) | Does a second Codex model change the precision/recall picture on ERC000053? | open (observation) |
 
 ---
 
@@ -904,7 +904,7 @@ same fields:
 - **Question:** The skill was run blind with two ENA checklists that have no reference set (ERC000011, ERC000056).
   What can such runs establish, and what not?
 - **Example:** On ERC000011 all five agents assert `dateCollected → collection_date` as `exactMatch`. Codex,
-  Codex Astra and Opus also assert `taxonomicRange → lab_host`, while Sonnet and DeepSeek leave `lab_host` without a
+  Codex + gpt-6.2-astra and Opus also assert `taxonomicRange → lab_host`, while Sonnet and DeepSeek leave `lab_host` without a
   source property. Nothing in the run files says which side is right.
 - **Reasoning:**
   - What can be checked without a reference: the run finished (`status=ok` in `RUN.meta`), the file conforms
@@ -979,7 +979,7 @@ same fields:
     lines 78–81. The rubric ("Dispositions", `references/predicate_and_confidence_rubric.md` lines 383–390) says
     `external` when "you can name where the value comes from (e.g. the submitter)". In a submission use case the
     submitter can always be named. On ERC000056 the runs split: Opus 41 `external` and 187 `gap`; Sonnet 232 and 1;
-    DeepSeek 238 and 8; Codex 174 and 4; Codex Astra 211 and 0.
+    DeepSeek 238 and 8; Codex + gpt-6.2-sol 174 and 4; Codex + gpt-6.2-astra 211 and 0.
 - **Conclusion:** Two points are real gaps in the skill text: when "the submitter" counts as a named origin
   (the runs' `external`/`gap` split shows it changes the result), and which ENA tag is the `label`. The
   `subject_type` point is a wording issue; the run's stated reason was wrong. The missing no-match example cost one
@@ -1000,12 +1000,12 @@ same fields:
     ([BENCHMARK.md](../skill-eval/blind-test/BENCHMARK.md)). Reference 1.7.1 maps `taxonomicRange` to no
     checklist field, and `culture_or_strain_id` from it is not an accepted extra (`accepted-extras-1.7.1.tsv`).
   - ERC000011: the `taxonomicRange` pairs to `strain`, `lab_host` and `host_scientific_name` are asserted by
-    Codex, Codex Astra and Opus, not only by Codex. Codex has no pair here that no other run asserts.
+    Codex + gpt-6.2-sol, Codex + gpt-6.2-astra and Opus, not only by Codex + gpt-6.2-sol. Codex + gpt-6.2-sol has no pair here that no other run asserts.
   - ERC000056: Codex asserts 106 positive rows, the most of any run, and 44 pairs that no other run asserts
-    (Codex Astra 9, Opus 5, Sonnet 1, DeepSeek 0). Among them are 10 from `taxonomicRange` (host, starter, spike-in
+    (Codex + gpt-6.2-astra 9, Opus 5, Sonnet 1, DeepSeek 0). Among them are 10 from `taxonomicRange` (host, starter, spike-in
     and culture-result fields), 7 from `associatedPhenotype` (host measurements, trophic level, relation to oxygen)
     and 7 from `sampleProcess`.
-  - Codex Astra, the other Codex model, shares 61 pairs with Codex, all with the same predicate, and asserts
+  - Codex + gpt-6.2-astra, the other Codex model, shares 61 pairs with Codex + gpt-6.2-sol, all with the same predicate, and asserts
     fewer pairs (75 positive rows).
 - **Conclusion:** Observation, not a verdict: on the large checklist Codex again asserts many pairs no other agent
   asserts, as in iteration 7, and several reuse a broad property (`taxonomicRange`, `associatedPhenotype`) for
@@ -1017,7 +1017,7 @@ same fields:
   `mapping/versions/1.7.1/`; `skill-eval/blind-test/accepted-extras-1.7.1.tsv`; `skill-eval/blind-test/BENCHMARK.md`
   (iteration 7).
 
-## L38. Does a second Codex model change the precision/recall picture on ERC000053? (iteration 7, Codex Astra)
+## L38. Does a second Codex model change the precision/recall picture on ERC000053? (iteration 7, Codex + gpt-6.2-astra)
 
 - **Question:** In iteration 7 Codex (`gpt-6.2-sol`) found the most reference pairs but missed the pass bar on
   precision. Is that the harness, or the model? Codex with `gpt-6.2-astra`, added later with the same inputs, is a
@@ -1025,16 +1025,16 @@ same fields:
 - **Example:** `isRelatedTo → bio material`, `isRelatedTo → culture or strain id` and `isRelatedTo → sample derived
   from` are in every attempt of both Codex models and not in reference 1.7.1 or `accepted-extras-1.7.1.tsv`.
 - **Reasoning:**
-  - Pooled against 1.7.1: Astra recall 91.0 % (142/156), Codex 91.7 % (143/156); strict precision Astra 63.4 %
+  - Pooled against 1.7.1: gpt-6.2-astra recall 91.0 % (142/156), gpt-6.2-sol 91.7 % (143/156); strict precision gpt-6.2-astra 63.4 %
     (142/224), Codex 71.9 % (143/199); precision with accepted extras 76.3 % against 79.4 %; predicate agreement on
     shared pairs 97.9 % (139/142) against 91.6 % (131/143).
-  - Astra's pair count varies most of all agents: 92, 54 and 78. Attempts 1 and 3 assert all 17 accepted extras
+  - gpt-6.2-astra's pair count varies most of all agents: 92, 54 and 78. Attempts 1 and 3 assert all 17 accepted extras
     (generic agent → role fields), attempt 2 only 4; its remaining extra pairs come mostly from `collector`,
     `hasPart`, `isRelatedTo` and `isPartOf`.
   - Both Codex models miss the precision bar; Sonnet, in another harness, meets it with the same skill and brief.
 - **Conclusion:** Observation, not a verdict: the wide-recall, low-precision pattern holds for both Codex models, so
   it is not one model's quirk; it may come from the harness, the model family or both, which three attempts per
-  model cannot separate. Astra picks the reference's predicate more often on the pairs it shares. Whether its extra
+  model cannot separate. gpt-6.2-astra picks the reference's predicate more often on the pairs it shares. Whether its extra
   pairs are wrong or the reference too narrow needs the human review.
 - **Status:** open.
 - **Sources:** `skill-eval/blind-test/benchmark.json` (iteration 7, `codex`, `codex-astra` entries, `by_ref["1.7.1"]`);

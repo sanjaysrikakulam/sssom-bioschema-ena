@@ -1,8 +1,8 @@
 # skill-eval/blind-test/final-mappings/
 
 ## What this folder is
-One SSSOM mapping file per model from the blind benchmark's iteration 7 (Codex, Sonnet, DeepSeek and Opus; Qwen was
-not run in iteration 7; Codex Astra was added later with the same inputs), kept for a person to curate and to compare
+One SSSOM mapping file per model from the blind benchmark's iteration 7 (Codex + gpt-6.2-sol, Claude Code + Sonnet 5.5, pi + DeepSeek v4.1 flash and
+Claude Code + Opus 5.5; Qwen was not run in iteration 7; Codex + gpt-6.2-astra was added later with the same inputs), kept for a person to curate and to compare
 with a human-curated sheet. Each file is an unchanged copy of one blind run: a draft made by the agent, not reviewed.
 The benchmark itself is described in [../BENCHMARK.md](../BENCHMARK.md).
 
@@ -26,9 +26,9 @@ three attempts, so you can see where the chosen one sits.
 | File | Model | Attempt | Source run | Recall | Strict precision |
 |---|---|---|---|---|---|
 | `codex.sssom.tsv` | Codex + gpt-6.2-sol | 2 | `../runs/iteration-7/attempt-2/codex/` | 92.3 % | 72.7 % |
-| `sonnet.sssom.tsv` | Claude Code + Sonnet | 1 | `../runs/iteration-7/attempt-1/sonnet/` | 69.2 % | 92.3 % |
+| `sonnet.sssom.tsv` | Claude Code + Sonnet 5.5 | 1 | `../runs/iteration-7/attempt-1/sonnet/` | 69.2 % | 92.3 % |
 | `pi-deepseek.sssom.tsv` | pi + DeepSeek v4.1 flash | 3 | `../runs/iteration-7/attempt-3/pi-deepseek/` | 40.4 % | 87.5 % |
-| `opus.sssom.tsv` | Claude Code + Opus (author model, not comparable) | 2 | `../runs/iteration-7/attempt-2/opus/` | 78.8 % | 80.4 % |
+| `opus.sssom.tsv` | Claude Code + Opus 5.5 (author model, not comparable) | 2 | `../runs/iteration-7/attempt-2/opus/` | 78.8 % | 80.4 % |
 | `codex-astra.sssom.tsv` | Codex + gpt-6.2-astra (added after iteration 7, same inputs) | 3 | `../runs/iteration-7/attempt-3/codex-astra/` | 90.4 % | 60.3 % |
 | `SELECTION.tsv` | how each file was chosen (one line per file), written by `../pick_final_mappings.py` | | | | |
 | `SOURCES.tsv` | the same choice, with the recall of every attempt | | | | |
@@ -46,7 +46,7 @@ To check the choice from the repository root, without touching this folder (it w
 python3 -I skill-eval/blind-test/pick_final_mappings.py --iteration 7 --ref 1.7.1 --out /tmp/final-mappings-check
 ```
 
-The copies it writes are byte-identical to the files here (checked 2026-12-10; after Codex Astra was added, the
+The copies it writes are byte-identical to the files here (checked 2026-12-10; after Codex + gpt-6.2-astra was added, the
 script was run once more into this folder with `--force`: the four earlier files and their `SELECTION.tsv` lines
 came out unchanged). `SOURCES.tsv` is not written by the
 script.

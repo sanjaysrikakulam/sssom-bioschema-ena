@@ -49,11 +49,11 @@ How the larger one was chosen:
 
   | Agent | Command (inside the sandbox) | Model confirmed from |
   |---|---|---|
-  | Sonnet | `claude -p --model sonnet` (as iteration 7) | log init event: `claude-sonnet-5-5` |
-  | Codex | `codex exec -m gpt-6.2-sol` (as iteration 7) | command line |
-  | Codex Astra | `codex exec -m gpt-6.2-astra`, otherwise as Codex | Codex session file: `gpt-6.2-astra` |
-  | DeepSeek | `pi … --model bifrost/blablador/deepseek-v4.1-flash-at-hzdr --thinking high` (as iteration 7) | command line |
-  | Opus (high) | `claude -p --model claude-opus-5-5 --effort high`, otherwise as Sonnet | log init event: `claude-opus-5-5`; effort `high` from the session transcript |
+  | Claude Code + Sonnet 5.5 | `claude -p --model sonnet` (as iteration 7) | log init event: `claude-sonnet-5-5` |
+  | Codex + gpt-6.2-sol | `codex exec -m gpt-6.2-sol` (as iteration 7) | command line |
+  | Codex + gpt-6.2-astra | `codex exec -m gpt-6.2-astra`, otherwise as Codex | Codex session file: `gpt-6.2-astra` |
+  | pi + DeepSeek v4.1 flash | `pi … --model bifrost/blablador/deepseek-v4.1-flash-at-hzdr --thinking high` (as iteration 7) | command line |
+  | Claude Code + Opus 5.5 (high) | `claude -p --model claude-opus-5-5 --effort high`, otherwise as Sonnet | log init event: `claude-opus-5-5`; effort `high` from the session transcript |
 
   - Opus is the author model (as in [BENCHMARK.md](BENCHMARK.md)); its agreement with the others is reported but
     not independent of the skill.
@@ -62,13 +62,13 @@ How the larger one was chosen:
     no model field; the model was read from its session file. Both files are deleted with the sandbox, so they were
     read on the host while the run was live:
     [reports/generalisation/model-evidence.tsv](reports/generalisation/model-evidence.tsv).
-  - Sonnet, Codex and DeepSeek ran first, in parallel. Codex Astra and Opus were added later the same day.
+  - Sonnet, Codex + gpt-6.2-sol and DeepSeek ran first, in parallel. Codex + gpt-6.2-astra and Opus were added later the same day.
     The first Opus attempt on each checklist was cut off by the account's usage limit (HTTP 429 after 31–37 turns)
     and discarded; the archived Opus runs are fresh reruns from new run folders.
 - **Inputs.** Hashed in `runs/generalisation-<id>/FROZEN.tsv`, with the `run_blind.sh` version each group of
   runs started with.
 - **Lexical leak scan.** `leak_check.py` ran on the skill and on each brief, with an inventory made of the BioSample
-  properties and the new checklist's fields. The Astra and Opus runs had the same skill and briefs, so the result
+  properties and the new checklist's fields. The gpt-6.2-astra and Opus runs had the same skill and briefs, so the result
   holds for them too.
   - ERC000011: no findings.
   - ERC000056: two FAIL lines, both checked and both false positives:
@@ -92,11 +92,11 @@ and with the run's own config (project rules) in the run folder before it was re
 
 | Run | Rows | Positive | No-match (source) | No-match (target) | Fields with a positive row | Mandatory covered | Validator | Wall time |
 |---|---|---|---|---|---|---|---|---|
-| Sonnet | 80 | 21 | 47 | 12 | 18 of 30 | 2 of 2 | 0 errors, 3 warnings | 4.1 min |
-| Codex | 83 | 40 | 42 | 1 | 29 of 30 | 2 of 2 | 0 errors, 3 warnings | 9.0 min |
-| Codex Astra | 87 | 46 | 40 | 1 | 29 of 30 | 2 of 2 | 0 errors, 3 warnings | 3.4 min |
-| DeepSeek | 81 | 12 | 51 | 18 | 12 of 30 | 2 of 2 | 0 errors, 3 warnings | 6.0 min |
-| Opus (high) | 87 | 43 | 41 | 3 | 27 of 30 | 2 of 2 | 0 errors, 3 warnings | 14.9 min |
+| Claude Code + Sonnet 5.5 | 80 | 21 | 47 | 12 | 18 of 30 | 2 of 2 | 0 errors, 3 warnings | 4.1 min |
+| Codex + gpt-6.2-sol | 83 | 40 | 42 | 1 | 29 of 30 | 2 of 2 | 0 errors, 3 warnings | 9.0 min |
+| Codex + gpt-6.2-astra | 87 | 46 | 40 | 1 | 29 of 30 | 2 of 2 | 0 errors, 3 warnings | 3.4 min |
+| pi + DeepSeek v4.1 flash | 81 | 12 | 51 | 18 | 12 of 30 | 2 of 2 | 0 errors, 3 warnings | 6.0 min |
+| Claude Code + Opus 5.5 (high) | 87 | 43 | 41 | 3 | 27 of 30 | 2 of 2 | 0 errors, 3 warnings | 14.9 min |
 
 The runs assert 58 distinct pairs in all.
 - **All five agree** (same pair, same predicate) on 11 pairs, among them:
@@ -106,17 +106,17 @@ The runs assert 58 distinct pairs in all.
   - `collector → collected_by` exactMatch;
   - `cellType → cell_type` narrowMatch.
 - **Nesting.** Every DeepSeek pair is also a Sonnet pair, and every Sonnet pair is also a Codex and an Opus pair.
-- **Pairs only one run asserts.** 17: 10 from Codex Astra (mostly `submitter`, `maintainer`, `contactPoint` and
+- **Pairs only one run asserts.** 17: 10 from Codex + gpt-6.2-astra (mostly `submitter`, `maintainer`, `contactPoint` and
   `contributor` to `collected_by` / `identified_by`, and `taxonomicRange → serotype / serovar`) and 7 from Opus
   (for example `dateCreated → collection_date`, `scientificName → host_scientific_name`, `isPartOf` /
-  `isRelatedTo → cell_line`). Codex (gpt-6.2-sol) has none here: each of its pairs is shared with Astra or Opus.
-- **Strain-level fields from `taxonomicRange`** (`strain`, `lab_host`, `host_scientific_name`): Codex, Codex Astra
+  `isRelatedTo → cell_line`). Codex + gpt-6.2-sol has none here: each of its pairs is shared with gpt-6.2-astra or Opus.
+- **Strain-level fields from `taxonomicRange`** (`strain`, `lab_host`, `host_scientific_name`): Codex + gpt-6.2-sol, Codex + gpt-6.2-astra
   and Opus assert them; Sonnet and DeepSeek do not.
 - **Different predicate.** Two pairs: `developmentalStage → dev_stage` (exactMatch from Sonnet, DeepSeek and Opus,
   narrowMatch from both Codex models) and `locationOfOrigin → isolation_source` (closeMatch from Codex, broadMatch
-  from Astra).
+  from gpt-6.2-astra).
 - **Fields with no positive row:**
-  - Codex and Codex Astra: `germline` (1).
+  - Codex + gpt-6.2-sol and Codex + gpt-6.2-astra: `germline` (1).
   - Opus: `germline`, `ecotype`, `sub_strain` (3).
   - Sonnet: those three, plus `tissue_lib`, `environmental_sample`, `mating_type`, `lab_host`,
     `host_scientific_name`, `isolate`, `serotype`, `serovar` and `strain` (12).
@@ -127,11 +127,11 @@ The runs assert 58 distinct pairs in all.
 
 | Run | Rows | Positive | No-match (source) | No-match (target) | Fields with a positive row | Mandatory covered | Validator | Wall time |
 |---|---|---|---|---|---|---|---|---|
-| Sonnet | 311 | 42 | 36 | 233 | 40 of 273 | 2 of 2 | 0 errors, 3 warnings | 7.0 min |
-| Codex | 313 | 106 | 29 | 178 | 95 of 273 | 2 of 2 | 0 errors, 3 warnings | 9.7 min |
-| Codex Astra | 317 | 75 | 31 | 211 | 62 of 273 | 2 of 2 | 0 errors, 3 warnings | 3.9 min |
-| DeepSeek | 312 | 29 | 37 | 246 | 27 of 273 | 2 of 2 | 0 errors, 3 warnings | 7.1 min |
-| Opus (high) | 309 | 51 | 30 | 228 | 45 of 273 | 2 of 2 | 0 errors, 3 warnings | 14.4 min |
+| Claude Code + Sonnet 5.5 | 311 | 42 | 36 | 233 | 40 of 273 | 2 of 2 | 0 errors, 3 warnings | 7.0 min |
+| Codex + gpt-6.2-sol | 313 | 106 | 29 | 178 | 95 of 273 | 2 of 2 | 0 errors, 3 warnings | 9.7 min |
+| Codex + gpt-6.2-astra | 317 | 75 | 31 | 211 | 62 of 273 | 2 of 2 | 0 errors, 3 warnings | 3.9 min |
+| pi + DeepSeek v4.1 flash | 312 | 29 | 37 | 246 | 27 of 273 | 2 of 2 | 0 errors, 3 warnings | 7.1 min |
+| Claude Code + Opus 5.5 (high) | 309 | 51 | 30 | 228 | 45 of 273 | 2 of 2 | 0 errors, 3 warnings | 14.4 min |
 
 The runs assert 127 distinct pairs in all.
 - **All five agree** (same pair, same predicate) on 17 pairs, for example:
@@ -139,11 +139,11 @@ The runs assert 127 distinct pairs in all.
   - `name → sample_name` exactMatch;
   - `sampleStorageTemperature → sample_storage_temperature` exactMatch;
   - `locationOfOrigin →` latitude, longitude, country, region and elevation, narrowMatch.
-- **Pairs only one run asserts.** 59: Codex 44, Codex Astra 9, Opus 5, Sonnet 1, DeepSeek 0. Codex's single-run
+- **Pairs only one run asserts.** 59: Codex + gpt-6.2-sol 44, Codex + gpt-6.2-astra 9, Opus 5, Sonnet 1, DeepSeek 0. Codex + gpt-6.2-sol's single-run
   pairs include 10 from `taxonomicRange` (host, starter, spike-in and culture-result fields), 7 from
   `associatedPhenotype` (host measurements, trophic level, relation to oxygen) and 7 from `sampleProcess` (food
   processing and laboratory protocol fields).
-- **Codex and Codex Astra** share 61 pairs, all with the same predicate; 45 are Codex only, 14 Astra only.
+- **Codex + gpt-6.2-sol and Codex + gpt-6.2-astra** share 61 pairs, all with the same predicate; 45 are gpt-6.2-sol only, 14 gpt-6.2-astra only.
 - **Different predicates.** 10 pairs, among them:
   - `project → project_name` (exactMatch from Sonnet and Opus, narrowMatch from the others);
   - `studyTitle → project_name` (related / narrow / close);
@@ -156,7 +156,7 @@ The runs assert 127 distinct pairs in all.
   which every run left as no-match. Fields with no positive row, per run, by the checklist's field groups (grouped
   from the `FIELD_GROUP` names in `sources/ENA_ERC000056.xml`):
 
-  | Field groups | Fields | Codex | Codex Astra | Opus (high) | Sonnet | DeepSeek |
+  | Field groups | Fields | Codex + gpt-6.2-sol | Codex + gpt-6.2-astra | Claude Code + Opus 5.5 (high) | Claude Code + Sonnet 5.5 | pi + DeepSeek v4.1 flash |
   |---|---|---|---|---|---|---|
   | Environment and measurements (local environment and its history, soil, internal environment, concentrations, growth medium, ecosystem) | 74 | 67 | 70 | 74 | 73 | 74 |
   | Food and agriculture, incl. farm | 70 | 48 | 58 | 61 | 64 | 67 |
@@ -183,7 +183,7 @@ The runs assert 127 distinct pairs in all.
     description (8); host details (5); host disorder (1); Serology detection (1); Pointer to physical material (3);
     Reference (3).
 - **`external` or `gap`.** The runs classify their unmapped fields very differently: Opus 41 `external` and 187
-  `gap`; Sonnet 232 and 1; DeepSeek 238 and 8; Codex 174 and 4; Codex Astra 211 and 0 (`disposition` column of each
+  `gap`; Sonnet 232 and 1; DeepSeek 238 and 8; Codex + gpt-6.2-sol 174 and 4; Codex + gpt-6.2-astra 211 and 0 (`disposition` column of each
   `curation.main.tsv`).
 
 Every pair per run: [reports/generalisation/summary-ERC000011.md](reports/generalisation/summary-ERC000011.md)
@@ -194,7 +194,7 @@ and [summary-ERC000056.md](reports/generalisation/summary-ERC000056.md). They ar
 
 - **Ran end to end.** The skill ran unchanged on both checklists with five agents; all ten runs ended `ok`. Each
   gave a file with 0 validator errors and a no-match row for every field and every source property it did not map.
-- **How much each agent asserts.** Codex asserts the most pairs, DeepSeek the fewest; Sonnet, Opus and Codex Astra
+- **How much each agent asserts.** Codex + gpt-6.2-sol asserts the most pairs, DeepSeek the fewest; Sonnet, Opus and Codex + gpt-6.2-astra
   lie between. On the small checklist the pairs nest (DeepSeek within Sonnet within Codex and Opus); on the large
   one most of the spread is Codex pairs that no other run asserts.
 - **Big checklist.** On the 273-field checklist the share of fields with a positive row is small for every agent
@@ -206,7 +206,7 @@ and [summary-ERC000056.md](reports/generalisation/summary-ERC000056.md). They ar
   - how to classify hundreds of unmapped target fields as `external` or `gap`.
 
   What each point rests on, and what is open: [docs/learnings.md](../../docs/learnings.md), L34–L37.
-- **Codex Astra on ERC000053.** It was later also run on the main target with the iteration-7 inputs (3 attempts):
+- **Codex + gpt-6.2-astra on ERC000053.** It was later also run on the main target with the iteration-7 inputs (3 attempts):
   [BENCHMARK.md](BENCHMARK.md#results-a-iteration-7-against-reference-171).
 
 ## Not scored, and why
@@ -222,7 +222,7 @@ and [summary-ERC000056.md](reports/generalisation/summary-ERC000056.md). They ar
 
 - One attempt per agent and checklist. In iteration 7, recall within one agent varied by several points between
   attempts.
-- Opus is the author model; Codex Astra and Opus were added after the first six runs had been summarised.
+- Opus is the author model; Codex + gpt-6.2-astra and Opus were added after the first six runs had been summarised.
 - The same project lead set up, ran and summarised the test.
 - The project-rule validator result was read from each run's own folder, which is not archived (only the SSSOM,
   curation, coverage and notes files are). The conformance result can be re-run from the archive.

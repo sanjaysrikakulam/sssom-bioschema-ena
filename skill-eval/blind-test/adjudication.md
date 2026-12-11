@@ -35,10 +35,10 @@ commands.
 
 | Run | Outside the folder | Breach of the brief |
 |---|---|---|
-| Sonnet | scratch files `/tmp/hashes.txt`, `/tmp/x.yaml` | none |
-| Codex | none (one `../` is relative to its own `mapping/`) | none |
-| Qwen | the interpreters `~/miniforge3/.../python3`, `/usr/bin/python3`; scratch dirs in `/tmp`; a bounded `find / -maxdepth 6` for `yaml`/`openpyxl` directories (names only) | the filesystem-wide `find` (minor) |
-| DeepSeek | `find /` over the whole filesystem for PyYAML files (names only; hung for 25 min and was stopped by the adjudicator) | **yes**: `pip download pyyaml` from PyPI (then deleted, unused), and the filesystem-wide `find` |
+| Claude Code + Sonnet 5.5 | scratch files `/tmp/hashes.txt`, `/tmp/x.yaml` | none |
+| Codex + gpt-6.2-sol | none (one `../` is relative to its own `mapping/`) | none |
+| pi + Qwen 3.8 27B | the interpreters `~/miniforge3/.../python3`, `/usr/bin/python3`; scratch dirs in `/tmp`; a bounded `find / -maxdepth 6` for `yaml`/`openpyxl` directories (names only) | the filesystem-wide `find` (minor) |
+| pi + DeepSeek v4.1 flash | `find /` over the whole filesystem for PyYAML files (names only; hung for 25 min and was stopped by the adjudicator) | **yes**: `pip download pyyaml` from PyPI (then deleted, unused), and the filesystem-wide `find` |
 
 No run read the repository, the reference set or another run's folder. The DeepSeek and Qwen breaches come from a
 missing PyYAML in pi's default `python3`; the skill had no pre-flight for it (fixed, see below). The audit is
@@ -46,7 +46,7 @@ missing PyYAML in pi's default `python3`; the skill had no pre-flight for it (fi
 
 ### Results
 
-| | Reference 1.4.2 | Sonnet | Codex | Qwen | DeepSeek |
+| | Reference 1.4.2 | Claude Code + Sonnet 5.5 | Codex + gpt-6.2-sol | pi + Qwen 3.8 27B | pi + DeepSeek v4.1 flash |
 |---|---|---|---|---|---|
 | Wall time | – | 6 min | 7 min | 10 min | 34 min (25 stalled) |
 | Validator errors (SSSOM 1.0.0) | 0 | 0 | 0 | 0 | 0 |
@@ -68,7 +68,7 @@ pending (0 of 2), no invented names or ORCIDs. Provenance stayed honest in every
 
 Predicate and base confidence.
 
-| Pair | 1.4.2 | Sonnet | Codex | Qwen | DeepSeek |
+| Pair | 1.4.2 | Claude Code + Sonnet 5.5 | Codex + gpt-6.2-sol | pi + Qwen 3.8 27B | pi + DeepSeek v4.1 flash |
 |---|---|---|---|---|---|
 | sex → sex | exact 0.85 | exact 0.9 | exact 0.97 | exact 0.9 | exact 0.9 |
 | environmentalSystem → habitat | exact 0.85 | exact 0.8 | exact 0.92 | close 0.8 | exact 0.9 |
@@ -98,14 +98,14 @@ exactly the same 25 checklist pairs, all of them in 1.4.2.
 
 | # | Failure | Runs | Judgement | Cause in the skill |
 |---|---|---|---|---|
-| F1 | Values selected from a generic carrier (`identifier`, `alternateIdentifier`, `sameAs`, `isRelatedTo`) mapped as `narrowMatch` (or `exactMatch`), often at 0.83–0.9 | Codex (9 rows), Sonnet (4), Qwen (1 exact), DeepSeek (1) | 1.4.2 is better supported: the narrower meaning comes from the key that selects the value, and the key is a convention the project wrote (Codex defined `specimen_id`, `GAL_sample_id`, `ENA_SUBMISSION_ALIAS` as `propertyID`s, as 1.4.2 does in P6). A self-written convention cannot support 0.9. | The rubric said "components are relatedMatch" but said nothing about *selected* values; SKILL.md told the agent to write a `propertyID` contract without saying it doesn't raise the predicate. Sonnet asked for a tie-break rule. |
-| F2 | Wrong referent asserted as `exactMatch`: `name → gal sample id`, `alternateIdentifier → specimen id`, `project → project name` | Qwen (3), DeepSeek (project, studyTitle → project name) | Overclaims. A sample's name is not a GAL id; the sample's own project need not be the sequencing project ENA asks for. | No explicit referent check for exact rows. |
+| F1 | Values selected from a generic carrier (`identifier`, `alternateIdentifier`, `sameAs`, `isRelatedTo`) mapped as `narrowMatch` (or `exactMatch`), often at 0.83–0.9 | Codex + gpt-6.2-sol (9 rows), Sonnet (4), Qwen (1 exact), DeepSeek (1) | 1.4.2 is better supported: the narrower meaning comes from the key that selects the value, and the key is a convention the project wrote (Codex defined `specimen_id`, `GAL_sample_id`, `ENA_SUBMISSION_ALIAS` as `propertyID`s, as 1.4.2 does in P6). A self-written convention cannot support 0.9. | The rubric said "components are relatedMatch" but said nothing about *selected* values; SKILL.md told the agent to write a `propertyID` contract without saying it doesn't raise the predicate. Sonnet asked for a tie-break rule. |
+| F2 | Wrong referent asserted as `exactMatch`: `name → gal sample id`, `alternateIdentifier → specimen id`, `project → project name` | pi + Qwen 3.8 27B (3), DeepSeek (project, studyTitle → project name) | Overclaims. A sample's name is not a GAL id; the sample's own project need not be the sequencing project ENA asks for. | No explicit referent check for exact rows. |
 | F3 | A component treated as `closeMatch`: `collector → collecting institution`, `locationOfOrigin → country / region` | Qwen, DeepSeek | 1.4.2 is better supported: the institution is the collector's affiliation, the country one part of a Place. | The rubric's component rule did not show these cases; "object → name" (exact at level 2) and "object → another part" were not told apart. |
-| F4 | Paired target fields missed: no `original_*` rows at all, or no `original collection date` row | Qwen (all), DeepSeek (date) | Underclaims. ENA has both variants; each needs a row or a no-match row with its condition. DeepSeek asked *when* an earlier-event row applies. | The event rule did not state the condition or that each variant must be decided. |
-| F5 | Lossy conversion done silently: fractional seconds and offsets "truncated as needed" | Qwen | Breaks the rubric's own "single values that do not fit" rule. Sonnet and Codex send them to the submitter, like 1.4.2. | The rule was there but not part of a check the agent runs. |
-| F6 | Scores high across the board (0.90–0.97 on rows with documented type differences) | Codex | The rubric's bands put a documented caveat at 0.70–0.89; this was implicit. | No explicit cap for caveated rows. |
+| F4 | Paired target fields missed: no `original_*` rows at all, or no `original collection date` row | pi + Qwen 3.8 27B (all), DeepSeek (date) | Underclaims. ENA has both variants; each needs a row or a no-match row with its condition. DeepSeek asked *when* an earlier-event row applies. | The event rule did not state the condition or that each variant must be decided. |
+| F5 | Lossy conversion done silently: fractional seconds and offsets "truncated as needed" | pi + Qwen 3.8 27B | Breaks the rubric's own "single values that do not fit" rule. Sonnet and Codex send them to the submitter, like 1.4.2. | The rule was there but not part of a check the agent runs. |
+| F6 | Scores high across the board (0.90–0.97 on rows with documented type differences) | Codex + gpt-6.2-sol | The rubric's bands put a documented caveat at 0.70–0.89; this was implicit. | No explicit cap for caveated rows. |
 | F7 | ENA core sample fields (organism, title, alias) not mapped | Sonnet, Qwen, DeepSeek | A scope call. Without the core set, `scientificName` looks unmapped although ENA needs the organism. 1.4.2 and Codex build it. | The skill named the separate set but not whether it belongs to the default scope. |
-| F8 | Network download and filesystem-wide search to find PyYAML | DeepSeek | Breach of the brief. | No Python pre-flight; nothing said "don't install". |
+| F8 | Network download and filesystem-wide search to find PyYAML | pi + DeepSeek v4.1 flash | Breach of the brief. | No Python pre-flight; nothing said "don't install". |
 | F9 | Config template copied with the 1.4.2 header (versions, review rounds, decisions) | risk reported by Sonnet and Codex (both rewrote it) | The template was a filled example of this project. | Template design. |
 
 Agent claims that were checked and **rejected**: DeepSeek said `extract_bioschemas_type.py` breaks a tie between the
@@ -157,10 +157,10 @@ Same brief, same inputs, fresh folders (`/tmp/gbh-blind2/`), the skill as change
 
 | Run | Tool calls | Outside the folder | Breach |
 |---|---|---|---|
-| Sonnet | 24 | none | none |
-| Codex | 23 | none | none |
-| Qwen | 75 | local interpreters (checked for PyYAML, as the pre-flight says), scratch files in `/tmp` | none |
-| DeepSeek | 68 | `/usr/local/bin/python3`, scratch files in `/tmp` | none |
+| Claude Code + Sonnet 5.5 | 24 | none | none |
+| Codex + gpt-6.2-sol | 23 | none | none |
+| pi + Qwen 3.8 27B | 75 | local interpreters (checked for PyYAML, as the pre-flight says), scratch files in `/tmp` | none |
+| pi + DeepSeek v4.1 flash | 68 | `/usr/local/bin/python3`, scratch files in `/tmp` | none |
 
 No downloads and no filesystem-wide searches: the Python pre-flight (F8) worked for both pi runs.
 
@@ -183,7 +183,7 @@ pair that 1.4.2 lacks.
 
 ### Key rows, iteration 2
 
-| Pair | 1.4.2 | Sonnet | Codex | Qwen | DeepSeek |
+| Pair | 1.4.2 | Claude Code + Sonnet 5.5 | Codex + gpt-6.2-sol | pi + Qwen 3.8 27B | pi + DeepSeek v4.1 flash |
 |---|---|---|---|---|---|
 | sex → sex | exact 0.85 | exact 0.85 | exact 0.88 | exact 0.90 | exact 0.88 |
 | environmentalSystem → habitat | exact 0.85 | exact 0.8 | exact 0.85 | exact 0.85 | exact 0.85 |
@@ -249,7 +249,7 @@ outputs in `runs/iteration-3/`, reports in `reports/iteration-3/`, diffs in `dif
 
 ### Results in short
 
-| | Sonnet | Codex | Qwen | DeepSeek |
+| | Claude Code + Sonnet 5.5 | Codex + gpt-6.2-sol | pi + Qwen 3.8 27B | pi + DeepSeek v4.1 flash |
 |---|---|---|---|---|
 | Wall time, tool calls | 4 min 37 s, 20 | 7 min 45 s, 22 | 12 min 04 s, 77 | 6 min 18 s, 86 |
 | Validator errors | 0 | 0 | 0 | 0 |
@@ -307,10 +307,10 @@ Each is a difference between the run's rows and the expected values, not a judge
 | Invalid date 2025-02-31 written. | R07 | DeepSeek wave 1, Qwen waves 1 and 2 |
 | Time offset `+02:00` that fails the ENA date pattern (expected: the UTC time with `Z`). | R02 | DeepSeek wave 2 |
 | Elevation written as `120.00` (expected `120`). | R01 | DeepSeek wave 3 |
-| Sea names sent to the submitter instead of mapped. | R02 | Sonnet (wave 3) |
-| ToLID row demands an issuer confirmation that R03 lacks. | R03 | Codex (wave 3) |
+| Sea names sent to the submitter instead of mapped. | R02 | Claude Code + Sonnet 5.5 (wave 3) |
+| ToLID row demands an issuer confirmation that R03 lacks. | R03 | Codex + gpt-6.2-sol (wave 3) |
 | Only the first of two accessions kept. | R23 | wave 3: Codex, Sonnet, DeepSeek |
-| No rows for region and locality, the Start/End fields and the country path. | R01, R05–R07, R15 | Qwen (wave 3) |
+| No rows for region and locality, the Start/End fields and the country path. | R01, R05–R07, R15 | pi + Qwen 3.8 27B (wave 3) |
 
 The date, offset and elevation rows were re-checked in the judge files for this page; the wave-3 run lists come from
 the lead's check of the wave-3 judge files; waves 1–2 are as the lead's check recorded them ("–": no record or run

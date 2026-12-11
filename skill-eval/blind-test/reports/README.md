@@ -11,7 +11,7 @@ Generated from `../runs/` by `compare_blind.py`; do not edit them.
 | `iteration-5/attempt-1/` to `attempt-3/` | the same four names per attempt | 1.6.1 (`--ref 1.6.1`) |
 | `iteration-6/attempt-1/` to `attempt-3/` | the same four names plus `opus.md` | 1.7.0 (`--ref 1.7.0`) |
 | `iteration-7/attempt-1/` to `attempt-3/` | `sonnet.md`, `codex.md`, `pi-deepseek.md`, `opus.md` (Qwen not run); `codex-astra.md`, added later with the same inputs | 1.7.1 (`--ref 1.7.1`) |
-| `iteration-7/model-evidence-codex-astra.tsv` | The model of each Codex Astra attempt, read from Codex's session file | – |
+| `iteration-7/model-evidence-codex-astra.tsv` | The model of each Codex + gpt-6.2-astra attempt, read from Codex's session file | – |
 | `iteration-7-probe/`, `-probe-2/`, `-probe-3/` | `sonnet.md`, `pi-deepseek.md`, `pi-qwen.md`: probes, not iteration results | 1.7.1 (`--ref 1.7.1`) |
 | `generalisation/` | `checklist-field-counts.tsv` (the ENA checklists and their field counts, 2026-12-10), `summary-ERC000011.md`, `summary-ERC000056.md` (made by `generalisation_summary.py`) | none (no reference exists) |
 

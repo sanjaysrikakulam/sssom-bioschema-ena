@@ -62,10 +62,10 @@ COMPARED = ["sonnet", "codex", "pi-qwen", "pi-qwen-local", "pi-deepseek"]   # th
 # "missing" where it did not run. Rendered right after codex.
 AGENTS = COMPARED[:2] + ["codex-astra"] + COMPARED[2:] + ["opus"]
 CODEX_AGENTS = ("codex", "codex-astra")   # model requests come from the Codex session file (codex_session)
-LABEL = {"sonnet": "Claude Code + Sonnet", "codex": "Codex + gpt-6.2-sol",
+LABEL = {"sonnet": "Claude Code + Sonnet 5.5", "codex": "Codex + gpt-6.2-sol",
          "codex-astra": "Codex + gpt-6.2-astra (added after iteration 7, same inputs)", "pi-qwen": "pi + Qwen 3.8 27B",
          "pi-qwen-local": "pi + Qwen 3.8 27B FP8 (local vLLM, 120k context)",
-         "pi-deepseek": "pi + DeepSeek v4.1 flash", "opus": "Claude Code + Opus (author model, not comparable)"}
+         "pi-deepseek": "pi + DeepSeek v4.1 flash", "opus": "Claude Code + Opus 5.5 (author model, not comparable)"}
 # The exposure list each iteration is scored with (--exposure): another iteration's list is refused, and from
 # iteration 6 on an exposure list is required whenever --refs is given.
 EXPOSURE_FOR = {4: "exposure-1.6.0.tsv", 5: "exposure-1.6.0.tsv", 6: "exposure-1.7.0.tsv", 7: "exposure-1.7.0.tsv"}
